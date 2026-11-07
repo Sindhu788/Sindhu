@@ -3,7 +3,7 @@ plan_version: 2
 started_at: 2026-11-06 06:20 UTC
 last_update: 2026-11-07 09:24 UTC
 current_step: LG5
-next_action: G2
+next_action: owner: Neon quota (OWNER_TODO URGENT); me: PG11 re-audit, docs, final report; redeploy G2 after Neon is back | was: G2
 background_jobs: none
 
 Working copy: D:\sindhu_wtA (branch masterplan/partA); D:\sindhu_clean (recovery/clean) is fast-forwarded to it; pushes go through
@@ -54,3 +54,8 @@ D:\sindhu_merge to origin codex/trading-intelligence (fast-forward only). V1 sta
   (D3 cold scan: 423 MB), log lines 22 in 07:40-08:00 + 13 in 08:00-08:24 (about 33/h vs ~240/h at F2), db SELECT 1 p50 47.2 ms / p95 94.2 ms.
 - After G1 (10 warm scans 11:59-17:08 UTC): 1,808-2,179 s, RSS 359-392 MB (<= 400 MB target met), 0 crash; outcome "partial" with 6-14
   errors each = RefetchDeferred from the new R2 budget (not data errors). Fixed in the next commit (budget 8, not counted as errors).
+- G2: merge 2989fcb (code 1ad6972) pushed 09:58 UTC 7 Nov; suite before 2,664 passed / 0 failed. Render deploy **update_failed**:
+  the new instance could not connect to Neon at startup ("Your account or project has exceeded the quota"). Neon refuses connections
+  since **6 Nov 17:32 UTC**; the G1 instance lost its database then and restarts fail the same way -> Cloud DOWN (external quota,
+  owner action in docs/OWNER_TODO.md "URGENT"). Nothing pushed after that; G2 to be redeployed when Neon accepts connections.
+  Soak monitor had stopped at 6 Nov 07:41 (session restart); restarted 7 Nov ~10:25.

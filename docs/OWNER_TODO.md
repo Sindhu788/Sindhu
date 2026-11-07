@@ -196,3 +196,24 @@ Aaj login ke 2 raste hain; dono alag-alag kaam karte hain:
 3. Purana dashboard ab **/legacy** par hai (har purana page wahin, kuch delete nahi hua). Menu: "More / Legacy".
 4. Session 12 ghante bina use ke khatam ho jata hai: phir se login karna hoga (security ke liye).
 5. Agar kabhi sirf purana dashboard chahiye: https://sindhu-cloud-1.onrender.com/legacy
+
+
+## URGENT (7 Nov 2026): Cloud band hai - Neon database ka quota khatam
+**Kya hua:** 6 Nov 17:32 UTC se Neon (Cloud ka database) har connection mana kar raha hai:
+"Your account or project has exceeded the quota. Upgrade your plan to increase limits." Isliye Cloud start hote hi band ho jata hai
+(Render baar baar restart karta hai). Paper trading, Telegram aur dashboard Cloud par ruke hue hain. Laptop wala app theek hai.
+Koi data delete nahi hua (Neon data rakhta hai; sirf naye connection band hain).
+
+**Tumhe kya karna hai (ek ek karke):**
+1. console.neon.tech kholo -> apna project -> **Billing / Usage**. Dekho kaunsa quota khatam hua (compute hours, data transfer ya
+   storage) aur **reset date** kab hai. (Mujhe yeh numbers yahan se nahi dikhte: NOT VERIFIED.)
+2. Do raste:
+   a. **Free rehna:** reset date tak ruko. Reset ke baad Render khud restart karega aur Cloud wapas chalega (kuch karna nahi).
+   b. **Plan upgrade:** yeh paid hai, sirf tumhara faisla. Upgrade ke 2-3 minute baad Cloud khud wapas aa jayega.
+3. Wapas aane ke baad mujhe batao: main G2 (naya design + database fix) dobara deploy karunga. Woh code tayyar aur tested hai
+   (2,664 tests pass).
+
+**Kyun hua (meri samajh, ehtiyat se):** Cloud scanner din raat chalta hai aur har scan mein ~7,000 database statements bhejta hai, to
+Neon ka compute kabhi so nahi pata. Free plan ke compute hours mahine ke shuru mein hi khatam ho sakte hain. Naya code (G2) sabse bada
+akela query (~3,700 per scan) cache karta hai, lekin compute "on" rehne ka time scanner ke chalne par depend karta hai. Lamba hal: ya
+paid plan, ya scanner ko din mein kuch ghante chalana (yeh tumhara faisla - batao to main schedule bana dunga).
