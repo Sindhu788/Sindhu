@@ -193,16 +193,16 @@ def auth_setup(req: AuthPayload, response: Response, request: Request):
     already exists (change it via /api/auth/change-password instead, which
     requires already being logged in)."""
     if not _csrf_ok(request):
-        raise HTTPException(403, "Page purana ho gaya. Reload karke dobara try karo.")
+        raise HTTPException(403, "This page expired. Reload it and try again.")
     if auth.has_credentials():
-        raise HTTPException(400, "An account is already configured -- use login instead.")
+        raise HTTPException(400, "Account setup is not available.")
     # Master plan A16: on Cloud the very first visitor could otherwise create the only account. There, setup needs the owner's
     # DASHBOARD_PASSWORD (Render env) and the chosen password must be that one. Local setup (127.0.0.1/LAN only) is unchanged.
     if _cloud_mode():
         if not _env_dashboard_password():
-            raise HTTPException(403, "Set DASHBOARD_PASSWORD on Render first (Environment), then sign in with it.")
+            raise HTTPException(403, "Account setup is not available.")
         if not _matches_env_password(req.password):
-            raise HTTPException(403, "On Cloud the first account must use the DASHBOARD_PASSWORD set on Render.")
+            raise HTTPException(403, "Account setup is not available.")
     username = req.username.strip()
     if not username:
         raise HTTPException(400, "Username is required.")
@@ -218,7 +218,7 @@ def auth_setup(req: AuthPayload, response: Response, request: Request):
 def auth_login(req: AuthPayload, response: Response, request: Request):
     if not _csrf_ok(request):
         _log_attempt(request, "rejected-csrf")
-        raise HTTPException(403, "Page purana ho gaya. Reload karke dobara try karo.")
+        raise HTTPException(403, "This page expired. Reload it and try again.")
     if _login_blocked(request):
         _log_attempt(request, "blocked-ip")
         raise HTTPException(429, "Too many failed sign-in attempts. Wait 10 minutes and try again.")
