@@ -226,3 +226,19 @@ paid plan, ya scanner ko din mein kuch ghante chalana (yeh tumhara faisla - bata
    `python -m uvicorn cloud_runtime.app:app --host 0.0.0.0 --port $PORT --no-server-header` -> Save. Code khud bhi yeh header hata deta hai, isliye yeh sirf extra safety hai. Ek waqt mein sirf yeh ek change; deploy "Live" hone ka wait karo.
 4. **Password bhool jao to:** ab login page par koi "forgot password" link nahi hai (jaan-boojh kar). Reset sirf laptop se: `D:\sindhu_venv_stable\Scripts\python.exe -m tools.reset_dashboard_user --list`, phir `--reset <naam>` (Cloud ke liye `--cloud` bhi). Ya Render par `DASHBOARD_PASSWORD` ke saath username `owner`.
 5. **Soak/parity tools ko details chahiye to:** /health/details ab login maangta hai. Apne PC par (sirf apni terminal window mein) `set SINDHU_MONITOR_USER=...` aur `set SINDHU_MONITOR_PASSWORD=...` karke tool chalao. Yeh password kisi file mein mat likho.
+
+## LOGIN V3: database theek hone ke BAAD kya hoga (deploy abhi NAHI kiya)
+Abhi Cloud band hai (Neon quota). Isliye naya login + privacy waala kaam ek tayyar commit mein rakha hai, branch
+`login-v3/deploy-ready` (GitHub par; Render us branch ko deploy nahi karta). Deploy branch `codex/trading-intelligence` ko chhuaa nahi.
+
+Jab Neon dobara chalne lage (console.neon.tech par project "Active", ya Render logs mein "quota" error band):
+1. Mujhe (Claude) batao: "Neon theek hai, deploy karo". Main pehle poora test suite dobara chalaunga, phir yeh commit
+   `codex/trading-intelligence` par push karunga. Render khud deploy karega (2-5 minute).
+2. Render -> Sindhu-cloud--1 -> Events: naya deploy **Live** dikhe. "Update failed" dikhe to mujhe batao (purana version chalta rahega).
+3. Phone par https://sindhu-cloud-1.onrender.com/health kholo: sirf `{"status":"ok"}` dikhna chahiye. UptimeRobot green rahe.
+4. https://sindhu-cloud-1.onrender.com/login kholo: intro (sphere) -> Enter -> login card. Username `owner` + Render wala
+   `DASHBOARD_PASSWORD` (ya apna saved account) se **ek baar login karo** aur batao andar aa gaye. Pehle ek baar galat password
+   daal kar dekho: "Incorrect username or password." aana chahiye.
+5. Main 10 minute tak logs aur memory dekhunga (450 MB se upar ya crash ho to turant rollback: docs/ROLLBACK.md).
+Agar login na ho: `owner` + `DASHBOARD_PASSWORD` hamesha chalta hai; saved account ke liye laptop par
+`D:\sindhu_venv_stable\Scripts\python.exe -m tools.reset_dashboard_user --list` / `--reset <naam> --cloud`.
