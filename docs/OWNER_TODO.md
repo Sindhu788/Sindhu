@@ -242,3 +242,10 @@ Jab Neon dobara chalne lage (console.neon.tech par project "Active", ya Render l
 5. Main 10 minute tak logs aur memory dekhunga (450 MB se upar ya crash ho to turant rollback: docs/ROLLBACK.md).
 Agar login na ho: `owner` + `DASHBOARD_PASSWORD` hamesha chalta hai; saved account ke liye laptop par
 `D:\sindhu_venv_stable\Scripts\python.exe -m tools.reset_dashboard_user --list` / `--reset <naam> --cloud`.
+
+## MASTER PLAN V3 - turant (7 Nov 2026)
+1. **Cloud par paper engine BAND hai.** Supabase naya/khali database hai, isliye engine ki saved state "off" thi aur server start
+   hone par log mein aaya: "Staying OFF -- it was off when the server last stopped". Matlab Cloud abhi koi scan / paper trade nahi kar raha.
+   Theek karna: https://sindhu-cloud-1.onrender.com/login -> `owner` + Render ka `DASHBOARD_PASSWORD` -> Paper Trading / Control page
+   par **Start** dabao. Phir /health/details (login ke baad) mein `engine_running: true` dikhe. (Login V3 deploy ke baad /health sirf "ok" dikhayega.)
+2. **MASTER_PLAN_V3_PART3.md bhejo** - Downloads mein sirf PART1 aur PART2 mile. Part 3 mein deploy gates aur final report ke steps hain.

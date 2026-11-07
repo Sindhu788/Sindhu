@@ -1,0 +1,66 @@
+# Master plan V3 - state (resume file)
+
+Resume: read the three plan files (docs/MASTER_PLAN_V3_PART1-3.md), this file, `git log --oneline -30`, `git status`. Never redo DONE steps.
+Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT RECEIVED yet** (deploy gates, operations, final report steps).
+
+| step | status | commit | evidence file or note | updated (UTC) |
+|---|---|---|---|---|
+| 1 F1 Close previous tasks cleanly | IN_PROGRESS | | Login V3: final full suite re-running on 3593855 (previous run cut off by a session end). Local app restarted: /health ok, safe_start true. Cloud /health 200 (0.95-1.86 s) on Supabase, live commit 2989fcb, engine_running FALSE: log 13:32:41 UTC 'Staying OFF -- it was off when the server last stopped' (fresh database -> saved engine state is off). Deploy branch 2989fcb; local HEAD 3593855. PART3 file missing in Downloads. | 2026-11-07 |
+| 2 F2 Baseline measurements | TODO | |  | 2026-11-07 |
+| 3 F3 Read-only audit of current code paths | TODO | |  | 2026-11-07 |
+| 4 SEC1 Finish Login V3 and deploy-readiness | TODO | |  | 2026-11-07 |
+| 5 S2 Per-stage profiling (local and Cloud) | TODO | |  | 2026-11-07 |
+| 6 S1 Tiered multi-timeframe scan | TODO | |  | 2026-11-07 |
+| 7 S9 Shrink 1m window, incremental everywhere | TODO | |  | 2026-11-07 |
+| 8 D1 Closed-candle guard and test | TODO | |  | 2026-11-07 |
+| 9 S3 Resampled-candle cache | TODO | |  | 2026-11-07 |
+| 10 S4 Live vs backtest candle parity test | TODO | |  | 2026-11-07 |
+| 11 S6 Database latency on Supabase, batching | TODO | |  | 2026-11-07 |
+| 12 S5 Memory headroom | TODO | |  | 2026-11-07 |
+| 13 S7 Local speed and hygiene | TODO | |  | 2026-11-07 |
+| 14 S8 Workload split (heavy local, live on Cloud) | TODO | |  | 2026-11-07 |
+| 15 D2 Data-quality monitor | TODO | |  | 2026-11-07 |
+| 16 X03 Feed-down auto-pause | TODO | |  | 2026-11-07 |
+| 17 X04 Clock drift check | TODO | |  | 2026-11-07 |
+| 18 D3 Free context data: funding, open interest, sentiment | TODO | |  | 2026-11-07 |
+| 19 D4 Two-exchange cross-check | TODO | |  | 2026-11-07 |
+| 20 ST0 Research and pre-registration | TODO | |  | 2026-11-07 |
+| 21 V1 Benchmarks (buy-and-hold, random entry) | TODO | |  | 2026-11-07 |
+| 22 V2 Walk-forward framework | TODO | |  | 2026-11-07 |
+| 23 X13 Lockbox | TODO | |  | 2026-11-07 |
+| 24 V3 Multiple-testing accounting | TODO | |  | 2026-11-07 |
+| 25 ST1-ST10 Ten new strategies (parallel background) | TODO | |  | 2026-11-07 |
+| 26 ST11 Library pruning | TODO | |  | 2026-11-07 |
+| 27 R1 Correlation clusters | TODO | |  | 2026-11-07 |
+| 28 X08 Strategy correlation matrix | TODO | |  | 2026-11-07 |
+| 29 R2 Volatility-based sizing | TODO | |  | 2026-11-07 |
+| 30 R3 Portfolio heat | TODO | |  | 2026-11-07 |
+| 31 X12 Drawdown risk throttle | TODO | |  | 2026-11-07 |
+| 32 X02 Liquidity-based slippage | TODO | |  | 2026-11-07 |
+| 33 X01 Signal expiry and drift check | TODO | |  | 2026-11-07 |
+| 34 X05 Market-wide shock breaker | TODO | |  | 2026-11-07 |
+| 35 X06 Macro event-day filter | TODO | |  | 2026-11-07 |
+| 36 X07 Stablecoin depeg guard | TODO | |  | 2026-11-07 |
+| 37 X09 Capacity check | TODO | |  | 2026-11-07 |
+| 38 L1 Mistake tags | TODO | |  | 2026-11-07 |
+| 39 L2 Sample-size gate for lessons | TODO | |  | 2026-11-07 |
+| 40 X10 Decay detection | TODO | |  | 2026-11-07 |
+| 41 X11 Champion vs challenger | TODO | |  | 2026-11-07 |
+| 42 X16 Backtest-vs-live drift report | TODO | |  | 2026-11-07 |
+| 43 X20 Honest edge report | TODO | |  | 2026-11-07 |
+| 44 V4 Forward-test discipline | TODO | |  | 2026-11-07 |
+| 45 O1 Background job queue (parallel backtests) | TODO | |  | 2026-11-07 |
+| 46 X14 Reproducibility hashes | TODO | |  | 2026-11-07 |
+| 47 X15 Alert priority and daily digest | TODO | |  | 2026-11-07 |
+| 48 X17 Config change log and confirm | TODO | |  | 2026-11-07 |
+| 49 X18 Backup plan on free Supabase | TODO | |  | 2026-11-07 |
+| 50 X19 Limit guardian | TODO | |  | 2026-11-07 |
+| 51 O2 Daily/weekly reports verified | TODO | |  | 2026-11-07 |
+| 52 O3 Local autostart verified | TODO | |  | 2026-11-07 |
+| 53 SEC2-SEC5 Security and secrecy checks | TODO | |  | 2026-11-07 |
+| 54 UI1 Small UI additions | TODO | |  | 2026-11-07 |
+| 55 O4 Handover pack for any AI assistant | TODO | |  | 2026-11-07 |
+| 56 O5 RUNBOOK and owner docs | TODO | |  | 2026-11-07 |
+| 57 T1 Portfolio and CV story | TODO | |  | 2026-11-07 |
+| 58 Z1 Full verification and freeze | TODO | |  | 2026-11-07 |
+| 59 Z2 Final report | TODO | |  | 2026-11-07 |
