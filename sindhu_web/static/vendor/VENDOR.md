@@ -6,7 +6,6 @@ the files below were extracted (nothing was executed). Licenses are kept next to
 
 | Package | Version | License | Use |
 |---|---|---|---|
-| three | 0.160.1 | MIT | login 3D scene (LG2), loaded after the form is usable |
 | uplot | 1.6.31 | MIT | charts (U8): equity curve, drawdown, backtest charts |
 | lucide-static | 0.460.0 | ISC | the one icon set (SVG sprite of the icons we use) |
 | @fontsource-variable/inter | 5.1.0 | OFL-1.1 | UI font (latin subset, variable weight) |
@@ -14,8 +13,6 @@ the files below were extracted (nothing was executed). Licenses are kept next to
 
 | File | Bytes | SHA-256 | From |
 |---|---|---|---|
-| `three-0.160.1.module.min.js` | 670,681 | `3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6` | three-0.160.1.tgz |
-| `LICENSE.three.txt` | 1,081 | `852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d` | three-0.160.1.tgz |
 | `uplot-1.6.31.iife.min.js` | 50,312 | `2d27e8ad3d228164525ce213f9dc716f39b4e3aee0cc773fb3491c96cf4921a2` | uplot-1.6.31.tgz |
 | `uplot-1.6.31.min.css` | 1,857 | `df630c6a8d6f8eeaff264b50f73ce5b114f646ffd9a0bb74f049b0a00135fa04` | uplot-1.6.31.tgz |
 | `LICENSE.uplot.txt` | 1,078 | `8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd` | uplot-1.6.31.tgz |
@@ -27,4 +24,5 @@ the files below were extracted (nothing was executed). Licenses are kept next to
 | `lucide-sprite.svg` | 9,361 | `999084823f466b34751aa161b372226c79c59860803be0849d3fb752e4806d20` | lucide-static-0.460.0.tgz (52 icons) |
 | `LICENSE.lucide.txt` | 880 | `1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc` | lucide-static-0.460.0.tgz |
 
-Attribution: three.js (c) 2010-2023 three.js authors; uPlot (c) Leon Sorokin; Lucide (c) Lucide Contributors; Inter (c) The Inter Project Authors; JetBrains Mono (c) JetBrains s.r.o.
+Attribution: uPlot (c) Leon Sorokin; Lucide (c) Lucide Contributors; Inter (c) The Inter Project Authors; JetBrains Mono (c) JetBrains s.r.o.
+Removed in login v3 (Nov 2026): three 0.160.1 (the sign-in page now draws with canvas 2D).

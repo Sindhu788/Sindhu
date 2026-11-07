@@ -1,67 +1,60 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
-<title>Sign in - SINDHU</title>
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>SINDHU</title>
+<link rel="icon" href="data:,">
 <link rel="preload" href="/static/vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/css/tokens.css">
-<link rel="stylesheet" href="/static/css/ds.css">
 <link rel="stylesheet" href="/static/css/login.css">
-<script type="application/json" id="sindhu-assets">{{ASSETS_JSON}}</script>
-<script type="application/json" id="sindhu-build">"{{BUILD}}"</script>
-<script src="/static/js/v2/theme.js"></script>
+<script type="application/json" id="sx-build">"{{BUILD}}"</script>
 </head>
-<body class="v2 login">
-<main class="lg">
-  <section class="lg-left">
-    <header class="lg-brand"><span class="mark" aria-hidden="true">S</span><span class="word">SINDHU</span></header>
-    <div class="lg-form-wrap">
-      <h1 id="lgTitle">Sign in</h1>
-      <p class="lg-purpose">Paper-trading research desk</p>
-      <form id="lgForm" class="stack" novalidate autocomplete="on">
-        <div class="field">
-          <label for="lgUser">Username</label>
-          <input class="input" id="lgUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-        </div>
-        <div class="field">
-          <label for="lgPass">Password</label>
-          <div class="input-pw">
-            <input class="input" id="lgPass" name="password" type="password" autocomplete="current-password" required aria-describedby="lgCaps">
-            <button class="btn ghost sm icon-only reveal" type="button" id="lgReveal" aria-label="Show password" aria-pressed="false"></button>
-          </div>
-          <span class="help lg-caps" id="lgCaps" hidden>Caps Lock is on</span>
-        </div>
-        <div class="field" id="lgConfirmF" hidden>
-          <label for="lgPass2">Same password again</label>
-          <input class="input" id="lgPass2" type="password" autocomplete="new-password">
-        </div>
-        <p class="lg-error" id="lgError" role="alert" hidden></p>
-        <button class="btn primary lg-submit" type="submit" id="lgSubmit"><span class="lbl">Sign in</span></button>
-        <button class="lg-link" type="button" id="lgForgot" aria-expanded="false" aria-controls="lgHelp">Password bhool gaye?</button>
-        <div class="lg-help" id="lgHelp" hidden>
-          <p><strong>Two ways in, no lockout.</strong></p>
-          <ol>
-            <li>Username <span class="mono">owner</span> + the <span class="mono">DASHBOARD_PASSWORD</span> set on Render
-              (Render &rarr; Sindhu-cloud--1 &rarr; Environment). After changing it, wait 2-3 minutes for the restart.</li>
-            <li>The saved account: on the laptop run <span class="mono">python -m tools.reset_dashboard_user --list</span>, then
-              <span class="mono">--reset &lt;name&gt;</span> (add <span class="mono">--cloud</span> for Cloud). Steps: docs/OWNER_TODO.md.</li>
-          </ol>
-        </div>
-      </form>
+<body class="sx">
+<canvas id="sxCanvas" class="sx-canvas" aria-hidden="true"></canvas>
+<div class="sx-vignette" aria-hidden="true"></div>
+
+<header class="sx-hud sx-tl"><span class="sx-dot" aria-hidden="true"></span>SINDHU <span class="sx-sep">//</span> CORE</header>
+<div class="sx-hud sx-tr" id="sxClock" aria-hidden="true">--:--:-- UTC</div>
+
+<section class="sx-boot" aria-label="Start-up">
+  <ol class="sx-log" id="sxLog" aria-live="polite"></ol>
+  <div class="sx-progress"><div class="sx-bar-track"><div class="sx-bar" id="sxBar"></div></div><span id="sxPct">0%</span></div>
+</section>
+<button class="sx-skip" id="sxSkip" type="button">Skip intro</button>
+
+<section class="sx-ready" aria-label="Ready">
+  <p class="sx-word">SINDHU</p>
+  <p class="sx-online"><span class="sx-dot" aria-hidden="true"></span>Core online</p>
+  <button class="sx-enter" id="sxEnter" type="button">Enter <span aria-hidden="true">&rarr;</span></button>
+</section>
+
+<main class="sx-card" id="sxCard">
+  <p class="sx-eyebrow">Restricted system</p>
+  <h1 id="sxTitle">Sign in</h1>
+  <form id="sxForm" novalidate autocomplete="on">
+    <div class="sx-field">
+      <label for="sxUser">Username</label>
+      <input id="sxUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
     </div>
-    <footer class="lg-foot">
-      <p class="lg-paper">Paper trading &mdash; real paisa nahi</p>
-      <p class="mono t-3"><span id="lgClock">--:-- UTC</span> &middot; <span id="lgMarket">Market data: loading</span></p>
-      <p class="mono t-3">build <span id="lgBuild"></span></p>
-    </footer>
-  </section>
-  <section class="lg-right" aria-hidden="true">
-    <div class="lg-poster" id="lgPoster"></div>
-    <canvas id="lgCanvas"></canvas>
-    <p class="lg-caption" id="lgCaption"></p>
-  </section>
+    <div class="sx-field">
+      <label for="sxPass">Password</label>
+      <div class="sx-pw">
+        <input id="sxPass" name="password" type="password" autocomplete="current-password" required aria-describedby="sxCaps">
+        <button type="button" class="sx-reveal" id="sxReveal" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <span class="sx-caps" id="sxCaps" hidden>Caps Lock is on</span>
+    </div>
+    <div class="sx-field" id="sxConfirmF" hidden>
+      <label for="sxPass2">Repeat password</label>
+      <input id="sxPass2" type="password" autocomplete="new-password">
+    </div>
+    <p class="sx-error" id="sxError" role="alert" hidden></p>
+    <button class="sx-submit" type="submit" id="sxSubmit">Sign in</button>
+  </form>
+  <footer class="sx-foot"><span>Authorized access only</span><span class="sx-build" id="sxBuild"></span></footer>
 </main>
 <script src="/static/js/login.bundle.js" defer></script>
 </body>

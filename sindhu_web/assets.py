@@ -27,8 +27,8 @@ BUNDLE_FILES = ["js/v2/ds.js", "js/v2/shell.js", "js/v2/pages_home.js", "js/v2/p
                 "js/v2/pages_backtests.js", "js/v2/pages_settings.js", "js/v2/pages_system.js", "js/v2/pages_more.js",
                 "js/v2/uikit.js", "js/v2/palette.js"]
 LOGIN_BUNDLE_NAME = "js/login.bundle.js"
-LOGIN_BUNDLE_FILES = ["js/v2/login.js"]
-DYNAMIC_MODULES = ("js/v2/login_scene.js",)   # imported at runtime by a bundle, so its hashed URL must be in the page's asset map
+LOGIN_BUNDLE_FILES = ["js/v2/core_sphere.js", "js/v2/login.js"]
+DYNAMIC_MODULES = ()   # files imported at runtime by a bundle (their hashed URL must be in the page's asset map); none since login v3
 IMMUTABLE = "public, max-age=31536000, immutable"
 NO_CACHE = "no-cache"
 _TYPES = {".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
