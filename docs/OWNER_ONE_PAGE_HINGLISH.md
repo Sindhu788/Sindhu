@@ -50,3 +50,13 @@ Telegram se bhi (sirf tumhari private chat se, agar `OWNER_CHAT_ID` set hai): `/
 - Real exchange ki trading API key kahin mat daalo.
 - `SINDHU_PUBLIC_SIGNALS` tab tak mat lagao jab tak koi strategy ROBUST na ho aur forward test pass na kare.
 - Tokens ya password kisi chat ya screenshot mein mat bhejo.
+
+## Naya dashboard (V2)
+- **Login:** username `owner` + Render ka `DASHBOARD_PASSWORD`, ya purana account. 3 galat try ke baad thoda rukna padta hai.
+  12 ghante use na karo to dobara login. Password bhool gaye: login page par "Password bhool gaye?" dabao (steps wahan likhe hain).
+- **Pages:** Home (wallet, equity, aaj ka P&L), Trades (open, band, journal, skip), Strategies (badge + wallet status), Backtests
+  (verdict ka matlab + charts), Settings (har setting ka range; risk barhane par pehle poochta hai), System (server ki sehat).
+- **Purana dashboard:** menu "More / Legacy" ya seedha `/legacy`. Kuch bhi delete nahi hua.
+- **System page kaise padho:** Trading `enabled` = theek. Memory 450 MB se kam = theek. "Database round trip" ~47 ms (Oregon -> Ohio).
+  "Data purana" zyada ho to scanner abhi us coin tak nahi pahuncha; agar ghanton tak zyada rahe to mujhe batao.
+- Keyboard: Ctrl+K se koi bhi page/coin/strategy kholo; `?` se shortcuts.

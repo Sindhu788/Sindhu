@@ -16,9 +16,9 @@ single rim light in the login scene. Nothing else.
 | `--surface` / `--surface-2` / `--surface-3` | #12161a / #151a1f / #1a2026 | #fff / #fcfbf8 / #f4f2ed | shell, cards, table headers (raised) | text |
 | `--line` / `--line-soft` | #2a323a / #20262d | #e2ded5 / #ebe8e1 | borders, table rows | decoration lines |
 | `--text` / `--text-2` / `--text-3` | 13.8:1 / 7.4:1 / 6.0:1 | 14.8:1 / 6.8:1 / 5.1:1 | primary, secondary, hints (all WCAG AA) | grey text below `--text-3` |
-| `--accent` (+`-strong`, `-soft`, `--on-accent`) | #2fb3ad | #0d7c78 | primary action, focus, active nav | data meaning |
+| `--accent` (+`-strong`, `-soft`, `--on-accent`) | #2fb3ad | #0b7470 | primary action, focus, active nav | data meaning |
 | `--profit` | #4cb782 | #1d7a4b | **profit only** | success toasts, decoration |
-| `--loss` (+`--on-loss`) | #e5605a | #b8322c | **loss and danger only** | "important" highlighting |
+| `--loss` (+`--on-loss`, `--loss-text` #f27c76 dark for small text) | #e5605a | #b8322c | **loss and danger only** | "important" highlighting |
 | `--warn` | #d9a441 | #8f610a | **warnings only** (stale data, paused) | accent, links |
 | `--g-50` ... `--g-900` | 9-step neutral grey | inverted | neutral fills | - |
 
@@ -52,3 +52,5 @@ One set: **Lucide** (ISC), as one SVG sprite `static/vendor/lucide-sprite.svg` (
 | Green/red only for money moving up/down | Green "OK" pills, red "important" headings |
 | Short, specific copy ("Data purana: BTC 15m, 22 min") | "Unlock the power of..." / "Welcome back, trader!" |
 | Borders and spacing for structure | Glassmorphism, neon glow, purple-blue gradients, rainbow charts |
+
+PG11 contrast fixes (axe-core): light accent #0d7c78 -> #0b7470 (4.49 -> 5.0:1 on --surface-3); FAILED badge text in dark uses --loss-text (5.6:1). Links inside running text are underlined.

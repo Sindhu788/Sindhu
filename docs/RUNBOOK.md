@@ -180,3 +180,16 @@ Keep one copy on a different physical disk or cloud drive too; C: and D: on this
 | **Does the app keep running after a work session ends?** | **NO.** `D:\sindhu_runtime\supervisor.log` shows a fresh "supervisor started" at the start of every session (4 Nov 14:30, 15:45, 17:53, 23:50; 5 Nov 08:43, 10:58) with nothing in between: the app was dead each time. Programs started from inside the assistant's session are stopped when the session ends, even with the detached launcher |
 | Laptop sleep and wake | **NOT VERIFIED.** The laptop did sleep and wake six times in two days (Windows power log), but I did not put it to sleep on purpose: unattended, nothing would wake it again. Normal Windows behaviour is that programs survive sleep; the app is expected to continue, but this was not proven |
 **What this means for you:** the local app only runs when YOU start it. Double-click `OPEN_SINDHU.cmd` (on the Desktop or in `D:\sindhu_runtime`) and keep that window; programs you start yourself are not stopped by the assistant. After a PC restart or a sleep that confuses it, double-click it again: it never starts a second copy.
+
+## 8. Neon quota exceeded (seen 6 Nov 2026 17:32 UTC)
+- Symptom: Cloud `/health` times out; Render shows the service restarting; log: `psycopg2.OperationalError ... Your account or project
+  has exceeded the quota`; a deploy ends as `update_failed` ("Application startup failed").
+- Check: console.neon.tech -> Billing / Usage (which quota, reset date).
+- Fix (owner): wait for the reset or upgrade the plan. No code change helps; the app recovers by itself once Neon accepts connections.
+  Then redeploy the latest tested commit if a deploy failed meanwhile.
+
+## 9. New dashboard (master plan V2)
+- `/` = new app (Home, Trades, Strategies, Backtests, Settings, System); `/legacy` = the old dashboard, unchanged.
+- Footer `build <commit>-<hash>` = which design is live. Old CSS/JS can no longer stick: every file URL carries its content hash.
+- Login problems: `owner` + DASHBOARD_PASSWORD always works; reset the saved account with `python -m tools.reset_dashboard_user`.
+- System page: trading state, memory, scans, database round trip (`[db-latency]`), stage timing, refetch queue, log lines per hour.

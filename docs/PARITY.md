@@ -127,3 +127,9 @@ Local hash `c708b9da542afe1e`, Cloud hash `daa386e51f850757`, **5 differences** 
 **CORRECTED:** the Day 7 re-check said only `auto_send_high_confidence_only` differed. That comparison did not include these
 paper-trading keys, so it was incomplete. `auto_send_high_confidence_only` is now True on BOTH sides: Cloud's saved blob has no
 value for it, so the new default applies. Public signals: not allowed on Cloud (`SINDHU_PUBLIC_SIGNALS` unset). All Day 6/7 flags: OFF.
+
+---
+# Master plan V2 (7 Nov)
+- New: the Settings page shows the 5 known Local vs Cloud differences (coin_filter_top_n 10/50, risk 0.5/1.0, tick 30/60,
+  Telegram token, master_send) and this server's config hash; nothing is synced automatically.
+- New wallet setting `max_position_pct` (15 % default) exists on both sides from code defaults.

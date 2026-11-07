@@ -21,3 +21,6 @@ FRAGILE) are NOT registered; that is an owner decision (docs/OWNER_DECISIONS.md)
 - Setting `max_position_pct` (wallet settings), allowed 5-25; outside that range self-check reports a config error and the value is
   clamped. Takes effect on Cloud when commit (R4) is deployed at gate G1; positions already open are not resized.
 - Effect on comparisons: wallet trades before and after this change are sized differently; compare P&L per trade in %, not in $.
+
+- 2026-11-06 07:40 UTC - position cap 15 % live on Cloud (gate G1, ab38f58). Cloud database unavailable since 2026-11-06 17:32 UTC
+  (Neon quota): no wallet trades are taken while it is down; the forward-test clock is paused, not reset.
