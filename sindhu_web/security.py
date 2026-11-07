@@ -259,11 +259,13 @@ def drop_uvicorn_server_header():
     Returns True when a Config was found (False under tests / other servers: nothing to do)."""
     try:
         import sys
-        import uvicorn.config
+        mod = sys.modules.get("uvicorn.config")        # no import here: only act when uvicorn itself is loading this app
+        if mod is None:
+            return False
         f = sys._getframe(1)
         while f is not None:
             cfg = f.f_locals.get("self")
-            if isinstance(cfg, uvicorn.config.Config):
+            if isinstance(cfg, mod.Config):
                 cfg.server_header = False
                 cfg.encoded_headers = [h for h in getattr(cfg, "encoded_headers", []) if h[0] != b"server"]
                 return True

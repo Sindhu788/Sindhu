@@ -56,9 +56,14 @@ def test_offline_self_check_and_details_have_no_secrets(test_db, monkeypatch):
     assert len(d["config_hash"]) == 16 and d["trading"] == "enabled"
 
 
-def test_health_details_is_public(test_db, monkeypatch):
-    from sindhu_web import auth
-    monkeypatch.setattr(auth, "is_valid_session", lambda t: (_ for _ in ()).throw(AssertionError("no session lookup")))
+def test_health_details_needs_a_session(test_db, monkeypatch):
+    """Login V3 (changed on purpose): /health/details used to be public; now a signed-out request is sent to /login and a
+    signed-in one gets the self-check."""
+    from sindhu_web import auth, security
     import cloud_runtime.app as cloud
+    monkeypatch.setattr(security, "_is_lan_client", lambda h: True)
+    r = TestClient(cloud.app, follow_redirects=False).get("/health/details")
+    assert r.status_code in (302, 307, 401)
+    monkeypatch.setattr(auth, "is_valid_session", lambda t: True)
     r = TestClient(cloud.app).get("/health/details")
     assert r.status_code == 200 and r.json()["status"] == "ok" and "config_hash" in r.json()

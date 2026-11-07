@@ -75,5 +75,7 @@ def test_known_routes_still_require_login(test_db, monkeypatch):
     assert r.status_code == 200
     r = c.get("/")
     assert r.status_code in (302, 307) and r.headers["location"].endswith("/login")
+    # Login V3 (changed on purpose): app code is no longer public; only the sign-in files are
     r = c.get("/static/js/app.js")
-    assert r.status_code == 200
+    assert r.status_code == 404
+    assert c.get("/static/css/login.css").status_code == 200
