@@ -1,0 +1,1366 @@
+{
+ "measured_with": "Playwright Chromium + PerformanceObserver (not Lighthouse)",
+ "base": "http://127.0.0.1:8422",
+ "static_files": {
+  "js/activity_log_page.js": {
+   "raw": 9879,
+   "gzip": 3492
+  },
+  "js/app.js": {
+   "raw": 953040,
+   "gzip": 238085
+  },
+  "js/concepts_page.js": {
+   "raw": 6335,
+   "gzip": 2261
+  },
+  "js/legacy_boot.js": {
+   "raw": 375,
+   "gzip": 271
+  },
+  "js/lite_mode.js": {
+   "raw": 7548,
+   "gzip": 3119
+  },
+  "js/ops_banner.js": {
+   "raw": 1933,
+   "gzip": 928
+  },
+  "css/app.css": {
+   "raw": 61943,
+   "gzip": 15655
+  },
+  "css/ds.css": {
+   "raw": 23098,
+   "gzip": 4984
+  },
+  "css/login.css": {
+   "raw": 3705,
+   "gzip": 1326
+  },
+  "css/tokens.css": {
+   "raw": 9449,
+   "gzip": 3208
+  }
+ },
+ "pages": [
+  {
+   "requests": 14,
+   "transfer_bytes": 143352,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 2144,
+   "cls": 0.014,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/home",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.5
+  },
+  {
+   "requests": 11,
+   "transfer_bytes": 119726,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1044,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/trades",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.0
+  },
+  {
+   "requests": 11,
+   "transfer_bytes": 119724,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1080,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/trades?tab=journal",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.1
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 153988,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1864,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [],
+   "page": "/#/strategies",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 11.3
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 168732,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 964,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "empty-table-header",
+     "impact": "minor",
+     "nodes": 1
+    },
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/backtests",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 9.3
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 123644,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 924,
+   "cls": 0,
+   "hscroll": true,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/settings",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.1
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 123639,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 948,
+   "cls": 0,
+   "hscroll": true,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/settings?g=security",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.4
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 142962,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1116,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/system",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.4
+  },
+  {
+   "requests": 10,
+   "transfer_bytes": 118682,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 768,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/more",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.6
+  },
+  {
+   "requests": 13,
+   "transfer_bytes": 163898,
+   "js_bytes": 55248,
+   "css_bytes": 8945,
+   "lcp_ms": 1464,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "aria-prohibited-attr",
+     "impact": "serious",
+     "nodes": 1
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/ui-kit",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 9.5
+  },
+  {
+   "requests": 33,
+   "transfer_bytes": 287728,
+   "js_bytes": 241557,
+   "css_bytes": 18799,
+   "lcp_ms": 1504,
+   "cls": 0.102,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 8
+    },
+    {
+     "id": "scrollable-region-focusable",
+     "impact": "serious",
+     "nodes": 1
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "nodes": 6
+    },
+    {
+     "id": "skip-link",
+     "impact": "moderate",
+     "nodes": 13
+    }
+   ],
+   "page": "/#/nope",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 9.0
+  },
+  {
+   "requests": 19,
+   "transfer_bytes": 341467,
+   "js_bytes": 241557,
+   "css_bytes": 18799,
+   "lcp_ms": 1952,
+   "cls": 0.351,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 1
+    },
+    {
+     "id": "scrollable-region-focusable",
+     "impact": "serious",
+     "nodes": 2
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "nodes": 6
+    },
+    {
+     "id": "skip-link",
+     "impact": "moderate",
+     "nodes": 13
+    }
+   ],
+   "page": "/legacy#wallet",
+   "size": "phone",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.6
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 143354,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1340,
+   "cls": 0.045,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/home",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.8
+  },
+  {
+   "requests": 11,
+   "transfer_bytes": 119726,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1032,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/trades",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.2
+  },
+  {
+   "requests": 11,
+   "transfer_bytes": 119724,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1036,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/trades?tab=journal",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.2
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 153983,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1948,
+   "cls": 0.017,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [],
+   "page": "/#/strategies",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 9.5
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 168735,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 856,
+   "cls": 0.043,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "empty-table-header",
+     "impact": "minor",
+     "nodes": 1
+    },
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/backtests",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 10.1
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 123640,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 948,
+   "cls": 0.039,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "scrollable-region-focusable",
+     "impact": "serious",
+     "nodes": 1
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/settings",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.2
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 123642,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 972,
+   "cls": 0.007,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "scrollable-region-focusable",
+     "impact": "serious",
+     "nodes": 1
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/settings?g=security",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.6
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 142961,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 2584,
+   "cls": 0.012,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/system",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 9.6
+  },
+  {
+   "requests": 10,
+   "transfer_bytes": 118682,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1268,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/more",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.3
+  },
+  {
+   "requests": 13,
+   "transfer_bytes": 163898,
+   "js_bytes": 55248,
+   "css_bytes": 8945,
+   "lcp_ms": 1708,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "aria-prohibited-attr",
+     "impact": "serious",
+     "nodes": 1
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/ui-kit",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 10.4
+  },
+  {
+   "requests": 33,
+   "transfer_bytes": 287729,
+   "js_bytes": 241557,
+   "css_bytes": 18799,
+   "lcp_ms": 3792,
+   "cls": 0.035,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 24
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "nodes": 6
+    }
+   ],
+   "page": "/#/nope",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 10.0
+  },
+  {
+   "requests": 19,
+   "transfer_bytes": 341466,
+   "js_bytes": 241557,
+   "css_bytes": 18799,
+   "lcp_ms": 2648,
+   "cls": 0.029,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 5
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "nodes": 6
+    }
+   ],
+   "page": "/legacy#wallet",
+   "size": "laptop",
+   "theme": "dark",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 10.0
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 143354,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1496,
+   "cls": 0.014,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/home",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.5
+  },
+  {
+   "requests": 11,
+   "transfer_bytes": 119726,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 992,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/trades",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.0
+  },
+  {
+   "requests": 11,
+   "transfer_bytes": 119726,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1036,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/trades?tab=journal",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 6.9
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 153982,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1852,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [],
+   "page": "/#/strategies",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 9.3
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 168732,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 896,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "empty-table-header",
+     "impact": "minor",
+     "nodes": 1
+    },
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/backtests",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 9.4
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 123644,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 896,
+   "cls": 0,
+   "hscroll": true,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/settings",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.9
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 123644,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 900,
+   "cls": 0,
+   "hscroll": true,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/settings?g=security",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.4
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 142781,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 12472,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/system",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 1,
+   "first_error": [
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+   ],
+   "seconds": 19.2
+  },
+  {
+   "requests": 10,
+   "transfer_bytes": 118684,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1132,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/more",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.3
+  },
+  {
+   "requests": 13,
+   "transfer_bytes": 163900,
+   "js_bytes": 55248,
+   "css_bytes": 8945,
+   "lcp_ms": 1612,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "aria-prohibited-attr",
+     "impact": "serious",
+     "nodes": 1
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/ui-kit",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 10.5
+  },
+  {
+   "requests": 34,
+   "transfer_bytes": 288729,
+   "js_bytes": 241557,
+   "css_bytes": 18799,
+   "lcp_ms": 3792,
+   "cls": 0.102,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 16
+    },
+    {
+     "id": "scrollable-region-focusable",
+     "impact": "serious",
+     "nodes": 1
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "nodes": 6
+    },
+    {
+     "id": "skip-link",
+     "impact": "moderate",
+     "nodes": 13
+    }
+   ],
+   "page": "/#/nope",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 9.2
+  },
+  {
+   "requests": 19,
+   "transfer_bytes": 341465,
+   "js_bytes": 241557,
+   "css_bytes": 18799,
+   "lcp_ms": 2376,
+   "cls": 0.352,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 2
+    },
+    {
+     "id": "scrollable-region-focusable",
+     "impact": "serious",
+     "nodes": 2
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "nodes": 6
+    },
+    {
+     "id": "skip-link",
+     "impact": "moderate",
+     "nodes": 13
+    }
+   ],
+   "page": "/legacy#wallet",
+   "size": "phone",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 9.0
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 143354,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1372,
+   "cls": 0.045,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/home",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.8
+  },
+  {
+   "requests": 11,
+   "transfer_bytes": 119725,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1048,
+   "cls": 0.001,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/trades",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.3
+  },
+  {
+   "requests": 11,
+   "transfer_bytes": 119726,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1036,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/trades?tab=journal",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.3
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 153984,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 2208,
+   "cls": 0.017,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [],
+   "page": "/#/strategies",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 9.7
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 168734,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 908,
+   "cls": 0.043,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "empty-table-header",
+     "impact": "minor",
+     "nodes": 1
+    },
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/backtests",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 11.0
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 123642,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1352,
+   "cls": 0.039,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "scrollable-region-focusable",
+     "impact": "serious",
+     "nodes": 1
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/settings",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.5
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 123642,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 948,
+   "cls": 0.007,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "scrollable-region-focusable",
+     "impact": "serious",
+     "nodes": 1
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/settings?g=security",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 7.8
+  },
+  {
+   "requests": 14,
+   "transfer_bytes": 142964,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 1264,
+   "cls": 0.012,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/system",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.1
+  },
+  {
+   "requests": 10,
+   "transfer_bytes": 118683,
+   "js_bytes": 33550,
+   "css_bytes": 8187,
+   "lcp_ms": 988,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/more",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 8.3
+  },
+  {
+   "requests": 13,
+   "transfer_bytes": 163899,
+   "js_bytes": 55248,
+   "css_bytes": 8945,
+   "lcp_ms": 1612,
+   "cls": 0,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "aria-prohibited-attr",
+     "impact": "serious",
+     "nodes": 1
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    }
+   ],
+   "page": "/#/ui-kit",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 10.1
+  },
+  {
+   "requests": 34,
+   "transfer_bytes": 288729,
+   "js_bytes": 241557,
+   "css_bytes": 18799,
+   "lcp_ms": 3528,
+   "cls": 0.035,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 33
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "nodes": 6
+    }
+   ],
+   "page": "/#/nope",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 10.0
+  },
+  {
+   "requests": 19,
+   "transfer_bytes": 341468,
+   "js_bytes": 241557,
+   "css_bytes": 18799,
+   "lcp_ms": 2128,
+   "cls": 0.094,
+   "hscroll": false,
+   "axe_serious": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 7
+    }
+   ],
+   "axe_other": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "nodes": 1
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "nodes": 6
+    }
+   ],
+   "page": "/legacy#wallet",
+   "size": "laptop",
+   "theme": "light",
+   "console_errors": 0,
+   "first_error": [],
+   "seconds": 9.5
+  }
+ ]
+}

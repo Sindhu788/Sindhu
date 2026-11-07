@@ -228,3 +228,29 @@ def test_html_500_never_shows_a_traceback(client, monkeypatch):
     c = TestClient(cloud.app, raise_server_exceptions=False, follow_redirects=False)
     r = c.get("/", headers={"accept": "text/html"})
     assert r.status_code == 500 and "Kuch galat ho gaya" in r.text and "secret detail" not in r.text and "Traceback" not in r.text
+
+
+def test_save_config_is_atomic_for_concurrent_readers(tmp_path, monkeypatch):
+    import json as _json
+    import threading as _th
+    from data_engine import config as c
+    monkeypatch.setattr(c, "CONFIG_DIR", str(tmp_path))
+    c.save_config("race_v2.json", {"a": list(range(500))})
+    errors = []
+
+    def writer():
+        for i in range(120):
+            c.save_config("race_v2.json", {"a": list(range(500)), "i": i})
+
+    def reader():
+        for _ in range(400):
+            try:
+                c.load_or_seed("race_v2.json", {})
+            except Exception as e:  # pragma: no cover - the failure we guard against
+                errors.append(type(e).__name__)
+
+    ts = [_th.Thread(target=writer), _th.Thread(target=reader), _th.Thread(target=reader)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert errors == [] and c.load_or_seed("race_v2.json", {})["i"] == 119
+    assert not [f for f in tmp_path.iterdir() if f.name.endswith(".tmp")]

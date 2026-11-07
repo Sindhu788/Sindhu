@@ -1,7 +1,7 @@
 # MASTER_PLAN_V2_STATE
 plan_version: 2
 started_at: 2026-11-06 06:20 UTC
-last_update: 2026-11-07 09:24 UTC
+last_update: 2026-11-07 10:42 UTC
 current_step: LG5
 next_action: owner: Neon quota (OWNER_TODO URGENT); me: PG11 re-audit, docs, final report; redeploy G2 after Neon is back | was: G2
 background_jobs: none
@@ -31,19 +31,19 @@ D:\sindhu_merge to origin codex/trading-intelligence (fast-forward only). V1 sta
 | LG2 | DONE | (this commit) | js/v2/login_scene.js (three 0.160.1, 288 instances, 3 draw calls); /api/public/login-scene 3.1 KB, 96 candles 0-1 | live data on Cloud, demo locally (labelled) |
 | LG3 | DONE | (this commit) | fallbacks: reduced-motion, no WebGL, low-end (192 instances, 30 fps), frame watchdog >33 ms over 2 s -> poster (seen in headless + pane), pause hidden/off-screen, GPU freed on stop; poster 5.9 KB WebP (tools/login_poster.py) | LCP/form-interactive on a mid phone: NOT VERIFIED (lab only) |
 | LG4 | DONE | (this commit) | docs/SECURITY_REVIEW.md login section; CSRF, backoff, rotation, 12 h idle, headers, attempt log |  |
-| LG5 | IN_PROGRESS |  | tests/test_v2_login_and_assets.py 20 passed; test_security_hardening + test_cloud_runtime changed on purpose | full suite running; Postgres login test BLOCKED with R7 |
+| LG5 | DONE | 1ad6972 | tests/test_v2_login_and_assets.py 23 passed; full suite 2,664 passed / 0 failed; Playwright login both sizes, reduced motion, light (login_*.png) | Postgres login suite BLOCKED with R7; WebGL-off case shown via the watchdog fallback, not a GPU-off browser flag |
 | LG6 | SKIPPED |  |  | Tier 3, off by default. Not built: needs a QR library (not vendored) and recovery-code storage on Postgres; login already has CSRF, backoff, 12 h idle sessions and two no-lockout paths. Kept for a later plan. |
-| PG1 | TODO | | | |
-| PG2 | TODO | | | |
-| PG3 | TODO | | | |
-| PG4 | TODO | | | |
-| PG5 | TODO | | | |
-| PG6 | TODO | | | |
-| PG7 | TODO | | | |
+| PG1 | DONE | (G2 commits) | docs/ui/v2/README.md + after/*.png; 0 console errors, no h-scroll, 0 serious axe issues after fixes | local QA (Cloud down: Neon quota) |
+| PG2 | DONE | (G2 commits) | docs/ui/v2/README.md + after/*.png; 0 console errors, no h-scroll, 0 serious axe issues after fixes | local QA (Cloud down: Neon quota) |
+| PG3 | DONE | (G2 commits) | docs/ui/v2/README.md + after/*.png; 0 console errors, no h-scroll, 0 serious axe issues after fixes | local QA (Cloud down: Neon quota) |
+| PG4 | DONE | (G2 commits) | docs/ui/v2/README.md + after/*.png; 0 console errors, no h-scroll, 0 serious axe issues after fixes | local QA (Cloud down: Neon quota) |
+| PG5 | DONE | (G2 commits) | docs/ui/v2/README.md + after/*.png; 0 console errors, no h-scroll, 0 serious axe issues after fixes | local QA (Cloud down: Neon quota) |
+| PG6 | DONE | (G2 commits) | docs/ui/v2/README.md + after/*.png; 0 console errors, no h-scroll, 0 serious axe issues after fixes | local QA (Cloud down: Neon quota) |
+| PG7 | DONE | (G2 commits) | docs/ui/v2/README.md + after/*.png; 0 console errors, no h-scroll, 0 serious axe issues after fixes | local QA (Cloud down: Neon quota) |
 | PG8 | DONE | (this commit) | docs/ui/FEATURE_MAP.md: 0 TODO, 8 NEW, 15 MERGED, 24 LEGACY; /legacy keeps every old page; old hash links redirect | research tools stay in the old layout (LEGACY), with v2 tokens |
 | PG9 | DONE | (this commit) | static/error.html; browser 404 page vs tiny bot 404; HTML 500 page without traceback; offline + 'Cloud jaag raha hai' messages; tests test_browser_404..., test_html_500... |  |
 | PG10 | DONE | (earlier commits) | js/v2/palette.js: Ctrl/Cmd+K palette (pages, strategies, coins), g h / g t / g s / g b / g y / g , and ? shortcut list; keyboard only | checked in PG11 |
-| PG11 | TODO | | | |
+| PG11 | DONE | (this commit) | docs/ui/v2/README.md: JS 32 KB/page (was 242), LCP 0.8-2.2 s (was 2.7-3.0), CLS <= 0.045 (was 0.40); axe-core 4.10.2 | lab numbers, no phone throttling; anti-AI checklist self-assessed |
 | X1 | TODO | | | |
 | X2 | TODO | | | |
 | X3 | TODO | | | |
