@@ -354,15 +354,21 @@ app = create_app()
 
 
 @app.api_route("/health", methods=["GET", "HEAD"])   # Master plan A1/P6: HEAD too
-def health():
-    return {"status": "ok", "safe_start": os.environ.get("SINDHU_SAFE_START") == "1"}
+def health(request: Request):
+    """Login v3: public, so it says only {"status": "ok"}. Exception: a request from THIS computer (loopback) also gets safe_start,
+    because the local supervisor (D:/sindhu_runtime/supervise_local.py) kills the app if safe mode is ever off."""
+    out = {"status": "ok"}
+    host = request.client.host if request.client else ""
+    if host in ("127.0.0.1", "::1", "::ffff:127.0.0.1", "localhost"):
+        out["safe_start"] = os.environ.get("SINDHU_SAFE_START") == "1"
+    return out
 
 
 @app.get("/health/details")
 def health_details():
-    """Master plan A17: trading state, config validation, self-check, config hash and safe summary (no secrets)."""
+    """Needs a session since login v3. Master plan A17: config validation, self-check, config hash and safe summary (no secrets)."""
     from paper_trading import self_check
-    return {"status": "ok", **self_check.details()}
+    return {"status": "ok", "safe_start": os.environ.get("SINDHU_SAFE_START") == "1", **self_check.details()}
 
 
 
@@ -427,5 +433,5 @@ def run(host="0.0.0.0", port=None, open_browser=None):
         threading.Thread(target=_open, daemon=True).start()
 
     sock = _dual_stack_socket(port)
-    config = uvicorn.Config(app, log_level="info")
+    config = uvicorn.Config(app, log_level="info", server_header=False)   # login v3: no "server: uvicorn" header
     uvicorn.Server(config).run(sockets=[sock])

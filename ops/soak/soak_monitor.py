@@ -1,4 +1,4 @@
-"""Master plan V2 R9 (N3): 48-hour soak monitor for the Cloud service. Public endpoints only (/health, /health/details); no secrets.
+"""Master plan V2 R9 (N3): 48-hour soak monitor for the Cloud service. /health is public; /health/details needs a session since login v3 (see _details_get); no secrets.
 
 Every --every seconds (default 600) it appends one row to D:\\sindhu_runtime\\soak\\soak.csv:
 time_utc, up, http_status, latency_s, commit, started_at, rss_mb, memory_level, scans_finished, stale_series, fresh_series,
@@ -16,6 +16,18 @@ import requests
 COLUMNS = ["time_utc", "up", "http_status", "latency_s", "commit", "started_at", "rss_mb", "memory_level", "scans_finished",
            "stale_series", "fresh_series", "config_errors", "db_breaker_open", "log_lines_last_hour", "error"]
 DEFAULT_OUT = r"D:\sindhu_runtime\soak\soak.csv"
+
+
+def _details_get(base, timeout):
+    """Login v3: /health/details needs a session. With SINDHU_MONITOR_USER + SINDHU_MONITOR_PASSWORD in the environment the monitor
+    signs in first (a script, not a browser: no CSRF needed; the password is never printed or written). Without them -> None."""
+    user, pw = os.environ.get("SINDHU_MONITOR_USER"), os.environ.get("SINDHU_MONITOR_PASSWORD")
+    if not user or not pw:
+        return None
+    s = requests.Session()
+    s.post(base + "/api/auth/login", json={"username": user, "password": pw}, timeout=timeout)
+    r = s.get(base + "/health/details", timeout=timeout)
+    return r.json() if r.status_code == 200 else None
 
 
 def sample(base, timeout=60):
@@ -36,7 +48,12 @@ def sample(base, timeout=60):
         row["error"] = type(e).__name__
         return row
     try:
-        d = requests.get(base + "/health/details", timeout=timeout).json()
+        d = _details_get(base, timeout)
+        if d is None:
+            row["error"] = "details:login_needed"
+            return row
+        row["commit"] = d.get("commit", "")
+        row["started_at"] = d.get("started_at", "")
         mem = d.get("memory") or {}
         cand = d.get("candles") or {}
         row.update(rss_mb=mem.get("rss_mb", ""), memory_level=mem.get("level", ""), scans_finished=d.get("scans_finished", ""),

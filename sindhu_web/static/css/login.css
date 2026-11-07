@@ -123,3 +123,8 @@ html:not([data-phase]) .sx-boot, html:not([data-phase]) .sx-skip { display: none
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- error page (same look, no canvas) */
+body.sx-err-page { justify-content: center; }
+.sx-msg { margin: -8px 0 22px; color: var(--sx-text-2); }
+.sx-link { display: flex; align-items: center; justify-content: center; text-decoration: none; }

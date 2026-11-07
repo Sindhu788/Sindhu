@@ -217,3 +217,12 @@ Koi data delete nahi hua (Neon data rakhta hai; sirf naye connection band hain).
 Neon ka compute kabhi so nahi pata. Free plan ke compute hours mahine ke shuru mein hi khatam ho sakte hain. Naya code (G2) sabse bada
 akela query (~3,700 per scan) cache karta hai, lekin compute "on" rehne ka time scanner ke chalne par depend karta hai. Lamba hal: ya
 paid plan, ya scanner ko din mein kuch ghante chalana (yeh tumhara faisla - batao to main schedule bana dunga).
+
+## LOGIN V3 (7 Nov 2026) - project ko bahar se private rakhna
+
+1. **GitHub repo Private karo** (agar Public hai): github.com/Sindhu788/Sindhu-cloud- -> Settings -> General -> neeche "Danger Zone" -> "Change repository visibility" -> Private -> confirm. Render ka deploy chalta rahega (Render ko GitHub access pehle se diya hua hai). Baad mein Render -> Sindhu-cloud--1 -> Events mein agla deploy "Live" dikhe to theek.
+2. **UptimeRobot / cron-job.org ka keyword "ok" hi rehne do.** /health ab sirf `{"status":"ok"}` deta hai (pehle commit, mode, start time bhi deta tha). Keyword "ok" ab bhi milega, HEAD bhi 200. Kuch badalna nahi.
+3. **(Optional, jab chaho) Render Start Command mein `--no-server-header` jodo:** Render -> Sindhu-cloud--1 -> Settings -> Build & Deploy -> Start Command ko yeh karo:
+   `python -m uvicorn cloud_runtime.app:app --host 0.0.0.0 --port $PORT --no-server-header` -> Save. Code khud bhi yeh header hata deta hai, isliye yeh sirf extra safety hai. Ek waqt mein sirf yeh ek change; deploy "Live" hone ka wait karo.
+4. **Password bhool jao to:** ab login page par koi "forgot password" link nahi hai (jaan-boojh kar). Reset sirf laptop se: `D:\sindhu_venv_stable\Scripts\python.exe -m tools.reset_dashboard_user --list`, phir `--reset <naam>` (Cloud ke liye `--cloud` bhi). Ya Render par `DASHBOARD_PASSWORD` ke saath username `owner`.
+5. **Soak/parity tools ko details chahiye to:** /health/details ab login maangta hai. Apne PC par (sirf apni terminal window mein) `set SINDHU_MONITOR_USER=...` aur `set SINDHU_MONITOR_PASSWORD=...` karke tool chalao. Yeh password kisi file mein mat likho.

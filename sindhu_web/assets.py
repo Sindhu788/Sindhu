@@ -29,6 +29,11 @@ BUNDLE_FILES = ["js/v2/ds.js", "js/v2/shell.js", "js/v2/pages_home.js", "js/v2/p
 LOGIN_BUNDLE_NAME = "js/login.bundle.js"
 LOGIN_BUNDLE_FILES = ["js/v2/core_sphere.js", "js/v2/login.js"]
 DYNAMIC_MODULES = ()   # files imported at runtime by a bundle (their hashed URL must be in the page's asset map); none since login v3
+# Login v3 (privacy): the ONLY static files a signed-out visitor may fetch -- what the sign-in and error pages use. Every other file under
+# /assets/ and /static/ needs a session (the security middleware asks is_public()), so the app's code is not readable from outside.
+PUBLIC_FILES = ("css/login.css", LOGIN_BUNDLE_NAME, "vendor/fonts/inter-latin-wght-normal.woff2",
+                "vendor/fonts/jetbrains-mono-latin-400-normal.woff2")
+ROBOTS_TXT = "User-agent: *\nDisallow: /\n"
 IMMUTABLE = "public, max-age=31536000, immutable"
 NO_CACHE = "no-cache"
 _TYPES = {".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -163,6 +168,14 @@ def build_tag():
     return state()[2]
 
 
+def is_public(path):
+    """True for the hashed (or /static/) URL of one of PUBLIC_FILES."""
+    if path.startswith("/static/"):
+        return path[len("/static/"):] in PUBLIC_FILES
+    m, _, _ = state()
+    return any(m[k]["url"] == path for k in PUBLIC_FILES if k in m)
+
+
 _STATIC_REF = re.compile(r"""/static/((?:css|js|vendor)/[A-Za-z0-9_./-]+?)(?:\?v=\d+)?(?=["'])""")
 
 
@@ -250,6 +263,10 @@ def register_pages(app, cloud):
             return RedirectResponse(url="/login")
         return legacy_response(cloud)
 
+    @app.api_route("/robots.txt", methods=["GET", "HEAD"], include_in_schema=False)
+    def robots():
+        return PlainTextResponse(ROBOTS_TXT, headers={"Cache-Control": "public, max-age=86400"})
+
     @app.get("/ui-kit", include_in_schema=False)
     def ui_kit(request: Request):
         if not _logged_in(request):
@@ -257,15 +274,14 @@ def register_pages(app, cloud):
         return RedirectResponse(url="/#/ui-kit")
 
 
-ERRORS = {
-    404: ("Yeh page nahi mila", "Link purana ho sakta hai ya address mein galti hai. Neeche se Home kholo."),
-    500: ("Kuch galat ho gaya", "Server par ek galti hui; woh log mein likh di gayi hai. Thodi der baad dobara try karo. "
-                                "Free server so raha ho to pehli request mein ~1 minute lagta hai (Cloud jaag raha hai)."),
+ERRORS = {   # login v3: neutral English, nothing about what the system does (unknown paths get a plain-text 404, not this page)
+    404: ("Not found", "This address does not exist."),
+    500: ("Something went wrong", "The error was logged. Try again in a minute."),
 }
 
 
 def error_page(code):
-    """Master plan V2 PG9: on-brand HTML error page (no stack trace, no database)."""
+    """HTML error page (no stack trace, no database); styled only with the public login.css."""
     title, text = ERRORS.get(code, ERRORS[500])
     try:
         return html_response("error.html", {"CODE": str(code), "TITLE": title, "TEXT": text}, status_code=code)
