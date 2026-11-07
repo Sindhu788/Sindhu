@@ -238,3 +238,20 @@ def test_local_launcher_never_uses_the_cloud_database_and_forces_safe_mode():
     assert "Port 8420" in sl.explain("OSError: [WinError 10048] Only one usage of each socket address")
     assert "cloud database" in sl.explain("psycopg2.OperationalError: ERROR: Your account or project has exceeded the compute time quota")
     assert "exit code 3" in sl.explain("", 3)
+
+
+def test_soft_failures_for_the_sign_in_page_keep_the_same_checks(client, monkeypatch):
+    """X-Login-Soft: 1 (sent only by login.js) turns a failed sign-in into 200 + ok:false so the browser console stays clean;
+    without the header the real status codes stay, and the throttling counts the same either way."""
+    monkeypatch.setenv("DASHBOARD_PASSWORD", "owner-secret-xyz-1")
+    soft = {"x-login-soft": "1"}
+    r = client.post("/api/auth/login", json={"username": "owner", "password": "bad-guess-1"}, headers=soft)
+    assert r.status_code == 200 and r.json() == {"ok": False, "status": 401, "detail": "Incorrect username or password."}
+    assert "set-cookie" not in {k.lower() for k in r.headers} or "sindhu_session" not in r.headers.get("set-cookie", "")
+    r = client.post("/api/auth/login", json={"username": "owner", "password": "x"}, headers={**BROWSER, **soft})
+    assert r.json()["status"] == 403
+    for _ in range(2):
+        client.post("/api/auth/login", json={"username": "owner", "password": "bad-guess-1"}, headers=soft)
+    r = client.post("/api/auth/login", json={"username": "owner", "password": "owner-secret-xyz-1"}, headers=soft)
+    assert r.json()["ok"] is False and r.json()["status"] == 429                     # backoff still applies, even to the right password
+    assert client.post("/api/auth/login", json={"username": "owner", "password": "owner-secret-xyz-1"}).status_code == 429

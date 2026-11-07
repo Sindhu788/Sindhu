@@ -216,6 +216,19 @@ def auth_setup(req: AuthPayload, response: Response, request: Request):
 
 @router.post("/api/auth/login")
 def auth_login(req: AuthPayload, response: Response, request: Request):
+    """Login v3: the sign-in page sends X-Login-Soft: 1 and then gets a failed sign-in as HTTP 200 {"ok": false, "status": 401|403|429,
+    "detail": ...}, because browsers print every 4xx answer as a console error. The checks, the throttling and the messages are
+    exactly the same; any other client (no header) still gets the real 401 / 403 / 429."""
+    try:
+        return _auth_login(req, response, request)
+    except HTTPException as e:
+        if request.headers.get("x-login-soft") == "1" and e.status_code in (401, 403, 429):
+            from fastapi.responses import JSONResponse
+            return JSONResponse({"ok": False, "status": e.status_code, "detail": e.detail}, headers={"Cache-Control": "no-store"})
+        raise
+
+
+def _auth_login(req, response, request):
     if not _csrf_ok(request):
         _log_attempt(request, "rejected-csrf")
         raise HTTPException(403, "This page expired. Reload it and try again.")

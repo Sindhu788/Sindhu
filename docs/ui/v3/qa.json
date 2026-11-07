@@ -1,0 +1,55 @@
+{
+ "base": "http://127.0.0.1:8422",
+ "sizes": {
+  "desktop": {
+   "intro_phase": "intro",
+   "intro_fps": {
+    "fps": 32,
+    "worst_ms": 267
+   },
+   "ready_focus": "sxEnter",
+   "quality": "low",
+   "login_phase": "login",
+   "login_focus": "sxUser",
+   "login_fps": {
+    "fps": 40,
+    "worst_ms": 36
+   },
+   "hscroll": false,
+   "wrong_password_message": "Incorrect username or password.",
+   "second_load_phase": "login",
+   "keyboard_login_landed_on": "/",
+   "console_errors": [],
+   "reduced_motion": {
+    "phase": "login",
+    "quality": "still",
+    "console_errors": []
+   }
+  },
+  "phone": {
+   "intro_phase": "intro",
+   "intro_fps": {
+    "fps": 20,
+    "worst_ms": 71
+   },
+   "ready_focus": "sxEnter",
+   "quality": "low",
+   "login_phase": "login",
+   "login_focus": "sxUser",
+   "login_fps": {
+    "fps": 33,
+    "worst_ms": 84
+   },
+   "hscroll": false,
+   "wrong_password_message": "Incorrect username or password.",
+   "second_load_phase": "login",
+   "console_errors": [],
+   "reduced_motion": {
+    "phase": "login",
+    "quality": "still",
+    "console_errors": []
+   }
+  }
+ },
+ "browser": "msedge 156.0.4314.58"
+}

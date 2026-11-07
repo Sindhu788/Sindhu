@@ -97,19 +97,21 @@
       if (!csrf) await getCsrf();
       const r = await fetch(mode === "setup" ? "/api/auth/setup" : "/api/auth/login", {
         method: "POST", credentials: "same-origin",
-        headers: { "Content-Type": "application/json", "X-Login-CSRF": csrf },
+        headers: { "Content-Type": "application/json", "X-Login-CSRF": csrf, "X-Login-Soft": "1" },
         body: JSON.stringify({ username, password }) });
-      if (r.ok) {
+      let d = {};
+      try { d = await r.json(); } catch (x) { /* not json */ }
+      const status = r.ok && d.ok === false ? d.status : r.status;   // a failed sign-in comes back as 200 + ok:false (no console noise)
+      if (r.ok && d.ok !== false) {
         if (core) core.stop();
         location.replace("/");
         return;
       }
-      let detail = "";
-      try { detail = String((await r.json()).detail || ""); } catch (x) { /* not json */ }
+      const detail = String(d.detail || "");
       const wait = (detail.match(/(\d+)\s*s/) || [])[1];
-      if (r.status === 401) showError("Incorrect username or password.");
-      else if (r.status === 429) showError(wait ? "Too many attempts. Try again in " + wait + " s." : "Too many attempts. Try again later.");
-      else if (r.status === 403) { await getCsrf(); showError(mode === "setup" ? "Not allowed." : "The page was out of date. Press Sign in again."); }
+      if (status === 401) showError("Incorrect username or password.");
+      else if (status === 429) showError(wait ? "Too many attempts. Try again in " + wait + " s." : "Too many attempts. Try again later.");
+      else if (status === 403) { await getCsrf(); showError(mode === "setup" ? "Not allowed." : "The page was out of date. Press Sign in again."); }
       else showError("The server did not respond. Try again in a minute.");
       $("sxPass").select();
     } catch (err) {
