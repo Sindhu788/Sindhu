@@ -8,7 +8,7 @@
   color-scheme: dark;
   --sx-bg: #02050b; --sx-cyan: #5fe3ff; --sx-cyan-dim: rgba(95, 227, 255, .55); --sx-amber: #ffb45a;
   --sx-text: #e6f6fb; --sx-text-2: #9fb6c2; --sx-text-3: #7f97a4;
-  --sx-line: rgba(95, 227, 255, .22); --sx-card: rgba(6, 14, 24, .78); --sx-field: rgba(2, 8, 16, .85);
+  --sx-line: rgba(95, 227, 255, .22); --sx-card: rgba(5, 12, 22, .92); --sx-field: rgba(2, 8, 16, .85);
   --sx-err: #ff8a80;
   --sx-font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --sx-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -19,13 +19,14 @@
 html, body { margin: 0; min-height: 100%; }
 body.sx {
   min-height: 100vh; min-height: 100dvh; overflow-x: hidden;
-  background: radial-gradient(120% 90% at 50% 45%, #061223 0%, var(--sx-bg) 62%) fixed, var(--sx-bg);
+  /* static background (glow + vignette) under the canvas: nothing is blended over the animation, which keeps frames cheap */
+  background: radial-gradient(130% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55) 100%),
+              radial-gradient(120% 90% at 50% 45%, #061223 0%, var(--sx-bg) 62%), var(--sx-bg);
   color: var(--sx-text); font: 400 14px/1.5 var(--sx-font);
   display: flex; align-items: center; justify-content: flex-end; padding: 72px 8vw 56px;
 }
 .sx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; z-index: 0; pointer-events: none; }
-.sx-vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(130% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55) 100%); }
+
 
 /* ---------- HUD */
 .sx-hud { position: fixed; z-index: 4; top: 20px; font: 400 12px/1 var(--sx-mono); letter-spacing: .14em; color: var(--sx-text-2);
@@ -68,7 +69,7 @@ body.sx {
 .sx-card { position: relative; z-index: 3; width: min(400px, 100%); padding: 32px 30px 22px; border-radius: 14px;
   background: var(--sx-card); border: 1px solid var(--sx-line);
   box-shadow: 0 0 0 1px rgba(95, 227, 255, .04) inset, 0 24px 60px rgba(0, 0, 0, .55), 0 0 40px rgba(95, 227, 255, .06);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  /* no backdrop-filter: blurring the live canvas behind the card cost more than half the frame rate on a laptop GPU */
   transition: opacity .7s var(--sx-ease) .25s, transform .8s var(--sx-ease) .2s; }
 .sx-eyebrow { margin: 0 0 6px; font: 400 11px/1 var(--sx-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--sx-cyan); }
 .sx-card h1 { margin: 0 0 22px; font-weight: 300; font-size: 28px; letter-spacing: .01em; }
