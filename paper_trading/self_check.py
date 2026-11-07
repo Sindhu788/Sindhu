@@ -222,6 +222,15 @@ def _db_latency():
         return None
 
 
+def _scan_rolling():
+    """Master plan V3 S2: p50/p95 seconds per scan stage and work counters over the last 20 scans (in memory, no database)."""
+    try:
+        from paper_trading import stage_timer
+        return stage_timer.HISTORY.rolling()
+    except Exception:
+        return {"scans": 0}
+
+
 def details():
     summary, h = safe_config_summary()
     try:
@@ -250,4 +259,5 @@ def details():
         top_coins = None
     return {"candles": candles, "trading": trading_state(), "config_errors": config_errors(), "self_check": sc, "config_hash": h,
             "config_summary": summary, "db_breaker": breaker, "refetch_queue": refetch, "top_coins_cache": top_coins,
-            "db_latency": _db_latency(), "log_lines": _log_lines(), "memory": _memory(), "scans_finished": _scans_finished()}
+            "db_latency": _db_latency(), "log_lines": _log_lines(), "memory": _memory(), "scans_finished": _scans_finished(),
+            "scan_stages_rolling": _scan_rolling()}

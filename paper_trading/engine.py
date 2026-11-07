@@ -827,7 +827,11 @@ class PaperTradingEngine:
             self._last_stages = {"at": _now_iso(), "total_s": round(time.monotonic() - tick_started_monotonic), "stages": stages.summary(order),
                                  "db": _db_backend.db_stats_summary(db_before), "candles": _candle_fetch_summary(db_before.get('_candles')),
                                  "rss_mb": round(memory_guard.rss_mb())}       # master plan V2 PG7 (System page)
+            counters = dict(getattr(stages, "counters", {}) or {})
+            self._last_stages["counts"] = counters                                  # master plan V3 S2
+            stage_timer.HISTORY.add(time.monotonic() - tick_started_monotonic, stages.snapshot()[0], counters)
             self._log(f"[scan-stages] total {time.monotonic() - tick_started_monotonic:.0f}s | {stages.summary(order)} | "
+                      f"counts {' '.join(f'{k}={v}' for k, v in sorted(counters.items()))} | "
                       f"{_db_backend.db_stats_summary(db_before)} | memory release x{mt['calls']} {mt['seconds']:.1f}s total (trimmed {mt['trimmed']}x) | "
                       f"{_candle_fetch_summary(db_before.get('_candles'))} | rss {memory_guard.rss_mb():.0f} MB")
         except Exception:
@@ -1020,6 +1024,12 @@ class PaperTradingEngine:
         lessons = lesson_matcher.relevant_lessons(market_type, settings.get("lesson_default_timeframe", "1h"))
 
         _st = getattr(self, "_stages", None) or stage_timer.StageTimer()
+        try:   # master plan V3 S2: how much work one scan does (baseline for the tiered scan S1)
+            stage_timer.count(_st, "coins_evaluated")
+            stage_timer.count(_st, "strategy_evaluations", len(strategies))
+            stage_timer.count(_st, "timeframe_frames", sum(len(getattr(s["config"], "timeframes", {}) or {}) for s in strategies))
+        except Exception:
+            pass
         with _st.stage("evaluate_strategies"):
             candidates = signal_generator.generate_candidates(exchange, symbol, strategies, lessons, settings)
         if settings['_scan_diagnostics']:
