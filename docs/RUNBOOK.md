@@ -193,3 +193,30 @@ Keep one copy on a different physical disk or cloud drive too; C: and D: on this
 - Footer `build <commit>-<hash>` = which design is live. Old CSS/JS can no longer stick: every file URL carries its content hash.
 - Login problems: `owner` + DASHBOARD_PASSWORD always works; reset the saved account with `python -m tools.reset_dashboard_user`.
 - System page: trading state, memory, scans, database round trip (`[db-latency]`), stage timing, refetch queue, log lines per hour.
+
+## 10. Local start and troubleshooting (Login V3, 7 Nov 2026)
+Start: double-click `D:\sindhu_runtime\start_local.cmd` (git copy: `ops/local/start_local.cmd`). It runs `tools/start_local.py`, which:
+- opens nothing twice: if http://127.0.0.1:8420/health already answers it only opens the browser;
+- starts `web_main.py` from `D:\sindhu_clean` in safe mode (forced: SINDHU_SAFE_START=1, public signals disabled, Telegram dry run),
+  output to `D:\sindhu_runtime\server.log`, prints dots while waiting (cold start ~70 s, warm ~15 s);
+- always uses the local SQLite data in `D:\sindhu\data`: `DATABASE_URL` is removed for the child process, so Neon down / over quota
+  never stops the laptop app (`SINDHU_LOCAL_ALLOW_POSTGRES=1` opts out on purpose);
+- prints `SINDHU running at http://127.0.0.1:8420` and opens the browser; on failure prints `SINDHU did NOT start.` + one plain reason.
+
+| Message in the window | Meaning | Fix |
+|---|---|---|
+| `port 8420 is used by another program` | something else listens on 8420 | `D:\sindhu_runtime\stop_local.cmd`, or restart Windows |
+| `A Python package is missing: <name>` | the venv is incomplete | section 11 / 11b (permanent venv `D:\sindhu_venv_stable`) |
+| `tried to use the cloud database (Neon)` | `SINDHU_LOCAL_ALLOW_POSTGRES=1` is set with a Neon URL | remove that variable |
+| `database file is locked` | another SINDHU process holds the SQLite file | `stop_local.cmd`, start again |
+| `Windows refused access` | a file is open elsewhere or blocked | close other SINDHU windows; section 11 (Smart App Control) |
+| `did not answer in time` | start took > 4 min | read the end of `server.log` |
+| window shows only the title, nothing else | an OLD start_local.cmd (before 7 Nov) | copy `ops/local/start_local.cmd` to `D:\sindhu_runtime\` (old copy kept as `start_local.cmd.bak_v2`) |
+
+Root cause of "only a terminal window appears" (7 Nov): the old cmd sent all output to server.log and set SINDHU_OPEN_BROWSER=0, so the
+app started (after ~70 s) but the window stayed empty and no browser opened.
+
+Since Login V3, `/health` says only `{"status":"ok"}` to everyone except this computer (loopback also gets `safe_start`, used by
+`supervise_local.py`). `/health/details` needs a signed-in session; `ops/soak/soak_monitor.py` and `tools/parity_check.py` sign in
+when `SINDHU_MONITOR_USER` / `SINDHU_MONITOR_PASSWORD` are set in the shell (never written to a file).
+Password reset: only `python -m tools.reset_dashboard_user --list / --reset <name> [--cloud]`; the sign-in page has no reset help.
