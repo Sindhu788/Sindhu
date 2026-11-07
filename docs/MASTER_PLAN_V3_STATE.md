@@ -5,7 +5,7 @@ Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT REC
 
 | step | status | commit | evidence file or note | updated (UTC) |
 |---|---|---|---|---|
-| 1 F1 Close previous tasks cleanly | IN_PROGRESS | | Login V3: final full suite re-running on 3593855 (previous run cut off by a session end). Local app restarted: /health ok, safe_start true. Cloud /health 200 (0.95-1.86 s) on Supabase, live commit 2989fcb, engine_running FALSE: log 13:32:41 UTC 'Staying OFF -- it was off when the server last stopped' (fresh database -> saved engine state is off). Deploy branch 2989fcb; local HEAD 3593855. PART3 file missing in Downloads. | 2026-11-07 |
+| 1 F1 Close previous tasks cleanly | DONE | 98d27b1 | Login V3 closed: final suite 2,683 passed / 0 failed on 3593855, deploy-ready 99d8d95 (local branch). Login V3: final full suite re-running on 3593855 (previous run cut off by a session end). Local app restarted: /health ok, safe_start true. Cloud /health 200 (0.95-1.86 s) on Supabase, live commit 2989fcb, engine_running FALSE: log 13:32:41 UTC 'Staying OFF -- it was off when the server last stopped' (fresh database -> saved engine state is off). Deploy branch 2989fcb; local HEAD 3593855. PART3 file missing in Downloads. | 2026-11-07 |
 | 2 F2 Baseline measurements | TODO | |  | 2026-11-07 |
 | 3 F3 Read-only audit of current code paths | TODO | |  | 2026-11-07 |
 | 4 SEC1 Finish Login V3 and deploy-readiness | TODO | |  | 2026-11-07 |
