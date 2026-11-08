@@ -27,8 +27,8 @@ Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT REC
 | 20 ST0 Research and pre-registration | TODO | |  | 2026-11-07 |
 | 21 V1 Benchmarks (buy-and-hold, random entry) | PARTIAL | (S7 commit) | backtest_engine/benchmarks_v3.py (sub-agent, 20 tests): costs never below 0.1 %+0.05 %/side, equal-weight buy-and-hold (+rebalance costs), trade stats, >=1,000 random-entry runs preserving per-coin counts + holding times (non-overlapping), percentiles, verdict BEATS BOTH / FAILS BUY-AND-HOLD / NO EDGE VS RANDOM / INSUFFICIENT_DATA (<100 trades); 1,000 runs x 300 trades < 1 s. TODO: plug into the validator as an extra (stricter) ROBUST requirement + whole-library vs BTC | 2026-11-08 |
 | 22 V2 Walk-forward framework | TODO | |  | 2026-11-07 |
-| 23 X13 Lockbox | TODO | |  | 2026-11-07 |
-| 24 V3 Multiple-testing accounting | TODO | |  | 2026-11-07 |
+| 23 X13 Lockbox | DONE | (X13 commit) | docs/LOCKBOX.md + data_platform/lockbox_v3.py (3 tests): lockbox 2026-07-08..2026-11-05 (120 d), dev window 2025-11-01..2026-07-08; dev runs touching it raise; lockbox use logged, once per strategy. Contains the older sealed Sep-Oct holdout (never accessed). Contradictions recorded: 365-day universe rule and 12m/3m walk-forward do not fit 12 months of data | 2026-11-08 |
+| 24 V3 Multiple-testing accounting | PARTIAL | (X13 commit) | data_platform/test_register.py (2 tests) + docs/TEST_REGISTER.json/.md: 47 earlier tests seeded (42 library, 2 V2, 3 candidate checks); BH q=0.05 (rigor.bh_fdr, unchanged) over ALL: 7 raw-significant -> 2 after correction. Note: two BH implementations existed (rigor, benchmark_v2) - register uses rigor.bh_fdr. TODO: ST1-ST10 rows appended before their results; validator to read the register total | 2026-11-08 |
 | 25 ST1-ST10 Ten new strategies (parallel background) | TODO | |  | 2026-11-07 |
 | 26 ST11 Library pruning | TODO | |  | 2026-11-07 |
 | 27 R1 Correlation clusters | TODO | |  | 2026-11-07 |
