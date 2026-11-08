@@ -123,6 +123,7 @@ CURATED_TABLES = [
     # fresh on a new cloud deploy, never migrated from the laptop's history.
     "paper_downgrade_state",
     "server_restart_log",
+    "config_change_log",
     "paper_coin_priority",
     "user_goals",
     # paper_strategy_groups: CEO-assigned group labels (Task 3, Independent
