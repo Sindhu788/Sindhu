@@ -138,6 +138,8 @@ def run(cycles=50, seed=20261105, client=None, data_dir=None):
         else:
             value, why = (valid_value(rng, field, rules[field]), "valid") if valid else invalid_value(rng, field, rules[field])
         r = client.post("/api/paper-trading/settings", json={field: value})
+        if r.status_code == 409 and valid:      # master plan V3 X17: a looser change needs confirm=true; the owner confirms here
+            r = client.post("/api/paper-trading/settings", json={field: value, "confirm": True})
         ok = True
         note = ""
         after = client.get("/api/paper-trading/settings").json()

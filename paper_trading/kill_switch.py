@@ -60,6 +60,11 @@ def activate(reason=None, actor="CEO", close_positions=True):
         f"KILL SWITCH ACTIVATED by {actor}: {reason}"
         + (f" -- {len(closed)} open position(s) force-closed" if close_positions else " -- open positions left untouched"),
     )
+    try:                                              # master plan V3 X15: tell the owner's private chat at once (fail-soft)
+        from paper_trading import alert_hooks
+        alert_hooks.fire("Kill switch ON", f"Trading halted by {actor}: {reason}", "CRITICAL")
+    except Exception:
+        pass
     return {
         "ok": True, "active": True, "reason": reason,
         "engine_was_running": engine_running_before,

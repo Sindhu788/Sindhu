@@ -181,6 +181,7 @@ class SettingsUpdate(BaseModel):
     cooling_off_hours: Optional[float] = None
     max_portfolio_risk_pct_per_coin: Optional[float] = None
     max_open_positions_per_coin: Optional[int] = None
+    confirm: Optional[bool] = None      # master plan V3 X17: required to apply a change that LOOSENS a limit
 
 
 @router.get("/api/paper-trading/settings")
@@ -191,6 +192,7 @@ def get_settings():
 @router.post("/api/paper-trading/settings")
 def update_settings(req: SettingsUpdate):
     fields = req.dict(exclude_none=True)
+    confirm = bool(fields.pop("confirm", False))
     # 2026-09-16 audit: reject nonsensical values (negative balance, risk %
     # over 100, unknown enum...) with a per-field message instead of saving
     # them. 422 + {"errors": {field: message}} so the dashboard can show
@@ -199,7 +201,11 @@ def update_settings(req: SettingsUpdate):
     if errors:
         raise HTTPException(422, {"errors": errors})
     before = pt_config.load()
+    from sindhu_web.api import guarded_save                # master plan V3 X17: looser change needs confirm (409 otherwise)
+    changes = {k: (before.get(k), v) for k, v in fields.items() if before.get(k) != v}
+    guarded_save.preflight(changes, confirm)
     settings = pt_config.update(**fields)
+    guarded_save.log_applied(changes, confirm)
     pt_config.record_change(before, settings)
     sync.notify("paper_trading", "updated", "Paper Trading settings changed")
     return settings

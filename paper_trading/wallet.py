@@ -482,6 +482,11 @@ def _decide(o, now=None):
                                                "critical" if st["alert"] == "CRITICAL" else "warning", _now_iso())
                 except Exception:
                     pass
+                try:                                      # master plan V3 X15: private-chat priority alert on a level change
+                    from paper_trading import alert_hooks
+                    alert_hooks.fire("Drawdown level reached", st["message"], "CRITICAL" if st["alert"] == "CRITICAL" else "WARN")
+                except Exception:
+                    pass
         if not st["entries_allowed"]:
             return _reject(o, "drawdown_throttle: " + st["message"])
         dd_factor = float(st["factor"])

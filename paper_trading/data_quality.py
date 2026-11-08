@@ -217,7 +217,8 @@ class QualityBoard:
     update returns True only when it is not OK. That keeps startup quiet: one log line per real status change.
     """
 
-    def __init__(self):
+    def __init__(self, alert_on_blocked=False):
+        self.alert_on_blocked = bool(alert_on_blocked)
         self._lock = threading.Lock()
         self._status = {}  # symbol -> {timeframe: status}
         self._issues = {}  # (symbol, timeframe) -> list of issues
@@ -233,7 +234,14 @@ class QualityBoard:
             previous = per_tf.get(timeframe, OK)
             per_tf[timeframe] = status
             self._issues[(symbol, timeframe)] = issues
-            return previous != status
+            changed = previous != status
+        if changed and status == BLOCKED and self.alert_on_blocked:
+            try:                                          # master plan V3 X15: fail-soft, non-blocking
+                from paper_trading import alert_hooks
+                alert_hooks.fire("Data quality blocked", f"{symbol} {timeframe}: new entries blocked ({'; '.join(issues[:2])})", "WARN")
+            except Exception:
+                pass
+        return changed
 
     def status(self, symbol):
         """Worst status over all timeframes of this symbol (OK when unknown)."""
@@ -265,7 +273,7 @@ class QualityBoard:
                     self._issues.pop(key, None)
 
 
-BOARD = QualityBoard()
+BOARD = QualityBoard(alert_on_blocked=True)
 
 
 def entries_allowed(symbol, board=None):
