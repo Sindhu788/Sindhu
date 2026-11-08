@@ -1,6 +1,7 @@
 # Master plan V3 - state (resume file)
 
 Resume: read the three plan files (docs/MASTER_PLAN_V3_PART1-3.md), this file, `git log --oneline -30`, `git status`. Never redo DONE steps.
+Full suite runs: f5d9575 2,695 passed / 0 failed; 848e033 2,757 passed / 0 failed / 5 skipped (8 Nov). Research runs use D:/sindhu_venv_bt (has pyarrow; the stable venv does not).
 Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT RECEIVED yet** (deploy gates, operations, final report steps).
 
 | step | status | commit | evidence file or note | updated (UTC) |
