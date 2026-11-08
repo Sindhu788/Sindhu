@@ -238,3 +238,38 @@ other cloud_settings rows). Weekly download: `tools/backup_cloud.py` (password t
 `D:\sindhu_backups`, newest 8 kept, archive verified. Restore test: `tools/restore_test.py <zip>` into a throwaway SQLite file
 (row counts must match). Never restore into the live Cloud database without a plan. Local SQLite: existing weekly local backup (section 9).
 Optional second mechanism (owner decision): `pg_dump` with the pooler URL in a local-only environment variable that Claude never reads.
+
+## 13. V3 features: what they are and what to do (master plan V3 O5, 8 Nov 2026)
+Evidence for every statement is in docs/MASTER_PLAN_V3_STATE.md. Things not yet verified on the live Cloud are marked NOT VERIFIED.
+
+### 13.1 Tiered scan (S1) and closed-candle guard (D1)
+- What: each strategy is evaluated once per closed bar of its entry timeframe; other roles (bias, analysis) are reused from a candle-close memo (`paper_trading/candle_memo.py`). Test: identical candidates ON vs OFF in 160 replayed scans, 83 % of evaluations reused. Only closed candles are ever used (`market_data_guard`, `tests/test_closed_candle_guard.py`).
+- Switch off if candidates look wrong: environment variable `SINDHU_TIERED_SCAN=0` (the owner changes it in Render, one variable at a time; it restarts the service). Bias -> armed -> entry gating is NOT done yet (state file, S1).
+- Check: log line `scan finished: complete ...` and its duration (about 24 s after the H1 deploy).
+
+### 13.2 Gates (new entry gates, all stricter-only)
+- Data quality (D2, `paper_trading/data_quality.py`): coin status OK / DEGRADED / BLOCKED; new entries for a BLOCKED coin are rejected. One log line per status change.
+- Feed guard (X03, `paper_trading/feed_guard.py`): after max(180 s, one candle) without fresh closed data, entries pause ("Data delayed, entries paused."), auto-resume after 2 fresh checks; stops are still managed.
+- Clock drift (X04, `data_engine/clock_drift.py`): checked every 5 min, shown in `/health/details`.
+- Wallet caps (8 Nov): portfolio heat 4 %, cluster cap 2 % (stricter only).
+- Always-on rules unchanged: freshness 15 min / 0.5 % / 60 s, daily loss -5 %, 15 % position cap, $5 minimum, 4 open positions, kill switch.
+- Why was a trade not taken? `GET /api/ops/why?coin=BTC&hours=6` (logged in), and `tools/explain_decision.py` for the stored decision snapshot (`_repro`).
+- Never loosen a gate to get more trades.
+
+### 13.3 Reports and the edge report
+- Daily report (`paper_trading/daily_report.py`, sent to the owner chat by a scheduler thread), weekly and monthly reports, drift report, honest edge report (`paper_trading/edge_report.py`: shows NOT VERIFIED where unmeasured, never rounds up). API in `sindhu_web/api/reports_v3.py`.
+- If no daily report arrives: search the Render log for `daily report`; check `OWNER_CHAT_ID` is set and press the Settings test alert. Whether the live daily/weekly reports run is step O2 (still TODO in the state file): NOT VERIFIED.
+- Numbers are paper results and do not predict anything.
+
+### 13.4 Backups (X18) - free Supabase has NO automatic backups
+- Weekly: `D:\sindhu_venv_stable\Scripts\python.exe tools\backup_cloud.py` (log in with the dashboard password when asked; it is not stored). Output in `D:\sindhu_backups`, newest 8 kept, archive verified. The export contains no passwords, sessions or tokens.
+- Test a backup: `tools\restore_test.py <zip>` into a throwaway SQLite file; row counts must match. Never restore into the live database without a plan.
+- A live restore test on a real Cloud export is NOT VERIFIED (waits for the deployed export endpoint).
+
+### 13.5 Limit guardian (X19, `paper_trading/limit_guardian.py`)
+- Hourly: database size against 500 MB (WARN 70 %, CRITICAL 90 %, projected full date from the last 14 days), Render memory WARN at 430 MB (rollback rule 450 MB), restarts in 24 h. Shown in `/health/details` under "limits". One log line per level change.
+- Egress (Supabase 5 GB/month) is NOT measured by the app: check Supabase > Usage weekly.
+- On WARN or CRITICAL: take a backup (13.4) first; nothing is purged automatically; then decide with the owner what to prune. Neon went down because a limit was hit silently; this is the early warning.
+
+### 13.6 Public surface, security and handover
+Signed out the server shows only the sign-in page and `{"status":"ok"}` at `/health`. Checks and open owner items: docs/SECURITY_CHECKS_V3.md. Handover for another assistant: docs/HANDOVER_PACK.md.

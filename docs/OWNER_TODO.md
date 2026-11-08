@@ -296,3 +296,11 @@ free projects ko khud export karna hota hai. Isliye har hafte (Sunday) laptop pa
 Username `owner`, phir password (screen par nahi dikhega). File `D:\sindhu_backups\cloud_<date>.zip` banegi (aakhri 8 rakhi jati hain).
 Check: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_clean\tools\restore_test.py <woh zip>` -> "mismatches: none".
 Export mein password/session/Telegram token kabhi nahi jata. (Deploy H1 ke baad hi Cloud par yeh route kaam karega.)
+
+## 8 Nov 2026 - V3 security (SEC2-SEC5): owner ke kaam (maine kuch change nahi kiya, sirf check kiya)
+Detail: docs/SECURITY_CHECKS_V3.md. Repo mein koi secret nahi mila (tracked files + deploy branch history scan; values print nahi kiye).
+1. **Repo Private karo (SEC2):** GitHub -> Sindhu788/Sindhu-cloud- -> Settings -> sabse neeche Danger Zone -> Change visibility -> Private. Phir Render -> Sindhu-cloud--1 mein GitHub connection check karo; agla push deploy hota dikhe. Agar nahi, Render mein repo dobara connect karo.
+2. **Supabase Data API (SEC3, sabse safe option):** Supabase -> Project Settings -> Data API -> disable (ya exposed schemas se public hatao). App Data API use nahi karti (seedha Postgres), isliye chalti rehni chahiye; phir /health par ok check karo. Bigde to wapas enable kar do. RLS ON karna alag option hai, pehle copy par test karo; pehla option kaafi hai. Mujhe database security badalne ki ijazat nahi hai, isliye maine kuch nahi chheda.
+3. **Secret rotation (SEC4), ek ek karke, docs/SECRETS_ROTATION.md:** guide ke step 4 mein Neon likha hai, ab database Supabase hai: Supabase -> Project Settings -> Database -> Reset database password -> Render DATABASE_URL mein naya pooler string -> Save -> restart ke baad /health check. Guide mein DASHBOARD_PASSWORD (owner login) aur SINDHU_MONITOR_PASSWORD ka zikr nahi; unhe bhi Render env se hi badlo.
+4. **Live check (login ke baad):** mere paas login nahi hai, isliye Cloud ki live surface is run mein nahi dekhi. Bina login sirf ok + login page dikhna chahiye.
+5. **Optional, low:** CORS * ko dashboard origin tak seemit karna aur Cloudflare rate-limit (docs/SECURITY_REVIEW.md items 5, 11).
