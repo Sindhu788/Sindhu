@@ -54,7 +54,7 @@ Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT REC
 | 46 X14 Reproducibility hashes | PARTIAL | (X14 commit) | Every strategy decision row stores _repro {commit, spec_hash, settings hash, last closed candle per role} inside market_snapshot_json (no schema change on Supabase); tools/explain_decision.py prints it and says whether the candles are re-loadable (stored dataset) or live-only; test_repro_x14. Full automatic replay of live candles NOT implemented | 2026-11-08 |
 | 47 X15 Alert priority and daily digest | TODO | |  | 2026-11-07 |
 | 48 X17 Config change log and confirm | TODO | |  | 2026-11-07 |
-| 49 X18 Backup plan on free Supabase | TODO | |  | 2026-11-07 |
+| 49 X18 Backup plan on free Supabase | PARTIAL | (X18 commit) | VERIFIED: free Supabase has no automatic backups (docs). /api/backup/export (login, allow-list, no secrets) on Cloud + local; tools/backup_cloud.py (weekly, keeps 8, verifies); tools/restore_test.py (throwaway SQLite, counts match); test_backup_v3. Live restore test on a real Cloud export: after H1 | 2026-11-08 |
 | 50 X19 Limit guardian | PARTIAL | (X19 commit) | paper_trading/limit_guardian.py (3 tests): hourly in the self-check thread; DB size vs 500 MB with daily history + linear projection, WARN 70 % / CRITICAL 90 %, memory WARN >= 430 MB, restarts in 24 h, one log line per level change, /health/details "limits". Egress: NOT measured (owner checks Supabase usage weekly). No new purge until the X18 export exists. TODO: System page gauges (UI1) | 2026-11-08 |
 | 51 O2 Daily/weekly reports verified | TODO | |  | 2026-11-07 |
 | 52 O3 Local autostart verified | TODO | |  | 2026-11-07 |

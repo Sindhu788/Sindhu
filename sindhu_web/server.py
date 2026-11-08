@@ -320,6 +320,8 @@ def create_app():
                    dashboard_scores_api.router, project_meta_api.router, time_machine_api.router,
                    timeline_compare_api.router, report_builder_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router):
         app.include_router(router)
+    from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18 (same export as Cloud, behind login)
+    app.include_router(_backup_v3.router)
 
     @app.get("/api/token")
     def get_token():

@@ -288,3 +288,11 @@ Check: thodi der baad https://sindhu-cloud-1.onrender.com/health par `"engine_ru
 - D: drive mein jagah rakho (kam se kam 20 GB khali): data 22 GB hai aur database 11 GB.
 - Do baar `start_local.cmd` mat chalao: ab doosri copy khud mana kar deti hai ("SINDHU is already running on port 8420").
 - 8 Nov ko 18 purane "running" backtest batches + 1 evolution job (Aug-Sep ke, atke hue) "failed" mark kiye; pehle archive/20261108T080855Z/ mein backup liya. Kuch delete nahi hua.
+
+## Cloud backup har hafte (V3 X18) - Supabase free par khud ka backup NAHI hota
+Supabase docs (supabase.com/docs/guides/platform/backups, 8 Nov check): roz ka automatic backup sirf Pro/Team/Enterprise plan par hai;
+free projects ko khud export karna hota hai. Isliye har hafte (Sunday) laptop par yeh chalao:
+  `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_clean\tools\backup_cloud.py`
+Username `owner`, phir password (screen par nahi dikhega). File `D:\sindhu_backups\cloud_<date>.zip` banegi (aakhri 8 rakhi jati hain).
+Check: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_clean\tools\restore_test.py <woh zip>` -> "mismatches: none".
+Export mein password/session/Telegram token kabhi nahi jata. (Deploy H1 ke baad hi Cloud par yeh route kaam karega.)

@@ -230,3 +230,11 @@ Check (8 Nov): importing `cloud_runtime.app` loads none of `backtest_engine.runn
 How results reach Cloud: (1) strategy on/off rows live in the Cloud database (`paper_strategy_config`; restored 8 Nov from the laptop list with the owner's approval);
 (2) `paper_trading/strategy_sync.py` push endpoint (machine-to-machine, its own secret header; no secret is stored in the repo);
 (3) the validation status is shown read-only. Gap: there is no automatic "promote a validated strategy to Cloud" step - by design promotion to the MAIN_WALLET is the owner's one-click decision.
+
+## 12. Backups (master plan V3 X18, 8 Nov 2026)
+VERIFIED (Supabase docs, Database Backups): automatic daily backups only on Pro/Team/Enterprise; free projects must export themselves.
+Mechanism: `GET /api/backup/export` (login required) -> zip of JSON lines (allow-listed tables; never auth tables, sessions, tokens or
+other cloud_settings rows). Weekly download: `tools/backup_cloud.py` (password typed or from the shell, never stored) to
+`D:\sindhu_backups`, newest 8 kept, archive verified. Restore test: `tools/restore_test.py <zip>` into a throwaway SQLite file
+(row counts must match). Never restore into the live Cloud database without a plan. Local SQLite: existing weekly local backup (section 9).
+Optional second mechanism (owner decision): `pg_dump` with the pooler URL in a local-only environment variable that Claude never reads.
