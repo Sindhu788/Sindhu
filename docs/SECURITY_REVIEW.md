@@ -87,3 +87,7 @@ Still visible from outside (accepted / owner action): the host name `sindhu-clou
 (commit + asset hash) in the sign-in footer; Render's own edge headers (`x-render-origin-server` echoes the origin header, which is now
 gone - NOT VERIFIED on Render because Cloud is down); the machine-to-machine sync endpoints (path names under `/api/paper-trading/...`
 answer 401 without their secret); the GitHub repository if it is public (OWNER_TODO "LOGIN V3" item 1).
+
+## V3 note, 8 Nov 2026
+- Login V3 was deployed at gates H1 (259a29f) and H2 (28ba1b5). Live checks recorded: minimal /health (GET and HEAD 200) and anonymous 401 on /api/safety-status and /api/edge-report. The public-surface table above predates the live deploy; its Render edge-header and live route-list points remain NOT VERIFIED on Cloud. Owner login on Cloud is not yet confirmed.
+- The V3 read-only checks (secret patterns, public surface, row-level security) are in docs/SECURITY_CHECKS_V3.md. Still open for the owner: private repository, Supabase Data API / RLS decision, secret rotation (docs/SECRETS_ROTATION.md, now written for Supabase plus DASHBOARD_PASSWORD and SINDHU_MONITOR_PASSWORD).

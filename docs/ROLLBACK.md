@@ -35,3 +35,8 @@ Safety: tag `pre-recovery-backup` (from before all this work) also still exists 
   `git revert --no-edit -m 1 <merge commit>` then `git push origin HEAD:codex/trading-intelligence` (no force push). Render redeploys
   in about 2 minutes; check `/health` shows the expected commit.
 - The old dashboard never went away: `/legacy` serves the unchanged app.js even while the new pages are live.
+
+## V3 note, 8 Nov 2026
+- Current deploy order: H1 259a29f (8 Nov 11:46 UTC), then H2 28ba1b5 (8 Nov 14:41 UTC); the earlier Cloud commit was 2989fcb (V2 G2, Supabase). To go back: Render dashboard > Manual Deploy > previous deploy, or `git revert -m 1 <bad merge commit>` and a normal push (never force-push), as above.
+- After any rollback check: public /health returns {"status":"ok"} (GET and HEAD), log shows "Restoring to ON" or "Staying OFF" as intended, memory below 450 MB, and log in once with the owner login. Rolling back code does not undo database rows; the saved engine state is restored from the database.
+- The Cloud database is Supabase (free, no automatic backups): take tools/backup_cloud.py before risky changes. The "Neon quota exceeded" notes above are historical.
