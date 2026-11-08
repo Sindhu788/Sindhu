@@ -35,7 +35,10 @@ def _lookback_start_ms(settings):
     more 1m rows than necessary from a database with tens of millions of
     them."""
     days = settings.get("lookback_days", 20)
-    return int(time.time() * 1000) - days * 86400 * 1000
+    # Master plan V3 S1: aligned DOWN to UTC midnight (so 20-21 days). Before, the start moved with every scan, so two scans inside
+    # the same candle could warm indicators up from different first rows; aligned, every scan within a candle sees identical inputs.
+    day = 86400 * 1000
+    return ((int(time.time() * 1000) - days * day) // day) * day
 
 
 def _apply_lessons(df, i, direction, lessons):
@@ -61,10 +64,18 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
     start_ms = _lookback_start_ms(settings)
     from paper_trading import research_only
     from data_engine import candle_fingerprint
+    from paper_trading import candle_memo
+    memo_on = candle_memo.enabled()            # master plan V3 S1: reuse the result while no candle of any role has closed
     for s in strategies:
         cfg = s["config"]
         if research_only.is_research_only(cfg.timeframes.get("entry")):      # Day 6: OFF unless SINDHU_RESEARCH_ONLY_TIMEFRAMES is set
             continue
+        if memo_on:
+            hit, cached = candle_memo.lookup(exchange, symbol, s, cfg.timeframes, lessons)
+            if hit:
+                if cached is not None:
+                    candidates.append(cached)
+                continue
         try:
             ctx = MultiTimeframeContext(exchange, symbol, cfg.timeframes, start_ms=start_ms)
         except ValueError:
@@ -94,6 +105,8 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
         except Exception:
             continue
         if signal is None or signal.action not in ("buy", "sell"):
+            if memo_on:
+                candle_memo.store(exchange, symbol, s, ctx.frames, lessons, None)
             continue
 
         direction = "bullish" if signal.action == "buy" else "bearish"
@@ -123,6 +136,8 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
             "approved": True, "veto_reason": veto_reason,
             "lesson_ids": applied_ids,
         })
+        if memo_on:
+            candle_memo.store(exchange, symbol, s, ctx.frames, lessons, candidates[-1])
     return candidates
 
 

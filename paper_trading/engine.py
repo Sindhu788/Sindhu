@@ -828,6 +828,13 @@ class PaperTradingEngine:
                                  "db": _db_backend.db_stats_summary(db_before), "candles": _candle_fetch_summary(db_before.get('_candles')),
                                  "rss_mb": round(memory_guard.rss_mb())}       # master plan V2 PG7 (System page)
             counters = dict(getattr(stages, "counters", {}) or {})
+            try:                                                                   # master plan V3 S1: memo reuse this process
+                from paper_trading import candle_memo
+                if candle_memo.enabled():
+                    ms = candle_memo.stats()
+                    counters.update(memo_hits_total=ms["hits"], memo_misses_total=ms["misses"])
+            except Exception:
+                pass
             self._last_stages["counts"] = counters                                  # master plan V3 S2
             stage_timer.HISTORY.add(time.monotonic() - tick_started_monotonic, stages.snapshot()[0], counters)
             self._log(f"[scan-stages] total {time.monotonic() - tick_started_monotonic:.0f}s | {stages.summary(order)} | "
