@@ -22,3 +22,6 @@ Rule: every number says how and where it was measured. Re-measured in Z1.
 - Telegram: "public signal delivery is BLOCKED (auto_send_enabled OFF)" and "Telegram sending is currently ON (restored)"; daily report sent 13:11 UTC (ok=True). Status ping skipped: personal_chat_id not set (owner task).
 - Render's own probe sends `HEAD /` -> 405 at each start (harmless; /health HEAD is 200).
 - The last Neon attempt (12:36 UTC) failed with the quota error, then the owner switched DATABASE_URL to Supabase.
+
+## Cloud engine started 8 Nov 06:47:59 UTC (owner)
+- First (cold) scan with the default 50 coins: memory 164 -> 411 MB peak (07:22 UTC), 359 MB at 07:24 after trimming; CPU 0.03-0.09. Prefetch still running after 35 min. Settings restored to 10 liquidity coins at 07:24 (owner log); the next scans give the real Cloud baseline (scan time, DB share) - to be filled in.

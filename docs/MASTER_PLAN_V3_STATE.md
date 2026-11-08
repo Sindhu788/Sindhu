@@ -10,7 +10,7 @@ Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT REC
 | 3 F3 Read-only audit of current code paths | TODO | |  | 2026-11-07 |
 | 4 SEC1 Finish Login V3 and deploy-readiness | PARTIAL | 99d8d95 | deploy-ready commit exists, full suite green locally; push + Cloud checks wait for a Part 3 deploy gate (PART3 not received) | 2026-11-07 |
 | 5 S2 Per-stage profiling (local and Cloud) | PARTIAL | (S2 commits) | counters + rolling p50/p95 (80c0cda); docs/PROFILE_LOCAL.md: cold 3-coin scan 283 s, candle downloads 51-65 %, before_coins 61 %, evaluate 29 %. Cloud side NOT AVAILABLE: engine OFF and 0 enabled strategies on Supabase -> restored 8 Nov 05:57 UTC with owner approval (62 enabled, 42 active, archive/20261108T055529Z) | 2026-11-08 |
-| 6 S1 Tiered multi-timeframe scan | TODO | |  | 2026-11-07 |
+| 6 S1 Tiered multi-timeframe scan | PARTIAL | 5c5d132 | Step 1 DONE: candle-close memo (paper_trading/candle_memo.py) + lookback aligned to UTC midnight; tests/test_tiered_scan_equivalence.py: 5 real strategies (entry 5m/15m/1h/4h/1d, multi-role), 160 replayed scans, candidates identical ON vs OFF, 83 % evaluations reused; ON by default, SINDHU_TIERED_SCAN=0 = old path. TODO: bias->armed->entry gating; 7-day replay on stored data (tools/tiered_equivalence.py) | 2026-11-08 |
 | 7 S9 Shrink 1m window, incremental everywhere | TODO | |  | 2026-11-07 |
 | 8 D1 Closed-candle guard and test | TODO | |  | 2026-11-07 |
 | 9 S3 Resampled-candle cache | TODO | |  | 2026-11-07 |
