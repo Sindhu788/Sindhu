@@ -43,9 +43,9 @@ Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT REC
 | 35 X06 Macro event-day filter | TODO | |  | 2026-11-07 |
 | 36 X07 Stablecoin depeg guard | TODO | |  | 2026-11-07 |
 | 37 X09 Capacity check | TODO | |  | 2026-11-07 |
-| 38 L1 Mistake tags | TODO | |  | 2026-11-07 |
-| 39 L2 Sample-size gate for lessons | TODO | |  | 2026-11-07 |
-| 40 X10 Decay detection | TODO | |  | 2026-11-07 |
+| 38 L1 Mistake tags | PARTIAL | (learning commit) | paper_trading/learning_v3.py mistake_tags + loss_share_by_tag (deterministic, NORMAL_LOSS default, plain-language texts); tests per tag + combined. TODO: store tags on closed trades + Trades page + edge report shares | 2026-11-08 |
+| 39 L2 Sample-size gate for lessons | PARTIAL | (learning commit) | lesson_gate: <30 trades INSUFFICIENT_EVIDENCE, else SUGGESTION only if outside the 95 % bootstrap CI of the baseline; apply_lesson refuses without owner approval; tests 29 vs 30. TODO: wire into lesson_auto_apply (currently promotes candidates itself - to check) + rollback after 30 further trades | 2026-11-08 |
+| 40 X10 Decay detection | PARTIAL | (learning commit) | DecayMonitor: rolling 30-trade PF/expectancy vs long-run (2 weak checks) + one-sided CUSUM -> DECAY_WARNING; tests stable vs degrading. TODO: hourly run on Cloud strategies + Strategies page chip + WARN alert | 2026-11-08 |
 | 41 X11 Champion vs challenger | TODO | |  | 2026-11-07 |
 | 42 X16 Backtest-vs-live drift report | TODO | |  | 2026-11-07 |
 | 43 X20 Honest edge report | TODO | |  | 2026-11-07 |
