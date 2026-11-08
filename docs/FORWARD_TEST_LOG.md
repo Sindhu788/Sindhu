@@ -24,3 +24,5 @@ FRAGILE) are NOT registered; that is an owner decision (docs/OWNER_DECISIONS.md)
 
 - 2026-11-06 07:40 UTC - position cap 15 % live on Cloud (gate G1, ab38f58). Cloud database unavailable since 2026-11-06 17:32 UTC
   (Neon quota): no wallet trades are taken while it is down; the forward-test clock is paused, not reset.
+
+- 2026-11-08 05:57 UTC: Cloud database moved Neon -> Supabase on 2026-11-07 (fresh, empty). Strategy on/off list restored from the laptop at the owner's request: 62 enabled (20 still paused by the old 7-loss rule, 42 active), capital multipliers capped at 1.0x. The Cloud engine was OFF from ~13:11 UTC 7 Nov; the forward-test clock for Cloud restarts when the engine is started again (no Cloud trades exist before that).

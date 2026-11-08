@@ -9,7 +9,7 @@ Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT REC
 | 2 F2 Baseline measurements | PARTIAL | (baseline commit) | docs/MASTER_PLAN_V3_BASELINE.md: Cloud /health p50 0.51 s; Supabase SELECT 1 p50 ~20 ms (Neon 47 ms); idle memory 164 MB; 1,240 strategy evals + 1,980 timeframe frames per scan. Cloud scan timings NOT AVAILABLE (engine OFF, owner must press Start); local has no scanner (safe mode) | 2026-11-07 |
 | 3 F3 Read-only audit of current code paths | TODO | |  | 2026-11-07 |
 | 4 SEC1 Finish Login V3 and deploy-readiness | PARTIAL | 99d8d95 | deploy-ready commit exists, full suite green locally; push + Cloud checks wait for a Part 3 deploy gate (PART3 not received) | 2026-11-07 |
-| 5 S2 Per-stage profiling (local and Cloud) | PARTIAL | (S2 commits) | counters + rolling p50/p95 (80c0cda); docs/PROFILE_LOCAL.md: cold 3-coin scan 283 s, candle downloads 51-65 %, before_coins 61 %, evaluate 29 %. Cloud side NOT AVAILABLE: engine OFF and **0 enabled strategies on Supabase** (owner decision) | 2026-11-08 |
+| 5 S2 Per-stage profiling (local and Cloud) | PARTIAL | (S2 commits) | counters + rolling p50/p95 (80c0cda); docs/PROFILE_LOCAL.md: cold 3-coin scan 283 s, candle downloads 51-65 %, before_coins 61 %, evaluate 29 %. Cloud side NOT AVAILABLE: engine OFF and 0 enabled strategies on Supabase -> restored 8 Nov 05:57 UTC with owner approval (62 enabled, 42 active, archive/20261108T055529Z) | 2026-11-08 |
 | 6 S1 Tiered multi-timeframe scan | TODO | |  | 2026-11-07 |
 | 7 S9 Shrink 1m window, incremental everywhere | TODO | |  | 2026-11-07 |
 | 8 D1 Closed-candle guard and test | TODO | |  | 2026-11-07 |

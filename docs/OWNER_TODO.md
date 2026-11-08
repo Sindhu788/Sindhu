@@ -249,7 +249,8 @@ Agar login na ho: `owner` + `DASHBOARD_PASSWORD` hamesha chalta hai; saved accou
    Theek karna: https://sindhu-cloud-1.onrender.com/login -> `owner` + Render ka `DASHBOARD_PASSWORD` -> Paper Trading / Control page
    par **Start** dabao. Phir /health/details (login ke baad) mein `engine_running: true` dikhe. (Login V3 deploy ke baad /health sirf "ok" dikhayega.)
 2. **MASTER_PLAN_V3_PART3.md bhejo** - Downloads mein sirf PART1 aur PART2 mile. Part 3 mein deploy gates aur final report ke steps hain.
-3. **Cloud par ek bhi strategy ON nahi hai** (8 Nov check, sirf padha, kuch badla nahi): Supabase mein `paper_strategy_config` table ki 0 rows hain.
+3. **[HO GAYA 8 Nov 05:57 UTC, tumhari ijazat se]** ~~Cloud par ek bhi strategy ON nahi hai~~ -> laptop wali list wapas daal di: 63 rows, 62 ON, 20 paused (purane auto-pause wale), 42 active; capital multiplier max 1.0x (upar wale kaat diye), risk override koi nahi. Purani rows ka backup: archive/20261108T055529Z/.
+   Purana note: (8 Nov check, sirf padha, kuch badla nahi): Supabase mein `paper_strategy_config` table ki 0 rows hain.
    Neon ke saath purani setting (kaun si strategy ON thi) chali gayi. Laptop par 62 strategies ON hain. Matlab Start dabane ke baad bhi
    Cloud ka scan koi strategy nahi chalayega. Tumhara faisla chahiye: (a) laptop wali ON-list Cloud par wapas daal du (sirf strategy
    on/off rows; MAIN_WALLET ke rules wahi), ya (b) V3 plan ke hisaab se chhoti list (ST11) banne tak Cloud khali rahe.
