@@ -63,12 +63,12 @@ def test_frozen_strategy_is_never_mutated(test_db):
     assert storage.latest_generation_for_base("BOT_S001")["generation"] == 1
 
 
-def _closed_trade(pos_id, strategy_id, pnl):
+def _closed_trade(pos_id, strategy_id, pnl, session="london"):
     pos = {
         "id": pos_id, "strategy_id": strategy_id, "strategy_name": strategy_id,
         "symbol": "BTCUSDT", "direction": "long", "entry_price": 100.0,
         "stop_loss": 95.0, "take_profit": 110.0, "market_state": "trending_up",
-        "session": "london", "entry_reason": "test", "exchange": "binance",
+        "session": session, "entry_reason": "test", "exchange": "binance",
         "size": 1.0, "risk_amount": 5.0, "entry_time": 0,
         "created_at": "2026-01-01T00:00:00+00:00",
     }
@@ -95,6 +95,16 @@ def test_unfrozen_strategy_pattern_is_still_promoted_normally(test_db):
     # doesn't accidentally break the normal promotion path for everyone.
     for i in range(30):
         _closed_trade(f"pos{i}", "strat2", 1.0 if i < 25 else -1.0)
+    # A weaker baseline in another session, so the london pattern differs from the strategy's overall result (V3 lesson gate).
+    for i in range(30):
+        _closed_trade(f"posb{i}", "strat2", 1.0 if i < 5 else -1.0, session="asia")
 
+    # Master plan V3 L2 (stricter): without a stored owner approval nothing is promoted.
+    lesson_auto_apply.promote_candidates()
+    assert storage.list_paper_auto_lessons(active_only=True) == []
+
+    # After the owner approves this exact lesson, the normal promotion path still works.
+    from paper_trading import learning_wiring
+    learning_wiring.approve_lesson(learning_wiring.lesson_key("strat2", "BTCUSDT", "trending_up", "london"), "owner")
     lesson_auto_apply.promote_candidates()
     assert len(storage.list_paper_auto_lessons(active_only=True)) == 1
