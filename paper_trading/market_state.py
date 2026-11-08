@@ -24,6 +24,24 @@ def _now_ms():
     return int(time.time() * 1000)
 
 
+def _note_data_quality(symbol, df, now_ms):
+    """Master plan V3 D2 + X03: grade this coin's state-timeframe candles (gaps, spikes, stale, duplicates, zero volume) and feed the
+    feed-down guard. One log line per status CHANGE. Only gates NEW entries (engine._open_if_allowed); never changes the snapshot."""
+    try:
+        from paper_trading import data_quality, feed_guard
+        from data_engine.logging_setup import log
+        res = data_quality.check_frame(df, _STATE_TIMEFRAME, now_ms)
+        if data_quality.BOARD.update(symbol, _STATE_TIMEFRAME, res):
+            log(f"[data-quality] {symbol} {_STATE_TIMEFRAME}: {res['status']} {', '.join(res.get('issues') or [])[:200]}")
+        newest = res.get("newest_closed_open_ms")
+        if newest is not None:
+            ev = feed_guard.GUARD.observe(newest, _STATE_TIMEFRAME, now_ms)
+            if ev:
+                log(f"[feed-guard] entries {ev}: {feed_guard.GUARD.status().get('reason', '')}")
+    except Exception:
+        pass
+
+
 def classify(exchange, symbol):
     """Returns None if there isn't enough data yet, otherwise a snapshot
     dict describing the coin's current state -- this IS the Market
@@ -31,6 +49,7 @@ def classify(exchange, symbol):
     end_ms = _now_ms()
     start_ms = end_ms - _LOOKBACK_HOURS * 3600 * 1000
     df = get_ohlcv(exchange, symbol, interval=_STATE_TIMEFRAME, start_ms=start_ms, end_ms=end_ms)
+    _note_data_quality(symbol, df, end_ms)
     df, candle_receipt = closed_recent_frame(df,_STATE_TIMEFRAME,end_ms,label=f"{exchange}:{symbol}")
     if len(df) < 20:
         return None

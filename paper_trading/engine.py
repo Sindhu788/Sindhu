@@ -723,6 +723,13 @@ class PaperTradingEngine:
                     continue
                 self._log(f"[paper-trading] market state error {symbol}: {e!r}")
                 self._current_scan['errors'] += 1
+                try:                                       # master plan V3 X03: no data counts toward the feed-down pause
+                    from paper_trading import feed_guard
+                    ev = feed_guard.GUARD.observe_failure(int(time.time() * 1000))
+                    if ev:
+                        self._log(f"[feed-guard] entries {ev}: {feed_guard.GUARD.status().get('reason', '')}")
+                except Exception:
+                    pass
                 reason=str(e) if isinstance(e,MarketDataRejected) else 'Market data unavailable; evaluation skipped.'
                 self._log_decision(exchange, symbol, {}, 'no_trade', reason, {})
                 continue
@@ -1131,6 +1138,16 @@ class PaperTradingEngine:
         return opened, rejected
 
     def _open_if_allowed(self, book, exchange, symbol, pick, snapshot, settings):
+        try:                                   # master plan V3 D2 / X03: bad or late data blocks NEW entries (positions keep their stops)
+            from paper_trading import data_quality, feed_guard
+            if not data_quality.entries_allowed(symbol):
+                self._log_decision(exchange, symbol, pick, "rejected", "data quality BLOCKED for this coin (gaps/stale/duplicates)", snapshot)
+                return 0, 1
+            if feed_guard.GUARD.paused:
+                self._log_decision(exchange, symbol, pick, "rejected", feed_guard.PAUSED_MESSAGE, snapshot)
+                return 0, 1
+        except Exception:
+            pass
         if not self._guards.reserve(book, exchange, symbol):
             return 0, 0
 
