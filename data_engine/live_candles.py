@@ -258,6 +258,8 @@ def get_ohlcv_live(exchange, symbol, interval, start_ms=None, end_ms=None):
     start = start_ms if start_ms is not None else now - _MAX_RETENTION_DAYS * 86_400_000
     key = (exchange, symbol, interval)
     client = get_exchange_client(exchange)
+    from data_engine import ws_feed           # V4 V3-D5: no-op unless SINDHU_WS_FEED is on (default OFF)
+    ws_feed.arm_if_enabled(exchange, symbol, interval)
 
     with _lock:
         klock = _key_locks.setdefault(key, threading.Lock())
@@ -321,7 +323,13 @@ def get_ohlcv_live(exchange, symbol, interval, start_ms=None, end_ms=None):
             new_rows = []
             if next_open_ms < now:
                 _note_kind("incremental")
-                new_rows = _fetch_range(client, symbol, interval, since, now)
+                try:
+                    new_rows = _fetch_range(client, symbol, interval, since, now)
+                except Exception:
+                    ws_base = ws_feed.fallback_frame(exchange, symbol, interval, base)   # None unless the flag is on and fresh
+                    if ws_base is None:
+                        raise
+                    base = ws_base
             cached = cached if base is cached else None   # a backfilled frame is new and must be stored below
             if new_rows:
                 new_df = _rows_to_df(new_rows)[_OUT_COLUMNS]
