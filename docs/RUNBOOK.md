@@ -220,3 +220,13 @@ Since Login V3, `/health` says only `{"status":"ok"}` to everyone except this co
 `supervise_local.py`). `/health/details` needs a signed-in session; `ops/soak/soak_monitor.py` and `tools/parity_check.py` sign in
 when `SINDHU_MONITOR_USER` / `SINDHU_MONITOR_PASSWORD` are set in the shell (never written to a file).
 Password reset: only `python -m tools.reset_dashboard_user --list / --reset <name> [--cloud]`; the sign-in page has no reset help.
+
+## 11. Workload split: Cloud vs laptop (master plan V3 S8, verified 8 Nov 2026)
+| Runs on | What | Evidence |
+|---|---|---|
+| Cloud (Render free, 512 MB) | live scan + paper engine, MAIN_WALLET, Telegram (owner chat; public OFF), dashboard, self-check (DB latency hourly, clock drift 5 min), daily report, cloud-sync snapshot | `cloud_runtime/app.py` lifespan |
+| Laptop | backtests, walk-forward, evolution, research/strategy imports, parity and equivalence tools, the 10 new strategies' background jobs | `sindhu_web/server.py` (full app; SAFE_START keeps the engine off on the laptop) |
+Check (8 Nov): importing `cloud_runtime.app` loads none of `backtest_engine.runner/optimizer`, `evolution_engine.engine`, `automation_pipeline`, `data_platform`, and the Cloud app has no backtest/evolution/pipeline/research/import routes.
+How results reach Cloud: (1) strategy on/off rows live in the Cloud database (`paper_strategy_config`; restored 8 Nov from the laptop list with the owner's approval);
+(2) `paper_trading/strategy_sync.py` push endpoint (machine-to-machine, its own secret header; no secret is stored in the repo);
+(3) the validation status is shown read-only. Gap: there is no automatic "promote a validated strategy to Cloud" step - by design promotion to the MAIN_WALLET is the owner's one-click decision.
