@@ -148,7 +148,15 @@ def _clock_loop(every_s=300):
     from data_engine import clock_drift
     from data_engine.logging_setup import log
     last = None
+    tick = 0
     while True:
+        if tick % 12 == 0:                       # master plan V3 X19: limits once an hour (DB size, memory, restarts)
+            try:
+                from paper_trading import limit_guardian
+                limit_guardian.run_once(log=log)
+            except Exception:
+                pass
+        tick += 1
         try:
             r = clock_drift.MONITOR.maybe_check() or clock_drift.MONITOR.last() or {}
             st = r.get("status")
@@ -171,6 +179,11 @@ def _quality_details():
     try:
         from data_engine import clock_drift
         out["clock"] = clock_drift.MONITOR.last()
+    except Exception:
+        pass
+    try:
+        from paper_trading import limit_guardian
+        out["limits"] = limit_guardian.last()
     except Exception:
         pass
     return out

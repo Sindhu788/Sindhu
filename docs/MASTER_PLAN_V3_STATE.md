@@ -55,7 +55,7 @@ Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT REC
 | 47 X15 Alert priority and daily digest | TODO | |  | 2026-11-07 |
 | 48 X17 Config change log and confirm | TODO | |  | 2026-11-07 |
 | 49 X18 Backup plan on free Supabase | TODO | |  | 2026-11-07 |
-| 50 X19 Limit guardian | TODO | |  | 2026-11-07 |
+| 50 X19 Limit guardian | PARTIAL | (X19 commit) | paper_trading/limit_guardian.py (3 tests): hourly in the self-check thread; DB size vs 500 MB with daily history + linear projection, WARN 70 % / CRITICAL 90 %, memory WARN >= 430 MB, restarts in 24 h, one log line per level change, /health/details "limits". Egress: NOT measured (owner checks Supabase usage weekly). No new purge until the X18 export exists. TODO: System page gauges (UI1) | 2026-11-08 |
 | 51 O2 Daily/weekly reports verified | TODO | |  | 2026-11-07 |
 | 52 O3 Local autostart verified | TODO | |  | 2026-11-07 |
 | 53 SEC2-SEC5 Security and secrecy checks | TODO | |  | 2026-11-07 |
