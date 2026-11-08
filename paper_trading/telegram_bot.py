@@ -2056,11 +2056,30 @@ def sweep_unsent_qualifying_signals():
 MAX_RETRY_ATTEMPTS = 5
 
 
+def send_priority_alert(title, body="", level=None):
+    """Master plan V3 X15: CRITICAL/WARN go to the owner's PRIVATE chat at once, INFO is queued for the daily
+    digest. Never uses the public channel. Fail-soft. See paper_trading/alerts_v3.py."""
+    try:
+        from paper_trading import alerts_v3
+        return alerts_v3.route_alert(send_private_message, title, body, level)
+    except Exception:
+        return {"level": level, "action": "failed"}
+
+
+def send_daily_digest_if_due():
+    try:
+        from paper_trading import alerts_v3
+        return alerts_v3.send_digest_if_due(send_private_message)
+    except Exception:
+        return {"sent": False, "reason": "error"}
+
+
 def sweep_pending_telegram_retries():
     """Called periodically (see paper_trading.engine's tick loop). Returns
     {"delivered": [...], "abandoned": [...], "still_pending": [...]}
     (each a list of position_ids) for visibility/testing."""
     result = {"delivered": [], "abandoned": [], "still_pending": []}
+    send_daily_digest_if_due()           # master plan V3 X15: fail-soft, at most one digest per UTC day
     if not public_signals_allowed():     # master plan A14: queued PUBLIC signals wait (no attempt used up) while public signals are off
         result["still_pending"] = [row["position_id"] for row in storage.list_pending_telegram_retries()]
         return result
