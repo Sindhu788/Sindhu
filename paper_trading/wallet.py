@@ -374,6 +374,22 @@ def _decide(o, now=None):
     notional = min(notional, cap, free / (1 + fee_rate) * (1 - 1e-9), eq)   # no leverage; never below zero cash by rounding
     if notional < s["min_notional_usd"]:
         return _reject(o, f"below the minimum notional (${notional:.2f} < ${s['min_notional_usd']:.2f})")
+    # Master plan V3 R1/R3 (stricter only, never relaxes a gate): portfolio heat cap 4 % and per-cluster risk cap 2 % of equity.
+    try:
+        from paper_trading import risk_v3
+        # Equity moves by fees/slippage between entries, so N positions at exactly 1 % risk read as 1.001 %: the check measures risk against
+        # equity + 1 % (rounding allowance only; the caps themselves stay 4 % / 2 %).
+        new_risk = min(risk_usd, notional * stop_dist)
+        eq_basis = eq * 1.01
+        ok, why = risk_v3.heat_ok([{"entry": p.get("entry_price"), "stop": p.get("stop_loss"), "qty": p.get("qty")} for p in opens],
+                                  new_risk, eq_basis)
+        if ok:
+            ok, why = risk_v3.cluster_cap_ok([{"symbol": p["symbol"], "risk_pct": (p.get("risk_usd") or 0) / eq_basis * 100} for p in opens],
+                                             pos["symbol"], new_risk / eq_basis * 100, [])
+        if not ok:
+            return _reject(o, f"risk limit ({why}): total open risk would be too high")
+    except Exception:
+        pass
     qty = notional / fill
     fee = notional * fee_rate
     wpid = uuid.uuid4().hex

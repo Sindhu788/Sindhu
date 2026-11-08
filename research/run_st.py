@@ -113,6 +113,9 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     if cmd == "run":
         run()
+    elif cmd == "analyze":
+        from research import st_report
+        st_report.analyze_all(sys.modules[__name__])
     elif cmd == "register":
         print("registered", register_all())
     else:
