@@ -25,7 +25,7 @@ def log(message):
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     line = f"[{ts}] {message}"
     with _lock:
-        print(line)
+        print(line, flush=True)        # 8 Nov: on Render stdout is a pipe; unflushed lines reached the log up to an hour late
         with open(LOG_FILE, "a", encoding="utf-8") as f:
             f.write(line + "\n")
     for cb in list(_subscribers):
