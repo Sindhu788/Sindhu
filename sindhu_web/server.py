@@ -413,6 +413,18 @@ def _dual_stack_socket(port):
         return sock
 
 
+def _port_in_use(port):
+    """True when something already accepts connections on 127.0.0.1:port."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(1)
+    try:
+        return s.connect_ex(("127.0.0.1", int(port))) == 0
+    except OSError:
+        return False
+    finally:
+        s.close()
+
+
 def run(host="0.0.0.0", port=None, open_browser=None):
     """port/open_browser default from the environment when not passed, so
     the same entrypoint works unchanged on a cloud host (which injects
@@ -432,6 +444,9 @@ def run(host="0.0.0.0", port=None, open_browser=None):
             webbrowser.open(f"http://127.0.0.1:{port}")
         threading.Thread(target=_open, daemon=True).start()
 
+    if _port_in_use(port):               # master plan V3 S7: a second web_main.py on the same port used to start and fight the first
+        print(f"SINDHU is already running on port {port} (another web_main.py). Not starting a second copy.", flush=True)
+        return
     sock = _dual_stack_socket(port)
     config = uvicorn.Config(app, log_level="info", server_header=False)   # login v3: no "server: uvicorn" header
     uvicorn.Server(config).run(sockets=[sock])

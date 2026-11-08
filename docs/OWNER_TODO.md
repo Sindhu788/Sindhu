@@ -280,3 +280,11 @@ Check: thodi der baad https://sindhu-cloud-1.onrender.com/health par `"engine_ru
   scan interval **60 s** rakha (purana 30 s se kam load). Research balance (10,000) nahi chheda. MAIN_WALLET rules ko haath nahi lagaya.
   Wapas karna ho: Cloud Settings page par yeh 4 values badal do.
 - **8 Nov 05:57 UTC - strategy list** wapas daali (tumhari ijazat se): 62 ON, 42 active, multiplier max 1.0x.
+
+## Laptop par SINDHU tez chalane ke liye (V3 S7, ek page)
+- Charger laga ke rakho (battery par Windows CPU dheema kar deta hai).
+- Settings -> System -> Power -> Power mode: **Best performance** (jab SINDHU / backtests chal rahe hon).
+- Bhaari apps band karo: 8 Nov ko test ke waqt doosre apps CPU ka 50-76 % le rahe the (ChatGPT/Claude windows, browser tabs).
+- D: drive mein jagah rakho (kam se kam 20 GB khali): data 22 GB hai aur database 11 GB.
+- Do baar `start_local.cmd` mat chalao: ab doosri copy khud mana kar deti hai ("SINDHU is already running on port 8420").
+- 8 Nov ko 18 purane "running" backtest batches + 1 evolution job (Aug-Sep ke, atke hue) "failed" mark kiye; pehle archive/20261108T080855Z/ mein backup liya. Kuch delete nahi hua.

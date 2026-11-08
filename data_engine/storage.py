@@ -2024,6 +2024,7 @@ def _migrate_backtest_fk_constraints(conn):
 
 def init_db():
     _excursion_seen.clear() if "_excursion_seen" in globals() else None     # V3 S6: a (re)initialised database starts with no known ranges
+    _psc_invalidate() if "_psc_invalidate" in globals() else None             # V3 S6: ... and no cached strategy-config list
     if db_backend.IS_POSTGRES:
         # A fresh Postgres database is created with its FINAL curated shape
         # directly (see db_backend.POSTGRES_SCHEMA's own docstring) -- none
