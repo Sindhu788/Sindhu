@@ -144,3 +144,25 @@ def send_digest_if_due(sender, now=None, force=False):
         return {"sent": True, "reason": "ok"}
     except Exception:
         return {"sent": False, "reason": "error"}
+
+
+def send_weekly_if_due(sender, builder, now=None, force=False):
+    """O2: weekly scorecard to the owner's private chat only. Sunday (UTC) at or after DIGEST_HOUR_UTC, at most once per
+    ISO week; the week is marked only after a successful send. Fail-soft."""
+    try:
+        now = now or _now()
+        iso = now.isocalendar()
+        week = f"{iso[0]}-W{iso[1]:02d}"
+        st = _load_state()
+        if st.get("last_weekly") == week:
+            return {"sent": False, "reason": "nothing due"}
+        if not force and (now.weekday() != 6 or now.hour < DIGEST_HOUR_UTC):
+            return {"sent": False, "reason": "not yet"}
+        text = redact_text(builder())
+        if not text or not _ok(sender(text)):
+            return {"sent": False, "reason": "send failed; kept for next try"}
+        st["last_weekly"] = week
+        _save_state(st)
+        return {"sent": True, "reason": "ok"}
+    except Exception:
+        return {"sent": False, "reason": "error"}

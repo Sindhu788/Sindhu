@@ -2074,12 +2074,22 @@ def send_daily_digest_if_due():
         return {"sent": False, "reason": "error"}
 
 
+def send_weekly_scorecard_if_due():
+    """Master plan V3 O2: compact weekly scorecard, owner private chat only, once per ISO week. Fail-soft."""
+    try:
+        from paper_trading import alerts_v3, scorecard
+        return alerts_v3.send_weekly_if_due(send_private_message, scorecard.gather_weekly_message)
+    except Exception:
+        return {"sent": False, "reason": "error"}
+
+
 def sweep_pending_telegram_retries():
     """Called periodically (see paper_trading.engine's tick loop). Returns
     {"delivered": [...], "abandoned": [...], "still_pending": [...]}
     (each a list of position_ids) for visibility/testing."""
     result = {"delivered": [], "abandoned": [], "still_pending": []}
     send_daily_digest_if_due()           # master plan V3 X15: fail-soft, at most one digest per UTC day
+    send_weekly_scorecard_if_due()       # master plan V3 O2: fail-soft, owner chat only, once per ISO week
     if not public_signals_allowed():     # master plan A14: queued PUBLIC signals wait (no attempt used up) while public signals are off
         result["still_pending"] = [row["position_id"] for row in storage.list_pending_telegram_retries()]
         return result

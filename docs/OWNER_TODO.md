@@ -304,3 +304,9 @@ Detail: docs/SECURITY_CHECKS_V3.md. Repo mein koi secret nahi mila (tracked file
 3. **Secret rotation (SEC4), ek ek karke, docs/SECRETS_ROTATION.md:** guide ke step 4 mein Neon likha hai, ab database Supabase hai: Supabase -> Project Settings -> Database -> Reset database password -> Render DATABASE_URL mein naya pooler string -> Save -> restart ke baad /health check. Guide mein DASHBOARD_PASSWORD (owner login) aur SINDHU_MONITOR_PASSWORD ka zikr nahi; unhe bhi Render env se hi badlo.
 4. **Live check (login ke baad):** mere paas login nahi hai, isliye Cloud ki live surface is run mein nahi dekhi. Bina login sirf ok + login page dikhna chahiye.
 5. **Optional, low:** CORS * ko dashboard origin tak seemit karna aur Cloudflare rate-limit (docs/SECURITY_REVIEW.md items 5, 11).
+
+## 8 Nov 2026 - V3 O3: autostart aur sleep guide
+Scheduled tasks abhi install karna baaki hai (maine installer nahi chalaya, Windows settings nahi chheedi). Ek line, ek baar, apne Windows user se:
+  `D:\sindhu_clean\ops\windows_tasks\install_tasks.cmd`
+Yeh 6 tasks banata hai (folder "SINDHU"): Daily candle update 02:10, Daily health report 09:10 (sirf OWNER_CHAT_ID), Weekly scorecard Mon, Weekly backup Sun, Monthly export, Local app at logon. Hatane ke liye `remove_tasks.cmd`. Pehle TELEGRAM_BOT_TOKEN aur OWNER_CHAT_ID user variables set karo. Check: Task Scheduler -> "SINDHU".
+Sleep/power settings ka page: docs/SLEEP_GUIDE_HINGLISH.md.
