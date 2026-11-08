@@ -1,5 +1,8 @@
 # Master plan V3 - state (resume file)
 
+> **UPDATE 8 Nov (later):** ST1-ST10 analysed (docs/STRATEGIES_V3_SUMMARY.md): 0 ROBUST. ST03/04/07/10 FAILED, ST08 FRAGILE (PF 0.52, FDR pass only because random entries are even worse after costs - NOT an edge), ST01/02/05/06/09 INSUFFICIENT_DATA (too few trades in 8 months). Wallet now enforces heat cap 4 % and cluster cap 2 % (stricter only, commit e87a440). Full suite on e87a440 running (/tmp/fullC.log). NEXT: read suite result -> Gate H1 deploy via D:\sindhu_merge.
+
+
 Resume: read the three plan files (docs/MASTER_PLAN_V3_PART1-3.md), this file, `git log --oneline -30`, `git status`. Never redo DONE steps.
 Full suite runs: f5d9575 2,695 passed / 0 failed; 848e033 2,757 passed / 0 failed / 5 skipped (8 Nov). Research runs use D:/sindhu_venv_bt (has pyarrow; the stable venv does not).
 RESUME HERE (8 Nov, usage limit): (1) ST1-ST10 jobs were running in the background (D:/sindhu_runtime/st_v3_jobs, log D:/sindhu_runtime/st_v3_run.log; re-run `D:/sindhu_venv_bt/Scripts/python.exe -m research.run_st run` - finished jobs are skipped); then write the `analyze` command (research/analyze_st.py is ready) -> STxx_RESULT.md + STRATEGIES_V3_SUMMARY.md + WALK_FORWARD_RESULTS.md. (2) Wire paper_trading/risk_v3.py into wallet._decide (cluster cap, heat, drawdown throttle, expiry, shock, depeg) - not started. (3) Full suite, then Gate H1 deploy.
