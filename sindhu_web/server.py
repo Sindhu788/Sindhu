@@ -322,6 +322,8 @@ def create_app():
         app.include_router(router)
     from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18 (same export as Cloud, behind login)
     app.include_router(_backup_v3.router)
+    from sindhu_web.api import strategy_corr_api as _strategy_corr_api   # master plan V3 X08
+    app.include_router(_strategy_corr_api.router)
 
     @app.get("/api/token")
     def get_token():

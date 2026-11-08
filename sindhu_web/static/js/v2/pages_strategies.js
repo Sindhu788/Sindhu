@@ -4,6 +4,32 @@
   "use strict";
   const S2 = window.S2, esc = S2.esc, icon = S2.icon, f = S2.fmt;
 
+  // Master plan V3 X08: plain correlation table of daily returns in the research books (30 / 90 days).
+  async function renderCorr(box, o) {
+    let rep;
+    try { rep = await S2.api("/api/strategies/correlation", { timeout: 30000 }); } catch (e) { rep = null; }
+    if (o.stale() || !box) return;
+    const intro = `<p class="t-2">Shows how similarly two strategies' daily results move in the research books. Above ${rep && rep.threshold ? rep.threshold : 0.7}
+      they count as <strong>the same bet</strong>: MAIN_WALLET then lets them share one 2 % open-risk limit. <strong>n/a</strong> means too few trades
+      or too few shared days to say (fewer than ${rep && rep.min_trades ? rep.min_trades : 5} closed trades in the window). Extra caution only; it never makes a limit looser.</p>`;
+    if (!rep || !rep.ok || !(rep.strategies || []).length) { box.innerHTML = intro + `<p class="t-hint">No closed research trades yet, so nothing to compare.</p>`; return; }
+    const ids = rep.strategies.map(s => s.id);
+    const name = {}; rep.strategies.forEach(s => { name[s.id] = s.name; });
+    const table = w => {
+      const m = ((rep.windows || {})[w] || {}).matrix || {};
+      const cell = (a, b) => {
+        const v = (m[a] || {})[b];
+        if (typeof v !== "number") return `<td class="t-3">n/a</td>`;
+        return `<td${a !== b && v > rep.threshold ? ' class="neg"' : ""}>${v.toFixed(2)}</td>`;
+      };
+      return `<h3 style="margin:12px 0 4px">Last ${w} days</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th></th>${ids.map(i => `<th title="${esc(name[i])}">${esc(String(i).slice(0, 8))}</th>`).join("")}</tr></thead>
+        <tbody>${ids.map(a => `<tr><th title="${esc(name[a])}">${esc(String(a).slice(0, 8))}</th>${ids.map(b => cell(a, b)).join("")}</tr>`).join("")}</tbody></table></div>`;
+    };
+    const pairs = Object.keys(rep.windows || {}).flatMap(w => rep.windows[w].same_bet.map(p => `${esc(String(p.a).slice(0, 8))} + ${esc(String(p.b).slice(0, 8))} (${w}d: ${p.corr})`));
+    box.innerHTML = intro + table("30") + table("90") +
+      `<p class="t-hint" style="margin-top:8px">Same-bet pairs: ${pairs.length ? pairs.join(", ") : "none found"}</p>`;
+  }
+
   async function render(el, o) {
     o.actions.innerHTML = `<a class="btn sm" href="/legacy#strategies">${icon("external-link")}Strategy library (old page)</a>`;
     const [ov, val, sum] = await Promise.all([
@@ -33,6 +59,8 @@
         book. MAIN_WALLET ($100) takes a strategy's signal only when every wallet gate passes; a strategy can be paused for the wallet
         automatically (after 20 wallet trades with PF &lt; 0.9 or drawdown &gt; 3 %). Un-pause is manual.</div></div>
       <div id="stTable"></div>
+      <h2 style="margin:24px 0 8px">Strategy correlation (same bet check)</h2>
+      <div class="card"><div class="card-b" id="stCorr"><span class="t-hint">Loading...</span></div></div>
       <h2 style="margin:24px 0 8px">Daily portfolio strategies (Part B, pre-registered)</h2>
       <div class="ds-grid" id="stBench"></div>`;
     const cols = [
@@ -64,6 +92,7 @@
       try { await S2.api("/api/wallet/unpause/" + encodeURIComponent(id), { method: "POST", body: {} }); S2.toast("Un-paused. Wallet gates still apply."); S2.route(); }
       catch (err) { S2.toast("Un-pause failed: " + err.message, "err"); }
     });
+    renderCorr(document.getElementById("stCorr"), o);
     const bench = val.benchmark_v2 || [];
     document.getElementById("stBench").innerHTML = bench.length ? bench.map(b => `
       <div class="card span-6"><div class="card-h"><h3>${esc(b.name)}</h3>${S2.badge(b.class)}</div>

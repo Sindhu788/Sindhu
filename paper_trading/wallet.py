@@ -386,6 +386,17 @@ def _decide(o, now=None):
         if ok:
             ok, why = risk_v3.cluster_cap_ok([{"symbol": p["symbol"], "risk_pct": (p.get("risk_usd") or 0) / eq_basis * 100} for p in opens],
                                              pos["symbol"], new_risk / eq_basis * 100, [])
+        if ok:
+            # Master plan V3 X08: strategies whose daily returns correlate > 0.7 are the same bet -> their summed open risk shares ONE 2 % cap
+            # (cluster_cap_ok semantics, keyed by strategy id). Fail-soft: no matrix / any error -> [] -> no extra restriction.
+            from paper_trading import strategy_corr_runtime
+            sclusters = strategy_corr_runtime.same_bet_clusters()
+            sid = str(pos.get("strategy_id") or "")
+            if sid and any(sid in c for c in sclusters):
+                ok, why = risk_v3.cluster_cap_ok([{"symbol": str(p.get("strategy_id") or ""), "risk_pct": (p.get("risk_usd") or 0) / eq_basis * 100}
+                                                  for p in opens], sid, new_risk / eq_basis * 100, sclusters)
+                if not ok:
+                    why = "same_bet_cap"
         if not ok:
             return _reject(o, f"risk limit ({why}): total open risk would be too high")
     except Exception:
