@@ -653,6 +653,601 @@
    "source": "candidates/ichimoku_sensitivity",
    "p_value": null,
    "result": null
+  },
+  {
+   "id": "v3:ST01:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 150,
+    "buffer": 0.0
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST01:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 150,
+    "buffer": 0.02
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST01:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 200,
+    "buffer": 0.0
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST01:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 200,
+    "buffer": 0.02
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST01:4",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 250,
+    "buffer": 0.0
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST01:5",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 250,
+    "buffer": 0.02
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST02:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 30,
+    "K": 4
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST02:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 30,
+    "K": 5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST02:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 60,
+    "K": 4
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST02:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 60,
+    "K": 5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST02:4",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 90,
+    "K": 4
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST02:5",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 90,
+    "K": 5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST03:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST03",
+   "params": {
+    "T": 5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST03:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST03",
+   "params": {
+    "T": 10
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST03:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST03",
+   "params": {
+    "T": 15
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST04:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST04",
+   "params": {
+    "P": 10
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST04:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST04",
+   "params": {
+    "P": 20
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST05:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST05",
+   "params": {
+    "period": 10,
+    "multiplier": 2
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST05:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST05",
+   "params": {
+    "period": 10,
+    "multiplier": 3
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST05:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST05",
+   "params": {
+    "period": 14,
+    "multiplier": 2
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST05:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST05",
+   "params": {
+    "period": 14,
+    "multiplier": 3
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST06:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST06",
+   "params": {
+    "v_target": 0.3
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST06:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST06",
+   "params": {
+    "v_target": 0.4
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST06:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST06",
+   "params": {
+    "v_target": 0.5
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST07:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     35.0,
+     50.0
+    ],
+    "target_r": 1.5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST07:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     35.0,
+     50.0
+    ],
+    "target_r": 2.0
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST07:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     35.0,
+     50.0
+    ],
+    "target_r": 3.0
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST07:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     30.0,
+     45.0
+    ],
+    "target_r": 1.5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST07:4",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     30.0,
+     45.0
+    ],
+    "target_r": 2.0
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST07:5",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     30.0,
+     45.0
+    ],
+    "target_r": 3.0
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST08:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST08",
+   "params": {
+    "target_r": 1.5,
+    "sessions": [
+     "asia",
+     "london",
+     "new_york"
+    ]
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST08:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST08",
+   "params": {
+    "target_r": 1.5,
+    "sessions": [
+     "london",
+     "new_york"
+    ]
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST08:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST08",
+   "params": {
+    "target_r": 2.0,
+    "sessions": [
+     "asia",
+     "london",
+     "new_york"
+    ]
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST08:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST08",
+   "params": {
+    "target_r": 2.0,
+    "sessions": [
+     "london",
+     "new_york"
+    ]
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST09:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST09",
+   "params": {
+    "breakout_window": 20,
+    "exit_window": 10
+   },
+   "universe": "ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LINKUSDT,WL",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST09:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST09",
+   "params": {
+    "breakout_window": 20,
+    "exit_window": 20
+   },
+   "universe": "ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LINKUSDT,WL",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST09:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST09",
+   "params": {
+    "breakout_window": 40,
+    "exit_window": 10
+   },
+   "universe": "ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LINKUSDT,WL",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST09:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST09",
+   "params": {
+    "breakout_window": 40,
+    "exit_window": 20
+   },
+   "universe": "ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LINKUSDT,WL",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST10:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST10",
+   "params": {
+    "k": 1.5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST10:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST10",
+   "params": {
+    "k": 2.0
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST10:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST10",
+   "params": {
+    "k": 2.5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": null
   }
  ]
 }
