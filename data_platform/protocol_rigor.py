@@ -8,7 +8,8 @@ Per strategy (pooled over the coins it traded):
 - BASELINES under the same costs: SMA(20/50) crossover on 4h, RSI(14) < 30 / > 50 reversion on 1h (mean net return per trade, pooled over the same
   coins), and buy-and-hold (mean net total return of the same coins)
 - FINAL LABEL = protocol_analyze label, downgraded ROBUST -> FRAGILE unless ALL of: PF CI lower bound > 1, null p < 0.05 and FDR pass, mean net return
-  per position above both trade-based baselines.
+  per position above both trade-based baselines. V4 V3-VAL: ROBUST/FRAGILE also need buy-and-hold + random-entry results and a test-register
+  entry (data_platform/evidence_gate.py), else INSUFFICIENT_DATA.
 """
 import argparse
 import hashlib
@@ -104,13 +105,18 @@ def main(argv=None):
     print(f"done: {len(results)} strategies, {sum(1 for v in results.values() if v.get('fdr_pass'))} pass FDR, {time.time() - t0:.0f}s")
 
 
-def final_label(base_label, rig):
-    """ROBUST only when the extra evidence agrees; otherwise ROBUST is downgraded to FRAGILE. Other labels are kept."""
-    if base_label != "ROBUST":
-        return base_label
-    ok = (rig.get("pf_ci", [0, 0])[0] > 1.0 and rig.get("null_p", 1) < 0.05 and rig.get("fdr_pass") is True
-          and rig.get("obs_mean_net_pct", -1) > max(rig.get("sma4h_mean_net_pct", 0), rig.get("rsi1h_mean_net_pct", 0)))
-    return "ROBUST" if ok else "FRAGILE"
+def final_label(base_label, rig, register_id=None, register_path=None):
+    """ROBUST only when the extra evidence agrees; otherwise ROBUST is downgraded to FRAGILE. Other labels are kept.
+    V4 V3-VAL (data_platform/evidence_gate.py): ROBUST or FRAGILE additionally needs the buy-and-hold result, the random-entry
+    result (null model) and a test-register entry `register_id`; without them the label becomes INSUFFICIENT_DATA."""
+    from data_platform import evidence_gate
+    label = base_label
+    if base_label == "ROBUST":
+        ok = (rig.get("pf_ci", [0, 0])[0] > 1.0 and rig.get("null_p", 1) < 0.05 and rig.get("fdr_pass") is True
+              and rig.get("obs_mean_net_pct", -1) > max(rig.get("sma4h_mean_net_pct", 0), rig.get("rsi1h_mean_net_pct", 0)))
+        label = "ROBUST" if ok else "FRAGILE"
+    bench = {"buy_and_hold": rig.get("buy_hold_mean_return_pct"), "random_entry": rig.get("null_p")}
+    return evidence_gate.enforce(label, bench, register_id, register_path)[0]
 
 
 if __name__ == "__main__":

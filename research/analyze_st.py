@@ -92,7 +92,11 @@ def analyze(spec_id, grid, trades_by_combo, closes_by_symbol, ohlc_by_symbol, ma
         cls = "FRAGILE"
     else:
         cls = "FAILED"
-    return {"spec_id": spec_id, "class": cls, "chosen": chosen, "chosen_k": kc, "per_combo": per_combo, "walk_forward": walk,
+    # V4 V3-VAL: ROBUST / FRAGILE need both benchmark results and the register entry, else INSUFFICIENT_DATA (stricter only).
+    from data_platform import evidence_gate
+    bench = {"buy_and_hold": (cmp_ or {}).get("buy_and_hold"), "random_entry": (cmp_ or {}).get("random_entry")}
+    cls, missing = evidence_gate.enforce(cls, bench, f"v3:{spec_id}:{kc}", register_path)
+    return {"spec_id": spec_id, "class": cls, "evidence_missing": missing, "chosen": chosen, "chosen_k": kc, "per_combo": per_combo, "walk_forward": walk,
             "compare": {k: v for k, v in (cmp_ or {}).items() if k not in ("buy_and_hold_equity",)}, "fdr_pass": fdr_ok}
 
 

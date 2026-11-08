@@ -114,6 +114,9 @@ def analyze_strategy(sid, by_coin, start_ms, end_ms, edges):
         else:
             why = [t for t, ok in (("windows", ok_w), ("coins", ok_c), ("pf/cost", ok_pf)) if not ok]
             res["label"], res["reason"] = "FRAGILE", "fails: " + ", ".join(why)
+    # V4 V3-VAL: this is a PROVISIONAL label. The final label is protocol_rigor.final_label, which refuses ROBUST/FRAGILE without
+    # benchmark results and a test-register entry (data_platform/evidence_gate.py).
+    res["label_stage"] = "provisional"
     return res
 
 
