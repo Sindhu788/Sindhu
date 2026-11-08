@@ -58,7 +58,7 @@ Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT REC
 | 51 O2 Daily/weekly reports verified | TODO | |  | 2026-11-07 |
 | 52 O3 Local autostart verified | TODO | |  | 2026-11-07 |
 | 53 SEC2-SEC5 Security and secrecy checks | TODO | |  | 2026-11-07 |
-| 54 UI1 Small UI additions | TODO | |  | 2026-11-07 |
+| 54 UI1 Small UI additions | TODO | |  | 2026-11-08: ADD engine Start/Stop to the v2 System page before H1 (only /legacy#paper_trading has it today; the owner could not find it) |
 | 55 O4 Handover pack for any AI assistant | TODO | |  | 2026-11-07 |
 | 56 O5 RUNBOOK and owner docs | TODO | |  | 2026-11-07 |
 | 57 T1 Portfolio and CV story | TODO | |  | 2026-11-07 |

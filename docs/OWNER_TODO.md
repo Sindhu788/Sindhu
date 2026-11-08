@@ -266,3 +266,8 @@ isliye masla sirf itna hai ki jo type kar rahe ho woh Render wali value se BILKU
 5. Andar aa jao to Paper Trading page par **Start** dabao.
 Lockout nahi hota: 3 galat koshishon ke baad sirf kuch second (zyada se zyada 15 minute) rukna padta hai.
 Code fix bhi kar diya: agle deploy (Gate H1) ke baad Render value ke aage/peeche ka space/newline khud hat jayega.
+
+## Engine Start (8 Nov) - naye dashboard mein Start button nahi hai (V2 ki kami, H1 mein theek hogi)
+Login ho gaya (06:21 UTC). Ab yeh kholo: https://sindhu-cloud-1.onrender.com/legacy#paper_trading
+-> "Start Engine" button -> confirm (OK). Button grey ho to page refresh karo; kill switch ON ho to pehle Resume.
+Check: thodi der baad https://sindhu-cloud-1.onrender.com/health par `"engine_running":true`.
