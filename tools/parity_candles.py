@@ -22,7 +22,7 @@ def frame(client, symbol, tf, since_ms, until_ms, page=300):
     rows, cur = [], since_ms
     while cur < until_ms:
         got = client.get_ohlcv(symbol, tf, since_ms=cur, limit=page) or []
-        got = [r for r in got if r[0] >= cur]
+        got = [[int(r[0])] + [float(x) for x in r[1:6]] for r in got if int(r[0]) >= cur]     # raw rows can have 12 columns
         if not got:
             break
         rows += got
@@ -31,8 +31,7 @@ def frame(client, symbol, tf, since_ms, until_ms, page=300):
             break
         cur = nxt
         time.sleep(0.15)
-    df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "volume"][:len(rows[0])] if rows else
-                      ["t", "open", "high", "low", "close", "volume"])
+    df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "volume"])
     if df.empty:
         return df
     df = df.drop_duplicates("t").sort_values("t")
@@ -59,7 +58,8 @@ def main():
     since = until - a.hours * H
     lines, verdicts = [], []
     for c in a.coins.split(","):
-        sym = f"{c}/USDT"
+        sym = f"{c}USDT" if a.live == "binance" else f"{c}/USDT"
+        bsym = f"{c}USDT"
         try:
             m1 = frame(live, sym, "1m", since, until)
             m1 = m1[(m1.index >= pd.Timestamp(since, unit="ms", tz="UTC")) & (m1.index < pd.Timestamp(until, unit="ms", tz="UTC"))]
@@ -75,11 +75,11 @@ def main():
                 missing = len(native) - len(j)
                 row[tf] = f"{len(j)} compared, price mismatches {price_bad}, volume >0.1% {vol_bad}, unaligned/missing {missing}"
                 verdicts.append(price_bad == 0 and missing == 0)
-            b1h = frame(bt, sym, "1h", since, until)
+            b1h = frame(bt, bsym, "1h", since, until)
             n1h = frame(live, sym, "1h", since, until)
             jj = n1h.join(b1h, lsuffix="_live", rsuffix="_bt", how="inner")
             bps = ((jj["close_live"] / jj["close_bt"] - 1).abs() * 1e4)
-            row["okx vs binance 1h close"] = f"n={len(jj)} median {bps.median():.1f} bp, max {bps.max():.1f} bp" if len(jj) else "n=0"
+            row[f"{a.live} vs binance 1h close"] = f"n={len(jj)} median {bps.median():.1f} bp, max {bps.max():.1f} bp" if len(jj) else "n=0"
         except Exception as e:
             row = {"coin": c, "error": f"{type(e).__name__}: {str(e)[:120]}"}
             verdicts.append(False)
