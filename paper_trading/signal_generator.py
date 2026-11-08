@@ -77,12 +77,21 @@ def _apply_lessons(df, i, direction, lessons):
     return None, applied_ids
 
 
+def _cached_fetch(exchange, symbol, tf, start_ms=None, end_ms=None):
+    """Master plan V3 S3: in-memory resampled-candle cache in front of mtf_context.get_ohlcv (resolved at call time)."""
+    import backtest_engine.mtf_context as _mtf
+    from paper_trading import resample_cache
+    return resample_cache.get_ohlcv(exchange, symbol, tf, start_ms, end_ms, base=_mtf.get_ohlcv)
+
+
 def strategy_candidates(exchange, symbol, strategies, lessons, settings):
     candidates = []
     start_ms = _lookback_start_ms(settings)
     from paper_trading import research_only
     from data_engine import candle_fingerprint
     from paper_trading import candle_memo
+    from paper_trading import resample_cache
+    fetch = _cached_fetch if resample_cache.enabled() else None
     memo_on = candle_memo.enabled()            # master plan V3 S1: reuse the result while no candle of any role has closed
     for s in strategies:
         cfg = s["config"]
@@ -96,7 +105,8 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
                 continue
         try:
             ctx = MultiTimeframeContext(exchange, symbol, cfg.timeframes,
-                                        start_ms={role: role_start_ms(settings, tf) for role, tf in cfg.timeframes.items()})
+                                        start_ms={role: role_start_ms(settings, tf) for role, tf in cfg.timeframes.items()},
+                                        ohlcv_fn=fetch)
         except ValueError:
             continue
         if ctx.is_empty():
