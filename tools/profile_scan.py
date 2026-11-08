@@ -17,14 +17,35 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def _copy_strategy_configs(src, storage):
+    """Copy the enabled-strategy rows from the real database (read-only URI) into the temp database. Returns the row count."""
+    import sqlite3
+    if not os.path.exists(src):
+        return 0
+    with sqlite3.connect(f"file:{src}?mode=ro", uri=True) as s:
+        cur = s.execute("SELECT * FROM paper_strategy_config")
+        cols = [d[0] for d in cur.description]
+        rows = cur.fetchall()
+    with storage.get_conn() as conn:
+        conn.executemany(f"INSERT OR REPLACE INTO paper_strategy_config ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", rows)
+    return len(rows)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--coins", type=int, default=3)
     ap.add_argument("--out", default=os.path.join(ROOT, "docs", "PROFILE_LOCAL.md"))
     ap.add_argument("--top", type=int, default=15)
+    ap.add_argument("--from-db", default=r"D:\sindhu\data\database\sindhu.db",
+                    help="real local database, opened READ-ONLY: only the paper_strategy_config rows are copied into the temp database")
+    ap.add_argument("--library", default=r"D:\sindhu_runtime\strategy_library", help="strategy library, COPIED into the temp folder")
     a = ap.parse_args()
-    data = tempfile.mkdtemp(prefix="sindhu_profile_")
-    os.environ.update({"SINDHU_DATA_DIR": data, "SINDHU_LIVE_CANDLES": "1", "SINDHU_TELEGRAM_DRY_RUN": "1",
+    tmp = tempfile.mkdtemp(prefix="sindhu_profile_")
+    data, lib_copy = os.path.join(tmp, "data"), os.path.join(tmp, "library")
+    os.makedirs(data)
+    if os.path.isdir(a.library):
+        shutil.copytree(a.library, lib_copy)
+    os.environ.update({"SINDHU_DATA_DIR": data, "SINDHU_STRATEGY_LIBRARY_DIR": lib_copy, "SINDHU_LIVE_CANDLES": "1", "SINDHU_TELEGRAM_DRY_RUN": "1",
                        "SINDHU_PUBLIC_SIGNAL_OWNER": "disabled", "SINDHU_VERBOSE_SCAN": "1"})
     for k in ("SINDHU_SAFE_START", "DATABASE_URL", "TEST_DATABASE_URL", "SINDHU_PUBLIC_SIGNALS"):
         os.environ.pop(k, None)
@@ -33,6 +54,8 @@ def main():
     try:
         from data_engine import storage
         storage.init_db()
+        n_cfg = _copy_strategy_configs(a.from_db, storage)
+        print(f"copied {n_cfg} paper_strategy_config rows (source opened read-only)", flush=True)
         from paper_trading import config as pt_config, engine as eng_mod
         cfg = pt_config.load()
         cfg["coin_filter_top_n"] = a.coins
@@ -58,7 +81,7 @@ def main():
             f.write(f"## Top {a.top} functions by cumulative time\n\n```\n" + s.getvalue().strip() + "\n```\n")
         print(f"written {a.out} ({took:.0f} s)")
     finally:
-        shutil.rmtree(data, ignore_errors=True)
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":
