@@ -23,7 +23,8 @@ class ChangePasswordPayload(BaseModel):
 def _env_dashboard_password():
     """Master plan A16 (P35): optional owner password from the Render env DASHBOARD_PASSWORD (never logged, never returned)."""
     import os
-    return os.environ.get("DASHBOARD_PASSWORD") or None
+    # Spaces or a newline pasted around the value in Render are accidents, never part of the password (8 Nov: exact-match lockout risk).
+    return (os.environ.get("DASHBOARD_PASSWORD") or "").strip() or None
 
 
 def _matches_env_password(password: str) -> bool:

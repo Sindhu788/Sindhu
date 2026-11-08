@@ -254,3 +254,15 @@ Agar login na ho: `owner` + `DASHBOARD_PASSWORD` hamesha chalta hai; saved accou
    Neon ke saath purani setting (kaun si strategy ON thi) chali gayi. Laptop par 62 strategies ON hain. Matlab Start dabane ke baad bhi
    Cloud ka scan koi strategy nahi chalayega. Tumhara faisla chahiye: (a) laptop wali ON-list Cloud par wapas daal du (sirf strategy
    on/off rows; MAIN_WALLET ke rules wahi), ya (b) V3 plan ke hisaab se chhoti list (ST11) banne tak Cloud khali rahe.
+
+## Cloud login nahi ho raha (8 Nov) - yeh karo
+Logs: 4 koshishen server tak pahunchi aur "galat username/password" (401) aayi. Cloud par DASHBOARD_PASSWORD SET hai (status: configured true),
+isliye masla sirf itna hai ki jo type kar rahe ho woh Render wali value se BILKUL same nahi (ek space, capital letter, ya paste ke saath aaya newline).
+1. Render -> Sindhu-cloud--1 -> Environment -> `DASHBOARD_PASSWORD` -> Edit.
+2. Naya password HAATH SE type karo (copy-paste nahi): sirf chhote angrezi letters aur numbers, 14+ characters, koi space nahi
+   (misaal ka pattern: `sindhu` + koi 8 number). Kisi safe jagah likh lo. Save Changes.
+3. 2-3 minute ruko (service restart hogi; Events mein "Deploy live").
+4. https://sindhu-cloud-1.onrender.com/login -> Username: `owner` -> Password: wahi jo abhi type kiya. Phone par ho to dhyan do pehla akshar khud capital na ho jaye.
+5. Andar aa jao to Paper Trading page par **Start** dabao.
+Lockout nahi hota: 3 galat koshishon ke baad sirf kuch second (zyada se zyada 15 minute) rukna padta hai.
+Code fix bhi kar diya: agle deploy (Gate H1) ke baad Render value ke aage/peeche ka space/newline khud hat jayega.

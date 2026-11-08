@@ -255,3 +255,12 @@ def test_soft_failures_for_the_sign_in_page_keep_the_same_checks(client, monkeyp
     r = client.post("/api/auth/login", json={"username": "owner", "password": "owner-secret-xyz-1"}, headers=soft)
     assert r.json()["ok"] is False and r.json()["status"] == 429                     # backoff still applies, even to the right password
     assert client.post("/api/auth/login", json={"username": "owner", "password": "owner-secret-xyz-1"}).status_code == 429
+
+
+def test_env_password_ignores_spaces_pasted_around_it(client, monkeypatch):
+    """A newline or space pasted into Render's DASHBOARD_PASSWORD field must not lock the owner out."""
+    monkeypatch.setenv("DASHBOARD_PASSWORD", "  owner-secret-xyz-1\n")
+    assert client.post("/api/auth/login", json={"username": "Owner", "password": "owner-secret-xyz-1"}).status_code == 200
+    monkeypatch.setenv("DASHBOARD_PASSWORD", "   ")                                  # only spaces = not set
+    from sindhu_web.api import auth as auth_api
+    assert auth_api._env_dashboard_password() is None
