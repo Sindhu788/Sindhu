@@ -154,6 +154,9 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
             "timeframe": cfg.timeframes.get("entry"),
             "approved": True, "veto_reason": veto_reason,
             "lesson_ids": applied_ids,
+            # master plan V3 X14: what this decision was computed from (strategy spec + last closed candle of every role)
+            "spec_hash": candle_memo.config_fingerprint(s)[:12],
+            "candles": {role: int(f.index[-1].timestamp() * 1000) for role, f in ctx.frames.items() if f is not None and len(f)},
         })
         if memo_on:
             candle_memo.store(exchange, symbol, s, ctx.frames, lessons, candidates[-1])

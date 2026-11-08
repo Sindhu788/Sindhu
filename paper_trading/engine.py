@@ -189,6 +189,33 @@ def _candle_fetch_summary(before):
         return "candles: n/a"
 
 
+_COMMIT_CACHE = []
+
+
+def _code_commit():
+    """Short git commit of the running code (Render env, else git, else 'unknown'); computed once per process."""
+    if not _COMMIT_CACHE:
+        c = os.environ.get("RENDER_GIT_COMMIT") or os.environ.get("SINDHU_COMMIT")
+        if not c:
+            try:
+                from sindhu_web import assets as _a
+                c = _a._commit()
+            except Exception:
+                c = "unknown"
+        _COMMIT_CACHE.append(str(c)[:7])
+    return _COMMIT_CACHE[0]
+
+
+def _settings_hash():
+    """sha1 (12 chars) of the paper-trading settings in force (cached reads, so cheap)."""
+    try:
+        import hashlib as _h
+        import json as _j
+        return _h.sha1(_j.dumps(pt_config.load(), sort_keys=True, default=str).encode()).hexdigest()[:12]
+    except Exception:
+        return None
+
+
 _RELEASE_RSS_MB = float(os.environ.get("SINDHU_RELEASE_RSS_MB", "380"))   # V3 S5: always release above this RSS (Cloud steady ~350 MB, soft limit 400)
 
 
@@ -1297,6 +1324,10 @@ class PaperTradingEngine:
             metric = {'rejected':'rejected', 'opened':'accepted', 'dry_run':'accepted', 'no_trade':'no_trade'}.get(decision)
             if metric:
                 self._current_scan[metric] += 1
+        if candidate.get("strategy_id"):          # master plan V3 X14: reproducibility hashes on every signal decision
+            snapshot = dict(snapshot or {}, _repro={"commit": _code_commit(), "spec_hash": candidate.get("spec_hash"),
+                                                    "config_hash": _settings_hash(), "candles": candidate.get("candles"),
+                                                    "strategy_version": candidate.get("strategy_version")})
         self._pending_decisions.append({
             "exchange": exchange, "symbol": symbol, "direction": candidate.get("direction"),
             "decision": decision, "reason": reason,
