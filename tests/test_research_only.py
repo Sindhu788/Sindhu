@@ -24,7 +24,7 @@ def _strategy(entry_tf):
 def test_signal_generator_skips_listed_timeframes_without_loading_any_candles(monkeypatch):
     built = []
 
-    def fake_ctx(exchange, symbol, tfs, start_ms=None):
+    def fake_ctx(exchange, symbol, tfs, start_ms=None, **_kw):
         built.append(tfs["entry"])
         raise ValueError("stop here")                     # the loop 'continue's on this, nothing else runs
 

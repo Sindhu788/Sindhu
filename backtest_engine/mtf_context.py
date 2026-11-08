@@ -21,7 +21,7 @@ class MultiTimeframeContext:
         obj.frames={role:frame.copy() for role,frame in frames.items()};obj.merged=None
         return obj
 
-    def __init__(self, exchange, symbol, timeframes, start_ms=None, end_ms=None):
+    def __init__(self, exchange, symbol, timeframes, start_ms=None, end_ms=None, ohlcv_fn=None):
         """timeframes: {role_name: timeframe_string}, must include "entry".
         Any other role names are strategy-defined (e.g. "bias", "trend",
         "analysis", "confirmation")."""
@@ -32,8 +32,9 @@ class MultiTimeframeContext:
         self.symbol = symbol
         self.roles = dict(timeframes)
         # start_ms may be one value for every role, or {role: start_ms} (master plan V3 S9: fast roles need less history)
+        fetch = ohlcv_fn if ohlcv_fn is not None else get_ohlcv      # S3: optional cached fetcher; default unchanged
         self.frames = {
-            role: get_ohlcv(exchange, symbol, tf, start_ms.get(role) if isinstance(start_ms, dict) else start_ms, end_ms)
+            role: fetch(exchange, symbol, tf, start_ms.get(role) if isinstance(start_ms, dict) else start_ms, end_ms)
             for role, tf in self.roles.items()
         }
         self.merged = None

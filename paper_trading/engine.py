@@ -796,6 +796,7 @@ class PaperTradingEngine:
         if _wallet_enabled():
             try:
                 from paper_trading import wallet
+                wallet.refresh_marks(client)           # master plan V3 X01: current prices for the signal drift check
                 for d in wallet.settle():
                     if d.get("decision") == "opened":
                         self._log(f"[wallet] MAIN_WALLET opened ${d['notional']:.2f} (fee ${d['fee']:.4f})")
@@ -1172,6 +1173,31 @@ class PaperTradingEngine:
                 return 0, 1
             if feed_guard.GUARD.paused:
                 self._log_decision(exchange, symbol, pick, "rejected", feed_guard.PAUSED_MESSAGE, snapshot)
+                return 0, 1
+            from paper_trading import cross_check            # D4: a price mismatch with a 2nd exchange blocks this coin for one candle
+            if not cross_check.entries_allowed(symbol, int(time.time() * 1000)):
+                self._log_decision(exchange, symbol, pick, "rejected", "cross-check mismatch with a second exchange", snapshot)
+                return 0, 1
+        except Exception:
+            pass
+        try:                                   # master plan V3 X06 / X07: macro event window and stablecoin depeg pause NEW entries only
+            from paper_trading import event_calendar, depeg_watch
+            if str(settings.get("event_window_mode", "pause")).lower() == "pause":
+                in_win, ev_name = event_calendar.check()
+                if in_win:
+                    self._log_decision(exchange, symbol, pick, "rejected", f"event_window: {ev_name}", snapshot)
+                    return 0, 1
+            depeg_watch.refresh(exchange_id=exchange)
+            if depeg_watch.is_paused():
+                self._log_decision(exchange, symbol, pick, "rejected", "depeg_pause: " + str(depeg_watch.GUARD.reason), snapshot)
+                return 0, 1
+        except Exception:
+            pass
+        try:                                   # master plan V3 X05: a market-wide shock pauses NEW entries (stops/targets keep running)
+            from paper_trading import shock_watch
+            shocked, shock_reason = shock_watch.is_paused()
+            if shocked:
+                self._log_decision(exchange, symbol, pick, "rejected", shock_reason or "shock_pause", snapshot)
                 return 0, 1
         except Exception:
             pass

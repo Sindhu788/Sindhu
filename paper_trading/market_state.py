@@ -42,6 +42,24 @@ def _note_data_quality(symbol, df, now_ms):
         pass
 
 
+def _note_shock_inputs(symbol, df):
+    """Master plan V3 X05: hand this coin's 1h change (from the closed 15m candles already loaded) and its recent quote volume to the shock
+    breaker. Pure observation; never changes the snapshot and never raises."""
+    try:
+        import pandas as pd
+        from paper_trading import shock_watch
+        ref = df[df.index <= df.index[-1] - pd.Timedelta(hours=1)]
+        if len(ref) == 0:
+            return
+        c0, c1 = float(ref["close"].iloc[-1]), float(df["close"].iloc[-1])
+        if c0 <= 0:
+            return
+        qv = float((df["close"] * df["volume"]).tail(4).sum())      # last hour of quote volume: ranks "top" coins
+        shock_watch.record(symbol, (c1 / c0 - 1.0) * 100.0, qv)
+    except Exception:
+        pass
+
+
 def classify(exchange, symbol):
     """Returns None if there isn't enough data yet, otherwise a snapshot
     dict describing the coin's current state -- this IS the Market
@@ -90,6 +108,7 @@ def classify(exchange, symbol):
         structure = "bos_bear"
 
     last_bar_time = int(df.index[-1].timestamp() * 1000)
+    _note_shock_inputs(symbol, df)
     return {
         "exchange": exchange, "symbol": symbol,
         "price": float(closes.iloc[-1]),
@@ -105,6 +124,7 @@ def classify(exchange, symbol):
         "trend_strength_pct": round(trend_strength, 4),
         "volatility_pct": round(volatility_pct, 4),
         "volume": float(df["volume"].iloc[-1]),
+        "atr": float(atr.iloc[-1]) if atr.iloc[-1] == atr.iloc[-1] else None,   # V3 X01: drift limit 0.25 x ATR (stricter only)
         "volume_spike": volume_spike,
         "structure": structure,
         "session": concepts.session_of_hour(time.gmtime(last_bar_time / 1000).tm_hour),

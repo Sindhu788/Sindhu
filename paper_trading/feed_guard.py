@@ -37,7 +37,8 @@ def _iso(ms):
 
 
 class FeedGuard:
-    def __init__(self, pause_after_s=180, resume_after_ok_checks=2, *, fresh_grace_s=15):
+    def __init__(self, pause_after_s=180, resume_after_ok_checks=2, *, fresh_grace_s=15, alert_on_pause=False):
+        self.alert_on_pause = bool(alert_on_pause)
         self.pause_after_ms = int(pause_after_s * 1000)
         self.resume_after_ok_checks = max(1, int(resume_after_ok_checks))
         self.fresh_grace_ms = int(fresh_grace_s * 1000)
@@ -89,7 +90,9 @@ class FeedGuard:
                     self._newest_open_ms = newest
             self._first_failure_ms = None
             fresh = self._newest_open_ms is not None and self._delay_ms(now_ms) <= self.fresh_grace_ms
-            return self._evaluate(now_ms, fresh, "feed behind")
+            ev = self._evaluate(now_ms, fresh, "feed behind")
+        self._alert(ev)
+        return ev
 
     def observe_failure(self, now_ms):
         """Record a failed feed read (exchange unreachable). Counts as no data."""
@@ -97,7 +100,18 @@ class FeedGuard:
         with self._lock:
             if self._newest_open_ms is None and self._first_failure_ms is None:
                 self._first_failure_ms = now_ms
-            return self._evaluate(now_ms, False, "exchange unreachable")
+            ev = self._evaluate(now_ms, False, "exchange unreachable")
+        self._alert(ev)
+        return ev
+
+    def _alert(self, ev):
+        """Master plan V3 X15: owner's private chat when entries get paused (fail-soft, outside the lock)."""
+        if ev == "paused" and self.alert_on_pause:
+            try:
+                from paper_trading import alert_hooks
+                alert_hooks.fire("Data feed delayed, entries paused", self.status().get("reason", ""), "WARN")
+            except Exception:
+                pass
 
     @property
     def paused(self):
@@ -119,4 +133,4 @@ class FeedGuard:
             self._paused, self._since_ms, self._reason, self._ok_streak = False, None, "", 0
 
 
-GUARD = FeedGuard()
+GUARD = FeedGuard(alert_on_pause=True)

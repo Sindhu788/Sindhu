@@ -1291,6 +1291,23 @@ CREATE TABLE IF NOT EXISTS user_goals (
     created_at TEXT NOT NULL,
     achieved_at TEXT
 );
+
+-- Master plan V3 X17: append-only log of configuration changes. A change
+-- that LOOSENS a limit is only written after an explicit confirm; stricter
+-- or neutral changes are logged without one. Values are stored already
+-- redacted (see paper_trading/config_log.py). No update/delete function exists.
+CREATE TABLE IF NOT EXISTS config_change_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    setting_key TEXT NOT NULL,
+    old_value TEXT,
+    new_value TEXT,
+    direction TEXT NOT NULL,
+    confirmed INTEGER NOT NULL DEFAULT 0,
+    actor TEXT,
+    reason TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_config_change_log_created ON config_change_log(created_at DESC);
 """
 
 _COMPILED_DOCUMENT_V6_COLUMNS = {
@@ -6020,6 +6037,31 @@ def count_server_restarts(deployment=None):
         params.append(deployment)
     with get_conn() as conn:
         return conn.execute(query, params).fetchone()[0]
+
+
+def record_config_change(setting_key, old_value, new_value, direction, confirmed, actor, reason, now_iso):
+    """Master plan V3 X17: append-only. Values must already be redacted by the caller."""
+    with get_conn() as conn:
+        conn.execute(
+            "INSERT INTO config_change_log (setting_key, old_value, new_value, direction, confirmed, actor, reason, created_at)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (setting_key, old_value, new_value, direction, 1 if confirmed else 0, actor, reason, now_iso),
+        )
+
+
+def list_config_changes(limit=100, setting_key=None):
+    query = ("SELECT id, setting_key, old_value, new_value, direction, confirmed, actor, reason, created_at"
+             " FROM config_change_log")
+    params = []
+    if setting_key:
+        query += " WHERE setting_key = ?"
+        params.append(setting_key)
+    query += " ORDER BY id DESC LIMIT ?"
+    params.append(limit)
+    with get_conn() as conn:
+        rows = conn.execute(query, params).fetchall()
+    keys = ("id", "setting_key", "old_value", "new_value", "direction", "confirmed", "actor", "reason", "created_at")
+    return [dict(zip(keys, r)) for r in rows]
 
 
 def set_coin_priority(symbol, priority, reason, now_iso):

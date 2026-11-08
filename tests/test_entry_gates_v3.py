@@ -38,3 +38,38 @@ def test_details_show_quality_feed_and_clock(test_db):
     from paper_trading import self_check
     d = self_check.details()
     assert "data_quality" in d and "feed_guard" in d and "clock" in d
+
+
+def test_event_window_blocks_new_entries(monkeypatch):
+    from paper_trading import event_calendar, depeg_watch
+    monkeypatch.setattr(data_quality, "BOARD", data_quality.QualityBoard())
+    monkeypatch.setattr(feed_guard, "GUARD", feed_guard.FeedGuard())
+    monkeypatch.setattr(event_calendar, "check", lambda *a, **k: (True, "CPI"))
+    monkeypatch.setattr(depeg_watch, "refresh", lambda **k: None)
+    st, logged = _stub()
+    assert PaperTradingEngine._open_if_allowed(st, "book", "ex", "OK/USDT", {}, {}, {}) == (0, 1)
+    assert logged[0][1].startswith("event_window")
+    # setting off => event gate does not fire (falls through to reserve, which the stub forbids)
+    import pytest
+    with pytest.raises(AssertionError):
+        PaperTradingEngine._open_if_allowed(st, "book", "ex", "OK/USDT", {}, {}, {"event_window_mode": "off"})
+
+
+def test_depeg_blocks_new_entries(monkeypatch):
+    from paper_trading import event_calendar, depeg_watch, risk_v3
+    monkeypatch.setattr(data_quality, "BOARD", data_quality.QualityBoard())
+    monkeypatch.setattr(feed_guard, "GUARD", feed_guard.FeedGuard())
+    monkeypatch.setattr(event_calendar, "check", lambda *a, **k: (False, ""))
+    monkeypatch.setattr(depeg_watch, "refresh", lambda **k: None)
+    g = risk_v3.DepegGuard()
+    g.paused, g.reason = True, "depeg test"
+    monkeypatch.setattr(depeg_watch, "GUARD", g)
+    st, logged = _stub()
+    assert PaperTradingEngine._open_if_allowed(st, "book", "ex", "OK/USDT", {}, {}, {}) == (0, 1)
+    assert logged[0][1].startswith("depeg_pause")
+
+
+def test_details_include_event_and_depeg(test_db):
+    from paper_trading import self_check
+    d = self_check.details()
+    assert "event_calendar" in d and "depeg" in d

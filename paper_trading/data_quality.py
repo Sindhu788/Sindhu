@@ -112,9 +112,13 @@ def _count_spikes(high, low, close, atr_mult):
     return unconfirmed, confirmed
 
 
-def check_frame(df, timeframe, now_ms, *, atr_mult=8.0, stale_after_candles=2):
+def check_frame(df, timeframe, now_ms, *, atr_mult=8.0, stale_after_candles=2, cross_check=None):
     """Grade one OHLCV frame. Returns {status, issues, gaps, max_gap, duplicates, out_of_order, zero_volume,
-    spikes, stale} plus informational keys (spikes_confirmed, nan_rows, closed_candles, newest_closed_open_ms)."""
+    spikes, stale} plus informational keys (spikes_confirmed, nan_rows, closed_candles, newest_closed_open_ms).
+
+    cross_check (optional, D4): a paper_trading.cross_check.check_close() result for this coin. Only used when there
+    are unconfirmed spikes. MISMATCH (second exchange disagrees) escalates DEGRADED to BLOCKED. AGREE / UNAVAILABLE /
+    None never relax anything (gates only get stricter); AGREE is just noted in the issues."""
     try:
         period = timeframe_ms(timeframe)
     except ValueError as e:
@@ -193,6 +197,12 @@ def check_frame(df, timeframe, now_ms, *, atr_mult=8.0, stale_after_candles=2):
         if spikes:
             issues.append(f"unconfirmed price spikes: {spikes}")
             degraded = True
+            xc = cross_check.get("status") if isinstance(cross_check, dict) else None
+            if xc == "MISMATCH":
+                issues.append(f"cross-check mismatch vs {cross_check.get('source')}: {cross_check.get('diff_pct')}%")
+                blocked = True
+            elif xc == "AGREE":
+                issues.append(f"cross-check agrees with {cross_check.get('source')} (spike still unconfirmed)")
 
     status = BLOCKED if blocked else (DEGRADED if degraded else OK)
     return _result(status, issues, gaps=gaps, max_gap=max_gap, duplicates=duplicates, out_of_order=out_of_order,
@@ -207,7 +217,8 @@ class QualityBoard:
     update returns True only when it is not OK. That keeps startup quiet: one log line per real status change.
     """
 
-    def __init__(self):
+    def __init__(self, alert_on_blocked=False):
+        self.alert_on_blocked = bool(alert_on_blocked)
         self._lock = threading.Lock()
         self._status = {}  # symbol -> {timeframe: status}
         self._issues = {}  # (symbol, timeframe) -> list of issues
@@ -223,7 +234,14 @@ class QualityBoard:
             previous = per_tf.get(timeframe, OK)
             per_tf[timeframe] = status
             self._issues[(symbol, timeframe)] = issues
-            return previous != status
+            changed = previous != status
+        if changed and status == BLOCKED and self.alert_on_blocked:
+            try:                                          # master plan V3 X15: fail-soft, non-blocking
+                from paper_trading import alert_hooks
+                alert_hooks.fire("Data quality blocked", f"{symbol} {timeframe}: new entries blocked ({'; '.join(issues[:2])})", "WARN")
+            except Exception:
+                pass
+        return changed
 
     def status(self, symbol):
         """Worst status over all timeframes of this symbol (OK when unknown)."""
@@ -255,7 +273,7 @@ class QualityBoard:
                     self._issues.pop(key, None)
 
 
-BOARD = QualityBoard()
+BOARD = QualityBoard(alert_on_blocked=True)
 
 
 def entries_allowed(symbol, board=None):

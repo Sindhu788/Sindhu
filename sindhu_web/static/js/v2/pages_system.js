@@ -36,6 +36,8 @@
                         : `<button class="btn sm primary" id="syEngStart" type="button">${icon("play")}Start engine</button>`}
           <span class="t-hint">Paper trading only. Stop keeps open positions and their stops; the kill switch (top bar) blocks new entries.</span>
         </div></div>
+      <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Safety checks</h3><span class="t-hint">paper trading only; each check can only make trading more careful</span></div>
+        <div class="card-b"><div class="ds-grid" id="sySafety"><span class="t-hint">Loading...</span></div></div></div>
       <div class="ds-grid">
         <div class="card span-3"><div class="stat"><span class="k">Trading</span><span class="v ${det.trading === "enabled" ? "up" : "down"}">${esc(det.trading || "--")}</span><span class="d">${Object.keys(det.config_errors || {}).length} config errors</span></div></div>
         <div class="card span-3"><div class="stat"><span class="k">Memory (RSS)</span><span class="v">${f.num(mem.rss_mb, 0)} MB</span><span class="d">soft ${esc(mem.soft_mb)} / hard ${esc(mem.hard_mb)} MB &middot; ${esc(mem.level || "--")}</span></div></div>
@@ -73,6 +75,14 @@
           <a class="btn sm" href="/health/details" target="_blank" rel="noopener">${icon("file-text")}/health/details</a></div>
           ${sys.soak_report ? `<div class="label-caps" style="margin-top:16px">Soak report</div><pre class="mono t-2" style="font-size:11px;white-space:pre-wrap;margin:6px 0 0">${esc(sys.soak_report)}</pre>` : ""}</div></div>
       </div>`;
+    S2.api("/api/safety-status").then(r => {                 // master plan V3: plain-words safety tiles
+      const box = document.getElementById("sySafety");
+      if (!box || o.stale()) return;
+      const cls = { ok: "up", warn: "warnc", bad: "down", unknown: "t-3" };
+      box.innerHTML = (r.tiles || []).map(t => `<div class="card span-3"><div class="stat"><span class="k">${esc(t.label)}</span>
+        <span class="v ${cls[t.level] || "t-3"}" style="font-size:14px">${esc({ ok: "OK", warn: "Watch", bad: "Paused", unknown: "Not known" }[t.level] || "")}</span>
+        <span class="d">${esc(t.text)}</span></div></div>`).join("") || '<span class="t-hint">No checks available.</span>';
+    }).catch(() => { const box = document.getElementById("sySafety"); if (box) box.innerHTML = '<span class="t-hint">Safety checks could not be loaded.</span>'; });
     const bs = document.getElementById("syEngStart"), bt = document.getElementById("syEngStop");
     if (bs) bs.onclick = () => engBtn(true);
     if (bt) bt.onclick = () => engBtn(false);

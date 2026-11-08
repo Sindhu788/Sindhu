@@ -29,7 +29,15 @@ DEFAULTS = {
     "fee_pct": 0.10, "slippage_pct": 0.05, "daily_loss_limit_pct": 5.0, "duplicate_window_min": 60,
     "auto_pause_min_trades": 20, "auto_pause_pf_below": 0.9, "auto_pause_dd_contribution_pct": 3.0, "long_only": True,
     "max_position_pct": 15.0,   # master plan V2 R4 (N1): one position uses at most 15 % of equity (was 25 % = 1/4); allowed 5-25
+    # Master plan V3 X01 (signal expiry/drift), X05 (shock breaker), X12 (drawdown throttle). All three can only be made STRICTER than
+    # these defaults (settings() clamps anything looser or invalid back to the default); none can be switched off.
+    "x01_expiry_s": 3600, "x01_max_drift_pct": 0.3,
+    "shock_btc_move_pct": 4.0, "shock_breadth_share": 0.7, "shock_breadth_move_pct": 5.0, "shock_cooldown_min": 120.0,
+    "dd_recover_margin_pct": 1.0,
 }
+X01_EXPIRY_MAX_S = 3600
+X01_DRIFT_MAX_PCT = 0.3
+DD_MARGIN_RANGE = (0.5, 5.0)
 MAX_POSITION_PCT_RANGE = (5.0, 25.0)
 DAILY_LOSS_LIMIT_HARD_MAX_PCT = 10.0      # A10: configurable, but never above 10 % without editing this constant
 _CLASS_RANK = {"ROBUST": 0, "FRAGILE": 1}
@@ -73,6 +81,28 @@ def settings():
         s["max_position_pct"] = min(max(float(s["max_position_pct"]), lo), hi)
     except (TypeError, ValueError):
         s["max_position_pct"] = DEFAULTS["max_position_pct"]
+    # V3 X01: expiry at most one hour, drift at most 0.3 % (smaller = stricter is allowed). Invalid/looser -> default.
+    for key, hi in (("x01_expiry_s", X01_EXPIRY_MAX_S), ("x01_max_drift_pct", X01_DRIFT_MAX_PCT)):
+        try:
+            v = float(s[key])
+            s[key] = v if (v == v and 0 < v <= hi) else DEFAULTS[key]
+        except (TypeError, ValueError):
+            s[key] = DEFAULTS[key]
+    # V3 X05: thresholds validated and stricter-only (see shock_watch.validated_thresholds); the breaker can never be disabled.
+    try:
+        from paper_trading import shock_watch
+        th = shock_watch.validated_thresholds({k: s.get("shock_" + k) for k in shock_watch.DEFAULT_THRESHOLDS})
+        for k, v in th.items():
+            s["shock_" + k] = v
+    except Exception:
+        for k in ("shock_btc_move_pct", "shock_breadth_share", "shock_breadth_move_pct", "shock_cooldown_min"):
+            s[k] = DEFAULTS[k]
+    # V3 X12: a larger recovery margin only makes the throttle release later (stricter); bounded so it cannot be abused either way.
+    try:
+        v = float(s["dd_recover_margin_pct"])
+        s["dd_recover_margin_pct"] = min(max(v, DD_MARGIN_RANGE[0]), DD_MARGIN_RANGE[1]) if v == v else DEFAULTS["dd_recover_margin_pct"]
+    except (TypeError, ValueError):
+        s["dd_recover_margin_pct"] = DEFAULTS["dd_recover_margin_pct"]
     return s
 
 
@@ -288,10 +318,53 @@ def offer(research_pos, candidate=None, snapshot=None):
         sources = {"exchange": research_pos.get("exchange"), "price": research_pos.get("entry_price"),
                    "candle_receipt": snap.get("candle_receipt"), "market_state": snap.get("market_state")}
         gates = {"research_gates": "all passed (position opened)", "confidence": research_pos.get("confidence"), "validation_class": cls}
+        # V3 X01/X02 inputs (all optional; missing -> the check is skipped, never loosened): the signal's own price/time/ATR and the coin's
+        # approximate 1-minute dollar volume (last closed 15m candle volume x price / 15).
+        cand = candidate or {}
+        sig_price = cand.get("entry_price") or snap.get("price")
+        sig_ms = snap.get("snapshot_at") or research_pos.get("entry_time")
+        liq = None
+        try:
+            if snap.get("volume") and snap.get("price"):
+                liq = float(snap["volume"]) * float(snap["price"]) / 15.0
+        except Exception:
+            liq = None
+        sig = {"price": sig_price, "time": (float(sig_ms) / 1000.0) if sig_ms else None, "atr": snap.get("atr"), "liq_1m_usd": liq}
         with _lock:
-            _offers.append({"pos": dict(research_pos), "cls": cls, "seq": len(_offers), "gates": gates, "sources": sources})
+            _offers.append({"pos": dict(research_pos), "cls": cls, "seq": len(_offers), "gates": gates, "sources": sources, "sig": sig})
     except Exception:
         pass
+
+
+def refresh_marks(client, timeout_s=8.0):
+    """V3 X01: before the wallet decides, refresh the mark of every offered coin from one exchange ticker batch so the drift check compares
+    the signal price with a CURRENT price. Fail-soft: a timeout or error leaves the marks as they were (the check then fails open on that
+    data only; every other gate is unchanged). Never raises."""
+    try:
+        with _lock:
+            syms = {o["pos"].get("symbol") for o in _offers}
+        if not syms or client is None:
+            return 0
+        box = {}
+
+        def run():
+            try:
+                box["t"] = client.get_tickers("USDT") or {}
+            except Exception:
+                box["t"] = {}
+        th = threading.Thread(target=run, daemon=True, name="wallet-marks")
+        th.start()
+        th.join(timeout_s)
+        tick = box.get("t") or {}
+        n = 0
+        for sym in syms:
+            row = tick.get(sym) or tick.get(str(sym).replace("/", ""))
+            if row and row.get("price"):
+                mark(sym, row["price"])
+                n += 1
+        return n
+    except Exception:
+        return 0
 
 
 def settle(now=None):
@@ -320,6 +393,52 @@ def _settle(now=None):
     return out
 
 
+# ------------------------------------------------------------------ V3 X12 drawdown throttle (state kept in wallet_state)
+def _load_throttle(s):
+    from paper_trading import risk_v3
+    th = risk_v3.DrawdownThrottle(recover_margin_pct=s["dd_recover_margin_pct"])
+    try:
+        st = json.loads(_get("dd_throttle") or "{}")
+        th.peak = st.get("peak")
+        th.level = int(st.get("level") or 0)
+        th.needs_ack = bool(st.get("needs_ack"))
+        th._ack_armed = bool(st.get("ack_armed", True))
+        pu = st.get("pause_until")
+        th.pause_until = datetime.fromisoformat(pu) if pu else None
+    except Exception:
+        pass
+    # The peak never starts below the starting balance, so a wallet that only ever lost is measured from $100.
+    th.peak = max(float(th.peak or 0), START_BALANCE)
+    return th
+
+
+def _save_throttle(th):
+    _set("dd_throttle", json.dumps({"peak": th.peak, "level": th.level, "needs_ack": th.needs_ack, "ack_armed": th._ack_armed,
+                                    "pause_until": th.pause_until.isoformat() if th.pause_until else None}))
+
+
+def drawdown_state(now=None):
+    """Current throttle state for the dashboard / System page (read-only apart from the stored peak)."""
+    ensure()
+    s = settings()
+    th = _load_throttle(s)
+    t = now if now is not None else time.time()
+    st = th.update(equity(), datetime.fromtimestamp(t, timezone.utc))
+    return {k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in st.items()}
+
+
+def acknowledge_drawdown():
+    """Owner acknowledges the 12 % drawdown level (dashboard). Only entries were ever blocked; this re-enables them. True if it cleared."""
+    ensure()
+    th = _load_throttle(settings())
+    th.update(equity(), datetime.now(timezone.utc))
+    ok = th.acknowledge()
+    _save_throttle(th)
+    if ok:
+        _journal("unpause", "drawdown level acknowledged by the owner: entries allowed again (throttle factor still applies)")
+    return ok
+
+
 def _reject(o, reason):
     _journal("reject", reason, research=o["pos"], price=o["pos"].get("entry_price"), gates=o["gates"], sources=o["sources"])
     return {"decision": "rejected", "reason": reason, "research_position_id": o["pos"].get("id")}
@@ -340,6 +459,55 @@ def _decide(o, now=None):
     hit, eq, start = daily_limit_hit()
     if hit:
         return _reject(o, f"daily loss limit: equity {eq:.2f} is {s['daily_loss_limit_pct']}% or more below today's start {start:.2f}")
+    # Master plan V3 X05: a market-wide shock pauses NEW entries (stops/targets are managed elsewhere). Stricter only.
+    try:
+        from paper_trading import shock_watch
+        shocked, why_shock = shock_watch.is_paused()
+        if shocked:
+            return _reject(o, why_shock if why_shock.startswith("shock_pause") else "shock_pause: " + why_shock)
+    except Exception:
+        pass
+    # Master plan V3 X12: drawdown from the equity peak. 5 % -> risk x 0.5, 8 % -> no entries until next UTC day, 12 % -> until owner ack.
+    dd_factor = 1.0
+    try:
+        th = _load_throttle(s)
+        st = th.update(eq, datetime.fromtimestamp(now, timezone.utc))
+        _save_throttle(th)
+        if st.get("changed") or st.get("alert"):
+            _journal("pause" if not st["entries_allowed"] else "info", "drawdown_throttle: " + st["message"], research=pos,
+                     gates={"drawdown_pct": st["drawdown_pct"], "level_pct": st["level_pct"], "severity": st.get("severity")})
+            if st.get("alert"):
+                try:
+                    storage.create_paper_alert("wallet_drawdown_throttle", WALLET_ID, "MAIN_WALLET", st["message"],
+                                               "critical" if st["alert"] == "CRITICAL" else "warning", _now_iso())
+                except Exception:
+                    pass
+                try:                                      # master plan V3 X15: private-chat priority alert on a level change
+                    from paper_trading import alert_hooks
+                    alert_hooks.fire("Drawdown level reached", st["message"], "CRITICAL" if st["alert"] == "CRITICAL" else "WARN")
+                except Exception:
+                    pass
+        if not st["entries_allowed"]:
+            return _reject(o, "drawdown_throttle: " + st["message"])
+        dd_factor = float(st["factor"])
+        o["gates"] = dict(o["gates"], drawdown_pct=st["drawdown_pct"], drawdown_risk_factor=dd_factor)
+    except Exception:
+        dd_factor = 1.0
+    # Master plan V3 X01: expired or drifted signals are refused. Fails open ONLY when the signal price/time or a current mark is missing.
+    try:
+        from paper_trading import risk_v3
+        sg = o.get("sig") or {}
+        cur = _marks.get(pos["symbol"])
+        if sg.get("price") and sg.get("time"):
+            cur = cur or float(sg["price"])          # no current mark: expiry is still checked, drift is not (nothing to compare)
+            tf_s = risk_v3.TIMEFRAME_SECONDS.get(str(pos.get("timeframe") or ""), s["x01_expiry_s"])
+            ok_sig, why_sig = risk_v3.check_signal(float(sg["price"]), float(sg["time"]), now, float(cur), sg.get("atr"),
+                                                   expiry_s=min(tf_s, s["x01_expiry_s"]), max_drift_pct=s["x01_max_drift_pct"])
+            if not ok_sig:
+                detail = "signal older than its expiry" if why_sig == "expired" else "price moved too far from the signal price"
+                return _reject(o, f"{why_sig}: {detail} (signal {float(sg['price']):.8g}, now {float(cur):.8g})")
+    except Exception:
+        pass
     opens = open_positions()
     if len(opens) >= s["max_open_positions"]:
         return _reject(o, f"wallet full ({len(opens)} of {s['max_open_positions']} positions open)")
@@ -359,11 +527,8 @@ def _decide(o, now=None):
     entry = float(pos.get("entry_price") or 0)
     if not stop or entry <= 0 or stop >= entry:
         return _reject(o, "no valid stop-loss below the entry: size cannot be risk-based")
-    fill = entry * (1 + s["slippage_pct"] / 100)
-    stop_dist = (fill - float(stop)) / fill
-    risk_usd = eq * s["risk_per_trade_pct"] / 100
+    risk_usd = eq * s["risk_per_trade_pct"] / 100 * dd_factor      # V3 X12: factor is <= 1, so only ever smaller
     fee_rate = s["fee_pct"] / 100
-    notional = risk_usd / stop_dist
     free = max(0.0, cash())
     if free < s["min_notional_usd"] * (1 + fee_rate):
         return _reject(o, f"no free cash: ${free:.2f} left, all money is in open positions")
@@ -371,7 +536,29 @@ def _decide(o, now=None):
     # 4th slot could never be used. Cap: one position may use at most equity / max_open_positions (25 %). Only ever smaller, never larger.
     # Master plan V2 R4 (N1): and at most max_position_pct of equity (default 15 %), whichever is smaller.
     cap = min(eq / max(1, int(s["max_open_positions"])), eq * float(s["max_position_pct"]) / 100)
-    notional = min(notional, cap, free / (1 + fee_rate) * (1 - 1e-9), eq)   # no leverage; never below zero cash by rounding
+
+    # Master plan V3 X02: slippage = max(fixed 0.05 %, liquidity model) when the coin's 1-minute dollar volume is known (unknown volume ->
+    # the fixed minimum only, so missing data never blocks; the model is a conservative assumption, not a calibrated fit).
+    # Size depends on slippage and slippage on size, so iterate (slippage only ever grows, so the size only ever shrinks).
+    liq = (o.get("sig") or {}).get("liq_1m_usd")
+    slip = float(s["slippage_pct"])
+    for _ in range(3):
+        fill = entry * (1 + slip / 100)
+        stop_dist = (fill - float(stop)) / fill
+        if stop_dist <= 0:
+            return _reject(o, "no valid stop-loss below the entry: size cannot be risk-based")
+        notional = min(risk_usd / stop_dist, cap, free / (1 + fee_rate) * (1 - 1e-9), eq)   # no leverage; never below zero cash by rounding
+        if not (liq and liq > 0):
+            break
+        try:
+            from paper_trading import risk_v3
+            new_slip = max(slip, risk_v3.slippage_pct(notional, liq, base_pct=s["slippage_pct"]))
+        except Exception:
+            break
+        if new_slip <= slip + 1e-12:
+            break
+        slip = new_slip
+    o["gates"] = dict(o["gates"], assumed_slippage_pct=round(slip, 6), liquidity_1m_usd=liq)
     if notional < s["min_notional_usd"]:
         return _reject(o, f"below the minimum notional (${notional:.2f} < ${s['min_notional_usd']:.2f})")
     # Master plan V3 R1/R3 (stricter only, never relaxes a gate): portfolio heat cap 4 % and per-cluster risk cap 2 % of equity.
@@ -386,6 +573,17 @@ def _decide(o, now=None):
         if ok:
             ok, why = risk_v3.cluster_cap_ok([{"symbol": p["symbol"], "risk_pct": (p.get("risk_usd") or 0) / eq_basis * 100} for p in opens],
                                              pos["symbol"], new_risk / eq_basis * 100, [])
+        if ok:
+            # Master plan V3 X08: strategies whose daily returns correlate > 0.7 are the same bet -> their summed open risk shares ONE 2 % cap
+            # (cluster_cap_ok semantics, keyed by strategy id). Fail-soft: no matrix / any error -> [] -> no extra restriction.
+            from paper_trading import strategy_corr_runtime
+            sclusters = strategy_corr_runtime.same_bet_clusters()
+            sid = str(pos.get("strategy_id") or "")
+            if sid and any(sid in c for c in sclusters):
+                ok, why = risk_v3.cluster_cap_ok([{"symbol": str(p.get("strategy_id") or ""), "risk_pct": (p.get("risk_usd") or 0) / eq_basis * 100}
+                                                  for p in opens], sid, new_risk / eq_basis * 100, sclusters)
+                if not ok:
+                    why = "same_bet_cap"
         if not ok:
             return _reject(o, f"risk limit ({why}): total open risk would be too high")
     except Exception:
@@ -403,6 +601,8 @@ def _decide(o, now=None):
                  pos.get("timeframe"), pos.get("direction"), fill, qty, notional, fee, float(stop), pos.get("take_profit"),
                  min(risk_usd, notional * stop_dist), datetime.fromtimestamp(now, timezone.utc).isoformat()))
         _set("cash", f"{free - notional - fee:.8f}")
+        if slip > float(s["slippage_pct"]) + 1e-12:
+            _set("slip:" + wpid, f"{slip:.8f}")             # V3 X02: the exit pays at least this much too
     mark(pos["symbol"], entry)
     _journal("entry", f"opened: risk {s['risk_per_trade_pct']}% of equity {eq:.2f}, stop distance {stop_dist * 100:.2f}%",
              research=pos, price=fill, qty=qty, notional=notional, fees=fee, gates=o["gates"], sources=o["sources"], wpid=wpid)
@@ -417,7 +617,12 @@ def on_research_close(research_pos, raw_exit_price, reason):
         rows = _rows("SELECT * FROM wallet_positions WHERE wallet_id = ? AND research_position_id = ? AND status = 'open'",
                      (WALLET_ID, research_pos.get("id")))
         for w in rows:
-            px = float(raw_exit_price) * (1 - s["slippage_pct"] / 100)
+            slip = s["slippage_pct"]
+            try:                                   # V3 X02: exit pays at least what the entry was assumed to pay (liquidity model), never less
+                slip = max(slip, float(_get("slip:" + w["id"]) or 0))
+            except Exception:
+                pass
+            px = float(raw_exit_price) * (1 - slip / 100)
             proceeds = w["qty"] * px
             fee = proceeds * s["fee_pct"] / 100
             pnl = proceeds - fee - w["notional"] - w["fee_entry"]

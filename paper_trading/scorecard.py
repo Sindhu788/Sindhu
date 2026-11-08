@@ -132,3 +132,100 @@ def render_markdown(card, title="SINDHU weekly scorecard"):
         L += [f"| {b['bucket']} | {b['n']} | {b['predicted_mean']} | {b['actual_win_rate']} |" for b in c["buckets"]]
         L.append(f"\nAUC {c['auc']} (0.5 = no predictive value).")
     return "\n".join(L) + "\n"
+
+
+# ---- master plan V3 O2: compact weekly scorecard message for the owner's private chat ------------------------------
+def top_issues(card, edge=None, drift_flagged=None, limits=None, n=3):
+    """Up to n issues, most severe first. Pure; every input optional (missing = simply no issue from that source)."""
+    items = []
+    lim = limits or {}
+    if lim.get("level") in ("CRITICAL", "WARN"):
+        items.append((0 if lim["level"] == "CRITICAL" else 2, f"Limits {lim['level']}: " + ("; ".join(lim.get("reasons") or []) or "see System page")))
+    for x in ((card or {}).get("recommendations") or {}).get("pause", [])[:3]:
+        items.append((1, f"Pause recommended: {str(x['strategy'])[:40]} ({x['n']} trades, PnL {x['pnl']})"))
+    if drift_flagged:
+        items.append((3, f"Drift flagged: {', '.join(sorted(drift_flagged))[:80]}"))
+    sysedge = (edge or {}).get("__SYSTEM__")
+    if sysedge and sysedge.get("status") == "NO EDGE DEMONSTRATED":
+        items.append((4, "System edge: no edge demonstrated yet"))
+    w = len(((card or {}).get("recommendations") or {}).get("watch", []))
+    if w:
+        items.append((5, f"{w} losing strategies on the watch-list"))
+    items.sort(key=lambda t: t[0])
+    return [t[1] for t in items[:n]]
+
+
+def build_weekly_message(card, edge=None, drift_line=None, limits=None, strategy_counts=None, drift_flagged=None, now=None):
+    """Plain text (no markup), redacted, under 3500 chars. Shows only; never changes anything."""
+    now = now or datetime.now(timezone.utc)
+    o = (card or {}).get("overall") or {}
+    L = [f"SINDHU weekly scorecard {now.strftime('%Y-%m-%d')} (paper trading, read-only)"]
+    sc = strategy_counts or {}
+    L.append("Strategies: " + (", ".join(f"{k} {v}" for k, v in sc.items()) if sc else "count NOT VERIFIED"))
+    L.append(f"Closed trades {o.get('n', 0)}, win rate {o.get('win_rate')}%, profit factor {o.get('profit_factor')}, "
+             f"expectancy {o.get('expectancy')}, PnL {o.get('pnl')}")
+    if edge and edge.get("__SYSTEM__"):
+        s = edge["__SYSTEM__"]
+        counts = {}
+        for k, r in edge.items():
+            if k != "__SYSTEM__":
+                counts[r["status"]] = counts.get(r["status"], 0) + 1
+        L.append(f"Edge: system {s['status']}; per strategy " + (", ".join(f"{v} {k}" for k, v in sorted(counts.items())) or "none"))
+    else:
+        L.append("Edge: NOT VERIFIED")
+    L.append(drift_line or "Drift: NOT VERIFIED")
+    lim = limits or {}
+    L.append(f"Limits: {lim.get('level', 'NOT VERIFIED')}" + (" - " + "; ".join(lim.get("reasons") or []) if lim.get("reasons") else ""))
+    iss = top_issues(card, edge, drift_flagged, limits)
+    L.append("Top issues:")
+    L += [f"{i}. {t}" for i, t in enumerate(iss, 1)] or ["none"]
+    try:
+        from paper_trading.alerts_v3 import redact_text
+        return redact_text("\n".join(L))[:3500]
+    except Exception:
+        return "\n".join(L)[:3500]
+
+
+def gather_weekly_message():
+    """Collects live inputs, each source fail-soft, and returns the message text."""
+    card = {"overall": {}, "recommendations": {}}
+    edge = drift_line = limits = None
+    flagged = []
+    counts = {}
+    try:
+        from data_engine import storage
+        with storage.get_conn() as conn:
+            card = build(load_trades(conn))
+    except Exception:
+        pass
+    try:
+        from paper_trading import edge_report
+        edge = edge_report.build_from_db()
+    except Exception:
+        pass
+    try:
+        from backtest_engine import strategy_library
+        from data_engine import storage
+        from paper_trading import drift_report as dr
+        metas = strategy_library.list_all()
+        for m in metas:
+            st = str(m.get("status") or "unknown")
+            counts[st] = counts.get(st, 0) + 1
+        exp = {}
+        for m in metas:
+            snap = (m or {}).get("backtest_snapshot") or {}
+            if m.get("id") and snap.get("win_rate") is not None and snap.get("total_trades"):
+                exp[m["id"]] = {"win_rate": float(snap["win_rate"]) / 100.0, "n_trades": int(snap["total_trades"])}
+        ids = {t.get("strategy_id") for t in storage.list_closed_paper_positions(limit=5000) if t.get("strategy_id")}
+        res = dr.run_from_db({s: e for s, e in exp.items() if s in ids}, 30)
+        if res:
+            drift_line = dr.scorecard_section(res)
+            flagged = [s for s, r in res.items() if r["flags"]]
+    except Exception:
+        pass
+    try:
+        from paper_trading import limit_guardian
+        limits = limit_guardian.last() or None
+    except Exception:
+        pass
+    return build_weekly_message(card, edge, drift_line, limits, counts, flagged)

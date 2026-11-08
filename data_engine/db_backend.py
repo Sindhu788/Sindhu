@@ -1108,6 +1108,23 @@ CREATE TABLE IF NOT EXISTS user_goals (
     created_at TEXT NOT NULL,
     achieved_at TEXT
 );
+
+-- Master plan V3 X17: append-only log of configuration changes. A change
+-- that LOOSENS a limit is only written after an explicit confirm; stricter
+-- or neutral changes are logged without one. Values are stored already
+-- redacted (see paper_trading/config_log.py). No update/delete function exists.
+CREATE TABLE IF NOT EXISTS config_change_log (
+    id SERIAL PRIMARY KEY,
+    setting_key TEXT NOT NULL,
+    old_value TEXT,
+    new_value TEXT,
+    direction TEXT NOT NULL,
+    confirmed INTEGER NOT NULL DEFAULT 0,
+    actor TEXT,
+    reason TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_config_change_log_created ON config_change_log(created_at DESC);
 """
 
 

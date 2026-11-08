@@ -177,6 +177,16 @@ def _quality_details():
     except Exception:
         pass
     try:
+        from paper_trading import event_calendar
+        out["event_calendar"] = event_calendar.status()          # master plan V3 X06
+    except Exception:
+        pass
+    try:
+        from paper_trading import depeg_watch
+        out["depeg"] = depeg_watch.status()                      # master plan V3 X07
+    except Exception:
+        pass
+    try:
         from data_engine import clock_drift
         out["clock"] = clock_drift.MONITOR.last()
     except Exception:

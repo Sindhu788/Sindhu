@@ -123,6 +123,10 @@ class WalletSettings(BaseModel):
     max_position_pct: Optional[float] = None
     max_open_positions: Optional[int] = None
     daily_loss_limit_pct: Optional[float] = None
+    confirm: Optional[bool] = None      # master plan V3 X17: required to apply a change that LOOSENS a limit
+
+
+_WALLET_ALIAS = {"max_position_pct": "position_cap_pct"}
 
 
 def validate_wallet(fields):
@@ -144,20 +148,25 @@ def validate_wallet(fields):
 def save_wallet_settings(req: WalletSettings):
     from paper_trading import wallet
     fields = {k: v for k, v in req.model_dump().items() if v is not None}
+    confirm = bool(fields.pop("confirm", False))
     errors = validate_wallet(fields)
     if errors:
         raise HTTPException(422, {"errors": errors})
     wallet.ensure()                                   # tables exist even on a fresh database
     if not fields:
         return {"ok": True, "settings": wallet.settings()}
+    from sindhu_web.api import guarded_save
     with wallet._lock:
         try:
             saved = json.loads(wallet._get("settings") or "{}")
         except Exception:
             saved = {}
         before = {k: wallet.settings().get(k) for k in fields}
+        changes = {k: (before.get(k), v) for k, v in fields.items() if before.get(k) != v}
+        guarded_save.preflight(changes, confirm, _WALLET_ALIAS)      # master plan V3 X17: 409 unless confirmed / past a hard floor
         saved.update(fields)
         wallet._set("settings", json.dumps(saved))
+    guarded_save.log_applied(changes, confirm, alias=_WALLET_ALIAS)
     try:
         wallet._journal("settings", "wallet settings changed by the owner: " +
                         ", ".join(f"{k} {before.get(k)} -> {v}" for k, v in fields.items()))
