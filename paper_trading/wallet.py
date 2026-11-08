@@ -444,6 +444,16 @@ def _reject(o, reason):
     return {"decision": "rejected", "reason": reason, "research_position_id": o["pos"].get("id")}
 
 
+def _vol_factor(pos, o):
+    """R2: vol_regime_factor from a daily ATR series when the signal carries one (sig['atr_daily'] or pos['atr_daily']); else 1.0.
+    Clamped to [0, 1], so the position can only get smaller."""
+    from paper_trading import risk_v3
+    series = (o.get("sig") or {}).get("atr_daily") or pos.get("atr_daily")
+    if not series:
+        return 1.0
+    return min(1.0, max(0.0, float(risk_v3.vol_regime_factor(list(series)))))
+
+
 def _decide(o, now=None):
     ensure()
     s = settings()
@@ -528,6 +538,14 @@ def _decide(o, now=None):
     if not stop or entry <= 0 or stop >= entry:
         return _reject(o, "no valid stop-loss below the entry: size cannot be risk-based")
     risk_usd = eq * s["risk_per_trade_pct"] / 100 * dd_factor      # V3 X12: factor is <= 1, so only ever smaller
+    # Master plan V3 R2 (stricter only): high-volatility regime -> risk x vol_regime_factor (<= 1). Any error / no ATR data -> unchanged.
+    try:
+        vf = _vol_factor(pos, o)
+        if 0.0 <= vf < 1.0:
+            risk_usd = risk_usd * vf
+            o["gates"] = dict(o["gates"], vol_regime_factor=vf)
+    except Exception:
+        pass
     fee_rate = s["fee_pct"] / 100
     free = max(0.0, cash())
     if free < s["min_notional_usd"] * (1 + fee_rate):
@@ -634,6 +652,16 @@ def on_research_close(research_pos, raw_exit_price, reason):
             mark(w["symbol"], raw_exit_price)
             _journal("exit", f"closed ({reason}): pnl {pnl:+.4f}", research=research_pos, price=px, qty=w["qty"], notional=proceeds, fees=fee,
                      wpid=w["id"])
+            try:                                   # master plan V3 L1: mistake tags for a losing wallet trade (fail-soft)
+                if pnl < 0:
+                    from paper_trading import learning_wiring
+                    rp = research_pos or {}
+                    learning_wiring.record_close_tags(
+                        "wallet", w["id"], {"entry": w["entry_price"], "exit": px, "stop": w["stop_loss"], "target": w["take_profit"],
+                                            "pnl": pnl, "exit_reason": reason, "regime": rp.get("market_state")},
+                        strategy_id=w["strategy_id"], lowest=rp.get("lowest_price_seen"), highest=rp.get("highest_price_seen"))
+            except Exception:
+                pass
             _review_strategy(w["strategy_id"], w["strategy_name"])
     except Exception:
         pass

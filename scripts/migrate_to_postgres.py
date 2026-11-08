@@ -145,6 +145,8 @@ CURATED_TABLES = [
     # POSTGRES_SCHEMA on 2026-09-12 (previously missing -- see that file's
     # comment for the UndefinedTable incident this caused on every tick).
     "strategy_graveyard",
+    # learning_records: L1 mistake tags / L2 lesson suggestions + owner approvals (master plan V3).
+    "learning_records",
 ]
 
 
