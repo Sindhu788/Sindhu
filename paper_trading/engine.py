@@ -796,6 +796,7 @@ class PaperTradingEngine:
         if _wallet_enabled():
             try:
                 from paper_trading import wallet
+                wallet.refresh_marks(client)           # master plan V3 X01: current prices for the signal drift check
                 for d in wallet.settle():
                     if d.get("decision") == "opened":
                         self._log(f"[wallet] MAIN_WALLET opened ${d['notional']:.2f} (fee ${d['fee']:.4f})")
@@ -1189,6 +1190,14 @@ class PaperTradingEngine:
             depeg_watch.refresh(exchange_id=exchange)
             if depeg_watch.is_paused():
                 self._log_decision(exchange, symbol, pick, "rejected", "depeg_pause: " + str(depeg_watch.GUARD.reason), snapshot)
+                return 0, 1
+        except Exception:
+            pass
+        try:                                   # master plan V3 X05: a market-wide shock pauses NEW entries (stops/targets keep running)
+            from paper_trading import shock_watch
+            shocked, shock_reason = shock_watch.is_paused()
+            if shocked:
+                self._log_decision(exchange, symbol, pick, "rejected", shock_reason or "shock_pause", snapshot)
                 return 0, 1
         except Exception:
             pass
