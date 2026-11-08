@@ -112,9 +112,13 @@ def _count_spikes(high, low, close, atr_mult):
     return unconfirmed, confirmed
 
 
-def check_frame(df, timeframe, now_ms, *, atr_mult=8.0, stale_after_candles=2):
+def check_frame(df, timeframe, now_ms, *, atr_mult=8.0, stale_after_candles=2, cross_check=None):
     """Grade one OHLCV frame. Returns {status, issues, gaps, max_gap, duplicates, out_of_order, zero_volume,
-    spikes, stale} plus informational keys (spikes_confirmed, nan_rows, closed_candles, newest_closed_open_ms)."""
+    spikes, stale} plus informational keys (spikes_confirmed, nan_rows, closed_candles, newest_closed_open_ms).
+
+    cross_check (optional, D4): a paper_trading.cross_check.check_close() result for this coin. Only used when there
+    are unconfirmed spikes. MISMATCH (second exchange disagrees) escalates DEGRADED to BLOCKED. AGREE / UNAVAILABLE /
+    None never relax anything (gates only get stricter); AGREE is just noted in the issues."""
     try:
         period = timeframe_ms(timeframe)
     except ValueError as e:
@@ -193,6 +197,12 @@ def check_frame(df, timeframe, now_ms, *, atr_mult=8.0, stale_after_candles=2):
         if spikes:
             issues.append(f"unconfirmed price spikes: {spikes}")
             degraded = True
+            xc = cross_check.get("status") if isinstance(cross_check, dict) else None
+            if xc == "MISMATCH":
+                issues.append(f"cross-check mismatch vs {cross_check.get('source')}: {cross_check.get('diff_pct')}%")
+                blocked = True
+            elif xc == "AGREE":
+                issues.append(f"cross-check agrees with {cross_check.get('source')} (spike still unconfirmed)")
 
     status = BLOCKED if blocked else (DEGRADED if degraded else OK)
     return _result(status, issues, gaps=gaps, max_gap=max_gap, duplicates=duplicates, out_of_order=out_of_order,
