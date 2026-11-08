@@ -15,13 +15,13 @@ Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT REC
 | 8 D1 Closed-candle guard and test | DONE | (D1 commit) | guard already existed (paper_trading/market_data_guard.closed_recent_frame, used by market_state and every live strategy role). tests/test_closed_candle_guard.py: forming candle dropped, close-time boundary, future timestamps refused; replay 345 checks (5 real strategies, every 7 min for 8 h, feed includes forming candles) live == backtest, 111 with a signal. Note: "closed" is decided from the wall clock (X04 will watch drift) | 2026-11-08 |
 | 9 S3 Resampled-candle cache | TODO | |  | 2026-11-07 |
 | 10 S4 Live vs backtest candle parity test | PARTIAL | (S4 commit) | tools/parity_candles.py -> docs/PARITY_CANDLES.md: aggregation + UTC alignment PASS on Binance (10 coins x 48 h; 1h/4h/1d built from 1m identical, 0 mismatches). OKX (the live Cloud source) NOT REACHABLE from the laptop -> OKX aggregation and OKX-vs-Binance spread NOT VERIFIED; to run on Cloud after H1 | 2026-11-08 |
-| 11 S6 Database latency on Supabase, batching | TODO | |  | 2026-11-07 |
+| 11 S6 Database latency on Supabase, batching | PARTIAL | (S6 commit) | docs/DB_LATENCY_SUPABASE.md: VERIFIED BETTER (SELECT 1 p50 19-21 ms vs 47; warm scan 33-76 s vs 1,808-2,179 s; DB share 20-39 % vs 56-62 %). Fixes: strategy-config list cache (cleared by all 7 writers), skip no-op excursion UPDATEs; cloud_settings cache from V2. One-transaction-per-scan NOT done. Effect to measure after H1 | 2026-11-08 |
 | 12 S5 Memory headroom | TODO | |  | 2026-11-07 |
 | 13 S7 Local speed and hygiene | TODO | |  | 2026-11-07 |
 | 14 S8 Workload split (heavy local, live on Cloud) | TODO | |  | 2026-11-07 |
 | 15 D2 Data-quality monitor | TODO | |  | 2026-11-07 |
 | 16 X03 Feed-down auto-pause | TODO | |  | 2026-11-07 |
-| 17 X04 Clock drift check | TODO | |  | 2026-11-07 |
+| 17 X04 Clock drift check | PARTIAL | (S6 commit) | data_engine/clock_drift.py (+11 tests, built by a sub-agent): Binance/OKX server time, midpoint drift, OK/WARN 1 s/CLOCK_DRIFT 5 s, DriftMonitor 5 min, wall_clock_trustworthy(). Laptop: +0.7..+3 s but rtt 1.4-5.7 s (asymmetric network, not a real drift). NOT YET wired into the engine/System page | 2026-11-08 |
 | 18 D3 Free context data: funding, open interest, sentiment | TODO | |  | 2026-11-07 |
 | 19 D4 Two-exchange cross-check | TODO | |  | 2026-11-07 |
 | 20 ST0 Research and pre-registration | TODO | |  | 2026-11-07 |

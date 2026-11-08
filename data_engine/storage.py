@@ -2023,6 +2023,7 @@ def _migrate_backtest_fk_constraints(conn):
 
 
 def init_db():
+    _excursion_seen.clear() if "_excursion_seen" in globals() else None     # V3 S6: a (re)initialised database starts with no known ranges
     if db_backend.IS_POSTGRES:
         # A fresh Postgres database is created with its FINAL curated shape
         # directly (see db_backend.POSTGRES_SCHEMA's own docstring) -- none
@@ -3254,7 +3255,26 @@ def open_paper_position(pos):
         )
 
 
+# Master plan V3 S6: the last range written per open position, so a tick inside it needs no UPDATE (36-41 no-op writes per Cloud
+# scan, each its own commit). Only this process writes these columns; a restart starts empty and simply writes once.
+_excursion_seen = {}
+_excursion_lock = threading.Lock()
+
+
 def update_position_excursion(position_id, tick_low, tick_high):
+    try:
+        lo, hi = float(tick_low), float(tick_high)
+        with _excursion_lock:
+            seen = _excursion_seen.get(position_id)
+            if seen is not None and seen[0] <= lo and hi <= seen[1]:
+                return
+            _excursion_seen[position_id] = (min(lo, seen[0]) if seen else lo, max(hi, seen[1]) if seen else hi)
+    except (TypeError, ValueError):
+        pass
+    return _update_position_excursion_db(position_id, tick_low, tick_high)
+
+
+def _update_position_excursion_db(position_id, tick_low, tick_high):
     """Grand Feature Expansion, Phase 3 Feature 8: widens (never narrows)
     this position's lowest/highest-price-seen range with one tick's
     high/low. Called every tick for every OPEN position, whether or not
@@ -4290,7 +4310,30 @@ def get_paper_strategy_config(strategy_id):
     }
 
 
+# Master plan V3 S6: list_paper_strategy_configs() ran 41-90 times per Cloud scan (once per coin and more, ~43 ms each on Supabase).
+# The table changes only through the writers below, and every one of them calls _psc_invalidate(); readers get a fresh copy.
+_PSC_TTL_S = 10.0
+_psc_cache = {"at": 0.0, "val": None}
+_psc_lock = threading.Lock()
+
+
+def _psc_invalidate():
+    with _psc_lock:
+        _psc_cache.update(at=0.0, val=None)
+
+
 def list_paper_strategy_configs():
+    import copy
+    with _psc_lock:
+        if _psc_cache["val"] is not None and _cs_time.monotonic() - _psc_cache["at"] < _PSC_TTL_S:
+            return copy.deepcopy(_psc_cache["val"])
+    val = _list_paper_strategy_configs_db()
+    with _psc_lock:
+        _psc_cache.update(at=_cs_time.monotonic(), val=val)
+    return copy.deepcopy(val)
+
+
+def _list_paper_strategy_configs_db():
     with get_conn() as conn:
         rows = conn.execute(
             "SELECT strategy_id, enabled, priority, supported_coins_json, supported_market_types_json, updated_at, "
@@ -7485,3 +7528,21 @@ def external_channel_coin_breakdown(channel_id):
             (channel_id,),
         ).fetchall()
     return [{"symbol": r[0], "trades": r[1], "total_pnl": r[2] or 0.0} for r in rows]
+
+
+# Master plan V3 S6: every writer of paper_strategy_config clears the read cache above (after the write, also when it fails).
+def _invalidates_psc(fn):
+    import functools
+
+    @functools.wraps(fn)
+    def wrapper(*a, **k):
+        try:
+            return fn(*a, **k)
+        finally:
+            _psc_invalidate()
+    return wrapper
+
+
+for _name in ['save_paper_strategy_config', 'enable_paper_strategy_configs_batch', 'delete_paper_strategy_config', 'set_strategy_risk_overrides', 'set_strategy_signal_filter_overrides', 'set_strategy_paused', 'set_strategy_capital_multiplier']:
+    globals()[_name] = _invalidates_psc(globals()[_name])
+del _name
