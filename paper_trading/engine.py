@@ -189,6 +189,9 @@ def _candle_fetch_summary(before):
         return "candles: n/a"
 
 
+_RELEASE_RSS_MB = float(os.environ.get("SINDHU_RELEASE_RSS_MB", "380"))   # V3 S5: always release above this RSS (Cloud steady ~350 MB, soft limit 400)
+
+
 class PaperTradingEngine:
     def __init__(self):
         self._thread = None
@@ -693,15 +696,20 @@ class PaperTradingEngine:
         except Exception:
             pass
         coin_mark = None
+        prev_coin_heavy = False
         for entry in shortlist:
             if coin_mark:
                 self._log_coin_stages(stages, *coin_mark)
             symbol = entry["symbol"]
             self._current_scan['coins_scanned'] += 1
             self._scan_progress["index"] += 1
-            if LIVE_CANDLES_ONLY and self._scan_progress["index"] > 1:
+            # Master plan V3 S5: only after a coin that really evaluated strategies (big temporary frames) or when memory is already
+            # high. On Cloud every coin paid ~1.2 s (gc.collect + malloc_trim) even when it was skipped as "no new market event":
+            # 11-12 s of a 33 s scan (8 Nov). Results are unaffected either way.
+            if LIVE_CANDLES_ONLY and self._scan_progress["index"] > 1 and (prev_coin_heavy or memory_guard.rss_mb() >= _RELEASE_RSS_MB):
                 with stages.stage("memory_release"):
                     memory_trim.release_memory()           # hand the previous coin's temporary frames back (no effect on any result)
+            prev_coin_heavy = False
             coin_mark = (symbol, self._scan_progress["index"], len(shortlist), stages.snapshot()[0], time.monotonic())
             self._scan_progress["current_symbol"] = symbol
             self._beat('coins', idx=self._scan_progress["index"], total=len(shortlist), symbol=symbol)
@@ -737,6 +745,7 @@ class PaperTradingEngine:
                 self._log_decision(exchange, symbol, {}, 'no_trade', 'No new market event; duplicate evaluation skipped.', snapshot)
                 continue
 
+            prev_coin_heavy = True
             try:
                 with stages.stage("process_coin"):
                     o, r = self._process_coin(exchange, symbol, snapshot, settings)

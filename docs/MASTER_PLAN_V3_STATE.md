@@ -16,7 +16,7 @@ Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT REC
 | 9 S3 Resampled-candle cache | TODO | |  | 2026-11-07 |
 | 10 S4 Live vs backtest candle parity test | PARTIAL | (S4 commit) | tools/parity_candles.py -> docs/PARITY_CANDLES.md: aggregation + UTC alignment PASS on Binance (10 coins x 48 h; 1h/4h/1d built from 1m identical, 0 mismatches). OKX (the live Cloud source) NOT REACHABLE from the laptop -> OKX aggregation and OKX-vs-Binance spread NOT VERIFIED; to run on Cloud after H1 | 2026-11-08 |
 | 11 S6 Database latency on Supabase, batching | PARTIAL | (S6 commit) | docs/DB_LATENCY_SUPABASE.md: VERIFIED BETTER (SELECT 1 p50 19-21 ms vs 47; warm scan 33-76 s vs 1,808-2,179 s; DB share 20-39 % vs 56-62 %). Fixes: strategy-config list cache (cleared by all 7 writers), skip no-op excursion UPDATEs; cloud_settings cache from V2. One-transaction-per-scan NOT done. Effect to measure after H1 | 2026-11-08 |
-| 12 S5 Memory headroom | TODO | |  | 2026-11-07 |
+| 12 S5 Memory headroom | PARTIAL | (S5 commit) | Cloud 8 Nov: steady 352-376 MB, cold first scan peak 411 MB (50 coins). memory_release (gc + malloc_trim, ~1.2 s) now only after a coin that evaluated strategies or at RSS >= 380 MB (was every coin: 11-12 s of a 33 s scan); test_memory_release_policy. tracemalloc profile + before/after on Cloud: after H1 | 2026-11-08 |
 | 13 S7 Local speed and hygiene | TODO | |  | 2026-11-07 |
 | 14 S8 Workload split (heavy local, live on Cloud) | TODO | |  | 2026-11-07 |
 | 15 D2 Data-quality monitor | TODO | |  | 2026-11-07 |
