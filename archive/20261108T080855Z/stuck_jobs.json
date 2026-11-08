@@ -1,0 +1,217 @@
+{
+ "source": "D:/sindhu/data/database/sindhu.db",
+ "archived_at": "2026-11-08T08:08:55.771014+00:00",
+ "rows": {
+  "backtest_batches": [
+   {
+    "batch_id": "20260830_034401_9e784c",
+    "strategy_name": "SINDHU Deterministic Candidate #4",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 10000.0, \"risk_pct_default\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-08-29T22:44:01.509483+00:00",
+    "updated_at": "2026-08-29T22:44:01.509483+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260831_000538_68154e",
+    "strategy_name": "SINDHU Deterministic Candidate #4",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 10000.0, \"risk_pct_default\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-08-30T19:05:38.574507+00:00",
+    "updated_at": "2026-08-30T19:05:38.574507+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260831_023129_5d4597",
+    "strategy_name": "SINDHU Deterministic Candidate #7",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 10000.0, \"risk_pct_default\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-08-30T21:31:29.434596+00:00",
+    "updated_at": "2026-08-30T21:31:29.434596+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260831_174533_9edf32",
+    "strategy_name": "Breaker VWAP Sweep",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 10000.0, \"risk_pct_default\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-08-31T12:45:33.668719+00:00",
+    "updated_at": "2026-08-31T12:45:33.668719+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260831_221851_1a8f11",
+    "strategy_name": "SINDHU Deterministic Candidate #2",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 10000.0, \"risk_pct_default\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-08-31T17:18:51.324769+00:00",
+    "updated_at": "2026-08-31T17:18:51.324769+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260901_174128_e33995",
+    "strategy_name": "SINDHU Deterministic Candidate #3",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 10000.0, \"risk_pct_default\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-09-01T12:41:28.730688+00:00",
+    "updated_at": "2026-09-01T12:41:28.730688+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260902_010257_038519",
+    "strategy_name": "SINDHU Deterministic Candidate #6",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 10000.0, \"risk_pct_default\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-09-01T20:02:57.323718+00:00",
+    "updated_at": "2026-09-01T20:02:57.323718+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260902_040318_899387",
+    "strategy_name": "Liquidity Sweep + Engulfing Candle (Loose) [Manual Build]",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 1000.0, \"commission_pct\": 0.1, \"slippage_pct\": 0.05, \"position_size_pct\": 10.0, \"risk_pct\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\", \"BTCUSDT\", \"CAKEUSDT\", \"DASHUSDT\", \"DEXEUSDT\", \"DOGEUSDT\", \"DOTUSDT\", \"ENAUSDT\", \"ETCUSDT\", \"ETHUSDT\", \"FILUSDT\", \"GRAMUSDT\", \"HBARUSDT\", \"ICPUSDT\", \"INJUSDT\", \"JSTUSDT\", \"LINKUSDT\", \"LTCUSDT\", \"MORPHOUSDT\", \"NEARUSDT\", \"NEXOUSDT\", \"NIGHTUSDT\", \"ONDOUSDT\", \"PEPEUSDT\", \"POLUSDT\", \"PUMPUSDT\", \"QNTUSDT\", \"RENDERUSDT\", \"SHIBUSDT\", \"SKYUSDT\", \"SOLUSDT\", \"SUIUSDT\", \"TAOUSDT\", \"TRXUSDT\", \"UNIUSDT\", \"UUSDT\", \"WLDUSDT\", \"WLFIUSDT\", \"XLMUSDT\", \"XRPUSDT\", \"ZECUSDT\"], \"timeframes_by_role\": {\"bias\": \"4h\", \"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-09-01T23:03:18.584479+00:00",
+    "updated_at": "2026-09-01T23:03:18.584479+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260902_040320_93972b",
+    "strategy_name": "Liquidity Sweep + Engulfing Candle (Loose) [Manual Build]",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 1000.0, \"commission_pct\": 0.1, \"slippage_pct\": 0.05, \"position_size_pct\": 10.0, \"risk_pct\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\", \"BTCUSDT\", \"CAKEUSDT\", \"DASHUSDT\", \"DEXEUSDT\", \"DOGEUSDT\", \"DOTUSDT\", \"ENAUSDT\", \"ETCUSDT\", \"ETHUSDT\", \"FILUSDT\", \"GRAMUSDT\", \"HBARUSDT\", \"ICPUSDT\", \"INJUSDT\", \"JSTUSDT\", \"LINKUSDT\", \"LTCUSDT\", \"MORPHOUSDT\", \"NEARUSDT\", \"NEXOUSDT\", \"NIGHTUSDT\", \"ONDOUSDT\", \"PEPEUSDT\", \"POLUSDT\", \"PUMPUSDT\", \"QNTUSDT\", \"RENDERUSDT\", \"SHIBUSDT\", \"SKYUSDT\", \"SOLUSDT\", \"SUIUSDT\", \"TAOUSDT\", \"TRXUSDT\", \"UNIUSDT\", \"UUSDT\", \"WLDUSDT\", \"WLFIUSDT\", \"XLMUSDT\", \"XRPUSDT\", \"ZECUSDT\"], \"timeframes_by_role\": {\"bias\": \"4h\", \"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-09-01T23:03:20.161875+00:00",
+    "updated_at": "2026-09-01T23:03:20.161875+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260902_101228_83aca5",
+    "strategy_name": "Risk Pct Resolve Test",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 1000.0, \"risk_pct\": 1.0, \"commission_pct\": 0.1, \"slippage_pct\": 0.05, \"position_size_pct\": 10.0, \"start_ms\": null, \"end_ms\": null, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\", \"BTCUSDT\", \"CAKEUSDT\", \"DASHUSDT\", \"DEXEUSDT\", \"DOGEUSDT\", \"DOTUSDT\", \"ENAUSDT\", \"ETCUSDT\", \"ETHUSDT\", \"FILUSDT\", \"GRAMUSDT\", \"HBARUSDT\", \"ICPUSDT\", \"INJUSDT\", \"JSTUSDT\", \"LINKUSDT\", \"LTCUSDT\", \"MORPHOUSDT\", \"NEARUSDT\", \"NEXOUSDT\", \"NIGHTUSDT\", \"ONDOUSDT\", \"PEPEUSDT\", \"POLUSDT\", \"PUMPUSDT\", \"QNTUSDT\", \"RENDERUSDT\", \"SHIBUSDT\", \"SKYUSDT\", \"SOLUSDT\", \"SUIUSDT\", \"TAOUSDT\", \"TRXUSDT\", \"UNIUSDT\", \"UUSDT\", \"WLDUSDT\", \"WLFIUSDT\", \"XLMUSDT\", \"XRPUSDT\", \"ZECUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-09-02T05:12:31.047722+00:00",
+    "updated_at": "2026-09-02T05:12:31.047722+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260903_014629_7519c7",
+    "strategy_name": "SINDHU Deterministic Candidate #9",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 10000.0, \"risk_pct_default\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-09-02T20:46:29.009976+00:00",
+    "updated_at": "2026-09-02T20:46:29.009976+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260906_125325_a4fba7",
+    "strategy_name": "Laxman Rekha 5-EMA Trigger-Candle Strategy -- Confirmation Strict variant [Manual Build]",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 1000.0, \"commission_pct\": 0.1, \"slippage_pct\": 0.05, \"position_size_pct\": 10.0, \"risk_pct\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\", \"BTCUSDT\", \"CAKEUSDT\", \"DASHUSDT\", \"DEXEUSDT\", \"DOGEUSDT\", \"DOTUSDT\", \"ENAUSDT\", \"ETCUSDT\", \"ETHUSDT\", \"FILUSDT\", \"GRAMUSDT\", \"HBARUSDT\", \"ICPUSDT\", \"INJUSDT\", \"JSTUSDT\", \"LINKUSDT\", \"LTCUSDT\", \"MORPHOUSDT\", \"NEARUSDT\", \"NEXOUSDT\", \"NIGHTUSDT\", \"ONDOUSDT\", \"PEPEUSDT\", \"POLUSDT\", \"PUMPUSDT\", \"QNTUSDT\", \"RENDERUSDT\", \"SHIBUSDT\", \"SKYUSDT\", \"SOLUSDT\", \"SUIUSDT\", \"TAOUSDT\", \"TRXUSDT\", \"UNIUSDT\", \"UUSDT\", \"WLDUSDT\", \"WLFIUSDT\", \"XLMUSDT\", \"XRPUSDT\", \"ZECUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\", \"short_tf\": \"15m\"}}",
+    "status": "running",
+    "created_at": "2026-09-06T07:53:25.011041+00:00",
+    "updated_at": "2026-09-06T07:53:25.011041+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260906_162632_5a7ed1",
+    "strategy_name": "Ichimoku 15m Indicator-Exit [Manual Build]",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 1000.0, \"commission_pct\": 0.1, \"slippage_pct\": 0.05, \"position_size_pct\": 10.0, \"risk_pct\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\", \"BTCUSDT\", \"CAKEUSDT\", \"DASHUSDT\", \"DEXEUSDT\", \"DOGEUSDT\", \"DOTUSDT\", \"ENAUSDT\", \"ETCUSDT\", \"ETHUSDT\", \"FILUSDT\", \"GRAMUSDT\", \"HBARUSDT\", \"ICPUSDT\", \"INJUSDT\", \"JSTUSDT\", \"LINKUSDT\", \"LTCUSDT\", \"MORPHOUSDT\", \"NEARUSDT\", \"NEXOUSDT\", \"NIGHTUSDT\", \"ONDOUSDT\", \"PEPEUSDT\", \"POLUSDT\", \"PUMPUSDT\", \"QNTUSDT\", \"RENDERUSDT\", \"SHIBUSDT\", \"SKYUSDT\", \"SOLUSDT\", \"SUIUSDT\", \"TAOUSDT\", \"TRXUSDT\", \"UNIUSDT\", \"UUSDT\", \"WLDUSDT\", \"WLFIUSDT\", \"XLMUSDT\", \"XRPUSDT\", \"ZECUSDT\"], \"timeframes_by_role\": {\"entry\": \"15m\"}}",
+    "status": "running",
+    "created_at": "2026-09-06T11:26:32.297818+00:00",
+    "updated_at": "2026-09-06T11:26:32.297818+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260906_171520_d8fefc",
+    "strategy_name": "Ichimoku 15m Indicator-Exit [Manual Build]",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 1000.0, \"commission_pct\": 0.1, \"slippage_pct\": 0.05, \"position_size_pct\": 10.0, \"risk_pct\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\", \"BTCUSDT\", \"CAKEUSDT\", \"DASHUSDT\", \"DEXEUSDT\", \"DOGEUSDT\", \"DOTUSDT\", \"ENAUSDT\", \"ETCUSDT\", \"ETHUSDT\", \"FILUSDT\", \"GRAMUSDT\", \"HBARUSDT\", \"ICPUSDT\", \"INJUSDT\", \"JSTUSDT\", \"LINKUSDT\", \"LTCUSDT\", \"MORPHOUSDT\", \"NEARUSDT\", \"NEXOUSDT\", \"NIGHTUSDT\", \"ONDOUSDT\", \"PEPEUSDT\", \"POLUSDT\", \"PUMPUSDT\", \"QNTUSDT\", \"RENDERUSDT\", \"SHIBUSDT\", \"SKYUSDT\", \"SOLUSDT\", \"SUIUSDT\", \"TAOUSDT\", \"TRXUSDT\", \"UNIUSDT\", \"UUSDT\", \"WLDUSDT\", \"WLFIUSDT\", \"XLMUSDT\", \"XRPUSDT\", \"ZECUSDT\"], \"timeframes_by_role\": {\"entry\": \"15m\"}}",
+    "status": "running",
+    "created_at": "2026-09-06T12:15:20.397910+00:00",
+    "updated_at": "2026-09-06T12:15:20.397910+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260906_171547_d3e657",
+    "strategy_name": "Ichimoku 15m Indicator-Exit [Manual Build]",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 1000.0, \"commission_pct\": 0.1, \"slippage_pct\": 0.05, \"position_size_pct\": 10.0, \"risk_pct\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\", \"BTCUSDT\", \"CAKEUSDT\", \"DASHUSDT\", \"DEXEUSDT\", \"DOGEUSDT\", \"DOTUSDT\", \"ENAUSDT\", \"ETCUSDT\", \"ETHUSDT\", \"FILUSDT\", \"GRAMUSDT\", \"HBARUSDT\", \"ICPUSDT\", \"INJUSDT\", \"JSTUSDT\", \"LINKUSDT\", \"LTCUSDT\", \"MORPHOUSDT\", \"NEARUSDT\", \"NEXOUSDT\", \"NIGHTUSDT\", \"ONDOUSDT\", \"PEPEUSDT\", \"POLUSDT\", \"PUMPUSDT\", \"QNTUSDT\", \"RENDERUSDT\", \"SHIBUSDT\", \"SKYUSDT\", \"SOLUSDT\", \"SUIUSDT\", \"TAOUSDT\", \"TRXUSDT\", \"UNIUSDT\", \"UUSDT\", \"WLDUSDT\", \"WLFIUSDT\", \"XLMUSDT\", \"XRPUSDT\", \"ZECUSDT\"], \"timeframes_by_role\": {\"entry\": \"15m\"}}",
+    "status": "running",
+    "created_at": "2026-09-06T12:15:47.822224+00:00",
+    "updated_at": "2026-09-06T12:15:47.822224+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260906_172053_0b7533",
+    "strategy_name": "Ichimoku 15m Indicator-Exit [Manual Build]",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 1000.0, \"commission_pct\": 0.1, \"slippage_pct\": 0.05, \"position_size_pct\": 10.0, \"risk_pct\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\", \"BTCUSDT\", \"CAKEUSDT\", \"DASHUSDT\", \"DEXEUSDT\", \"DOGEUSDT\", \"DOTUSDT\", \"ENAUSDT\", \"ETCUSDT\", \"ETHUSDT\", \"FILUSDT\", \"GRAMUSDT\", \"HBARUSDT\", \"ICPUSDT\", \"INJUSDT\", \"JSTUSDT\", \"LINKUSDT\", \"LTCUSDT\", \"MORPHOUSDT\", \"NEARUSDT\", \"NEXOUSDT\", \"NIGHTUSDT\", \"ONDOUSDT\", \"PEPEUSDT\", \"POLUSDT\", \"PUMPUSDT\", \"QNTUSDT\", \"RENDERUSDT\", \"SHIBUSDT\", \"SKYUSDT\", \"SOLUSDT\", \"SUIUSDT\", \"TAOUSDT\", \"TRXUSDT\", \"UNIUSDT\", \"UUSDT\", \"WLDUSDT\", \"WLFIUSDT\", \"XLMUSDT\", \"XRPUSDT\", \"ZECUSDT\"], \"timeframes_by_role\": {\"entry\": \"15m\"}}",
+    "status": "running",
+    "created_at": "2026-09-06T12:20:53.765520+00:00",
+    "updated_at": "2026-09-06T12:20:53.765520+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260907_174954_c9eee2",
+    "strategy_name": "Self-Learning Candidate (risk+trend, v0)",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 10000.0, \"risk_pct_default\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\", \"BTCUSDT\", \"CAKEUSDT\", \"DASHUSDT\", \"DEXEUSDT\", \"DOGEUSDT\", \"DOTUSDT\", \"ENAUSDT\", \"ETCUSDT\", \"ETHUSDT\", \"FILUSDT\", \"GRAMUSDT\", \"HBARUSDT\", \"ICPUSDT\", \"INJUSDT\", \"JSTUSDT\", \"LINKUSDT\", \"LTCUSDT\", \"MORPHOUSDT\", \"NEARUSDT\", \"NEXOUSDT\", \"NIGHTUSDT\", \"ONDOUSDT\", \"PEPEUSDT\", \"POLUSDT\", \"PUMPUSDT\", \"QNTUSDT\", \"RENDERUSDT\", \"SHIBUSDT\", \"SKYUSDT\", \"SOLUSDT\", \"SUIUSDT\", \"TAOUSDT\", \"TRXUSDT\", \"UNIUSDT\", \"UUSDT\", \"WLDUSDT\", \"WLFIUSDT\", \"XLMUSDT\", \"XRPUSDT\", \"ZECUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-09-07T12:49:54.717246+00:00",
+    "updated_at": "2026-09-07T12:49:54.717246+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   },
+   {
+    "batch_id": "20260916_213130_50b2ad",
+    "strategy_name": "Self-Learning Candidate (risk+trend, v0)",
+    "exchange": "binance",
+    "settings_json": "{\"initial_balance\": 10000.0, \"risk_pct_default\": 1.0, \"symbols\": [\"AAVEUSDT\", \"ADAUSDT\", \"ALGOUSDT\", \"APTUSDT\", \"ARBUSDT\", \"ASTERUSDT\", \"ATOMUSDT\", \"AVAXUSDT\", \"BCHUSDT\", \"BNBUSDT\", \"BTCUSDT\", \"CAKEUSDT\", \"DASHUSDT\", \"DEXEUSDT\", \"DOGEUSDT\", \"DOTUSDT\", \"ENAUSDT\", \"ETCUSDT\", \"ETHUSDT\", \"FILUSDT\", \"GRAMUSDT\", \"HBARUSDT\", \"ICPUSDT\", \"INJUSDT\", \"JSTUSDT\", \"LINKUSDT\", \"LTCUSDT\", \"MORPHOUSDT\", \"NEARUSDT\", \"NEXOUSDT\", \"NIGHTUSDT\", \"ONDOUSDT\", \"PEPEUSDT\", \"POLUSDT\", \"PUMPUSDT\", \"QNTUSDT\", \"RENDERUSDT\", \"SHIBUSDT\", \"SKYUSDT\", \"SOLUSDT\", \"SUIUSDT\", \"TAOUSDT\", \"TRXUSDT\", \"UNIUSDT\", \"UUSDT\", \"WLDUSDT\", \"WLFIUSDT\", \"XLMUSDT\", \"XRPUSDT\", \"ZECUSDT\"], \"timeframes_by_role\": {\"entry\": \"5m\"}}",
+    "status": "running",
+    "created_at": "2026-09-16T16:31:30.325496+00:00",
+    "updated_at": "2026-09-16T16:31:30.325496+00:00",
+    "display_name": null,
+    "extraction_override_warning": 0
+   }
+  ],
+  "evolution_jobs": [
+   {
+    "job_id": "evo_manual_1788602431884",
+    "status": "running",
+    "stage": "completed",
+    "checkpoint_json": "{\"tested\": [], \"mutated\": [], \"queue_remaining\": 0, \"archived\": [], \"champions\": {\"strategy\": \"BOT_PLATEAU_G1\", \"generation\": 1, \"lesson\": \"BOT_L001_G28\", \"coin\": \"AVAXUSDT\", \"session\": \"london\", \"timeframe\": \"15m\", \"market_condition\": \"breakout\"}, \"last_tick_at\": \"2026-09-16T20:51:06.075024+00:00\"}",
+    "error": "",
+    "created_at": "2026-09-05T10:00:31.884379+00:00",
+    "updated_at": "2026-09-16T20:51:06.075061+00:00"
+   }
+  ]
+ }
+}

@@ -1,148 +1,165 @@
-/* Login v2 (master plan V2 LG1 + L6, LG3 loading rules). The form works on its own (no framework); the 3D scene is imported only
-   after the form is usable, on idle, and only when the device and the user's settings allow it. */
+/* SINDHU sign-in (login v3). Phase 1: short intro (once per browser session; never with reduced motion).
+   Phase 2: the core moves aside and the sign-in card slides in. The form works without the animation. */
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
-  let assets = {};
-  try { assets = JSON.parse($("sindhu-assets").textContent || "{}"); } catch (e) { /* default paths */ }
-  const asset = k => assets[k] || "/static/" + k;
-  const SPRITE = asset("vendor/lucide-sprite.svg");
-  const icon = n => `<svg class="icon" aria-hidden="true"><use href="${SPRITE}#i-${n}"></use></svg>`;
-  let mode = "login", csrf = "", scene = null;
+  const root = document.documentElement;
+  const KEY = "sx_intro_done";
+  const BOOT = ["Neural core initializing", "Memory lattice mapped", "Data streams 48 / 48 synchronized",
+                "Reasoning layer coherent", "Identity check awaiting operator"];
+  const INTRO_MS = 5600;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let mode = "login", csrf = "", core = null, timers = [], phase = "";
 
+  const narrow = () => window.innerWidth < 820;
+  function setPhase(p) { phase = p; root.setAttribute("data-phase", p); }
+  function introSeen() { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function markSeen() { try { sessionStorage.setItem(KEY, "1"); } catch (e) { /* private mode */ } }
+
+  // ---------- core animation
+  function startCore() {
+    if (!window.SXCore) return;
+    const cores = navigator.hardwareConcurrency || 8, mem = navigator.deviceMemory || 8;
+    try {
+      core = window.SXCore.create($("sxCanvas"), { low: cores <= 4 || mem <= 4, still: reduce });
+    } catch (e) { core = null; }
+  }
+
+  // ---------- phase 1: intro
+  function runIntro() {
+    setPhase("intro");
+    $("sxCard").inert = true;
+    if (core) { core.layout("center", true); core.start(); }
+    const log = $("sxLog"), bar = $("sxBar");
+    BOOT.forEach((line, i) => timers.push(setTimeout(() => {
+      const li = document.createElement("li");
+      li.textContent = line;
+      log.appendChild(li);
+    }, 500 + i * 1000)));
+    const t0 = performance.now();
+    const tick = () => {
+      const p = Math.min(1, (performance.now() - t0) / INTRO_MS);
+      bar.style.transform = "scaleX(" + p.toFixed(3) + ")";
+      $("sxPct").textContent = Math.round(p * 100) + "%";
+      if (p < 1) timers.push(setTimeout(tick, 50)); else ready();
+    };
+    tick();
+  }
+
+  function ready() {
+    if (phase !== "intro") return;
+    setPhase("ready");
+    $("sxEnter").focus({ preventScroll: true });
+  }
+
+  // ---------- phase 2: sign-in card
+  function showLogin(instant) {
+    timers.forEach(clearTimeout); timers = [];
+    markSeen();
+    setPhase("login");
+    if (instant) root.setAttribute("data-instant", "1");
+    $("sxCard").inert = false;
+    if (core) { core.layout(narrow() ? "top" : "side", instant || reduce); core.start(); }
+    setTimeout(() => $("sxUser").focus({ preventScroll: true }), instant ? 0 : 450);
+  }
+
+  // ---------- form
   async function getCsrf() {
-    try { const r = await fetch("/api/auth/csrf", { credentials: "same-origin", cache: "no-store" }); csrf = (await r.json()).csrf || ""; } catch (e) { csrf = ""; }
+    try { const r = await fetch("/api/auth/csrf", { credentials: "same-origin", cache: "no-store" }); csrf = (await r.json()).csrf || ""; }
+    catch (e) { csrf = ""; }
   }
-
-  function showError(msg) { const e = $("lgError"); e.textContent = msg; e.hidden = !msg; }
+  function showError(msg) { const e = $("sxError"); e.textContent = msg; e.hidden = !msg; }
   function busy(on) {
-    const b = $("lgSubmit");
-    b.disabled = on; b.classList.toggle("loading", on);
-    b.innerHTML = on ? `<span class="spin" aria-hidden="true"></span><span class="lbl">${mode === "setup" ? "Creating..." : "Signing in..."}</span>`
-      : `<span class="lbl">${mode === "setup" ? "Create account" : "Sign in"}</span>`;
-    $("lgForm").setAttribute("aria-busy", String(on));
+    const b = $("sxSubmit");
+    b.disabled = on;
+    b.textContent = on ? (mode === "setup" ? "Creating..." : "Signing in...") : (mode === "setup" ? "Create account" : "Sign in");
+    $("sxForm").setAttribute("aria-busy", String(on));
   }
-
   function setMode(m) {
     mode = m;
-    $("lgTitle").textContent = m === "setup" ? "Create the dashboard account" : "Sign in";
-    $("lgConfirmF").hidden = m !== "setup";
-    $("lgPass").setAttribute("autocomplete", m === "setup" ? "new-password" : "current-password");
+    $("sxTitle").textContent = m === "setup" ? "Create account" : "Sign in";
+    $("sxConfirmF").hidden = m !== "setup";
+    $("sxPass").setAttribute("autocomplete", m === "setup" ? "new-password" : "current-password");
     busy(false);
   }
 
   async function submit(e) {
     e.preventDefault();
     showError("");
-    const username = $("lgUser").value.trim(), password = $("lgPass").value;
-    if (!username || !password) { showError("Username aur password dono likho."); (username ? $("lgPass") : $("lgUser")).focus(); return; }
+    const username = $("sxUser").value.trim(), password = $("sxPass").value;
+    if (!username || !password) { showError("Enter your username and password."); (username ? $("sxPass") : $("sxUser")).focus(); return; }
     if (mode === "setup") {
-      if (password.length < 8) { showError("Password kam se kam 8 characters ka ho."); return; }
-      if (password !== $("lgPass2").value) { showError("Dono passwords ek jaise nahi hain."); return; }
+      if (password.length < 8) { showError("Use at least 8 characters."); return; }
+      if (password !== $("sxPass2").value) { showError("The two passwords do not match."); return; }
     }
     busy(true);
     try {
       if (!csrf) await getCsrf();
       const r = await fetch(mode === "setup" ? "/api/auth/setup" : "/api/auth/login", {
-        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Login-CSRF": csrf },
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-Login-CSRF": csrf, "X-Login-Soft": "1" },
         body: JSON.stringify({ username, password }) });
-      if (r.ok) {
-        if (scene && scene.stop) scene.stop();           // free the GPU before leaving
+      let d = {};
+      try { d = await r.json(); } catch (x) { /* not json */ }
+      const status = r.ok && d.ok === false ? d.status : r.status;   // a failed sign-in comes back as 200 + ok:false (no console noise)
+      if (r.ok && d.ok !== false) {
+        if (core) core.stop();
         location.replace("/");
         return;
       }
-      let detail = ""; try { detail = (await r.json()).detail || ""; } catch (x) { /* plain */ }
-      if (r.status === 401) showError("Username ya password galat hai.");
-      else if (r.status === 429) showError(/\d+ s/.test(detail) ? "Bahut zyada galat koshishen. " + detail.replace(/^.*Try again in/, "Dobara try karo") : "Bahut zyada galat koshishen. 10 minute baad try karo.");
-      else if (r.status === 403) { await getCsrf(); showError(mode === "setup" ? String(detail || "Setup allowed nahi.") : "Page purana tha. Ab dobara Sign in dabao."); }
-      else showError(mode === "setup" ? String(detail || "Account nahi bana.") : "Server ne jawab nahi diya. Thodi der baad try karo (free server ~1 minute mein jaagta hai).");
-      $("lgPass").select();
+      const detail = String(d.detail || "");
+      const wait = (detail.match(/(\d+)\s*s/) || [])[1];
+      if (status === 401) showError("Incorrect username or password.");
+      else if (status === 429) showError(wait ? "Too many attempts. Try again in " + wait + " s." : "Too many attempts. Try again later.");
+      else if (status === 403) { await getCsrf(); showError(mode === "setup" ? "Not allowed." : "The page was out of date. Press Sign in again."); }
+      else showError("The server did not respond. Try again in a minute.");
+      $("sxPass").select();
     } catch (err) {
-      showError("Server tak nahi pahunch sake. Internet check karo, ya 1 minute baad try karo (free server jaag raha ho sakta hai).");
+      showError("Cannot reach the server. Check the connection and try again.");
     }
     busy(false);
   }
 
   function wire() {
-    $("lgReveal").innerHTML = icon("eye");
-    $("lgReveal").addEventListener("click", () => {
-      const p = $("lgPass"), show = p.type === "password";
+    const rev = $("sxReveal");
+    rev.addEventListener("click", () => {
+      const p = $("sxPass"), show = p.type === "password";
       p.type = show ? "text" : "password";
-      $("lgReveal").innerHTML = icon(show ? "eye-off" : "eye");
-      $("lgReveal").setAttribute("aria-pressed", String(show));
-      $("lgReveal").setAttribute("aria-label", show ? "Hide password" : "Show password");
+      rev.textContent = show ? "Hide" : "Show";
+      rev.setAttribute("aria-pressed", String(show));
+      rev.setAttribute("aria-label", show ? "Hide password" : "Show password");
       p.focus();
     });
-    const caps = e => { if (e.getModifierState) $("lgCaps").hidden = !e.getModifierState("CapsLock"); };
-    ["lgPass", "lgPass2", "lgUser"].forEach(id => { $(id).addEventListener("keydown", caps); $(id).addEventListener("keyup", caps); });
-    $("lgForgot").addEventListener("click", () => {
-      const h = $("lgHelp"), open = h.hidden;
-      h.hidden = !open; $("lgForgot").setAttribute("aria-expanded", String(open));
+    const caps = e => { if (e.getModifierState) $("sxCaps").hidden = !e.getModifierState("CapsLock"); };
+    ["sxUser", "sxPass", "sxPass2"].forEach(id => { $(id).addEventListener("keydown", caps); $(id).addEventListener("keyup", caps); });
+    $("sxForm").addEventListener("submit", submit);
+    $("sxSkip").addEventListener("click", () => showLogin(false));
+    $("sxEnter").addEventListener("click", () => showLogin(false));
+    document.addEventListener("keydown", e => {
+      if (phase === "ready" && e.key === "Enter") { e.preventDefault(); showLogin(false); }
+      else if ((phase === "intro" || phase === "ready") && e.key === "Escape") showLogin(false);
     });
-    $("lgForm").addEventListener("submit", submit);
-    const tick = () => { $("lgClock").textContent = new Date().toISOString().slice(11, 16) + " UTC"; };
-    tick(); setInterval(tick, 15000);
-    try { $("lgBuild").textContent = JSON.parse($("sindhu-build").textContent || '""'); } catch (e) { /* none */ }
+    window.addEventListener("resize", () => { if (phase === "login" && core) core.layout(narrow() ? "top" : "side", true); });
+    const clock = () => { $("sxClock").textContent = new Date().toISOString().slice(11, 19) + " UTC"; };
+    clock(); setInterval(clock, 1000);
+    try { $("sxBuild").textContent = JSON.parse($("sx-build").textContent || '""'); } catch (e) { /* none */ }
   }
 
   async function status() {
     try {
-      const r = await fetch("/api/auth/status", { credentials: "same-origin", cache: "no-store" });
-      const d = await r.json();
-      if (d.logged_in) { location.replace("/"); return; }
+      const d = await (await fetch("/api/auth/status", { credentials: "same-origin", cache: "no-store" })).json();
+      if (d.logged_in) { if (core) core.stop(); location.replace("/"); return; }
       setMode(d.configured ? "login" : "setup");
     } catch (e) { setMode("login"); }
   }
 
-  // ---- LG3: decide whether the live scene may run, then import it lazily
-  const FORCE = /[?&]scene=force/.test(location.search);    // only for rendering the poster image (tools/login_poster.py)
-  function sceneAllowed() {
-    if (FORCE) return { ok: true, low: false };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return { ok: false, why: "reduced-motion" };
-    try {
-      const c = document.createElement("canvas");
-      const gl = c.getContext("webgl2") || c.getContext("webgl");
-      if (!gl) return { ok: false, why: "no-webgl" };
-      const lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
-    } catch (e) { return { ok: false, why: "no-webgl" }; }
-    const cores = navigator.hardwareConcurrency || 8, mem = navigator.deviceMemory || 8;
-    return { ok: true, low: cores <= 4 || mem <= 4 };
-  }
-
-  async function marketLine() {
-    try {
-      const d = await (await fetch("/api/public/login-scene", { credentials: "same-origin" })).json();
-      if (d.source === "live" && d.last_open_utc) {
-        const min = Math.max(0, Math.round((Date.now() - Date.parse(d.last_open_utc)) / 60000) - 15);
-        $("lgMarket").textContent = `Market data: BTC/USDT 15m, updated ${min} min ago`;
-        $("lgCaption").textContent = "BTC/USDT 15m, last 96 candles";
-      } else {
-        $("lgMarket").textContent = "Market data: demo (no fresh candles in memory)";
-        $("lgCaption").textContent = "Demo data";
-      }
-      return d;
-    } catch (e) { $("lgMarket").textContent = "Market data: not available"; return null; }
-  }
-
-  async function startScene(data) {
-    const allow = sceneAllowed();
-    document.documentElement.setAttribute("data-scene", allow.ok ? (allow.low ? "low" : "full") : allow.why);
-    if (!allow.ok || !data) return;
-    try {
-      const mod = await import(asset("js/v2/login_scene.js"));
-      scene = await mod.start($("lgCanvas"), data, { threeUrl: asset("vendor/three-0.160.1.module.min.js"), low: allow.low, noWatchdog: FORCE,
-        onFallback: why => { console.warn("[login-scene] fallback: " + why); document.documentElement.setAttribute("data-scene", why); $("lgPoster").classList.remove("off"); $("lgCanvas").classList.remove("on"); } });
-      if (scene) { $("lgCanvas").classList.add("on"); $("lgPoster").classList.add("off"); }
-    } catch (e) { document.documentElement.setAttribute("data-scene", "error"); }
-  }
-
   function boot() {
+    root.setAttribute("data-motion", reduce ? "reduced" : "full");
     wire();
-    $("lgUser").focus();
+    startCore();
+    if (reduce || introSeen()) showLogin(true); else runIntro();
     status();
     getCsrf();
-    const idle = window.requestIdleCallback || (fn => setTimeout(fn, 300));
-    idle(async () => { const d = await marketLine(); startScene(d); }, { timeout: 2000 });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

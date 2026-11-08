@@ -1,0 +1,1376 @@
+{
+ "note": "master plan V3 multiple-testing register; edit only through data_platform/test_register.py",
+ "tests": [
+  {
+   "id": "lib42:0113516effdb",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "0113516effdb",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 1.0,
+   "result": {
+    "pf": 0.526,
+    "positions": 5740
+   }
+  },
+  {
+   "id": "lib42:04598eaca214",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "04598eaca214",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.6467,
+   "result": {
+    "pf": 0.51,
+    "positions": 48161
+   }
+  },
+  {
+   "id": "lib42:0897eb126593",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "0897eb126593",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.9401,
+   "result": {
+    "pf": 0.727,
+    "positions": 11813
+   }
+  },
+  {
+   "id": "lib42:1be394d92302",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "1be394d92302",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.5329,
+   "result": {
+    "pf": 0.597,
+    "positions": 17792
+   }
+  },
+  {
+   "id": "lib42:1e0a42397286",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "1e0a42397286",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.008,
+   "result": {
+    "pf": 0.639,
+    "positions": 13685
+   }
+  },
+  {
+   "id": "lib42:1f43468bb6af",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "1f43468bb6af",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.0379,
+   "result": {
+    "pf": 0.759,
+    "positions": 13165
+   }
+  },
+  {
+   "id": "lib42:2d7299c7a197",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "2d7299c7a197",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.3393,
+   "result": {
+    "pf": 0.752,
+    "positions": 1605
+   }
+  },
+  {
+   "id": "lib42:2f6ff7755c8f",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "2f6ff7755c8f",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.002,
+   "result": {
+    "pf": 0.635,
+    "positions": 17679
+   }
+  },
+  {
+   "id": "lib42:4334392c8c67",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "4334392c8c67",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.2914,
+   "result": {
+    "pf": 0.782,
+    "positions": 494
+   }
+  },
+  {
+   "id": "lib42:433942cfbbe0",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "433942cfbbe0",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.5988,
+   "result": {
+    "pf": 0.583,
+    "positions": 19966
+   }
+  },
+  {
+   "id": "lib42:45040c58cf5a",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "45040c58cf5a",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.9681,
+   "result": {
+    "pf": 0.591,
+    "positions": 12360
+   }
+  },
+  {
+   "id": "lib42:480cc42075a4",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "480cc42075a4",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.6766,
+   "result": {
+    "pf": 0.712,
+    "positions": 2715
+   }
+  },
+  {
+   "id": "lib42:52c6ab43fd4a",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "52c6ab43fd4a",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 1.0,
+   "result": {
+    "pf": 0.659,
+    "positions": 4002
+   }
+  },
+  {
+   "id": "lib42:594c16205e7f",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "594c16205e7f",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.6886,
+   "result": {
+    "pf": 0.631,
+    "positions": 17647
+   }
+  },
+  {
+   "id": "lib42:59978271c6ce",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "59978271c6ce",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.0399,
+   "result": {
+    "pf": 0.689,
+    "positions": 23212
+   }
+  },
+  {
+   "id": "lib42:62e44ad0fa92",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "62e44ad0fa92",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.998,
+   "result": {
+    "pf": 0.613,
+    "positions": 15035
+   }
+  },
+  {
+   "id": "lib42:6c9dddb14b67",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "6c9dddb14b67",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.8543,
+   "result": {
+    "pf": 0.727,
+    "positions": 4288
+   }
+  },
+  {
+   "id": "lib42:74c3a80238d4",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "74c3a80238d4",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.9621,
+   "result": {
+    "pf": 0.602,
+    "positions": 16803
+   }
+  },
+  {
+   "id": "lib42:770d68250de1",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "770d68250de1",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 1.0,
+   "result": {
+    "pf": 1.277,
+    "positions": 299
+   }
+  },
+  {
+   "id": "lib42:7775cebf0fd3",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "7775cebf0fd3",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.1257,
+   "result": {
+    "pf": 0.65,
+    "positions": 8495
+   }
+  },
+  {
+   "id": "lib42:7c8a8f40ce2a",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "7c8a8f40ce2a",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.014,
+   "result": {
+    "pf": 0.546,
+    "positions": 17026
+   }
+  },
+  {
+   "id": "lib42:86a1e5062c20",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "86a1e5062c20",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 1.0,
+   "result": {
+    "pf": 0.358,
+    "positions": 134525
+   }
+  },
+  {
+   "id": "lib42:86ceac60820b",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "86ceac60820b",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.0739,
+   "result": {
+    "pf": 0.665,
+    "positions": 1766
+   }
+  },
+  {
+   "id": "lib42:872544b77a57",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "872544b77a57",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.1377,
+   "result": {
+    "pf": 0.595,
+    "positions": 8967
+   }
+  },
+  {
+   "id": "lib42:87c0c79ac0cb",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "87c0c79ac0cb",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 1.0,
+   "result": {
+    "pf": 0.647,
+    "positions": 9570
+   }
+  },
+  {
+   "id": "lib42:8a048e8a2224",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "8a048e8a2224",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.986,
+   "result": {
+    "pf": 0.563,
+    "positions": 3278
+   }
+  },
+  {
+   "id": "lib42:8d94d5ee403f",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "8d94d5ee403f",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 1.0,
+   "result": {
+    "pf": 1.793,
+    "positions": 121
+   }
+  },
+  {
+   "id": "lib42:96f7cb9100f0",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "96f7cb9100f0",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.9142,
+   "result": {
+    "pf": 0.64,
+    "positions": 26935
+   }
+  },
+  {
+   "id": "lib42:99fbf2454f8a",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "99fbf2454f8a",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.9741,
+   "result": {
+    "pf": 0.737,
+    "positions": 1696
+   }
+  },
+  {
+   "id": "lib42:b36687e8401a",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "b36687e8401a",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.0758,
+   "result": {
+    "pf": 0.694,
+    "positions": 28287
+   }
+  },
+  {
+   "id": "lib42:bddde91aee6d",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "bddde91aee6d",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.9321,
+   "result": {
+    "pf": 0.665,
+    "positions": 7424
+   }
+  },
+  {
+   "id": "lib42:beab3636067e",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "beab3636067e",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 1.0,
+   "result": {
+    "pf": 1.443,
+    "positions": 509
+   }
+  },
+  {
+   "id": "lib42:c502890cdef2",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "c502890cdef2",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.5409,
+   "result": {
+    "pf": 0.658,
+    "positions": 1356
+   }
+  },
+  {
+   "id": "lib42:ca0777badd9f",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "ca0777badd9f",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.3992,
+   "result": {
+    "pf": 0.6,
+    "positions": 13466
+   }
+  },
+  {
+   "id": "lib42:d781b37694ef",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "d781b37694ef",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.9641,
+   "result": {
+    "pf": 1.091,
+    "positions": 576
+   }
+  },
+  {
+   "id": "lib42:df643d86c987",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "df643d86c987",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.1138,
+   "result": {
+    "pf": 0.582,
+    "positions": 8706
+   }
+  },
+  {
+   "id": "lib42:e25028146948",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "e25028146948",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.016,
+   "result": {
+    "pf": 0.75,
+    "positions": 1313
+   }
+  },
+  {
+   "id": "lib42:e2d090ed4ff4",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "e2d090ed4ff4",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.0699,
+   "result": {
+    "pf": 0.655,
+    "positions": 17377
+   }
+  },
+  {
+   "id": "lib42:e636f066f17e",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "e636f066f17e",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.0619,
+   "result": {
+    "pf": 0.612,
+    "positions": 6983
+   }
+  },
+  {
+   "id": "lib42:eba4cc77ee31",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "eba4cc77ee31",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.1996,
+   "result": {
+    "pf": 0.604,
+    "positions": 2953
+   }
+  },
+  {
+   "id": "lib42:edb442d731aa",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "edb442d731aa",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.002,
+   "result": {
+    "pf": 0.595,
+    "positions": 18695
+   }
+  },
+  {
+   "id": "lib42:f4bfea4e22e0",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "f4bfea4e22e0",
+   "params": {},
+   "universe": "dataset universe (protocol)",
+   "window": "development window (protocol, before 2026-09-01)",
+   "source": "experiments/protocol_rigor.json",
+   "p_value": 0.4052,
+   "result": {
+    "pf": 0.365,
+    "positions": 254
+   }
+  },
+  {
+   "id": "bv2:donchian__base",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "Donchian Trend Ensemble (1d, long-only)",
+   "params": {},
+   "universe": "daily universe",
+   "window": "walk-forward (BENCHMARK_PREREGISTRATION_V2)",
+   "source": "paper_trading/benchmark_v2_summary.json",
+   "p_value": 0.16783216783216784,
+   "result": {
+    "verdict": "FRAGILE"
+   }
+  },
+  {
+   "id": "bv2:tsmom__base",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "Vol-scaled TSMOM (1d, weekly, long-only)",
+   "params": {},
+   "universe": "daily universe",
+   "window": "walk-forward (BENCHMARK_PREREGISTRATION_V2)",
+   "source": "paper_trading/benchmark_v2_summary.json",
+   "p_value": 0.11688311688311688,
+   "result": {
+    "verdict": "FRAGILE"
+   }
+  },
+  {
+   "id": "cand:8d94d5ee403f_20261105_0407:8d94d5ee403f",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "8d94d5ee403f",
+   "params": {},
+   "universe": "candidate evaluation",
+   "window": "development window",
+   "source": "candidates/8d94d5ee403f_20261105_0407",
+   "p_value": 0.9502,
+   "result": {
+    "pf": 1.933
+   }
+  },
+  {
+   "id": "cand:demo4hbreak01_20261105_1311:demo4hbreak01",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "demo4hbreak01",
+   "params": {},
+   "universe": "candidate evaluation",
+   "window": "development window",
+   "source": "candidates/demo4hbreak01_20261105_1311",
+   "p_value": 0.982,
+   "result": {
+    "pf": 0.761
+   }
+  },
+  {
+   "id": "cand:ichimoku_sensitivity",
+   "registered_at": "2026-11-08T08:25:13+00:00",
+   "strategy": "ichimoku_sensitivity",
+   "params": {
+    "grid": "see folder"
+   },
+   "universe": "candidate evaluation",
+   "window": "development window",
+   "source": "candidates/ichimoku_sensitivity",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v3:ST01:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 150,
+    "buffer": 0.0
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 3,
+    "pf": 0.0
+   }
+  },
+  {
+   "id": "v3:ST01:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 150,
+    "buffer": 0.02
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 1,
+    "pf": 0.0
+   }
+  },
+  {
+   "id": "v3:ST01:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 200,
+    "buffer": 0.0
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST01:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 200,
+    "buffer": 0.02
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST01:4",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 250,
+    "buffer": 0.0
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST01:5",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST01",
+   "params": {
+    "L": 250,
+    "buffer": 0.02
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST02:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 30,
+    "K": 4
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST02:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 30,
+    "K": 5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST02:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 60,
+    "K": 4
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST02:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 60,
+    "K": 5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST02:4",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 90,
+    "K": 4
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST02:5",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST02",
+   "params": {
+    "lookback": 90,
+    "K": 5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST03:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST03",
+   "params": {
+    "T": 5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.09799999999999998,
+   "result": {
+    "n": 1273,
+    "pf": 0.6222960166527343
+   }
+  },
+  {
+   "id": "v3:ST03:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST03",
+   "params": {
+    "T": 10
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.18799999999999994,
+   "result": {
+    "n": 2276,
+    "pf": 0.5873669167188256
+   }
+  },
+  {
+   "id": "v3:ST03:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST03",
+   "params": {
+    "T": 15
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.659,
+   "result": {
+    "n": 3117,
+    "pf": 0.5360136602275452
+   }
+  },
+  {
+   "id": "v3:ST04:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST04",
+   "params": {
+    "P": 10
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.515,
+   "result": {
+    "n": 174,
+    "pf": 0.7128622926766663
+   }
+  },
+  {
+   "id": "v3:ST04:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST04",
+   "params": {
+    "P": 20
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.10400000000000009,
+   "result": {
+    "n": 247,
+    "pf": 0.9389252735304101
+   }
+  },
+  {
+   "id": "v3:ST05:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST05",
+   "params": {
+    "period": 10,
+    "multiplier": 2
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.483,
+   "result": {
+    "n": 102,
+    "pf": 0.8020030927005147
+   }
+  },
+  {
+   "id": "v3:ST05:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST05",
+   "params": {
+    "period": 10,
+    "multiplier": 3
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.265,
+   "result": {
+    "n": 44,
+    "pf": 1.045843717476365
+   }
+  },
+  {
+   "id": "v3:ST05:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST05",
+   "params": {
+    "period": 14,
+    "multiplier": 2
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.367,
+   "result": {
+    "n": 97,
+    "pf": 0.8887152860886434
+   }
+  },
+  {
+   "id": "v3:ST05:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST05",
+   "params": {
+    "period": 14,
+    "multiplier": 3
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.5660000000000001,
+   "result": {
+    "n": 52,
+    "pf": 0.7286752164426059
+   }
+  },
+  {
+   "id": "v3:ST06:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST06",
+   "params": {
+    "v_target": 0.3
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST06:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST06",
+   "params": {
+    "v_target": 0.4
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST06:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST06",
+   "params": {
+    "v_target": 0.5
+   },
+   "universe": "BTCUSDT,ETHUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST07:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     35.0,
+     50.0
+    ],
+    "target_r": 1.5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.14,
+   "result": {
+    "n": 4727,
+    "pf": 0.3321751228465168
+   }
+  },
+  {
+   "id": "v3:ST07:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     35.0,
+     50.0
+    ],
+    "target_r": 2.0
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.028000000000000025,
+   "result": {
+    "n": 4461,
+    "pf": 0.379583658627946
+   }
+  },
+  {
+   "id": "v3:ST07:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     35.0,
+     50.0
+    ],
+    "target_r": 3.0
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.10299999999999998,
+   "result": {
+    "n": 4240,
+    "pf": 0.3985966127235503
+   }
+  },
+  {
+   "id": "v3:ST07:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     30.0,
+     45.0
+    ],
+    "target_r": 1.5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.32900000000000007,
+   "result": {
+    "n": 392,
+    "pf": 0.39302987289805025
+   }
+  },
+  {
+   "id": "v3:ST07:4",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     30.0,
+     45.0
+    ],
+    "target_r": 2.0
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.375,
+   "result": {
+    "n": 391,
+    "pf": 0.41354678009538987
+   }
+  },
+  {
+   "id": "v3:ST07:5",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST07",
+   "params": {
+    "rsi_band": [
+     30.0,
+     45.0
+    ],
+    "target_r": 3.0
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.6910000000000001,
+   "result": {
+    "n": 388,
+    "pf": 0.3783824056360805
+   }
+  },
+  {
+   "id": "v3:ST08:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST08",
+   "params": {
+    "target_r": 1.5,
+    "sessions": [
+     "asia",
+     "london",
+     "new_york"
+    ]
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.0,
+   "result": {
+    "n": 1505,
+    "pf": 0.41305303028491697
+   }
+  },
+  {
+   "id": "v3:ST08:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST08",
+   "params": {
+    "target_r": 1.5,
+    "sessions": [
+     "london",
+     "new_york"
+    ]
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.0,
+   "result": {
+    "n": 1040,
+    "pf": 0.45302423889553406
+   }
+  },
+  {
+   "id": "v3:ST08:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST08",
+   "params": {
+    "target_r": 2.0,
+    "sessions": [
+     "asia",
+     "london",
+     "new_york"
+    ]
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.0,
+   "result": {
+    "n": 1495,
+    "pf": 0.46609992345432544
+   }
+  },
+  {
+   "id": "v3:ST08:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST08",
+   "params": {
+    "target_r": 2.0,
+    "sessions": [
+     "london",
+     "new_york"
+    ]
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.0,
+   "result": {
+    "n": 1036,
+    "pf": 0.5207159102678885
+   }
+  },
+  {
+   "id": "v3:ST09:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST09",
+   "params": {
+    "breakout_window": 20,
+    "exit_window": 10
+   },
+   "universe": "ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LINKUSDT,WL",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST09:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST09",
+   "params": {
+    "breakout_window": 20,
+    "exit_window": 20
+   },
+   "universe": "ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LINKUSDT,WL",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST09:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST09",
+   "params": {
+    "breakout_window": 40,
+    "exit_window": 10
+   },
+   "universe": "ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LINKUSDT,WL",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST09:3",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST09",
+   "params": {
+    "breakout_window": 40,
+    "exit_window": 20
+   },
+   "universe": "ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LINKUSDT,WL",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": null,
+   "result": {
+    "n": 0,
+    "pf": null
+   }
+  },
+  {
+   "id": "v3:ST10:0",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST10",
+   "params": {
+    "k": 1.5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.07299999999999995,
+   "result": {
+    "n": 1061,
+    "pf": 0.4640758683463845
+   }
+  },
+  {
+   "id": "v3:ST10:1",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST10",
+   "params": {
+    "k": 2.0
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.1090000000000001,
+   "result": {
+    "n": 415,
+    "pf": 0.515618907785606
+   }
+  },
+  {
+   "id": "v3:ST10:2",
+   "registered_at": "2026-11-08T08:38:34+00:00",
+   "strategy": "ST10",
+   "params": {
+    "k": 2.5
+   },
+   "universe": "BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ZECUSDT,BNBUSDT,DOGEUSDT,SUIUSDT,TRXUSDT,ASTERUSDT,ADAUSDT,TAOUSDT,PEPEUSDT,NEARUSDT,LIN",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.run_st prereg 238a87c",
+   "p_value": 0.12400000000000011,
+   "result": {
+    "n": 158,
+    "pf": 0.5431413166061947
+   }
+  }
+ ]
+}

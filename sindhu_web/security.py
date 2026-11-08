@@ -46,8 +46,9 @@ _EXEMPT_PATHS = {"/", "/api/token"}
 # below. A wrong/missing secret there returns 401 before the payload is
 # ever touched -- exempting this one path from the LOGIN gate does not
 # loosen that check at all.
-_LOGIN_EXEMPT_PATHS = {"/login", "/api/auth/status", "/api/auth/setup", "/api/auth/login", "/api/auth/csrf", "/health", "/health/details",
-                        "/api/public/login-scene",
+# Login v3 (privacy): /health/details and the old public sign-in scene data are NOT here any more (details need a session; the scene
+# endpoint is gone). robots.txt is public and says "Disallow: /".
+_LOGIN_EXEMPT_PATHS = {"/login", "/api/auth/status", "/api/auth/setup", "/api/auth/login", "/api/auth/csrf", "/health", "/robots.txt",
                         "/api/paper-trading/strategy-sync/push",
                         # Master Task Expansion, Part 2: the LOCAL machine's cloud-aware
                         # auto-stop scheduler polls this from outside any browser session,
@@ -181,20 +182,14 @@ async def token_guard_middleware(request: Request, call_next):
     # the login gate further down) -- it reveals nothing sensitive (no
     # trading data, no settings, not even whether an account exists), so
     # bypassing the LAN check for it unconditionally costs nothing.
-    if path in ("/health", "/health/details"):     # /health/details (master plan A17) shows no secrets: public like /health
+    if path in ("/health", "/robots.txt"):     # login v3: /health only says {"status": "ok"}; /health/details needs a session
         return await call_next(request)
 
     # Master plan A1/S2: a path that matches NO route (bot probes such as /wp-admin, /order, /contact) gets a tiny 404 right here,
     # before the session lookup below. That lookup is a database call: on Cloud every probe used to cost one (and a thread waiting
     # on a slow database), only to end in a redirect to /login. Known routes behave exactly as before.
-    if not _matches_any_route(request):
-        try:                                              # master plan V2 PG9: a person gets a real page, a bot the tiny text
-            from sindhu_web import assets as _a
-            if _a.wants_html(request):
-                return _a.error_page(404)
-        except Exception:
-            pass
-        return PlainTextResponse("not found", status_code=404)
+    if not _matches_any_route(request):                  # login v3: the same plain 404 for everyone, no page, no framework text
+        return PlainTextResponse("Not found", status_code=404, headers={"Cache-Control": "no-store"})
 
     client_host = request.client.host if request.client else None
     if not _is_lan_client(client_host):
@@ -210,7 +205,13 @@ async def token_guard_middleware(request: Request, call_next):
     # just decided one layer up. Static files stay reachable (app.js/
     # app.css are code, not data -- serving them pre-login leaks nothing,
     # and the login page needs this same static mount available too).
-    if path != "/" and path not in _LOGIN_EXEMPT_PATHS and not path.startswith("/static") and not path.startswith("/assets/"):
+    # Login v3 (privacy): static files are no longer all public -- only the few the sign-in/error pages use (assets.PUBLIC_FILES).
+    # Any other /static or /assets file needs a session; without one it is a plain 404, so the app's code cannot be read from outside.
+    if path.startswith("/static") or path.startswith("/assets/"):
+        from sindhu_web import assets as _a
+        if not _a.is_public(path) and not await run_in_threadpool(auth.is_valid_session, request.cookies.get(auth.SESSION_COOKIE)):
+            return PlainTextResponse("Not found", status_code=404, headers={"Cache-Control": "no-store"})
+    elif path != "/" and path not in _LOGIN_EXEMPT_PATHS:
         session_token = request.cookies.get(auth.SESSION_COOKIE)
         # Blocking DB lookup: run it in the thread pool. Called directly it froze the WHOLE event loop (so /health too) whenever the
         # database was slow or waking up (Day 4 finding).
@@ -248,3 +249,27 @@ async def security_headers_middleware(request, call_next):
     except Exception:
         pass
     return response
+
+
+def drop_uvicorn_server_header():
+    """Login v3 (privacy): remove uvicorn's default "server: uvicorn" response header without changing the start command.
+    Called at module level by the app modules, i.e. while uvicorn's Config.load() is importing the app: the headers are already
+    computed in that frame's Config, and uvicorn re-reads config.encoded_headers on every tick, so editing them here is enough.
+    The start command can also say --no-server-header (render.yaml / Procfile); this covers a dashboard command without it.
+    Returns True when a Config was found (False under tests / other servers: nothing to do)."""
+    try:
+        import sys
+        mod = sys.modules.get("uvicorn.config")        # no import here: only act when uvicorn itself is loading this app
+        if mod is None:
+            return False
+        f = sys._getframe(1)
+        while f is not None:
+            cfg = f.f_locals.get("self")
+            if isinstance(cfg, mod.Config):
+                cfg.server_header = False
+                cfg.encoded_headers = [h for h in getattr(cfg, "encoded_headers", []) if h[0] != b"server"]
+                return True
+            f = f.f_back
+    except Exception:
+        pass
+    return False

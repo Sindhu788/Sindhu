@@ -104,7 +104,7 @@
       `<a class="btn ghost set-nav" href="#/settings?g=${id}" ${id === current ? 'aria-current="page"' : ""}>${esc(lbl)}</a>`).join("")}</div>
       <div class="card" style="margin-top:12px"><div class="card-h"><h3>Local vs Cloud</h3></div><div class="card-b" style="font-size:12px">
         <p class="t-2" style="margin-bottom:8px">Settings that differ (parity check). Change them on the side you want; nothing syncs by itself.</p>
-        <table class="tbl dense"><thead><tr><th>Setting</th><th>Local</th><th>Cloud</th></tr></thead><tbody>${PARITY.map(p => `<tr><td>${esc(p[0])}</td><td class="mono">${esc(p[1])}</td><td class="mono">${esc(p[2])}</td></tr>`).join("")}</tbody></table>
+        <div class="scroll-x" tabindex="0" role="region" aria-label="Local vs Cloud settings"><table class="tbl dense"><thead><tr><th>Setting</th><th>Local</th><th>Cloud</th></tr></thead><tbody>${PARITY.map(p => `<tr><td>${esc(p[0])}</td><td class="mono">${esc(p[1])}</td><td class="mono">${esc(p[2])}</td></tr>`).join("")}</tbody></table></div>
         <p class="t-hint" style="margin-top:8px">This server: config hash <span class="mono">${esc(det.config_hash || "--")}</span></p></div></div></nav>
       <section class="span-9"><div class="card"><div class="card-h"><h3 id="sgTitle"></h3></div><div class="card-b" id="sgBody"></div></div></section></div>`;
     document.getElementById("sgTitle").textContent = (GROUPS.find(g => g[0] === current) || GROUPS[0])[1];

@@ -31,8 +31,9 @@ class MultiTimeframeContext:
         self.exchange = exchange
         self.symbol = symbol
         self.roles = dict(timeframes)
+        # start_ms may be one value for every role, or {role: start_ms} (master plan V3 S9: fast roles need less history)
         self.frames = {
-            role: get_ohlcv(exchange, symbol, tf, start_ms, end_ms)
+            role: get_ohlcv(exchange, symbol, tf, start_ms.get(role) if isinstance(start_ms, dict) else start_ms, end_ms)
             for role, tf in self.roles.items()
         }
         self.merged = None

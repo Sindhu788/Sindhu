@@ -180,3 +180,61 @@ Keep one copy on a different physical disk or cloud drive too; C: and D: on this
 | **Does the app keep running after a work session ends?** | **NO.** `D:\sindhu_runtime\supervisor.log` shows a fresh "supervisor started" at the start of every session (4 Nov 14:30, 15:45, 17:53, 23:50; 5 Nov 08:43, 10:58) with nothing in between: the app was dead each time. Programs started from inside the assistant's session are stopped when the session ends, even with the detached launcher |
 | Laptop sleep and wake | **NOT VERIFIED.** The laptop did sleep and wake six times in two days (Windows power log), but I did not put it to sleep on purpose: unattended, nothing would wake it again. Normal Windows behaviour is that programs survive sleep; the app is expected to continue, but this was not proven |
 **What this means for you:** the local app only runs when YOU start it. Double-click `OPEN_SINDHU.cmd` (on the Desktop or in `D:\sindhu_runtime`) and keep that window; programs you start yourself are not stopped by the assistant. After a PC restart or a sleep that confuses it, double-click it again: it never starts a second copy.
+
+## 8. Neon quota exceeded (seen 6 Nov 2026 17:32 UTC)
+- Symptom: Cloud `/health` times out; Render shows the service restarting; log: `psycopg2.OperationalError ... Your account or project
+  has exceeded the quota`; a deploy ends as `update_failed` ("Application startup failed").
+- Check: console.neon.tech -> Billing / Usage (which quota, reset date).
+- Fix (owner): wait for the reset or upgrade the plan. No code change helps; the app recovers by itself once Neon accepts connections.
+  Then redeploy the latest tested commit if a deploy failed meanwhile.
+
+## 9. New dashboard (master plan V2)
+- `/` = new app (Home, Trades, Strategies, Backtests, Settings, System); `/legacy` = the old dashboard, unchanged.
+- Footer `build <commit>-<hash>` = which design is live. Old CSS/JS can no longer stick: every file URL carries its content hash.
+- Login problems: `owner` + DASHBOARD_PASSWORD always works; reset the saved account with `python -m tools.reset_dashboard_user`.
+- System page: trading state, memory, scans, database round trip (`[db-latency]`), stage timing, refetch queue, log lines per hour.
+
+## 10. Local start and troubleshooting (Login V3, 7 Nov 2026)
+Start: double-click `D:\sindhu_runtime\start_local.cmd` (git copy: `ops/local/start_local.cmd`). It runs `tools/start_local.py`, which:
+- opens nothing twice: if http://127.0.0.1:8420/health already answers it only opens the browser;
+- starts `web_main.py` from `D:\sindhu_clean` in safe mode (forced: SINDHU_SAFE_START=1, public signals disabled, Telegram dry run),
+  output to `D:\sindhu_runtime\server.log`, prints dots while waiting (cold start ~70 s, warm ~15 s);
+- always uses the local SQLite data in `D:\sindhu\data`: `DATABASE_URL` is removed for the child process, so Neon down / over quota
+  never stops the laptop app (`SINDHU_LOCAL_ALLOW_POSTGRES=1` opts out on purpose);
+- prints `SINDHU running at http://127.0.0.1:8420` and opens the browser; on failure prints `SINDHU did NOT start.` + one plain reason.
+
+| Message in the window | Meaning | Fix |
+|---|---|---|
+| `port 8420 is used by another program` | something else listens on 8420 | `D:\sindhu_runtime\stop_local.cmd`, or restart Windows |
+| `A Python package is missing: <name>` | the venv is incomplete | section 11 / 11b (permanent venv `D:\sindhu_venv_stable`) |
+| `tried to use the cloud database (Neon)` | `SINDHU_LOCAL_ALLOW_POSTGRES=1` is set with a Neon URL | remove that variable |
+| `database file is locked` | another SINDHU process holds the SQLite file | `stop_local.cmd`, start again |
+| `Windows refused access` | a file is open elsewhere or blocked | close other SINDHU windows; section 11 (Smart App Control) |
+| `did not answer in time` | start took > 4 min | read the end of `server.log` |
+| window shows only the title, nothing else | an OLD start_local.cmd (before 7 Nov) | copy `ops/local/start_local.cmd` to `D:\sindhu_runtime\` (old copy kept as `start_local.cmd.bak_v2`) |
+
+Root cause of "only a terminal window appears" (7 Nov): the old cmd sent all output to server.log and set SINDHU_OPEN_BROWSER=0, so the
+app started (after ~70 s) but the window stayed empty and no browser opened.
+
+Since Login V3, `/health` says only `{"status":"ok"}` to everyone except this computer (loopback also gets `safe_start`, used by
+`supervise_local.py`). `/health/details` needs a signed-in session; `ops/soak/soak_monitor.py` and `tools/parity_check.py` sign in
+when `SINDHU_MONITOR_USER` / `SINDHU_MONITOR_PASSWORD` are set in the shell (never written to a file).
+Password reset: only `python -m tools.reset_dashboard_user --list / --reset <name> [--cloud]`; the sign-in page has no reset help.
+
+## 11. Workload split: Cloud vs laptop (master plan V3 S8, verified 8 Nov 2026)
+| Runs on | What | Evidence |
+|---|---|---|
+| Cloud (Render free, 512 MB) | live scan + paper engine, MAIN_WALLET, Telegram (owner chat; public OFF), dashboard, self-check (DB latency hourly, clock drift 5 min), daily report, cloud-sync snapshot | `cloud_runtime/app.py` lifespan |
+| Laptop | backtests, walk-forward, evolution, research/strategy imports, parity and equivalence tools, the 10 new strategies' background jobs | `sindhu_web/server.py` (full app; SAFE_START keeps the engine off on the laptop) |
+Check (8 Nov): importing `cloud_runtime.app` loads none of `backtest_engine.runner/optimizer`, `evolution_engine.engine`, `automation_pipeline`, `data_platform`, and the Cloud app has no backtest/evolution/pipeline/research/import routes.
+How results reach Cloud: (1) strategy on/off rows live in the Cloud database (`paper_strategy_config`; restored 8 Nov from the laptop list with the owner's approval);
+(2) `paper_trading/strategy_sync.py` push endpoint (machine-to-machine, its own secret header; no secret is stored in the repo);
+(3) the validation status is shown read-only. Gap: there is no automatic "promote a validated strategy to Cloud" step - by design promotion to the MAIN_WALLET is the owner's one-click decision.
+
+## 12. Backups (master plan V3 X18, 8 Nov 2026)
+VERIFIED (Supabase docs, Database Backups): automatic daily backups only on Pro/Team/Enterprise; free projects must export themselves.
+Mechanism: `GET /api/backup/export` (login required) -> zip of JSON lines (allow-listed tables; never auth tables, sessions, tokens or
+other cloud_settings rows). Weekly download: `tools/backup_cloud.py` (password typed or from the shell, never stored) to
+`D:\sindhu_backups`, newest 8 kept, archive verified. Restore test: `tools/restore_test.py <zip>` into a throwaway SQLite file
+(row counts must match). Never restore into the live Cloud database without a plan. Local SQLite: existing weekly local backup (section 9).
+Optional second mechanism (owner decision): `pg_dump` with the pooler URL in a local-only environment variable that Claude never reads.

@@ -39,14 +39,16 @@ def main():
     a = ap.parse_args()
     loc = local_summary(a.local_data)
     try:
-        r = requests.get(a.cloud.rstrip("/") + "/health/details", timeout=60)
-        cloud = r.json() if r.status_code == 200 else None
+        # login v3: /health/details needs a session (same optional env login as ops/soak/soak_monitor.py)
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ops", "soak"))
+        from soak_monitor import _details_get
+        cloud = _details_get(a.cloud.rstrip("/"), 60)
     except Exception as e:
         cloud = None
         print(f"Cloud /health/details not reachable: {type(e).__name__}")
     print(f"local hash {loc['hash']}")
     if cloud is None or "config_summary" not in cloud:
-        print("Cloud: no /health/details yet (deployed before master plan A17?)")
+        print("Cloud: /health/details not readable (set SINDHU_MONITOR_USER / SINDHU_MONITOR_PASSWORD to sign in; it needs a session)")
         return
     print(f"cloud hash {cloud['config_hash']} (commit {cloud.get('commit')})")
     L, C = flatten(loc["summary"]), flatten(cloud["config_summary"])

@@ -189,6 +189,36 @@ def _candle_fetch_summary(before):
         return "candles: n/a"
 
 
+_COMMIT_CACHE = []
+
+
+def _code_commit():
+    """Short git commit of the running code (Render env, else git, else 'unknown'); computed once per process."""
+    if not _COMMIT_CACHE:
+        c = os.environ.get("RENDER_GIT_COMMIT") or os.environ.get("SINDHU_COMMIT")
+        if not c:
+            try:
+                from sindhu_web import assets as _a
+                c = _a._commit()
+            except Exception:
+                c = "unknown"
+        _COMMIT_CACHE.append(str(c)[:7])
+    return _COMMIT_CACHE[0]
+
+
+def _settings_hash():
+    """sha1 (12 chars) of the paper-trading settings in force (cached reads, so cheap)."""
+    try:
+        import hashlib as _h
+        import json as _j
+        return _h.sha1(_j.dumps(pt_config.load(), sort_keys=True, default=str).encode()).hexdigest()[:12]
+    except Exception:
+        return None
+
+
+_RELEASE_RSS_MB = float(os.environ.get("SINDHU_RELEASE_RSS_MB", "380"))   # V3 S5: always release above this RSS (Cloud steady ~350 MB, soft limit 400)
+
+
 class PaperTradingEngine:
     def __init__(self):
         self._thread = None
@@ -472,7 +502,7 @@ class PaperTradingEngine:
                 for st in strategy_matcher.relevant_strategies(sym, snap['market_state']):
                     wanted.update(st['config'].timeframes.values())
                 for tf in sorted(wanted):          # each series once; the loop then finds it in the cache
-                    get_ohlcv(exchange, sym, tf, start_ms, None)
+                    get_ohlcv(exchange, sym, tf, signal_generator.role_start_ms(settings, tf), None)   # V3 S9: per-timeframe window
             except Exception:
                 pass
             finally:
@@ -693,15 +723,20 @@ class PaperTradingEngine:
         except Exception:
             pass
         coin_mark = None
+        prev_coin_heavy = False
         for entry in shortlist:
             if coin_mark:
                 self._log_coin_stages(stages, *coin_mark)
             symbol = entry["symbol"]
             self._current_scan['coins_scanned'] += 1
             self._scan_progress["index"] += 1
-            if LIVE_CANDLES_ONLY and self._scan_progress["index"] > 1:
+            # Master plan V3 S5: only after a coin that really evaluated strategies (big temporary frames) or when memory is already
+            # high. On Cloud every coin paid ~1.2 s (gc.collect + malloc_trim) even when it was skipped as "no new market event":
+            # 11-12 s of a 33 s scan (8 Nov). Results are unaffected either way.
+            if LIVE_CANDLES_ONLY and self._scan_progress["index"] > 1 and (prev_coin_heavy or memory_guard.rss_mb() >= _RELEASE_RSS_MB):
                 with stages.stage("memory_release"):
                     memory_trim.release_memory()           # hand the previous coin's temporary frames back (no effect on any result)
+            prev_coin_heavy = False
             coin_mark = (symbol, self._scan_progress["index"], len(shortlist), stages.snapshot()[0], time.monotonic())
             self._scan_progress["current_symbol"] = symbol
             self._beat('coins', idx=self._scan_progress["index"], total=len(shortlist), symbol=symbol)
@@ -715,6 +750,13 @@ class PaperTradingEngine:
                     continue
                 self._log(f"[paper-trading] market state error {symbol}: {e!r}")
                 self._current_scan['errors'] += 1
+                try:                                       # master plan V3 X03: no data counts toward the feed-down pause
+                    from paper_trading import feed_guard
+                    ev = feed_guard.GUARD.observe_failure(int(time.time() * 1000))
+                    if ev:
+                        self._log(f"[feed-guard] entries {ev}: {feed_guard.GUARD.status().get('reason', '')}")
+                except Exception:
+                    pass
                 reason=str(e) if isinstance(e,MarketDataRejected) else 'Market data unavailable; evaluation skipped.'
                 self._log_decision(exchange, symbol, {}, 'no_trade', reason, {})
                 continue
@@ -737,6 +779,7 @@ class PaperTradingEngine:
                 self._log_decision(exchange, symbol, {}, 'no_trade', 'No new market event; duplicate evaluation skipped.', snapshot)
                 continue
 
+            prev_coin_heavy = True
             try:
                 with stages.stage("process_coin"):
                     o, r = self._process_coin(exchange, symbol, snapshot, settings)
@@ -827,7 +870,18 @@ class PaperTradingEngine:
             self._last_stages = {"at": _now_iso(), "total_s": round(time.monotonic() - tick_started_monotonic), "stages": stages.summary(order),
                                  "db": _db_backend.db_stats_summary(db_before), "candles": _candle_fetch_summary(db_before.get('_candles')),
                                  "rss_mb": round(memory_guard.rss_mb())}       # master plan V2 PG7 (System page)
+            counters = dict(getattr(stages, "counters", {}) or {})
+            try:                                                                   # master plan V3 S1: memo reuse this process
+                from paper_trading import candle_memo
+                if candle_memo.enabled():
+                    ms = candle_memo.stats()
+                    counters.update(memo_hits_total=ms["hits"], memo_misses_total=ms["misses"])
+            except Exception:
+                pass
+            self._last_stages["counts"] = counters                                  # master plan V3 S2
+            stage_timer.HISTORY.add(time.monotonic() - tick_started_monotonic, stages.snapshot()[0], counters)
             self._log(f"[scan-stages] total {time.monotonic() - tick_started_monotonic:.0f}s | {stages.summary(order)} | "
+                      f"counts {' '.join(f'{k}={v}' for k, v in sorted(counters.items()))} | "
                       f"{_db_backend.db_stats_summary(db_before)} | memory release x{mt['calls']} {mt['seconds']:.1f}s total (trimmed {mt['trimmed']}x) | "
                       f"{_candle_fetch_summary(db_before.get('_candles'))} | rss {memory_guard.rss_mb():.0f} MB")
         except Exception:
@@ -1020,6 +1074,12 @@ class PaperTradingEngine:
         lessons = lesson_matcher.relevant_lessons(market_type, settings.get("lesson_default_timeframe", "1h"))
 
         _st = getattr(self, "_stages", None) or stage_timer.StageTimer()
+        try:   # master plan V3 S2: how much work one scan does (baseline for the tiered scan S1)
+            stage_timer.count(_st, "coins_evaluated")
+            stage_timer.count(_st, "strategy_evaluations", len(strategies))
+            stage_timer.count(_st, "timeframe_frames", sum(len(getattr(s["config"], "timeframes", {}) or {}) for s in strategies))
+        except Exception:
+            pass
         with _st.stage("evaluate_strategies"):
             candidates = signal_generator.generate_candidates(exchange, symbol, strategies, lessons, settings)
         if settings['_scan_diagnostics']:
@@ -1105,6 +1165,16 @@ class PaperTradingEngine:
         return opened, rejected
 
     def _open_if_allowed(self, book, exchange, symbol, pick, snapshot, settings):
+        try:                                   # master plan V3 D2 / X03: bad or late data blocks NEW entries (positions keep their stops)
+            from paper_trading import data_quality, feed_guard
+            if not data_quality.entries_allowed(symbol):
+                self._log_decision(exchange, symbol, pick, "rejected", "data quality BLOCKED for this coin (gaps/stale/duplicates)", snapshot)
+                return 0, 1
+            if feed_guard.GUARD.paused:
+                self._log_decision(exchange, symbol, pick, "rejected", feed_guard.PAUSED_MESSAGE, snapshot)
+                return 0, 1
+        except Exception:
+            pass
         if not self._guards.reserve(book, exchange, symbol):
             return 0, 0
 
@@ -1254,6 +1324,10 @@ class PaperTradingEngine:
             metric = {'rejected':'rejected', 'opened':'accepted', 'dry_run':'accepted', 'no_trade':'no_trade'}.get(decision)
             if metric:
                 self._current_scan[metric] += 1
+        if candidate.get("strategy_id"):          # master plan V3 X14: reproducibility hashes on every signal decision
+            snapshot = dict(snapshot or {}, _repro={"commit": _code_commit(), "spec_hash": candidate.get("spec_hash"),
+                                                    "config_hash": _settings_hash(), "candles": candidate.get("candles"),
+                                                    "strategy_version": candidate.get("strategy_version")})
         self._pending_decisions.append({
             "exchange": exchange, "symbol": symbol, "direction": candidate.get("direction"),
             "decision": decision, "reason": reason,

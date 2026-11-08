@@ -35,7 +35,28 @@ def _lookback_start_ms(settings):
     more 1m rows than necessary from a database with tens of millions of
     them."""
     days = settings.get("lookback_days", 20)
-    return int(time.time() * 1000) - days * 86400 * 1000
+    # Master plan V3 S1: aligned DOWN to UTC midnight (so 20-21 days). Before, the start moved with every scan, so two scans inside
+    # the same candle could warm indicators up from different first rows; aligned, every scan within a candle sees identical inputs.
+    day = 86400 * 1000
+    return ((int(time.time() * 1000) - days * day) // day) * day
+
+
+FAST_TIMEFRAMES = {"1m", "5m", "15m"}
+
+
+def role_lookback_days(settings, timeframe):
+    """Master plan V3 S9: history per timeframe role. Fast roles (1m/5m/15m) use `fast_lookback_days` (default 7) instead of the full
+    `lookback_days` (default 20): tools/lookback_equivalence.py found identical signals for all 35 enabled strategies with a fast role
+    (30 evaluation points each, 8 Nov 2026), and it cuts their downloads by about 65 %. Never longer than lookback_days."""
+    days = settings.get("lookback_days", 20)
+    if str(timeframe) in FAST_TIMEFRAMES:
+        return min(days, settings.get("fast_lookback_days", 7))
+    return days
+
+
+def role_start_ms(settings, timeframe):
+    day = 86400 * 1000
+    return ((int(time.time() * 1000) - int(role_lookback_days(settings, timeframe) * day)) // day) * day
 
 
 def _apply_lessons(df, i, direction, lessons):
@@ -61,12 +82,21 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
     start_ms = _lookback_start_ms(settings)
     from paper_trading import research_only
     from data_engine import candle_fingerprint
+    from paper_trading import candle_memo
+    memo_on = candle_memo.enabled()            # master plan V3 S1: reuse the result while no candle of any role has closed
     for s in strategies:
         cfg = s["config"]
         if research_only.is_research_only(cfg.timeframes.get("entry")):      # Day 6: OFF unless SINDHU_RESEARCH_ONLY_TIMEFRAMES is set
             continue
+        if memo_on:
+            hit, cached = candle_memo.lookup(exchange, symbol, s, cfg.timeframes, lessons)
+            if hit:
+                if cached is not None:
+                    candidates.append(cached)
+                continue
         try:
-            ctx = MultiTimeframeContext(exchange, symbol, cfg.timeframes, start_ms=start_ms)
+            ctx = MultiTimeframeContext(exchange, symbol, cfg.timeframes,
+                                        start_ms={role: role_start_ms(settings, tf) for role, tf in cfg.timeframes.items()})
         except ValueError:
             continue
         if ctx.is_empty():
@@ -94,6 +124,8 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
         except Exception:
             continue
         if signal is None or signal.action not in ("buy", "sell"):
+            if memo_on:
+                candle_memo.store(exchange, symbol, s, ctx.frames, lessons, None)
             continue
 
         direction = "bullish" if signal.action == "buy" else "bearish"
@@ -122,7 +154,12 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
             "timeframe": cfg.timeframes.get("entry"),
             "approved": True, "veto_reason": veto_reason,
             "lesson_ids": applied_ids,
+            # master plan V3 X14: what this decision was computed from (strategy spec + last closed candle of every role)
+            "spec_hash": candle_memo.config_fingerprint(s)[:12],
+            "candles": {role: int(f.index[-1].timestamp() * 1000) for role, f in ctx.frames.items() if f is not None and len(f)},
         })
+        if memo_on:
+            candle_memo.store(exchange, symbol, s, ctx.frames, lessons, candidates[-1])
     return candidates
 
 

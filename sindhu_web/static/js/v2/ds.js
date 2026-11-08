@@ -141,7 +141,7 @@
 
   // ---------- loading / empty / error (U7, U9)
   S2.skeleton = function (lines, cls) {
-    return `<div class="stack-sm" aria-busy="true" aria-label="Loading">${Array.from({ length: lines || 3 }, (_, i) =>
+    return `<div class="stack-sm" role="status" aria-busy="true" aria-label="Loading">${Array.from({ length: lines || 3 }, (_, i) =>
       `<span class="sk ${cls || ""} ${i === (lines || 3) - 1 ? "w-60" : ""}"></span>`).join("")}</div>`;
   };
   S2.empty = function (title, text, icon) {
@@ -254,7 +254,7 @@
           const cc = typeof c.cls === "function" ? c.cls(v, r) : (c.cls || "");
           return `<td class="${c.num ? "num" : ""} ${cc}">${html}</td>`;
         }).join("");
-        return `<tr class="${o.expand ? "expandable" : ""}" data-i="${page * pageSize + i}" ${o.expand ? 'tabindex="0" aria-expanded="false"' : ""}>${tds}</tr>`;
+        return `<tr class="${o.expand ? "expandable" : ""}" data-i="${page * pageSize + i}" ${o.expand ? 'tabindex="0" title="Click or Enter: details"' : ""}>${tds}</tr>`;
       }).join("") : `<tr><td colspan="${o.columns.length}">${S2.empty("Is filter par kuch nahi mila", "Filter hatao ya doosra word likho.", "search")}</td></tr>`;
       wrap.innerHTML = `<table class="tbl ${dense ? "dense" : ""}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
       wrap.querySelectorAll("th.sortable").forEach(th => {
@@ -264,11 +264,11 @@
       if (o.expand) wrap.querySelectorAll("tr.expandable").forEach(tr => {
         const toggle = () => {
           const nx = tr.nextElementSibling;
-          if (nx && nx.classList.contains("detail")) { nx.remove(); tr.setAttribute("aria-expanded", "false"); return; }
+          if (nx && nx.classList.contains("detail")) { nx.remove(); tr.classList.remove("open"); return; }
           const d = S2.h("tr", { class: "detail" }, S2.h("td", { colspan: o.columns.length }));
           const content = o.expand(rows[Number(tr.dataset.i)]);
           if (typeof content === "string") d.firstChild.innerHTML = content; else d.firstChild.appendChild(content);
-          tr.after(d); tr.setAttribute("aria-expanded", "true");
+          tr.after(d); tr.classList.add("open");
         };
         tr.addEventListener("click", toggle); tr.addEventListener("keydown", e => { if (e.key === "Enter") toggle(); });
       });

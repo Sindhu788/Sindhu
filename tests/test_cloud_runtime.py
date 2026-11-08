@@ -232,10 +232,14 @@ def test_health_endpoint_exists_and_is_trivial(cloud_app):
     still surfacing the two flags most likely to explain "why can't I
     reach the dashboard" (see the endpoint's own docstring for the real
     incident that motivated exposing these)."""
+    # Login V3 (changed on purpose): /health is public, so it says only {"status": "ok"}; the diagnostic flags moved to
+    # /health/details, which needs a session. Both are still checked here.
     route = next(r for r in cloud_app.app.routes if getattr(r, "path", None) == "/health")
-    body = _call(route.endpoint)
+    assert _call(route.endpoint) == {"status": "ok"}
+    details = next(r for r in cloud_app.app.routes if getattr(r, "path", None) == "/health/details")
+    body = _call(details.endpoint)
     assert body["status"] == "ok"
-    assert set(body) == {"status", "cloud_mode", "live_candles_only", "db_backend", "started_at", "version", "commit", "engine_running"}
+    assert {"cloud_mode", "live_candles_only", "db_backend", "started_at", "version", "commit", "engine_running"} <= set(body)
     assert isinstance(body["cloud_mode"], bool)
     assert isinstance(body["live_candles_only"], bool)
     assert body["db_backend"] in ("postgres", "local_file (ephemeral on most hosts)")
@@ -249,7 +253,8 @@ def test_health_endpoint_reports_db_backend_honestly(cloud_app, monkeypatch):
     db_backend.IS_POSTGRES flag, not a cached/assumed value, in both
     directions."""
     from data_engine import db_backend
-    route = next(r for r in cloud_app.app.routes if getattr(r, "path", None) == "/health")
+    # Login V3: db_backend is reported by /health/details (behind login) instead of the public /health
+    route = next(r for r in cloud_app.app.routes if getattr(r, "path", None) == "/health/details")
 
     monkeypatch.setattr(db_backend, "IS_POSTGRES", False)
     assert _call(route.endpoint)["db_backend"] == "local_file (ephemeral on most hosts)"

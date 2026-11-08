@@ -21,7 +21,7 @@ def test_health_is_instant_has_commit_and_engine_flag_and_never_touches_the_data
         r = c.get("/health")
         times.append(time.perf_counter() - t)
         assert r.status_code == 200
-    body = r.json()
-    assert body["status"] == "ok" and body["commit"] == "abcdef1" and "engine_running" in body and "started_at" in body
+    # Login V3 (changed on purpose): /health says only {"status": "ok"}; commit/engine/started_at are in /health/details (login)
+    assert r.json() == {"status": "ok"}
     times.sort()
     assert times[int(len(times) * 0.95) - 1] < 0.2        # p95 under 200 ms

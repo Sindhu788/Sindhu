@@ -1,0 +1,167 @@
+{
+ "spec_id": "ST01",
+ "class": "INSUFFICIENT_DATA",
+ "chosen": {
+  "L": 150,
+  "buffer": 0.0
+ },
+ "chosen_k": 0,
+ "per_combo": {
+  "0": {
+   "params": {
+    "L": 150,
+    "buffer": 0.0
+   },
+   "n": 3,
+   "pf": 0.0,
+   "p": null
+  },
+  "1": {
+   "params": {
+    "L": 150,
+    "buffer": 0.02
+   },
+   "n": 1,
+   "pf": 0.0,
+   "p": null
+  },
+  "2": {
+   "params": {
+    "L": 200,
+    "buffer": 0.0
+   },
+   "n": 0,
+   "pf": null,
+   "p": null
+  },
+  "3": {
+   "params": {
+    "L": 200,
+    "buffer": 0.02
+   },
+   "n": 0,
+   "pf": null,
+   "p": null
+  },
+  "4": {
+   "params": {
+    "L": 250,
+    "buffer": 0.0
+   },
+   "n": 0,
+   "pf": null,
+   "p": null
+  },
+  "5": {
+   "params": {
+    "L": 250,
+    "buffer": 0.02
+   },
+   "n": 0,
+   "pf": null,
+   "p": null
+  }
+ },
+ "walk_forward": {
+  "windows": [
+   {
+    "train": [
+     1761955200000,
+     1772323200000
+    ],
+    "test": [
+     1773792000000,
+     1777593600000
+    ],
+    "chosen": {
+     "L": 150,
+     "buffer": 0.0
+    },
+    "is_pf": null,
+    "is_n": 0,
+    "oos_pf": null,
+    "oos_n": 0,
+    "oos_net_return": 0.0
+   },
+   {
+    "train": [
+     1767225600000,
+     1777593600000
+    ],
+    "test": [
+     1779062400000,
+     1782864000000
+    ],
+    "chosen": {
+     "L": 150,
+     "buffer": 0.0
+    },
+    "is_pf": null,
+    "is_n": 0,
+    "oos_pf": 0.0,
+    "oos_n": 2,
+    "oos_net_return": -0.04654968515759672
+   }
+  ],
+  "oos_trades": [
+   {
+    "entry_i": 201,
+    "entry_price": 77552.24,
+    "entry_time": 1779321600000,
+    "exit_i": 203,
+    "exit_price": 75539.5,
+    "exit_time": 1779494400000,
+    "reason_exit": "ma_exit",
+    "stop_price": 71564.75950956083,
+    "symbol": "BTCUSDT",
+    "net": -0.02887110780266211
+   },
+   {
+    "entry_i": 205,
+    "entry_price": 77064.96,
+    "entry_time": 1779667200000,
+    "exit_i": 207,
+    "exit_price": 75930.01,
+    "exit_time": 1779840000000,
+    "reason_exit": "ma_exit",
+    "stop_price": 70962.72790406516,
+    "symbol": "BTCUSDT",
+    "net": -0.01767857735493461
+   }
+  ],
+  "is_pf_mean": null,
+  "oos_pf": 0.0,
+  "oos_n": 2,
+  "overfit": false,
+  "verdict_line": "walk-forward: 2 windows, OOS trades 2, IS PF None, OOS PF 0.0"
+ },
+ "compare": {
+  "strategy": {
+   "n": 3,
+   "profit_factor": 0.0,
+   "total_return": -0.07089453939909629,
+   "compounded_return": -0.06926331960268128,
+   "win_rate": 0.0,
+   "mean_return": -0.023631513133032096
+  },
+  "buy_and_hold": {
+   "total_return": -0.48513862859110657,
+   "max_drawdown": 0.5337686105757637,
+   "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "n_bars": 249,
+   "rebalance": null,
+   "n_rebalances": 0,
+   "rebalance_cost": 0.0,
+   "cost_per_side": 0.0015
+  },
+  "random_entry": null,
+  "beats_buy_and_hold": null,
+  "beats_random": null,
+  "verdict": "INSUFFICIENT_DATA",
+  "reason": "3 trades < 100 required for a verdict"
+ },
+ "fdr_pass": false
+}

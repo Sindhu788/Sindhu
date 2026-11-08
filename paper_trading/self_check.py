@@ -143,8 +143,55 @@ def run_self_check(network=True):
     return res
 
 
+def _clock_loop(every_s=300):
+    """Master plan V3 X04: compare the clock with the exchange's server time every 5 minutes (public endpoint, no key)."""
+    from data_engine import clock_drift
+    from data_engine.logging_setup import log
+    last = None
+    tick = 0
+    while True:
+        if tick % 12 == 0:                       # master plan V3 X19: limits once an hour (DB size, memory, restarts)
+            try:
+                from paper_trading import limit_guardian
+                limit_guardian.run_once(log=log)
+            except Exception:
+                pass
+        tick += 1
+        try:
+            r = clock_drift.MONITOR.maybe_check() or clock_drift.MONITOR.last() or {}
+            st = r.get("status")
+            if st != last and st in ("WARN", "CLOCK_DRIFT", "OK"):
+                log(f"[clock] {st}: drift {r.get('drift_ms')} ms vs {r.get('source')} (rtt {r.get('rtt_ms')} ms)")
+                last = st
+        except Exception:
+            pass
+        time.sleep(every_s)
+
+
+def _quality_details():
+    out = {}
+    try:
+        from paper_trading import data_quality, feed_guard
+        out["data_quality"] = data_quality.BOARD.summary()
+        out["feed_guard"] = feed_guard.GUARD.status()
+    except Exception:
+        pass
+    try:
+        from data_engine import clock_drift
+        out["clock"] = clock_drift.MONITOR.last()
+    except Exception:
+        pass
+    try:
+        from paper_trading import limit_guardian
+        out["limits"] = limit_guardian.last()
+    except Exception:
+        pass
+    return out
+
+
 def start_background_self_check(delay_s=20):
     """Called once at startup; does not delay serving requests."""
+    threading.Thread(target=_clock_loop, daemon=True, name="clock-drift").start()      # master plan V3 X04
     def run():
         time.sleep(delay_s)
         try:                                     # master plan A9: create MAIN_WALLET once (idempotent) so its start time is fixed
@@ -222,6 +269,15 @@ def _db_latency():
         return None
 
 
+def _scan_rolling():
+    """Master plan V3 S2: p50/p95 seconds per scan stage and work counters over the last 20 scans (in memory, no database)."""
+    try:
+        from paper_trading import stage_timer
+        return stage_timer.HISTORY.rolling()
+    except Exception:
+        return {"scans": 0}
+
+
 def details():
     summary, h = safe_config_summary()
     try:
@@ -250,4 +306,5 @@ def details():
         top_coins = None
     return {"candles": candles, "trading": trading_state(), "config_errors": config_errors(), "self_check": sc, "config_hash": h,
             "config_summary": summary, "db_breaker": breaker, "refetch_queue": refetch, "top_coins_cache": top_coins,
-            "db_latency": _db_latency(), "log_lines": _log_lines(), "memory": _memory(), "scans_finished": _scans_finished()}
+            "db_latency": _db_latency(), "log_lines": _log_lines(), "memory": _memory(), "scans_finished": _scans_finished(),
+            "scan_stages_rolling": _scan_rolling(), **_quality_details()}

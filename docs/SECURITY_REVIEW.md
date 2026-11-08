@@ -59,7 +59,31 @@ Scope: candle downloader, loader, quality/validation tools, experiment tracker, 
 | Attempt log | `[auth] login ok/failed/blocked-... ip#<10 hex of sha256(ip)>`: no username, no password | `_log_attempt` |
 | Headers on all HTML | CSP `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy | `security_headers_middleware`; `test_html_has_security_headers` |
 | No inline script | all `<script>` tags have `src` (or are JSON data blocks); the inline scripts of concepts.html and activity_log.html moved to files unchanged | `test_no_inline_script_or_inline_handlers` |
-| Public endpoints | `/health`, `/health/details` (no secrets), `/api/public/login-scene` (only 0-1 candle shapes + last candle time, cached 5 min, <= 4 KB) | `test_public_endpoints_stay_public_and_others_need_login` |
+| Public endpoints | superseded by Login V3 below | |
 
 Known limits (NOT VERIFIED / accepted): `style-src` allows inline styles because the old dashboard sets ~900 style attributes; the
 per-IP and per-username counters are in memory, so a restart clears them; 2FA is optional and off (LG6).
+
+## Public surface after Login V3 (7 Nov 2026)
+Goal (owner): from outside nobody can tell what the system does. Measured on the Cloud app run locally (SQLite, safe mode), signed out.
+
+| Path / item | Signed out gets | Test |
+|---|---|---|
+| `/health` GET + HEAD | 200 `{"status":"ok"}` only (keyword "ok" for the pinger). Commit, mode, start time moved to `/health/details`. Local server: a loopback request also gets `safe_start` (the local supervisor kills the app if it is ever false) | `test_health_is_minimal_get_and_head`, `test_local_health_is_minimal_except_for_this_computer` |
+| `/health/details` | 307 to /login (401 for API calls); open after sign-in | `test_details_and_removed_endpoint`, `test_env_owner_and_saved_account_both_sign_in_with_csrf` |
+| `/api/public/login-scene` | removed: 404 | same |
+| `/login` | title "SINDHU", noindex, no meta description, English card, no forgot-password, no word from the owner's list (trading, crypto, coins, wallet, BTC, market, candles, signals, P&L, strategies; the test also checks exchange names, profit, paper, portfolio) in the HTML, CSS, JS or any answer it gets | `test_sign_in_page_and_its_files_have_no_project_words`, `test_sign_in_network_answers_have_no_project_words`, `test_sign_in_card_is_english_and_has_no_reset_help` |
+| Static files | only `css/login.css`, `js/login.bundle.js` and two fonts (`assets.PUBLIC_FILES`). Every other `/assets/...` or `/static/...` file: plain 404 without a session, so the app code cannot be read from outside | `test_only_sign_in_files_are_public` |
+| Unknown paths | plain `Not found` (404), the same for a browser and a bot; no framework text | `test_unknown_paths_get_the_same_plain_404` |
+| `/robots.txt` | `User-agent: *` / `Disallow: /` | `test_robots_titles_and_headers` |
+| Error page (500) | neutral English, styled with login.css only, no stack trace | `test_html_500_never_shows_a_traceback`, `test_error_page_template_is_neutral` |
+| Headers | no `server:` header (stripped in code while uvicorn loads the app, `drop_uvicorn_server_header`, plus `--no-server-header` in render.yaml/Procfile), no `x-powered-by`; CSP and the other headers unchanged | `test_robots_titles_and_headers`, `test_uvicorn_server_header_is_dropped` |
+| Sign-in answers | failed sign-in texts neutral ("Incorrect username or password.", "Too many failed sign-in attempts...", "Account setup is not available."): no mention of Render or `DASHBOARD_PASSWORD`. The page sends `X-Login-Soft: 1` and gets failures as 200 `{"ok":false,"status":...}` (clean console); without the header the real 401/403/429 stay; throttling identical | `test_soft_failures_for_the_sign_in_page_keep_the_same_checks` |
+
+Unchanged from V2: CSRF on browser sign-in, per-IP + per-username backoff, session rotation, 12 h idle timeout, HttpOnly/Secure cookies,
+CSP without inline script, both sign-in paths (env `owner` + saved account), reset only through `tools/reset_dashboard_user.py`.
+
+Still visible from outside (accepted / owner action): the host name `sindhu-cloud-1.onrender.com` and the word SINDHU; the build tag
+(commit + asset hash) in the sign-in footer; Render's own edge headers (`x-render-origin-server` echoes the origin header, which is now
+gone - NOT VERIFIED on Render because Cloud is down); the machine-to-machine sync endpoints (path names under `/api/paper-trading/...`
+answer 401 without their secret); the GitHub repository if it is public (OWNER_TODO "LOGIN V3" item 1).

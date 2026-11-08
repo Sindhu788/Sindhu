@@ -127,13 +127,11 @@ def test_idle_timeout_and_sliding_expiry(client):
 
 # ---------------------------------------------------------------- public vs protected
 def test_public_endpoints_stay_public_and_others_need_login(client):
-    assert client.get("/health").status_code == 200 and client.head("/health").status_code == 200
-    assert client.get("/health/details").status_code == 200
-    r = client.get("/api/public/login-scene")
-    assert r.status_code == 200 and len(r.content) <= 4096
-    body = r.json()
-    assert set(body) == {"source", "symbol", "timeframe", "last_open_utc", "candles"} and len(body["candles"]) == 96
-    assert all(0.0 <= v <= 1.0 for c in body["candles"] for v in c)
+    # login v3 (changed on purpose): /health is minimal, /health/details needs a session, the public scene endpoint is gone
+    assert client.get("/health").json() == {"status": "ok"} and client.head("/health").status_code == 200
+    d = client.get("/health/details")
+    assert d.status_code == 307 and d.headers["location"].endswith("/login")
+    assert client.get("/api/public/login-scene").status_code == 404
     for path in ("/api/wallet", "/api/summary", "/api/v2/system", "/api/v2/settings-schema", "/api/paper-trading/positions"):
         assert client.get(path).status_code == 401, path
     for path in ("/", "/legacy", "/ui-kit"):
@@ -171,11 +169,11 @@ def test_assets_are_fingerprinted_immutable_and_compressed(client):
         assert r.status_code == 200, u
         assert r.headers["cache-control"] == "public, max-age=31536000, immutable"
         assert re.search(r"\.[0-9a-f]{10}\.", u)
-    css_url = [u for u in urls if "/tokens." in u][0]
+    css_url = [u for u in urls if "/login." in u and u.endswith(".css")][0]          # login v3: login.css is self-contained
     r = client.get(css_url, headers={"accept-encoding": "gzip"})
     assert r.headers.get("content-encoding") == "gzip" and "/assets/vendor/fonts/inter-latin-wght-normal." in r.text
     assert client.get(css_url, headers={"if-none-match": r.headers["etag"]}).status_code == 304
-    assert client.get("/assets/css/tokens.0000000000.css").status_code == 404
+    assert client.get("/assets/css/login.0000000000.css").status_code == 404
 
 
 def test_asset_memory_stays_small():
@@ -205,12 +203,13 @@ def test_wallet_settings_validate_with_the_self_check_limits(client, monkeypatch
     assert "wallet.max_position_pct" not in self_check.validate_config()
 
 
-# ---------------------------------------------------------------- PG9 error pages
-def test_browser_404_is_a_page_and_bot_404_stays_tiny(client):
+# ---------------------------------------------------------------- PG9 error pages (texts neutral since login v3)
+def test_unknown_paths_get_the_same_plain_404(client):
+    # login v3 (changed on purpose): a person and a bot get the same tiny text, nothing about the project
     r = client.get("/no-such-page", headers={"accept": "text/html,application/xhtml+xml"})
-    assert r.status_code == 404 and "Yeh page nahi mila" in r.text and "content-security-policy" in r.headers
+    assert r.status_code == 404 and r.text == "Not found"
     b = client.get("/wp-admin")
-    assert b.status_code == 404 and b.text == "not found"
+    assert b.status_code == 404 and b.text == "Not found"
 
 
 def test_html_500_never_shows_a_traceback(client, monkeypatch):
@@ -227,4 +226,30 @@ def test_html_500_never_shows_a_traceback(client, monkeypatch):
     import cloud_runtime.app as cloud
     c = TestClient(cloud.app, raise_server_exceptions=False, follow_redirects=False)
     r = c.get("/", headers={"accept": "text/html"})
-    assert r.status_code == 500 and "Kuch galat ho gaya" in r.text and "secret detail" not in r.text and "Traceback" not in r.text
+    assert r.status_code == 500 and "Something went wrong" in r.text and "secret detail" not in r.text and "Traceback" not in r.text
+
+
+def test_save_config_is_atomic_for_concurrent_readers(tmp_path, monkeypatch):
+    import json as _json
+    import threading as _th
+    from data_engine import config as c
+    monkeypatch.setattr(c, "CONFIG_DIR", str(tmp_path))
+    c.save_config("race_v2.json", {"a": list(range(500))})
+    errors = []
+
+    def writer():
+        for i in range(120):
+            c.save_config("race_v2.json", {"a": list(range(500)), "i": i})
+
+    def reader():
+        for _ in range(400):
+            try:
+                c.load_or_seed("race_v2.json", {})
+            except Exception as e:  # pragma: no cover - the failure we guard against
+                errors.append(type(e).__name__)
+
+    ts = [_th.Thread(target=writer), _th.Thread(target=reader), _th.Thread(target=reader)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert errors == [] and c.load_or_seed("race_v2.json", {})["i"] == 119
+    assert not [f for f in tmp_path.iterdir() if f.name.endswith(".tmp")]

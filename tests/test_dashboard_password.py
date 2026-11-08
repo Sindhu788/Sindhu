@@ -20,7 +20,8 @@ def test_cloud_setup_without_env_password_is_refused(client, monkeypatch):
     monkeypatch.setattr(auth_api, "_cloud_mode", lambda: True)
     monkeypatch.delenv("DASHBOARD_PASSWORD", raising=False)
     r = client.post("/api/auth/setup", json={"username": "x", "password": "stranger-pass-123"})
-    assert r.status_code == 403 and "DASHBOARD_PASSWORD" in r.json()["detail"]
+    # Login V3 (changed on purpose): still refused, but the public answer no longer says how access works
+    assert r.status_code == 403 and r.json()["detail"] == "Account setup is not available."
 
 
 def test_cloud_setup_needs_the_env_password(client, monkeypatch):

@@ -320,6 +320,8 @@ def create_app():
                    dashboard_scores_api.router, project_meta_api.router, time_machine_api.router,
                    timeline_compare_api.router, report_builder_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router):
         app.include_router(router)
+    from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18 (same export as Cloud, behind login)
+    app.include_router(_backup_v3.router)
 
     @app.get("/api/token")
     def get_token():
@@ -354,15 +356,21 @@ app = create_app()
 
 
 @app.api_route("/health", methods=["GET", "HEAD"])   # Master plan A1/P6: HEAD too
-def health():
-    return {"status": "ok", "safe_start": os.environ.get("SINDHU_SAFE_START") == "1"}
+def health(request: Request):
+    """Login v3: public, so it says only {"status": "ok"}. Exception: a request from THIS computer (loopback) also gets safe_start,
+    because the local supervisor (D:/sindhu_runtime/supervise_local.py) kills the app if safe mode is ever off."""
+    out = {"status": "ok"}
+    host = request.client.host if request.client else ""
+    if host in ("127.0.0.1", "::1", "::ffff:127.0.0.1", "localhost"):
+        out["safe_start"] = os.environ.get("SINDHU_SAFE_START") == "1"
+    return out
 
 
 @app.get("/health/details")
 def health_details():
-    """Master plan A17: trading state, config validation, self-check, config hash and safe summary (no secrets)."""
+    """Needs a session since login v3. Master plan A17: config validation, self-check, config hash and safe summary (no secrets)."""
     from paper_trading import self_check
-    return {"status": "ok", **self_check.details()}
+    return {"status": "ok", "safe_start": os.environ.get("SINDHU_SAFE_START") == "1", **self_check.details()}
 
 
 
@@ -407,6 +415,18 @@ def _dual_stack_socket(port):
         return sock
 
 
+def _port_in_use(port):
+    """True when something already accepts connections on 127.0.0.1:port."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(1)
+    try:
+        return s.connect_ex(("127.0.0.1", int(port))) == 0
+    except OSError:
+        return False
+    finally:
+        s.close()
+
+
 def run(host="0.0.0.0", port=None, open_browser=None):
     """port/open_browser default from the environment when not passed, so
     the same entrypoint works unchanged on a cloud host (which injects
@@ -426,6 +446,9 @@ def run(host="0.0.0.0", port=None, open_browser=None):
             webbrowser.open(f"http://127.0.0.1:{port}")
         threading.Thread(target=_open, daemon=True).start()
 
+    if _port_in_use(port):               # master plan V3 S7: a second web_main.py on the same port used to start and fight the first
+        print(f"SINDHU is already running on port {port} (another web_main.py). Not starting a second copy.", flush=True)
+        return
     sock = _dual_stack_socket(port)
-    config = uvicorn.Config(app, log_level="info")
+    config = uvicorn.Config(app, log_level="info", server_header=False)   # login v3: no "server: uvicorn" header
     uvicorn.Server(config).run(sockets=[sock])

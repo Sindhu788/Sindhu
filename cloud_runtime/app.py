@@ -397,6 +397,8 @@ def create_app():
                    project_meta_api.router, timeline_compare_api.router, report_builder_api.router,
                    activity_api.router, settings_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router):
         app.include_router(router)
+    from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18: owner-only export (behind login)
+    app.include_router(_backup_v3.router)
 
     @app.get("/api/token")
     def get_token():
@@ -415,73 +417,44 @@ def create_app():
     def get_home_stub():
         return {"version": APP_VERSION, "system_health": "OK"}
 
-    @app.get("/health/details")
-    def health_details():
-        """Master plan A17 (public, no secrets): trading state, config errors, self-check, config hash/summary, database breaker."""
-        from paper_trading import self_check
-        return {"status": "ok", "commit": (os.environ.get("RENDER_GIT_COMMIT") or "")[:7] or None, **self_check.details()}
-
-    @app.api_route("/health", methods=["GET", "HEAD"])   # Master plan A1/P6: HEAD too (an uptime monitor sending HEAD got 405)
-    async def health_check(request: Request = None):
-        """For an external uptime pinger (e.g. cron-job.org) to keep a
-        free-tier host from sleeping the app after ~15 minutes idle.
-        Exempt from the login gate (see sindhu_web/security.py's
-        _LOGIN_EXEMPT_PATHS) so the pinger needs no credentials.
-        Reads two already-computed module-level flags -- no database
-        read, no exchange call -- so this stays a near-zero-cost request
-        an external service can hit every few minutes.
-
-        cloud_mode/live_candles_only are included deliberately: a real
-        deploy once returned "access restricted to the local network" on
-        every request with no way to tell, from the outside, whether that
-        was because SINDHU_CLOUD_MODE genuinely wasn't set on the host or
-        because of some other bug -- this makes that immediately visible
-        without needing dashboard access or a redeploy to check. Neither
-        value is a secret; they're just which mode the process is in.
-
-        db_backend answers the same kind of question for DATABASE_URL:
-        "postgres" means login credentials/sessions and all Paper Trading
-        data genuinely survive a restart; "local_file (ephemeral on most
-        hosts)" means DATABASE_URL isn't set (or isn't reaching this
-        process) and login/trading state will be wiped on the next
-        restart/redeploy/sleep-wake cycle -- the exact bug Part 1 fixed
-        for the Postgres case. No connection string or credential is ever
-        exposed here, only which of the two modes the process picked.
-
-        started_at added after a real incident: a failed Render deploy
-        keeps the PREVIOUS successful process serving traffic, so polling
-        this endpoint for a 200 after a push proves nothing about whether
-        the NEW commit is actually live -- it only proves *some* process
-        is up. started_at is this process's own boot time (same value
-        system.py's record_startup() logs), so comparing it against the
-        push time is what actually distinguishes "new deploy is live" from
-        "old deploy never died"."""
+    def _process_flags():
+        """In-memory flags only (no database, no network): which mode this process runs in and when it started."""
         from data_engine.resample import LIVE_CANDLES_ONLY
         from sindhu_web.security import CLOUD_MODE
         from data_engine import db_backend
         from sindhu_web.api.system import _SERVER_START_ISO
-        try:   # in-memory only: lets the dashboard / watchdog show whether an external pinger really reaches this service
-            from paper_trading import instance_state
-            instance_state.note_health_ping(request.headers.get("user-agent") if request is not None else None)
-        except Exception:
-            pass
-        # In-memory flags only (no database, no network): commit from the Render env, engine flag from the engine object.
         try:
             from paper_trading.engine import engine as _eng
             engine_running = bool(getattr(_eng, "_running", False))
         except Exception:
             engine_running = None
-        commit = (os.environ.get("RENDER_GIT_COMMIT") or "")[:7] or None
         return {
-            "status": "ok",
             "version": APP_VERSION,
-            "commit": commit,
+            "commit": (os.environ.get("RENDER_GIT_COMMIT") or "")[:7] or None,
             "engine_running": engine_running,
             "cloud_mode": CLOUD_MODE,
             "live_candles_only": LIVE_CANDLES_ONLY,
             "db_backend": "postgres" if db_backend.IS_POSTGRES else "local_file (ephemeral on most hosts)",
+            # started_at tells a NEW deploy from an old process that kept serving after a failed deploy (compare with the push time)
             "started_at": _SERVER_START_ISO,
         }
+
+    @app.get("/health/details")
+    def health_details():
+        """Login v3: needs a session (it used to be public). Process flags + master plan A17 self-check (no secrets)."""
+        from paper_trading import self_check
+        return {"status": "ok", **_process_flags(), **self_check.details()}
+
+    @app.api_route("/health", methods=["GET", "HEAD"])   # Master plan A1/P6: HEAD too (an uptime monitor sending HEAD got 405)
+    async def health_check(request: Request = None):
+        """For the external uptime pinger (keyword "ok") that keeps the free host awake. Public, so since login v3 it says ONLY
+        {"status": "ok"}: mode, commit, start time and the rest moved to /health/details (behind login). No database, no network."""
+        try:   # in-memory only: lets the dashboard / watchdog show whether an external pinger really reaches this service
+            from paper_trading import instance_state
+            instance_state.note_health_ping(request.headers.get("user-agent") if request is not None else None)
+        except Exception:
+            pass
+        return {"status": "ok"}
 
     app.mount("/static", StaticFiles(directory=_STATIC_DIR), name="static")
 
@@ -503,3 +476,6 @@ def create_app():
 
 
 app = create_app()
+
+from sindhu_web.security import drop_uvicorn_server_header as _drop_server_header   # login v3: no "server: uvicorn"
+_drop_server_header()

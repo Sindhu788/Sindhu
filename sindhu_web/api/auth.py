@@ -23,7 +23,8 @@ class ChangePasswordPayload(BaseModel):
 def _env_dashboard_password():
     """Master plan A16 (P35): optional owner password from the Render env DASHBOARD_PASSWORD (never logged, never returned)."""
     import os
-    return os.environ.get("DASHBOARD_PASSWORD") or None
+    # Spaces or a newline pasted around the value in Render are accidents, never part of the password (8 Nov: exact-match lockout risk).
+    return (os.environ.get("DASHBOARD_PASSWORD") or "").strip() or None
 
 
 def _matches_env_password(password: str) -> bool:
@@ -193,16 +194,16 @@ def auth_setup(req: AuthPayload, response: Response, request: Request):
     already exists (change it via /api/auth/change-password instead, which
     requires already being logged in)."""
     if not _csrf_ok(request):
-        raise HTTPException(403, "Page purana ho gaya. Reload karke dobara try karo.")
+        raise HTTPException(403, "This page expired. Reload it and try again.")
     if auth.has_credentials():
-        raise HTTPException(400, "An account is already configured -- use login instead.")
+        raise HTTPException(400, "Account setup is not available.")
     # Master plan A16: on Cloud the very first visitor could otherwise create the only account. There, setup needs the owner's
     # DASHBOARD_PASSWORD (Render env) and the chosen password must be that one. Local setup (127.0.0.1/LAN only) is unchanged.
     if _cloud_mode():
         if not _env_dashboard_password():
-            raise HTTPException(403, "Set DASHBOARD_PASSWORD on Render first (Environment), then sign in with it.")
+            raise HTTPException(403, "Account setup is not available.")
         if not _matches_env_password(req.password):
-            raise HTTPException(403, "On Cloud the first account must use the DASHBOARD_PASSWORD set on Render.")
+            raise HTTPException(403, "Account setup is not available.")
     username = req.username.strip()
     if not username:
         raise HTTPException(400, "Username is required.")
@@ -216,9 +217,22 @@ def auth_setup(req: AuthPayload, response: Response, request: Request):
 
 @router.post("/api/auth/login")
 def auth_login(req: AuthPayload, response: Response, request: Request):
+    """Login v3: the sign-in page sends X-Login-Soft: 1 and then gets a failed sign-in as HTTP 200 {"ok": false, "status": 401|403|429,
+    "detail": ...}, because browsers print every 4xx answer as a console error. The checks, the throttling and the messages are
+    exactly the same; any other client (no header) still gets the real 401 / 403 / 429."""
+    try:
+        return _auth_login(req, response, request)
+    except HTTPException as e:
+        if request.headers.get("x-login-soft") == "1" and e.status_code in (401, 403, 429):
+            from fastapi.responses import JSONResponse
+            return JSONResponse({"ok": False, "status": e.status_code, "detail": e.detail}, headers={"Cache-Control": "no-store"})
+        raise
+
+
+def _auth_login(req, response, request):
     if not _csrf_ok(request):
         _log_attempt(request, "rejected-csrf")
-        raise HTTPException(403, "Page purana ho gaya. Reload karke dobara try karo.")
+        raise HTTPException(403, "This page expired. Reload it and try again.")
     if _login_blocked(request):
         _log_attempt(request, "blocked-ip")
         raise HTTPException(429, "Too many failed sign-in attempts. Wait 10 minutes and try again.")

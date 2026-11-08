@@ -92,7 +92,7 @@ def main():
                     page.on("pageerror", lambda e: errs.append("PAGEERROR " + str(e)[:160]))
                     t0 = time.time()
                     try:
-                        page.goto(f"{a.base}{pid}" if pid.startswith("/") and not pid.startswith("/#") else f"{a.base}/#{pid}", wait_until="load", timeout=60000)
+                        page.goto(f"{a.base}{pid}" if pid.startswith("/") else f"{a.base}/#{pid}", wait_until="load", timeout=60000)
                         page.wait_for_timeout(a.settle_ms)
                         m = page.evaluate(COLLECT)
                         if a.axe:

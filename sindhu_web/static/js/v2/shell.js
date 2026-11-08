@@ -18,6 +18,8 @@
   const OLD = { wallet: "home", paper_trading: "trades", strategies: "strategies", backtesting: "backtests", settings: "settings",
                 configuration_panel: "settings", control_center: "system", project_status: "system" };
   S2.NAV = NAV;
+  // every page id of the old dashboard (app.js PAGES), so old bookmarks keep working; anything else is a real 404
+  const LEGACY_IDS = new Set(["ai_center", "backtest_history", "backtesting", "ceo", "challenge_mode", "clarification_center", "compare", "configuration_panel", "control_center", "data", "evolution", "evolution_history", "external_signals", "home", "incidents", "knowledge", "knowledge_compiler", "live_logs", "market", "memory_core", "paper_trading", "pipeline_history", "practice_mode", "project_status", "reports", "risk_department", "self_learning", "settings", "signal_tracker", "sindhu_strategy", "strategies", "strategy_lab", "strategy_lifecycle", "strategy_overview", "strategy_wizard", "telegram_dashboard", "wallet", "web_sourced_strategies"]);
 
   let ctx = { theme: "dark" };
   const state = { ks: null, fresh: null, details: null, timer: null, route: null };
@@ -83,8 +85,8 @@
     const ks = state.ks;
     if (!ks) { box.innerHTML = ""; return; }
     box.innerHTML = ks.active
-      ? `<span class="ks-on">${icon("power")}<span class="lbl"> Trading stopped</span></span><button class="btn sm" id="ksBtn" type="button">Resume</button>`
-      : `<button class="btn sm danger outline" id="ksBtn" type="button" data-tip="Stops all new paper entries">${icon("power")}<span class="lbl-ks">Kill switch</span></button>`;
+      ? `<span class="ks-on">${icon("power")}<span class="lbl"> Trading stopped</span></span><button class="btn sm" id="ksBtn" type="button" aria-label="Resume trading">Resume</button>`
+      : `<button class="btn sm danger outline" id="ksBtn" type="button" aria-label="Kill switch: stop all new paper entries" data-tip="Stops all new paper entries">${icon("power")}<span class="lbl-ks">Kill switch</span></button>`;
     document.getElementById("ksBtn").addEventListener("click", toggleKs);
   }
 
@@ -136,7 +138,7 @@
     let id = rawId;
     if (!S2.pages[id]) {
       if (OLD[id]) { location.replace("#/" + OLD[id]); return; }
-      if (/^[a-z_]+$/.test(id) && id !== "404") { location.href = "/legacy#" + id; return; }
+      if (LEGACY_IDS.has(id)) { location.href = "/legacy#" + id; return; }
       id = "404";
     }
     state.route = id;

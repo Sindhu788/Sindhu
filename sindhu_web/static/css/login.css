@@ -1,46 +1,131 @@
-/* Login v2 (master plan V2 LG1/LG3). Desktop: asymmetric 40 / 60 split, form left, live scene right. Phone: the scene is a calm band
-   on top (or the still poster), the form below; nothing to scroll on 390 x 844. */
-.login { overflow-x: hidden; }
-.lg { display: grid; grid-template-columns: minmax(360px, 40%) 1fr; min-height: 100vh; }
-.lg-left { display: flex; flex-direction: column; padding: var(--space-6) clamp(24px, 5vw, 72px); background: var(--surface);
-  border-right: 1px solid var(--line); position: relative; z-index: 1; }
-.lg-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .18em; font-size: var(--fs-13); }
-.lg-brand .mark { width: 26px; height: 26px; border-radius: 6px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center;
-  letter-spacing: 0; font-size: 13px; }
-.lg-form-wrap { margin: auto 0; width: 100%; max-width: 360px; padding: var(--space-6) 0; }
-.lg-form-wrap h1 { font-size: var(--fs-32); letter-spacing: -.02em; }
-.lg-purpose { color: var(--text-2); margin: 6px 0 var(--space-5) !important; }
-.lg-submit { width: 100%; height: var(--tap); font-size: var(--fs-16); }
-.lg-submit .spin { margin-right: 4px; }
-.lg-error { color: var(--loss); font-size: var(--fs-13); margin: 0; }
-.lg-caps { color: var(--warn); }
-.lg-link { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-size: var(--fs-13); cursor: pointer; text-align: left;
-  min-height: 32px; }
-.lg-link:hover { text-decoration: underline; }
-.lg-help { font-size: var(--fs-13); color: var(--text-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4);
-  background: var(--surface-2); }
-.lg-help ol { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
-.lg-foot { display: grid; gap: 2px; font-size: var(--fs-12); }
-.lg-foot p { margin: 0; }
-.lg-paper { color: var(--warn); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 11px; }
-.lg-right { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 70% 40%, var(--surface-3) 0%, var(--bg) 70%); }
-.lg-right canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 600ms var(--ease); }
-.lg-right canvas.on { opacity: 1; }
-.lg-poster { position: absolute; inset: 0; background-image: url("img/login-poster.webp"); background-size: cover; background-position: center; opacity: .92; }
-.lg-poster.off { opacity: 0; transition: opacity 600ms var(--ease); }
-.lg-caption { position: absolute; left: var(--space-5); bottom: var(--space-4); margin: 0; font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
-:root[data-theme="light"] .lg-right { background: radial-gradient(120% 90% at 70% 40%, #ffffff 0%, var(--bg) 70%); }
-:root[data-theme="light"] .lg-poster { filter: invert(1) hue-rotate(180deg) brightness(1.05); opacity: .55; }
+/* SINDHU sign-in (login v3): dark navy, one cyan glow, rare amber. Self-contained: no other stylesheet is loaded on this page. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../vendor/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../vendor/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
 
-@media (max-width: 760px) {
-  .lg { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .lg-right { order: -1; height: 26vh; min-height: 150px; max-height: 230px; border-bottom: 1px solid var(--line); }
-  .lg-left { border-right: 0; padding: var(--space-4) var(--space-5) var(--space-4); }
-  .lg-brand { display: none; }
-  .lg-form-wrap { padding: var(--space-3) 0 var(--space-4); margin: 0 auto 0 0; }
-  .lg-form-wrap h1 { font-size: var(--fs-24); }
-  .lg-purpose { margin-bottom: var(--space-4) !important; }
-  .lg-form-wrap .stack > * + * { margin-top: var(--space-3); }
-  .lg-caption { left: var(--space-4); bottom: var(--space-2); }
+:root {
+  color-scheme: dark;
+  --sx-bg: #02050b; --sx-cyan: #5fe3ff; --sx-cyan-dim: rgba(95, 227, 255, .55); --sx-amber: #ffb45a;
+  --sx-text: #e6f6fb; --sx-text-2: #9fb6c2; --sx-text-3: #7f97a4;
+  --sx-line: rgba(95, 227, 255, .22); --sx-card: rgba(5, 12, 22, .92); --sx-field: rgba(2, 8, 16, .85);
+  --sx-err: #ff8a80;
+  --sx-font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --sx-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --sx-ease: cubic-bezier(.2, .7, .2, 1);
 }
-@media (max-height: 700px) and (max-width: 760px) { .lg-right { height: 18vh; min-height: 110px; } }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100%; }
+body.sx {
+  min-height: 100vh; min-height: 100dvh; overflow-x: hidden;
+  /* static background (glow + vignette) under the canvas: nothing is blended over the animation, which keeps frames cheap */
+  background: radial-gradient(130% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55) 100%),
+              radial-gradient(120% 90% at 50% 45%, #061223 0%, var(--sx-bg) 62%), var(--sx-bg);
+  color: var(--sx-text); font: 400 14px/1.5 var(--sx-font);
+  display: flex; align-items: center; justify-content: flex-end; padding: 72px 8vw 56px;
+}
+.sx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; z-index: 0; pointer-events: none; }
+
+
+/* ---------- HUD */
+.sx-hud { position: fixed; z-index: 4; top: 20px; font: 400 12px/1 var(--sx-mono); letter-spacing: .14em; color: var(--sx-text-2);
+  text-transform: uppercase; }
+.sx-tl { left: 24px; display: flex; align-items: center; gap: 10px; color: var(--sx-text); }
+.sx-tr { right: 24px; font-variant-numeric: tabular-nums; }
+.sx-sep { color: var(--sx-cyan); }
+.sx-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sx-cyan); box-shadow: 0 0 10px var(--sx-cyan);
+  display: inline-block; animation: sx-blink 1.4s steps(2, jump-none) infinite; }
+@keyframes sx-blink { 50% { opacity: .2; } }
+
+.sx-boot { position: fixed; z-index: 4; left: 24px; bottom: 24px; width: min(360px, calc(100vw - 48px));
+  font: 400 12px/1.7 var(--sx-mono); color: var(--sx-text-2); transition: opacity .5s var(--sx-ease); }
+.sx-log { list-style: none; margin: 0 0 10px; padding: 0; min-height: calc(5 * 1.7em); display: flex; flex-direction: column; justify-content: flex-end; }
+.sx-log li { animation: sx-in .35s var(--sx-ease) both; }
+.sx-log li::before { content: "> "; color: var(--sx-cyan); }
+.sx-log li:last-child { color: var(--sx-text); }
+@keyframes sx-in { from { opacity: 0; transform: translateY(4px); } }
+.sx-progress { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.sx-bar-track { flex: 1; height: 2px; background: rgba(95, 227, 255, .14); overflow: hidden; }
+.sx-bar { height: 100%; background: var(--sx-cyan); box-shadow: 0 0 8px var(--sx-cyan); transform: scaleX(0); transform-origin: left; }
+
+.sx-skip { position: fixed; z-index: 5; right: 24px; bottom: 20px; min-height: 44px; padding: 0 16px; border: 1px solid var(--sx-line);
+  background: rgba(2, 8, 16, .5); color: var(--sx-text-2); font: 400 12px/1 var(--sx-mono); letter-spacing: .12em; text-transform: uppercase;
+  border-radius: 6px; cursor: pointer; transition: opacity .4s var(--sx-ease), color .2s, border-color .2s; }
+.sx-skip:hover { color: var(--sx-text); border-color: var(--sx-cyan-dim); }
+
+.sx-ready { position: fixed; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; opacity: 0; transition: opacity .6s var(--sx-ease); }
+.sx-word { margin: 0; font-weight: 200; font-size: clamp(48px, 11vw, 120px); letter-spacing: .32em; padding-left: .32em; line-height: 1;
+  color: #f2fbff; text-shadow: 0 0 24px rgba(95, 227, 255, .55), 0 0 2px #fff; }
+.sx-online { margin: 0; display: flex; align-items: center; gap: 8px; font: 400 12px/1 var(--sx-mono); letter-spacing: .24em;
+  text-transform: uppercase; color: var(--sx-cyan); }
+.sx-enter { margin-top: 18px; min-height: 44px; padding: 0 26px; border-radius: 999px; border: 1px solid var(--sx-cyan-dim);
+  background: rgba(95, 227, 255, .08); color: var(--sx-text); font: 500 14px/1 var(--sx-font); letter-spacing: .08em; cursor: pointer;
+  box-shadow: 0 0 24px rgba(95, 227, 255, .18); transition: background .2s, box-shadow .2s; }
+.sx-enter:hover { background: rgba(95, 227, 255, .16); box-shadow: 0 0 32px rgba(95, 227, 255, .32); }
+
+/* ---------- sign-in card */
+.sx-card { position: relative; z-index: 3; width: min(400px, 100%); padding: 32px 30px 22px; border-radius: 14px;
+  background: var(--sx-card); border: 1px solid var(--sx-line);
+  box-shadow: 0 0 0 1px rgba(95, 227, 255, .04) inset, 0 24px 60px rgba(0, 0, 0, .55), 0 0 40px rgba(95, 227, 255, .06);
+  /* no backdrop-filter: blurring the live canvas behind the card cost more than half the frame rate on a laptop GPU */
+  transition: opacity .7s var(--sx-ease) .25s, transform .8s var(--sx-ease) .2s; }
+.sx-eyebrow { margin: 0 0 6px; font: 400 11px/1 var(--sx-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--sx-cyan); }
+.sx-card h1 { margin: 0 0 22px; font-weight: 300; font-size: 28px; letter-spacing: .01em; }
+.sx-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.sx-field label { font-size: 13px; color: var(--sx-text-2); }
+.sx-field input { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(159, 182, 194, .28);
+  background: var(--sx-field); color: var(--sx-text); font: 400 15px/1 var(--sx-font); outline: none; transition: border-color .15s, box-shadow .15s; }
+.sx-field input:focus { border-color: var(--sx-cyan); box-shadow: 0 0 0 3px rgba(95, 227, 255, .18); }
+.sx-pw { position: relative; }
+.sx-pw input { padding-right: 72px; }
+.sx-reveal { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); min-height: 36px; min-width: 60px; padding: 0 10px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--sx-cyan); font: 500 13px/1 var(--sx-font); cursor: pointer; }
+.sx-reveal:hover { background: rgba(95, 227, 255, .08); }
+.sx-caps { font-size: 12px; color: var(--sx-amber); }
+.sx-error { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255, 138, 128, .35);
+  background: rgba(255, 138, 128, .08); color: var(--sx-err); font-size: 13px; }
+.sx-submit { width: 100%; min-height: 46px; border: 0; border-radius: 8px; background: var(--sx-cyan); color: #02121a;
+  font: 600 15px/1 var(--sx-font); letter-spacing: .02em; cursor: pointer; box-shadow: 0 0 24px rgba(95, 227, 255, .25);
+  transition: filter .15s, box-shadow .15s; }
+.sx-submit:hover { filter: brightness(1.08); box-shadow: 0 0 32px rgba(95, 227, 255, .4); }
+.sx-submit:disabled { opacity: .7; cursor: progress; }
+.sx-foot { margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(95, 227, 255, .12); display: flex; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; font: 400 11px/1.4 var(--sx-mono); letter-spacing: .08em; color: var(--sx-text-3); text-transform: uppercase; }
+.sx-build { text-transform: none; letter-spacing: .02em; }
+:focus-visible { outline: 2px solid var(--sx-cyan); outline-offset: 2px; }
+.sx-field input:focus-visible { outline: none; }
+
+/* ---------- phases (set on <html> by login.js). Without JS the card simply shows. */
+html:not([data-phase]) .sx-boot, html:not([data-phase]) .sx-skip { display: none; }
+[data-phase="intro"] .sx-card, [data-phase="ready"] .sx-card { opacity: 0; transform: translateX(40px); visibility: hidden; transition: none; }
+[data-phase="ready"] .sx-ready { opacity: 1; pointer-events: auto; }
+[data-phase="ready"] .sx-skip { opacity: 0; pointer-events: none; }
+[data-phase="ready"] .sx-boot { opacity: .55; }
+[data-phase="login"] .sx-boot, [data-phase="login"] .sx-skip { opacity: 0; pointer-events: none; visibility: hidden;
+  transition: opacity .4s var(--sx-ease), visibility 0s .4s; }
+[data-phase="login"] .sx-ready { opacity: 0; pointer-events: none; }
+[data-instant] .sx-card, [data-instant] .sx-ready, [data-instant] .sx-boot { transition: none !important; }
+
+/* ---------- phone: core on top, card below */
+@media (max-width: 819px) {
+  body.sx { justify-content: center; align-items: flex-start; padding: 40vh 16px 32px; padding-top: max(300px, 40vh); }
+  .sx-card { padding: 24px 20px 18px; }
+  .sx-card h1 { font-size: 24px; margin-bottom: 18px; }
+  [data-phase="intro"] .sx-card, [data-phase="ready"] .sx-card { transform: translateY(40px); }
+  .sx-hud { top: 16px; } .sx-tl { left: 16px; } .sx-tr { right: 16px; }
+  .sx-boot { left: 16px; bottom: 76px; width: calc(100vw - 32px); }
+  .sx-skip { right: 16px; bottom: 16px; }
+  .sx-word { letter-spacing: .22em; padding-left: .22em; }
+}
+@media (max-height: 560px) and (min-width: 820px) { body.sx { padding-top: 56px; padding-bottom: 24px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- error page (same look, no canvas) */
+body.sx-err-page { justify-content: center; }
+.sx-msg { margin: -8px 0 22px; color: var(--sx-text-2); }
+.sx-link { display: flex; align-items: center; justify-content: center; text-decoration: none; }

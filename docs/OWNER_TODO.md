@@ -196,3 +196,103 @@ Aaj login ke 2 raste hain; dono alag-alag kaam karte hain:
 3. Purana dashboard ab **/legacy** par hai (har purana page wahin, kuch delete nahi hua). Menu: "More / Legacy".
 4. Session 12 ghante bina use ke khatam ho jata hai: phir se login karna hoga (security ke liye).
 5. Agar kabhi sirf purana dashboard chahiye: https://sindhu-cloud-1.onrender.com/legacy
+
+
+## URGENT (7 Nov 2026): Cloud band hai - Neon database ka quota khatam
+**Kya hua:** 6 Nov 17:32 UTC se Neon (Cloud ka database) har connection mana kar raha hai:
+"Your account or project has exceeded the quota. Upgrade your plan to increase limits." Isliye Cloud start hote hi band ho jata hai
+(Render baar baar restart karta hai). Paper trading, Telegram aur dashboard Cloud par ruke hue hain. Laptop wala app theek hai.
+Koi data delete nahi hua (Neon data rakhta hai; sirf naye connection band hain).
+
+**Tumhe kya karna hai (ek ek karke):**
+1. console.neon.tech kholo -> apna project -> **Billing / Usage**. Dekho kaunsa quota khatam hua (compute hours, data transfer ya
+   storage) aur **reset date** kab hai. (Mujhe yeh numbers yahan se nahi dikhte: NOT VERIFIED.)
+2. Do raste:
+   a. **Free rehna:** reset date tak ruko. Reset ke baad Render khud restart karega aur Cloud wapas chalega (kuch karna nahi).
+   b. **Plan upgrade:** yeh paid hai, sirf tumhara faisla. Upgrade ke 2-3 minute baad Cloud khud wapas aa jayega.
+3. Wapas aane ke baad mujhe batao: main G2 (naya design + database fix) dobara deploy karunga. Woh code tayyar aur tested hai
+   (2,664 tests pass).
+
+**Kyun hua (meri samajh, ehtiyat se):** Cloud scanner din raat chalta hai aur har scan mein ~7,000 database statements bhejta hai, to
+Neon ka compute kabhi so nahi pata. Free plan ke compute hours mahine ke shuru mein hi khatam ho sakte hain. Naya code (G2) sabse bada
+akela query (~3,700 per scan) cache karta hai, lekin compute "on" rehne ka time scanner ke chalne par depend karta hai. Lamba hal: ya
+paid plan, ya scanner ko din mein kuch ghante chalana (yeh tumhara faisla - batao to main schedule bana dunga).
+
+## LOGIN V3 (7 Nov 2026) - project ko bahar se private rakhna
+
+1. **GitHub repo Private karo** (agar Public hai): github.com/Sindhu788/Sindhu-cloud- -> Settings -> General -> neeche "Danger Zone" -> "Change repository visibility" -> Private -> confirm. Render ka deploy chalta rahega (Render ko GitHub access pehle se diya hua hai). Baad mein Render -> Sindhu-cloud--1 -> Events mein agla deploy "Live" dikhe to theek.
+2. **UptimeRobot / cron-job.org ka keyword "ok" hi rehne do.** /health ab sirf `{"status":"ok"}` deta hai (pehle commit, mode, start time bhi deta tha). Keyword "ok" ab bhi milega, HEAD bhi 200. Kuch badalna nahi.
+3. **(Optional, jab chaho) Render Start Command mein `--no-server-header` jodo:** Render -> Sindhu-cloud--1 -> Settings -> Build & Deploy -> Start Command ko yeh karo:
+   `python -m uvicorn cloud_runtime.app:app --host 0.0.0.0 --port $PORT --no-server-header` -> Save. Code khud bhi yeh header hata deta hai, isliye yeh sirf extra safety hai. Ek waqt mein sirf yeh ek change; deploy "Live" hone ka wait karo.
+4. **Password bhool jao to:** ab login page par koi "forgot password" link nahi hai (jaan-boojh kar). Reset sirf laptop se: `D:\sindhu_venv_stable\Scripts\python.exe -m tools.reset_dashboard_user --list`, phir `--reset <naam>` (Cloud ke liye `--cloud` bhi). Ya Render par `DASHBOARD_PASSWORD` ke saath username `owner`.
+5. **Soak/parity tools ko details chahiye to:** /health/details ab login maangta hai. Apne PC par (sirf apni terminal window mein) `set SINDHU_MONITOR_USER=...` aur `set SINDHU_MONITOR_PASSWORD=...` karke tool chalao. Yeh password kisi file mein mat likho.
+
+## LOGIN V3: database theek hone ke BAAD kya hoga (deploy abhi NAHI kiya)
+Abhi Cloud band hai (Neon quota). Isliye naya login + privacy waala kaam ek tayyar commit mein rakha hai, branch
+`login-v3/deploy-ready` (GitHub par; Render us branch ko deploy nahi karta). Deploy branch `codex/trading-intelligence` ko chhuaa nahi.
+
+Jab Neon dobara chalne lage (console.neon.tech par project "Active", ya Render logs mein "quota" error band):
+1. Mujhe (Claude) batao: "Neon theek hai, deploy karo". Main pehle poora test suite dobara chalaunga, phir yeh commit
+   `codex/trading-intelligence` par push karunga. Render khud deploy karega (2-5 minute).
+2. Render -> Sindhu-cloud--1 -> Events: naya deploy **Live** dikhe. "Update failed" dikhe to mujhe batao (purana version chalta rahega).
+3. Phone par https://sindhu-cloud-1.onrender.com/health kholo: sirf `{"status":"ok"}` dikhna chahiye. UptimeRobot green rahe.
+4. https://sindhu-cloud-1.onrender.com/login kholo: intro (sphere) -> Enter -> login card. Username `owner` + Render wala
+   `DASHBOARD_PASSWORD` (ya apna saved account) se **ek baar login karo** aur batao andar aa gaye. Pehle ek baar galat password
+   daal kar dekho: "Incorrect username or password." aana chahiye.
+5. Main 10 minute tak logs aur memory dekhunga (450 MB se upar ya crash ho to turant rollback: docs/ROLLBACK.md).
+Agar login na ho: `owner` + `DASHBOARD_PASSWORD` hamesha chalta hai; saved account ke liye laptop par
+`D:\sindhu_venv_stable\Scripts\python.exe -m tools.reset_dashboard_user --list` / `--reset <naam> --cloud`.
+
+## MASTER PLAN V3 - turant (7 Nov 2026)
+1. **Cloud par paper engine BAND hai.** Supabase naya/khali database hai, isliye engine ki saved state "off" thi aur server start
+   hone par log mein aaya: "Staying OFF -- it was off when the server last stopped". Matlab Cloud abhi koi scan / paper trade nahi kar raha.
+   Theek karna: https://sindhu-cloud-1.onrender.com/login -> `owner` + Render ka `DASHBOARD_PASSWORD` -> Paper Trading / Control page
+   par **Start** dabao. Phir /health/details (login ke baad) mein `engine_running: true` dikhe. (Login V3 deploy ke baad /health sirf "ok" dikhayega.)
+2. **MASTER_PLAN_V3_PART3.md bhejo** - Downloads mein sirf PART1 aur PART2 mile. Part 3 mein deploy gates aur final report ke steps hain.
+3. **[HO GAYA 8 Nov 05:57 UTC, tumhari ijazat se]** ~~Cloud par ek bhi strategy ON nahi hai~~ -> laptop wali list wapas daal di: 63 rows, 62 ON, 20 paused (purane auto-pause wale), 42 active; capital multiplier max 1.0x (upar wale kaat diye), risk override koi nahi. Purani rows ka backup: archive/20261108T055529Z/.
+   Purana note: (8 Nov check, sirf padha, kuch badla nahi): Supabase mein `paper_strategy_config` table ki 0 rows hain.
+   Neon ke saath purani setting (kaun si strategy ON thi) chali gayi. Laptop par 62 strategies ON hain. Matlab Start dabane ke baad bhi
+   Cloud ka scan koi strategy nahi chalayega. Tumhara faisla chahiye: (a) laptop wali ON-list Cloud par wapas daal du (sirf strategy
+   on/off rows; MAIN_WALLET ke rules wahi), ya (b) V3 plan ke hisaab se chhoti list (ST11) banne tak Cloud khali rahe.
+
+## Cloud login nahi ho raha (8 Nov) - yeh karo
+Logs: 4 koshishen server tak pahunchi aur "galat username/password" (401) aayi. Cloud par DASHBOARD_PASSWORD SET hai (status: configured true),
+isliye masla sirf itna hai ki jo type kar rahe ho woh Render wali value se BILKUL same nahi (ek space, capital letter, ya paste ke saath aaya newline).
+1. Render -> Sindhu-cloud--1 -> Environment -> `DASHBOARD_PASSWORD` -> Edit.
+2. Naya password HAATH SE type karo (copy-paste nahi): sirf chhote angrezi letters aur numbers, 14+ characters, koi space nahi
+   (misaal ka pattern: `sindhu` + koi 8 number). Kisi safe jagah likh lo. Save Changes.
+3. 2-3 minute ruko (service restart hogi; Events mein "Deploy live").
+4. https://sindhu-cloud-1.onrender.com/login -> Username: `owner` -> Password: wahi jo abhi type kiya. Phone par ho to dhyan do pehla akshar khud capital na ho jaye.
+5. Andar aa jao to Paper Trading page par **Start** dabao.
+Lockout nahi hota: 3 galat koshishon ke baad sirf kuch second (zyada se zyada 15 minute) rukna padta hai.
+Code fix bhi kar diya: agle deploy (Gate H1) ke baad Render value ke aage/peeche ka space/newline khud hat jayega.
+
+## Engine Start (8 Nov) - naye dashboard mein Start button nahi hai (V2 ki kami, H1 mein theek hogi)
+Login ho gaya (06:21 UTC). Ab yeh kholo: https://sindhu-cloud-1.onrender.com/legacy#paper_trading
+-> "Start Engine" button -> confirm (OK). Button grey ho to page refresh karo; kill switch ON ho to pehle Resume.
+Check: thodi der baad https://sindhu-cloud-1.onrender.com/health par `"engine_running":true`.
+
+## Maine khud kya chuna (log) - owner ka rule 8 Nov: "settings mein sabse safe option khud chuno, yahan likho"
+- **8 Nov 07:24 UTC - Cloud research-book settings** (Supabase `cloud_settings`, key paper_trading_settings). Database badalne ke baad
+  Start par code ke defaults likhe gaye the: 50 coins "activity", dry_run true, risk 1.0. Pehle scan mein memory 164 -> 387 MB gayi (limit 450).
+  Chuna: coins **10**, mode **liquidity** (kam load/memory, pehle wali setting), research risk **0.5%** (kam), **dry_run false**
+  (pehle wali setting; true par engine kuch nahi kholta aur MAIN_WALLET forward test khali rehta; sab paper hai, public signals alag se band),
+  scan interval **60 s** rakha (purana 30 s se kam load). Research balance (10,000) nahi chheda. MAIN_WALLET rules ko haath nahi lagaya.
+  Wapas karna ho: Cloud Settings page par yeh 4 values badal do.
+- **8 Nov 05:57 UTC - strategy list** wapas daali (tumhari ijazat se): 62 ON, 42 active, multiplier max 1.0x.
+
+## Laptop par SINDHU tez chalane ke liye (V3 S7, ek page)
+- Charger laga ke rakho (battery par Windows CPU dheema kar deta hai).
+- Settings -> System -> Power -> Power mode: **Best performance** (jab SINDHU / backtests chal rahe hon).
+- Bhaari apps band karo: 8 Nov ko test ke waqt doosre apps CPU ka 50-76 % le rahe the (ChatGPT/Claude windows, browser tabs).
+- D: drive mein jagah rakho (kam se kam 20 GB khali): data 22 GB hai aur database 11 GB.
+- Do baar `start_local.cmd` mat chalao: ab doosri copy khud mana kar deti hai ("SINDHU is already running on port 8420").
+- 8 Nov ko 18 purane "running" backtest batches + 1 evolution job (Aug-Sep ke, atke hue) "failed" mark kiye; pehle archive/20261108T080855Z/ mein backup liya. Kuch delete nahi hua.
+
+## Cloud backup har hafte (V3 X18) - Supabase free par khud ka backup NAHI hota
+Supabase docs (supabase.com/docs/guides/platform/backups, 8 Nov check): roz ka automatic backup sirf Pro/Team/Enterprise plan par hai;
+free projects ko khud export karna hota hai. Isliye har hafte (Sunday) laptop par yeh chalao:
+  `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_clean\tools\backup_cloud.py`
+Username `owner`, phir password (screen par nahi dikhega). File `D:\sindhu_backups\cloud_<date>.zip` banegi (aakhri 8 rakhi jati hain).
+Check: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_clean\tools\restore_test.py <woh zip>` -> "mismatches: none".
+Export mein password/session/Telegram token kabhi nahi jata. (Deploy H1 ke baad hi Cloud par yeh route kaam karega.)
