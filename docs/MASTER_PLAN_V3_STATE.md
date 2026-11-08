@@ -1,5 +1,8 @@
 # Master plan V3 - state (resume file)
 
+> **GATE H2 DONE (8 Nov 14:41 UTC):** 28ba1b5 pushed and live. /health 200 (GET+HEAD) {status:ok}; anonymous /api/safety-status and /api/edge-report -> 401; no errors; RSS 205-240 MB; first scan after restart 346 s (cold + many opens), then 126 s, then 24 s (normal). Full suite on 9ed6da8: 3,008 passed / 3 failed (2 real, fixed; 1 timing flake passes alone). Last commits (O2/O3, fixes) were verified by 303 targeted tests, NOT a full re-run. Final report: docs/MASTER_PLAN_V3_FINAL_REPORT.md. Open: C4 soak restart, D5, owner actions.
+
+
 > **GATE H1 DONE (8 Nov 11:46 UTC):** 259a29f pushed to codex/trading-intelligence (tree identical to masterplan/partA, which passed the full suite: 2,881 passed; 1 timing test test_health_light failed under load and passes alone). Live: /health GET+HEAD 200 {status:ok}; engine restored ON; scans 24 s (was 85 s on the first cold scan); 0 errors; RSS 216-245 MB; clock drift 117 ms. Owner still to confirm login on Cloud. Deploy worktree: D:\sindhu_h1 (D:\sindhu_merge is a broken leftover, untouched).
 
 
