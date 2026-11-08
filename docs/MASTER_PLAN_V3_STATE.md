@@ -1,5 +1,8 @@
 # Master plan V3 - state (resume file)
 
+> **GATE H1 DONE (8 Nov 11:46 UTC):** 259a29f pushed to codex/trading-intelligence (tree identical to masterplan/partA, which passed the full suite: 2,881 passed; 1 timing test test_health_light failed under load and passes alone). Live: /health GET+HEAD 200 {status:ok}; engine restored ON; scans 24 s (was 85 s on the first cold scan); 0 errors; RSS 216-245 MB; clock drift 117 ms. Owner still to confirm login on Cloud. Deploy worktree: D:\sindhu_h1 (D:\sindhu_merge is a broken leftover, untouched).
+
+
 > **UPDATE 8 Nov (later):** ST1-ST10 analysed (docs/STRATEGIES_V3_SUMMARY.md): 0 ROBUST. ST03/04/07/10 FAILED, ST08 FRAGILE (PF 0.52, FDR pass only because random entries are even worse after costs - NOT an edge), ST01/02/05/06/09 INSUFFICIENT_DATA (too few trades in 8 months). Wallet now enforces heat cap 4 % and cluster cap 2 % (stricter only, commit e87a440). Full suite on e87a440 running (/tmp/fullC.log). NEXT: read suite result -> Gate H1 deploy via D:\sindhu_merge.
 
 
