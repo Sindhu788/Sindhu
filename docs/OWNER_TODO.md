@@ -271,3 +271,12 @@ Code fix bhi kar diya: agle deploy (Gate H1) ke baad Render value ke aage/peeche
 Login ho gaya (06:21 UTC). Ab yeh kholo: https://sindhu-cloud-1.onrender.com/legacy#paper_trading
 -> "Start Engine" button -> confirm (OK). Button grey ho to page refresh karo; kill switch ON ho to pehle Resume.
 Check: thodi der baad https://sindhu-cloud-1.onrender.com/health par `"engine_running":true`.
+
+## Maine khud kya chuna (log) - owner ka rule 8 Nov: "settings mein sabse safe option khud chuno, yahan likho"
+- **8 Nov 07:24 UTC - Cloud research-book settings** (Supabase `cloud_settings`, key paper_trading_settings). Database badalne ke baad
+  Start par code ke defaults likhe gaye the: 50 coins "activity", dry_run true, risk 1.0. Pehle scan mein memory 164 -> 387 MB gayi (limit 450).
+  Chuna: coins **10**, mode **liquidity** (kam load/memory, pehle wali setting), research risk **0.5%** (kam), **dry_run false**
+  (pehle wali setting; true par engine kuch nahi kholta aur MAIN_WALLET forward test khali rehta; sab paper hai, public signals alag se band),
+  scan interval **60 s** rakha (purana 30 s se kam load). Research balance (10,000) nahi chheda. MAIN_WALLET rules ko haath nahi lagaya.
+  Wapas karna ho: Cloud Settings page par yeh 4 values badal do.
+- **8 Nov 05:57 UTC - strategy list** wapas daali (tumhari ijazat se): 62 ON, 42 active, multiplier max 1.0x.
