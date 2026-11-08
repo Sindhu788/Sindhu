@@ -59,7 +59,11 @@
           <span class="d">${f.signedPct(dayPct)} &middot; ${w.entries_blocked_today ? '<span class="down">daily limit hit: no new entries</span>' : `limit -${esc((w.rules || {}).daily_loss_limit_pct)}%`}</span></div></div>
         <div class="card span-3"><div class="stat"><span class="k">${icon("arrow-left-right")}Open positions</span><span class="v">${esc(w.open_positions ?? "--")}<span class="t-3" style="font-size:16px"> / ${esc(maxOpen ?? "--")}</span></span>
           <span class="d">${esc(w.closed_trades ?? 0)} closed &middot; realized <span class="${S2.cls(w.realized_pnl)}">${f.signedMoney(w.realized_pnl)}</span></span></div></div>
-        <div class="card span-3"><div class="stat"><span class="k">${icon("activity")}System</span><span class="v ${hl.cls}">${esc(hl.v)}</span><span class="d">${esc(hl.d)}</span></div></div>`;
+        <div class="card span-3"><div class="stat"><span class="k">${icon("activity")}System</span><span class="v ${hl.cls}">${esc(hl.v)}</span><span class="d">${esc(hl.d)}</span><span class="d" id="homeSafe"></span></div></div>`;
+      S2.api("/api/safety-status").then(r => {            // UI1: one chip for the worst of the safety checks
+        const n = document.getElementById("homeSafe"), lv = S2.worstLevel(r.tiles);
+        if (n && !o.stale() && lv) n.innerHTML = `<a href="#/system" style="text-decoration:none">${S2.chip(lv, "Safety checks, worst of all. Open System for details.")}</a>`;
+      }).catch(() => {});
       const ev = (w.last_events || []).slice(0, 10);
       const evAll = await S2.api("/api/wallet?journal_limit=10").then(x => x.journal || ev).catch(() => ev);
       if (o.stale()) return;

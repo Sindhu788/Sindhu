@@ -24,7 +24,7 @@ STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 ASSET_DIRS = ("css", "js", "vendor")
 BUNDLE_NAME = "js/v2.bundle.js"
 BUNDLE_FILES = ["js/v2/ds.js", "js/v2/shell.js", "js/v2/pages_home.js", "js/v2/pages_trades.js", "js/v2/pages_strategies.js",
-                "js/v2/pages_backtests.js", "js/v2/pages_settings.js", "js/v2/pages_system.js", "js/v2/pages_more.js",
+                "js/v2/pages_backtests.js", "js/v2/pages_settings.js", "js/v2/pages_system.js", "js/v2/pages_edge.js", "js/v2/pages_more.js",
                 "js/v2/uikit.js", "js/v2/palette.js"]
 LOGIN_BUNDLE_NAME = "js/login.bundle.js"
 LOGIN_BUNDLE_FILES = ["js/v2/core_sphere.js", "js/v2/login.js"]

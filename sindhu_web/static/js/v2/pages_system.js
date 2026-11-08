@@ -36,7 +36,7 @@
                         : `<button class="btn sm primary" id="syEngStart" type="button">${icon("play")}Start engine</button>`}
           <span class="t-hint">Paper trading only. Stop keeps open positions and their stops; the kill switch (top bar) blocks new entries.</span>
         </div></div>
-      <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Safety checks</h3><span class="t-hint">paper trading only; each check can only make trading more careful</span></div>
+      <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Safety checks</h3><span id="sySafetyChip"></span><span class="t-hint">paper trading only; each check can only make trading more careful</span></div>
         <div class="card-b"><div class="ds-grid" id="sySafety"><span class="t-hint">Loading...</span></div></div></div>
       <div class="ds-grid">
         <div class="card span-3"><div class="stat"><span class="k">Trading</span><span class="v ${det.trading === "enabled" ? "up" : "down"}">${esc(det.trading || "--")}</span><span class="d">${Object.keys(det.config_errors || {}).length} config errors</span></div></div>
@@ -78,9 +78,9 @@
     S2.api("/api/safety-status").then(r => {                 // master plan V3: plain-words safety tiles
       const box = document.getElementById("sySafety");
       if (!box || o.stale()) return;
-      const cls = { ok: "up", warn: "warnc", bad: "down", unknown: "t-3" };
+      const hd = document.getElementById("sySafetyChip"); if (hd) hd.innerHTML = S2.chip(S2.worstLevel(r.tiles), "Worst of the checks below");
       box.innerHTML = (r.tiles || []).map(t => `<div class="card span-3"><div class="stat"><span class="k">${esc(t.label)}</span>
-        <span class="v ${cls[t.level] || "t-3"}" style="font-size:14px">${esc({ ok: "OK", warn: "Watch", bad: "Paused", unknown: "Not known" }[t.level] || "")}</span>
+        <span class="v" style="font-size:14px">${S2.chip(t.level)}</span>
         <span class="d">${esc(t.text)}</span></div></div>`).join("") || '<span class="t-hint">No checks available.</span>';
     }).catch(() => { const box = document.getElementById("sySafety"); if (box) box.innerHTML = '<span class="t-hint">Safety checks could not be loaded.</span>'; });
     const bs = document.getElementById("syEngStart"), bt = document.getElementById("syEngStop");

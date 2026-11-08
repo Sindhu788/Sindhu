@@ -11,6 +11,7 @@
     { id: "strategies", label: "Strategies", icon: "layers" },
     { id: "backtests", label: "Backtests", icon: "flask-conical" },
     { id: "settings", label: "Settings", icon: "settings" },
+    { id: "edge", label: "Edge", icon: "trending-up" },
     { id: "system", label: "System", icon: "activity" },
   ];
   const TABBAR = ["home", "trades", "strategies", "backtests"];
