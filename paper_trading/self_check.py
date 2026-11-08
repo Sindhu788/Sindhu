@@ -156,6 +156,11 @@ def _clock_loop(every_s=300):
                 limit_guardian.run_once(log=log)
             except Exception:
                 pass
+            try:                                     # master plan V3 X10: strategy decay check (warn only, never pauses)
+                from paper_trading import learning_wiring
+                learning_wiring.run_decay_checks()
+            except Exception:
+                pass
         tick += 1
         try:
             r = clock_drift.MONITOR.maybe_check() or clock_drift.MONITOR.last() or {}

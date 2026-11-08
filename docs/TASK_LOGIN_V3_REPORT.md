@@ -36,3 +36,9 @@ Scope: local app start fix, new intro + sign-in page, project private from outsi
 - **Kya nahi hua aur kyun:** Cloud par deploy nahi kiya, kyunki Neon database ka quota khatam hai (tumne kaha tha deploy mat karna). 60 fps ki asli jaanch normal browser window mein nahi hui. Reference HTML file nahi mili, isliye spec se banaya.
 - **Local kaise kholna hai:** `D:\sindhu_runtime\start_local.cmd` double-click karo, "SINDHU running at ..." aane tak ruko (browser khud khulega).
 - **Tumhare agle kaam:** (1) GitHub repo Private karo; (2) Neon theek karo (reset ka wait ya upgrade - tumhara faisla); (3) Neon chalne lage to mujhe batao, main deploy karunga, phir ek baar login karke batao; (4) login page ek baar normal window mein dekh kar batao smooth hai ya nahi.
+
+## Addendum 8 Nov 2026 (master plan V3, SEC1.3 correction)
+- The statement above that Neon blocks the deploy is outdated. Cloud runs on Supabase since 7 Nov 2026. The Login V3 code was deployed with gate H1 (259a29f, 8 Nov 11:46 UTC) and gate H2 (28ba1b5, 8 Nov 14:41 UTC); see docs/MASTER_PLAN_V3_STATE.md.
+- Verified live after H1/H2: the minimal /health answers 200 on GET and HEAD with only {status:ok}; anonymous /api/safety-status and /api/edge-report answer 401.
+- NOT confirmed: the owner has not yet confirmed a successful login on Cloud (owner login unconfirmed). Pages behind login on Cloud are therefore NOT VERIFIED by the owner. Comparison with the approved design is still not possible (reference file never found).
+- Where an older line above says "no deploy was made" or "Cloud is down", read it as the state on 7 Nov 2026 only.

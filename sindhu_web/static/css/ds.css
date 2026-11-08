@@ -105,6 +105,20 @@
 .badge.insufficient, .badge.research { color: var(--text-2); }
 .badge.paper { color: var(--warn); border-color: currentColor; }
 .badge.live { color: var(--accent); border-color: currentColor; background: var(--accent-soft); }
+.badge.chip { text-transform: none; letter-spacing: 0; font-size: 12px; height: 22px; }
+.badge.chip .icon { width: 12px; height: 12px; }
+.badge.chip-ok { color: var(--profit); border-color: currentColor; background: var(--profit-soft); }
+.badge.chip-warn { color: var(--warn); border-color: currentColor; background: var(--warn-soft); }
+.badge.chip-bad { color: var(--loss-text, var(--loss)); border-color: currentColor; background: var(--loss-soft); }
+.badge.chip-unknown { color: var(--text-3); }
+.edge-row { display: grid; gap: var(--space-3); }
+.edge-head { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; justify-content: space-between; }
+.edge-head h4 { font-size: 14px; overflow-wrap: anywhere; min-width: 0; }
+.badge.edge-early { color: var(--text-2); }
+.badge.edge-none { color: var(--loss-text, var(--loss)); border-color: currentColor; background: var(--loss-soft); }
+.badge.edge-maybe { color: var(--warn); border-color: currentColor; background: var(--warn-soft); }
+.badge.nv { color: var(--text-3); border-style: dashed; }
+.kv.edge-kv dd { overflow-wrap: anywhere; }
 .badge.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
 /* ---------- tables (U5) */

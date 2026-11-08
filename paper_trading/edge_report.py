@@ -56,7 +56,7 @@ def build(trades_by_strategy, validation=None, extras=None):
     return res
 
 
-def render_markdown(results, generated_iso):
+def render_markdown(results, generated_iso, loss_tags=None):
     L = ["# Honest edge report", "", f"> {DISCLAIMER}", "", f"Generated: {generated_iso}", ""]
     for sid, r in sorted(results.items()):
         pc, wc = r["profit_factor_ci"], r["win_rate_ci"]
@@ -73,7 +73,26 @@ def render_markdown(results, generated_iso):
                          ("cost_sensitivity", "Cost sensitivity")):
             L.append(f"- {label}: {r[k]}")
         L.append("")
+    if loss_tags is None:
+        try:
+            from paper_trading import learning_wiring
+            loss_tags = learning_wiring.tag_loss_share()
+        except Exception:
+            loss_tags = None
+    L += _tag_section(loss_tags)
     return "\n".join(L)
+
+
+def _tag_section(tags):
+    """L1: loss share by mistake tag. Most losses are NORMAL_LOSS (random variance); no reason is invented."""
+    if not tags or not tags.get("n_losses"):
+        return ["## Loss share by mistake tag", f"- {NV} (no tagged losing trades yet)", ""]
+    out = ["## Loss share by mistake tag",
+           "Most losses are NORMAL_LOSS: ordinary variance with no other cause found. Tags are never invented to explain randomness.",
+           f"- Tagged losing trades: {tags['n_losses']}"]
+    for k, v in sorted(tags["share"].items(), key=lambda kv: -kv[1]):
+        out.append(f"- {k}: {v * 100:.1f}%")
+    return out + [""]
 
 
 def build_from_db(validation=None, extras=None, limit=20000):

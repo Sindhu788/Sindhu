@@ -144,6 +144,18 @@
     return `<div class="stack-sm" role="status" aria-busy="true" aria-label="Loading">${Array.from({ length: lines || 3 }, (_, i) =>
       `<span class="sk ${cls || ""} ${i === (lines || 3) - 1 ? "w-60" : ""}"></span>`).join("")}</div>`;
   };
+  // Status chip (UI1): text label first, colour second. level = ok | warn | bad (from /api/safety-status); anything else = "Not known".
+  S2.chip = function (level, title) {
+    const m = { ok: ["OK", "circle-check"], warn: ["Watch", "triangle-alert"], bad: ["Paused", "pause"] }[level] || ["Not known", "circle-help"];
+    return `<span class="badge chip chip-${m[0] === "Not known" ? "unknown" : level}"${title ? ` title="${S2.esc(title)}"` : ""}>${S2.icon(m[1])}${m[0]}</span>`;
+  };
+  // worst level across safety tiles ("unknown" tiles are ignored; null when nothing is known)
+  S2.worstLevel = function (tiles) {
+    const rank = { ok: 1, warn: 2, bad: 3 };
+    let w = null;
+    (tiles || []).forEach(t => { if (rank[t.level] && (!w || rank[t.level] > rank[w])) w = t.level; });
+    return w;
+  };
   S2.empty = function (title, text, icon) {
     return `<div class="empty">${S2.icon(icon || "info")}<h4>${S2.esc(title)}</h4>${text ? `<p>${S2.esc(text)}</p>` : ""}</div>`;
   };

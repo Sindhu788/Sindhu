@@ -698,6 +698,16 @@ CREATE TABLE IF NOT EXISTS paper_alerts (
 );
 CREATE INDEX IF NOT EXISTS idx_paper_alerts_created ON paper_alerts(created_at DESC);
 
+-- Master plan V3 L1/L2: mistake tags per closed losing trade, lesson suggestions and owner approvals (paper_trading/learning_wiring.py).
+CREATE TABLE IF NOT EXISTS learning_records (
+    id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL,
+    ref TEXT,
+    strategy_id TEXT,
+    payload TEXT,
+    created_at TEXT
+);
+
 CREATE TABLE IF NOT EXISTS confluence_score_log (
     id SERIAL PRIMARY KEY,
     strategy_id TEXT NOT NULL,

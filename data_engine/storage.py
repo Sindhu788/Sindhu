@@ -3375,6 +3375,18 @@ def close_paper_position(position_id, exit_price, exit_time, pnl, pnl_pct, exit_
                      updated_at = excluded.updated_at""",
                 (_account_state_key(book_key), pnl, 1 if pnl > 0 else 0, closed_at),
             )
+    # Master plan V3 L1: store mistake tags for a losing research trade (outside the transaction above; fail-soft, never raises).
+    try:
+        if pnl is not None and pnl < 0:
+            from paper_trading import learning_wiring
+            row = get_paper_position(position_id) or {}
+            learning_wiring.record_close_tags(
+                "research", position_id,
+                {"entry": row.get("entry_price"), "exit": exit_price, "stop": row.get("stop_loss"), "target": row.get("take_profit"),
+                 "pnl": pnl, "exit_reason": exit_reason, "regime": row.get("market_state")},
+                strategy_id=row.get("strategy_id"), lowest=row.get("lowest_price_seen"), highest=row.get("highest_price_seen"))
+    except Exception:
+        pass
 
 
 def import_closed_paper_position(pos):

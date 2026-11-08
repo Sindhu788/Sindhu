@@ -22,3 +22,6 @@ Rules: prices exact (1e-9 relative), volume within 0.1 %, candles UTC-aligned (l
   from the laptop: every okx.com request failed with a network error here (NOT REACHABLE from this network). NOT VERIFIED for OKX.
 - (b) OKX (live) vs Binance (backtest data): **NOT VERIFIED** for the same reason. Plan: run the comparison on Cloud (where OKX answers) through a
   login-protected diagnostics call after gate H1, or from another network.
+
+## V3 note, 8 Nov 2026
+- Status unchanged since this run: aggregation and UTC alignment PASS on Binance only; OKX (the live Cloud source) aggregation and the OKX-vs-Binance spread are NOT VERIFIED. The planned Cloud run after gate H1 has not been done (H1 and H2 are deployed, but no login-protected parity call was run). Master plan V3 S4 therefore stays PARTIAL.
