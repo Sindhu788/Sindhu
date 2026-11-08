@@ -12,10 +12,30 @@
       fetch("/health", { credentials: "same-origin" }).then(r => r.json()).catch(() => ({}))]);
     if (o.stale()) return;
     document.getElementById("syRefresh").onclick = () => S2.route();
+    const engBtn = async (start) => {               // master plan V3: the v2 pages had no Start button (owner had to use /legacy)
+      const ok = await S2.confirm(start ? "Start the paper engine?" : "Stop the paper engine?",
+        start ? "It starts scanning and opens PAPER trades (no real money) under every wallet gate." : "No new scans or entries. Open positions keep their stops.",
+        start ? "Start" : "Stop", !start);
+      if (!ok) return;
+      try {
+        await S2.api(start ? "/api/paper-trading/start" : "/api/paper-trading/stop", { method: "POST", body: {} });
+        S2.toast(start ? "Engine started. Status updates within ~15 s." : "Engine stopped.", start ? "" : "warn");
+      } catch (e) { S2.toast((start ? "Start" : "Stop") + " failed: " + e.message, "err"); }
+      setTimeout(() => S2.route(), 1500);
+    };
     const sc = det.self_check || {}, mem = det.memory || {}, ls = sys.last_stages || {}, db = ls.scan_db || {}, lat = det.db_latency || {};
     const raw = sc.checks || [];
     const checks = (Array.isArray(raw) ? raw.map(c => [c.name, c]) : Object.entries(raw)).filter(([k, v]) => v && typeof v === "object" && "ok" in v);
+    const eng = sys.engine || {};
     el.innerHTML = `
+      <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Paper engine</h3>
+        <span class="t-hint">${eng.last_tick_at ? "last scan finished " + esc(f.ago(eng.last_tick_at)) : "no scan finished yet"}</span></div>
+        <div class="card-b row wrap" style="gap:12px;align-items:center">
+          <span class="${eng.running ? "up" : "down"}" id="syEngState">${eng.running ? icon("circle-check") + " running" : icon("circle-x") + " stopped"}</span>
+          ${eng.running ? `<button class="btn sm danger" id="syEngStop" type="button">${icon("power")}Stop engine</button>`
+                        : `<button class="btn sm primary" id="syEngStart" type="button">${icon("play")}Start engine</button>`}
+          <span class="t-hint">Paper trading only. Stop keeps open positions and their stops; the kill switch (top bar) blocks new entries.</span>
+        </div></div>
       <div class="ds-grid">
         <div class="card span-3"><div class="stat"><span class="k">Trading</span><span class="v ${det.trading === "enabled" ? "up" : "down"}">${esc(det.trading || "--")}</span><span class="d">${Object.keys(det.config_errors || {}).length} config errors</span></div></div>
         <div class="card span-3"><div class="stat"><span class="k">Memory (RSS)</span><span class="v">${f.num(mem.rss_mb, 0)} MB</span><span class="d">soft ${esc(mem.soft_mb)} / hard ${esc(mem.hard_mb)} MB &middot; ${esc(mem.level || "--")}</span></div></div>
@@ -53,6 +73,9 @@
           <a class="btn sm" href="/health/details" target="_blank" rel="noopener">${icon("file-text")}/health/details</a></div>
           ${sys.soak_report ? `<div class="label-caps" style="margin-top:16px">Soak report</div><pre class="mono t-2" style="font-size:11px;white-space:pre-wrap;margin:6px 0 0">${esc(sys.soak_report)}</pre>` : ""}</div></div>
       </div>`;
+    const bs = document.getElementById("syEngStart"), bt = document.getElementById("syEngStop");
+    if (bs) bs.onclick = () => engBtn(true);
+    if (bt) bt.onclick = () => engBtn(false);
     const c = det.candles;
     document.getElementById("syFresh").innerHTML = c && c.series ? `<dl class="kv"><dt>Series</dt><dd>${f.num(c.series, 0)}</dd><dt>Fresh</dt><dd class="up">${f.num(c.fresh, 0)}</dd>
       <dt>Data purana</dt><dd class="${c.stale ? "warnc" : ""}">${f.num(c.stale, 0)}</dd><dt>Oldest</dt><dd>${f.dur(c.oldest_age_s)}</dd></dl>
