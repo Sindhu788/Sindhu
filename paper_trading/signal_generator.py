@@ -41,6 +41,24 @@ def _lookback_start_ms(settings):
     return ((int(time.time() * 1000) - days * day) // day) * day
 
 
+FAST_TIMEFRAMES = {"1m", "5m", "15m"}
+
+
+def role_lookback_days(settings, timeframe):
+    """Master plan V3 S9: history per timeframe role. Fast roles (1m/5m/15m) use `fast_lookback_days` (default 7) instead of the full
+    `lookback_days` (default 20): tools/lookback_equivalence.py found identical signals for all 35 enabled strategies with a fast role
+    (30 evaluation points each, 8 Nov 2026), and it cuts their downloads by about 65 %. Never longer than lookback_days."""
+    days = settings.get("lookback_days", 20)
+    if str(timeframe) in FAST_TIMEFRAMES:
+        return min(days, settings.get("fast_lookback_days", 7))
+    return days
+
+
+def role_start_ms(settings, timeframe):
+    day = 86400 * 1000
+    return ((int(time.time() * 1000) - int(role_lookback_days(settings, timeframe) * day)) // day) * day
+
+
 def _apply_lessons(df, i, direction, lessons):
     """Tracking only -- returns which lesson (if any) would have matched a
     block_if_true rule, purely for logging/display. Does NOT gate whether
@@ -77,7 +95,8 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
                     candidates.append(cached)
                 continue
         try:
-            ctx = MultiTimeframeContext(exchange, symbol, cfg.timeframes, start_ms=start_ms)
+            ctx = MultiTimeframeContext(exchange, symbol, cfg.timeframes,
+                                        start_ms={role: role_start_ms(settings, tf) for role, tf in cfg.timeframes.items()})
         except ValueError:
             continue
         if ctx.is_empty():

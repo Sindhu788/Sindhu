@@ -38,14 +38,14 @@ def test_live_path_equals_backtest_path_at_every_closed_candle(replay, monkeypat
         replay["ms"] = int(now.timestamp() * 1000)
         live = {c["strategy_id"]: (c["action"], c.get("stop_loss"), c.get("take_profit"))
                 for c in signal_generator.strategy_candidates("synthetic", "SYN/USDT", strategies, [], {"lookback_days": 20})}
-        day = 86_400_000
-        start_ms = ((replay["ms"] - 20 * day) // day) * day
+        settings = {"lookback_days": 20}
         for s in strategies:
             cfg = s["config"]
             frames = {}
             for role, tf in cfg.timeframes.items():                       # backtest view: only candles CLOSED at `now`
                 df = T._frame(tf)
                 closes = df.index + pd.Timedelta(milliseconds=T_PERIOD[tf])
+                start_ms = signal_generator.role_start_ms(settings, tf)          # same per-role window as the live path (S9)
                 df = df[(closes <= now) & (df.index >= pd.Timestamp(start_ms, unit="ms", tz="UTC"))]
                 frames[role] = df.copy()
             strat = ConfiguredStrategy(cfg)
@@ -61,3 +61,12 @@ def test_live_path_equals_backtest_path_at_every_closed_candle(replay, monkeypat
 
 T_PERIOD = {"1m": 60_000, "5m": 300_000, "15m": 900_000, "1h": 3_600_000, "4h": 14_400_000, "1d": 86_400_000}
 replay = T.replay
+
+
+def test_fast_roles_use_the_shorter_window_and_never_more_than_lookback_days():
+    from paper_trading import signal_generator as sg
+    assert sg.role_lookback_days({"lookback_days": 20}, "1m") == 7
+    assert sg.role_lookback_days({"lookback_days": 20}, "15m") == 7
+    assert sg.role_lookback_days({"lookback_days": 20}, "1h") == 20
+    assert sg.role_lookback_days({"lookback_days": 5}, "5m") == 5                     # never longer than the main window
+    assert sg.role_lookback_days({"lookback_days": 20, "fast_lookback_days": 10}, "5m") == 10

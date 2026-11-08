@@ -472,7 +472,7 @@ class PaperTradingEngine:
                 for st in strategy_matcher.relevant_strategies(sym, snap['market_state']):
                     wanted.update(st['config'].timeframes.values())
                 for tf in sorted(wanted):          # each series once; the loop then finds it in the cache
-                    get_ohlcv(exchange, sym, tf, start_ms, None)
+                    get_ohlcv(exchange, sym, tf, signal_generator.role_start_ms(settings, tf), None)   # V3 S9: per-timeframe window
             except Exception:
                 pass
             finally:
