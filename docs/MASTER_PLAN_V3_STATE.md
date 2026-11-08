@@ -49,7 +49,7 @@ Plan files: PART1 and PART2 copied from Downloads on 2026-11-07; **PART3 NOT REC
 | 42 X16 Backtest-vs-live drift report | TODO | |  | 2026-11-07 |
 | 43 X20 Honest edge report | TODO | |  | 2026-11-07 |
 | 44 V4 Forward-test discipline | TODO | |  | 2026-11-07 |
-| 45 O1 Background job queue (parallel backtests) | TODO | |  | 2026-11-07 |
+| 45 O1 Background job queue (parallel backtests) | PARTIAL | (O1 commit) | research/job_queue.py (sub-agent, 9 tests): deterministic job ids, atomic result files with spec + content hash, skip finished, re-run corrupt/changed-spec, retry once then FAILED_JOB, request_stop/resume without duplicates, backpressure pause, 1 worker on battery, below-normal priority (psutil), progress + ETA. Not done: per-worker memory cap; System page progress tile; the ST1-ST10 job runner itself | 2026-11-08 |
 | 46 X14 Reproducibility hashes | TODO | |  | 2026-11-07 |
 | 47 X15 Alert priority and daily digest | TODO | |  | 2026-11-07 |
 | 48 X17 Config change log and confirm | TODO | |  | 2026-11-07 |
