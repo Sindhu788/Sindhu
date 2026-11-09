@@ -335,3 +335,8 @@ Evidence for every statement is in docs/MASTER_PLAN_V3_STATE.md. Things not yet 
 
 ### 13.6 Public surface, security and handover
 Signed out the server shows only the sign-in page and `{"status":"ok"}` at `/health`. Checks and open owner items: docs/SECURITY_CHECKS_V3.md. Handover for another assistant: docs/HANDOVER_PACK.md.
+
+## V4 note — /health fields (09:00 UTC / 14:00 PKT 9 Nov)
+- Bina login: `/health` sirf `{"status":"ok"}` deta hai (UptimeRobot keyword "ok" isi par chalta hai; GET aur HEAD dono 200).
+- Login ke baad: `engine_running`, `last_scan_utc`, `last_scan_pkt`, `memory_mb`, `db_latency_ms`, `build` bhi dikhte hain. `/health/details` mein `ops` block (watcher, auto-resume ka faisla, haal ke alerts).
+- Engine restart/redeploy ke baad khud resume hota hai agar pehle chal raha tha; owner ka Stop, kill switch, maintenance ya safe start ho to band rehta hai (paper_trading/engine_autoresume.py).
