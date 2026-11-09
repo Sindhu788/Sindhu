@@ -100,3 +100,70 @@ def test_daily_digest_sample_and_hour():
     os.makedirs(_SAMPLES, exist_ok=True)
     with open(os.path.join(_SAMPLES, "daily_digest_SAMPLE.txt"), "w", encoding="utf-8") as f:
         f.write("SAMPLE - generated from stubbed data, not real events\n\n" + box[0] + "\n")
+
+
+# ---------------------------------------------------------------- master plan V4 A1: weekly Hinglish section
+def _wk_rows(now):
+    from datetime import timedelta
+    return [{"closed_at": (now - timedelta(days=10)).isoformat(), "pnl": 2.0, "strategy_name": "Old"},
+            {"closed_at": (now - timedelta(days=3)).isoformat(), "pnl": 1.5, "strategy_name": "Alpha"},
+            {"closed_at": (now - timedelta(days=1)).isoformat(), "pnl": -0.5, "strategy_name": "Beta"},
+            {"closed_at": (now - timedelta(hours=2)).isoformat(), "pnl": 0.25, "strategy_name": "Alpha"}]
+
+
+def test_a1_wallet_week_equity_curve_and_best_worst():
+    now = datetime(2026, 11, 15, 18, 0, tzinfo=timezone.utc)
+    wk = scorecard.wallet_week(_wk_rows(now), 100.0, now)
+    assert wk["start_equity"] == 102.0 and wk["end_equity"] == 103.25 and wk["trades"] == 3
+    assert len(wk["points"]) == 7 and wk["points"][0][1] == 102.0 and wk["points"][-1][1] == 103.25
+    assert wk["best"] == ("Alpha", 1.75) and wk["worst"] == ("Beta", -0.5)
+
+
+def test_a1_btc_buy_and_hold_only_with_last_week_price():
+    from datetime import timedelta
+    now = datetime(2026, 11, 15, 18, 0, tzinfo=timezone.utc)
+    assert scorecard.btc_week(None, {}, now)["status"] == "NOT VERIFIED"
+    assert scorecard.btc_week(110.0, {}, now)["status"] == "NOT VERIFIED"
+    assert scorecard.btc_week(110.0, {"price": 100.0, "at": (now - timedelta(days=2)).isoformat()}, now)["status"] == "NOT VERIFIED"
+    ok = scorecard.btc_week(110.0, {"price": 100.0, "at": (now - timedelta(days=7)).isoformat()}, now)
+    assert ok["status"] == "OK" and ok["pct"] == 10.0
+
+
+def test_a1_weekly_message_hinglish_utc_pkt_and_reminder_last():
+    from datetime import timedelta
+    now = datetime(2026, 11, 15, 18, 0, tzinfo=timezone.utc)
+    weekly = {"wallet": scorecard.wallet_week(_wk_rows(now), 100.0, now),
+              "btc": scorecard.btc_week(105.0, {"price": 100.0, "at": (now - timedelta(days=7)).isoformat()}, now),
+              "tags": {"share": {"late_entry": 0.5, "stop_too_tight": 0.25}, "n_losses": 8}}
+    m = _msg(now=now, weekly=weekly)
+    for part in ("Hafte ka hisaab", "Equity: $102.00 -> $103.25", "Roz ka equity", "BTC buy-and-hold isi hafte: +5.00%",
+                 "wallet BTC se peeche", "Sabse achhi strategy: Alpha", "Sabse kharab strategy: Beta",
+                 "Galtiyon se seekha (ab tak ke 8 losing trades): late_entry 50%", "UTC", "PKT"):
+        assert part in m, part
+    assert m.splitlines()[-1] == "Yaad rakho: ye paper trading hai, asli paisa nahi."
+    assert len(m) <= 3500
+    long = _msg(now=now, weekly=weekly, drift_line="Drift: " + "x" * 5000)
+    assert long.splitlines()[-1] == scorecard.REMINDER and len(long) <= 3500
+
+
+def test_a1_missing_data_is_not_verified():
+    m = scorecard.build_weekly_message({"overall": {}, "recommendations": {}}, now=datetime(2026, 11, 15, tzinfo=timezone.utc),
+                                       weekly={"wallet": None, "btc": {"status": "NOT VERIFIED", "why": "x"}, "tags": {}})
+    assert "Equity: NOT VERIFIED" in m and "BTC buy-and-hold: NOT VERIFIED" in m and "abhi koi tag nahi" in m
+    assert m.endswith(scorecard.REMINDER)
+
+
+def test_a1_weekly_review_saves_btc_mark_once_per_week(test_db):
+    from paper_trading import wallet
+    wallet._reset_for_tests()
+    wallet.ensure()
+    now = datetime(2026, 11, 8, 18, 0, tzinfo=timezone.utc)
+    wallet.mark("BTC/USDT", 100.0)
+    assert scorecard.weekly_review(now=now)["btc"]["status"] == "NOT VERIFIED"
+    wallet.mark("BTC/USDT", 101.0)
+    scorecard.weekly_review(now=now.replace(hour=19))                             # a retry the same week keeps last week's mark
+    wallet.mark("BTC/USDT", 110.0)
+    r = scorecard.weekly_review(now=datetime(2026, 11, 15, 18, 0, tzinfo=timezone.utc))
+    assert r["btc"]["status"] == "OK" and r["btc"]["pct"] == 10.0
+    assert r["wallet"]["start_equity"] == 100.0
+    wallet._reset_for_tests()

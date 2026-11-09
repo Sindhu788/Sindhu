@@ -537,14 +537,16 @@ def _decide(o, now=None):
             return _reject(o, why_shock if why_shock.startswith("shock_pause") else "shock_pause: " + why_shock)
     except Exception:
         pass
-    # Master plan V4 X2/X3/X4 (stricter only, fail-soft): stop-loss cooldown per coin, news blackout re-check, top-20 / pump filter.
+    # Master plan V4 X2/X3/X4/D1 (stricter only, fail-soft): stop-loss cooldown per coin, news blackout re-check, top-20 / pump
+    # filter, very high futures funding (cache only, never a network call here).
     try:
         from paper_trading import entry_rules_v4 as x4r
         cutoff = datetime.fromtimestamp(now - x4r.X2_MAX_S, timezone.utc).isoformat()
         closed_recent = _rows("SELECT symbol, timeframe, close_reason, closed_at FROM wallet_positions WHERE wallet_id = ? AND symbol = ? "
                               "AND status = 'closed' AND closed_at >= ?", (WALLET_ID, pos["symbol"], cutoff))
+        from paper_trading import futures_filter            # master plan V4 D1: crowded longs (very high perpetual funding)
         for ok_x, why_x in (x4r.x2_check(closed_recent, pos["symbol"], pos.get("timeframe"), now), x4r.x3_check(now),
-                            x4r.x4_check(pos["symbol"])):
+                            x4r.x4_check(pos["symbol"]), futures_filter.check(pos["symbol"], pos.get("direction"), now)):
             if not ok_x:
                 return _reject(o, why_x)
     except Exception:

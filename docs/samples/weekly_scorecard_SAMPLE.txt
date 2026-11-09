@@ -1,6 +1,6 @@
 SAMPLE - generated from stubbed data, not real results
 
-SINDHU weekly scorecard 2026-11-08 (paper trading, read-only)
+SINDHU weekly scorecard 2026-11-08, 18:00 UTC (23:00 PKT) (paper trading, read-only)
 Strategies: active 3, paused 1
 Closed trades 40, win rate 25.0%, profit factor 0.17, expectancy -1.25, PnL -50.0
 Edge: system NO EDGE DEMONSTRATED; per strategy 1 NO EDGE DEMONSTRATED
@@ -10,3 +10,4 @@ Top issues:
 1. Pause recommended: Sample Strategy A (40 trades, PnL -50.0)
 2. Limits WARN: memory 430 MB (free plan 512 MB)
 3. Drift flagged: s1
+Yaad rakho: ye paper trading hai, asli paisa nahi.
