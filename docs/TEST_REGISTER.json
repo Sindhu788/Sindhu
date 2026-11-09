@@ -4356,6 +4356,176 @@
     "trades": 680,
     "final_equity": 28.225
    }
+  },
+  {
+   "id": "v4:M2-BOS:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept BOS (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "BOS",
+    "volume_confirm": true,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:M2-CHOCH:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept CHOCH (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "CHOCH",
+    "volume_confirm": true,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:M2-SR_BOUNCE:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept SR_BOUNCE (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "SR_BOUNCE",
+    "volume_confirm": false,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:M2-SWEEP:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept SWEEP (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "SWEEP",
+    "volume_confirm": false,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:M2-OB:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept OB (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "OB",
+    "volume_confirm": false,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:M2-FVG:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept FVG (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "FVG",
+    "volume_confirm": false,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:M2-BRK_RETEST:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept BRK_RETEST (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "BRK_RETEST",
+    "volume_confirm": false,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:M2-DBL_BOTTOM:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept DBL_BOTTOM (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "DBL_BOTTOM",
+    "volume_confirm": true,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:M2-RANGE_BRK:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept RANGE_BRK (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "RANGE_BRK",
+    "volume_confirm": true,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:M2-TRIANGLE:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept TRIANGLE (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "TRIANGLE",
+    "volume_confirm": true,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": null,
+   "result": null
   }
  ]
 }
