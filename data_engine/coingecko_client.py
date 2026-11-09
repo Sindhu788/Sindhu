@@ -19,6 +19,8 @@ _session = requests.Session()
 # headroom to stay under the free tier's limit in practice.
 _CACHE_TTL_SECONDS = 300
 _cache = {"limit": None, "coins": None, "fetched_at": 0.0}
+_FAIL_BACKOFF_S = 900
+_backoff = {"until": 0.0}
 
 # Master plan V2 R1 (P5): one overall deadline for the whole top-coins fetch (all pages and retries), short connect/read
 # timeouts, and the last good list kept on disk with its timestamp, so a CoinGecko outage (or a restart during one) never
@@ -49,6 +51,10 @@ def get_top_market_cap_coins(limit=200):
     if (_cache["coins"] is not None and _cache["limit"] >= limit
             and now - _cache["fetched_at"] < _CACHE_TTL_SECONDS):
         return _cache["coins"][:limit]
+    # Master plan V4 V3-CG: after a failed fetch the stale list is reused for _FAIL_BACKOFF_S before the network is tried again
+    # (Cloud 9 Nov: a failing fetch, up to _DEADLINE_S each, was retried on almost every scan).
+    if _cache["coins"] is not None and _cache["limit"] >= limit and now < _backoff["until"]:
+        return _cache["coins"][:limit]
 
     try:
         coins = _fetch_top_market_cap_coins(limit, deadline=time.monotonic() + _DEADLINE_S)
@@ -57,6 +63,7 @@ def get_top_market_cap_coins(limit=200):
         # market cap barely changes between scans. V2 R1: then the last good list on disk. Without either the error is raised.
         have = _cache["coins"] is not None or bool(_load_disk_cache())
         _log_fallback(exc, have)
+        _backoff["until"] = now + _FAIL_BACKOFF_S
         if _cache["coins"] is not None:
             return _cache["coins"][:limit]
         disk = _load_disk_cache()
@@ -69,6 +76,7 @@ def get_top_market_cap_coins(limit=200):
     _cache["limit"] = limit
     _cache["coins"] = coins
     _cache["fetched_at"] = now
+    _backoff["until"] = 0.0
     _save_disk_cache(coins)
     return coins
 

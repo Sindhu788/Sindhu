@@ -99,3 +99,27 @@ def test_okx_and_binance_parsers(monkeypatch):
         else [{"symbol": "ETHUSDT", "quoteVolume": "7"}, {"symbol": "ETHBTC", "quoteVolume": "9"}]))
     assert symbols._okx_volumes("USDT", None) == {"BTC": 100.0}
     assert symbols._binance_volumes("USDT", None) == {"ETH": 7.0}
+
+
+def test_coingecko_failure_backs_off_instead_of_retrying_every_scan(monkeypatch):
+    import requests
+    from data_engine import coingecko_client as cg
+    clock = [1000.0]
+    monkeypatch.setattr(cg.time, "monotonic", lambda: clock[0])
+    cg._cache.update(limit=200, coins=[{"symbol": "btc"}], fetched_at=0.0)
+    cg._backoff["until"] = 0.0
+    n = {"c": 0}
+    def boom(limit, deadline=None):
+        n["c"] += 1
+        raise requests.ConnectionError("down")
+    monkeypatch.setattr(cg, "_fetch_top_market_cap_coins", boom)
+    try:
+        assert cg.get_top_market_cap_coins(200) == [{"symbol": "btc"}] and n["c"] == 1
+        clock[0] += 60
+        assert cg.get_top_market_cap_coins(200) == [{"symbol": "btc"}] and n["c"] == 1     # inside the back-off: no network
+        clock[0] += cg._FAIL_BACKOFF_S
+        cg.get_top_market_cap_coins(200)
+        assert n["c"] == 2
+    finally:
+        cg._cache.update(limit=None, coins=None, fetched_at=0.0)
+        cg._backoff["until"] = 0.0
