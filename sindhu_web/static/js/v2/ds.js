@@ -371,10 +371,16 @@
     const opts = {
       width, height, padding: [8, 8, 0, 0], cursor: { y: false, points: { size: 6 } }, legend: { show: o.legend !== false, live: true },
       scales: { x: { time: o.time !== false } },
-      axes: [{ stroke: axisStroke, grid, ticks: { stroke: grid.stroke }, font: `11px ${cssVar("--font-mono") || "monospace"}` },
+      // V4 T1: time axis and cursor in UTC + PKT (not the browser's own zone): ticks "HH:MM UTC" over "HH:MM PKT", day ticks as the UTC date
+      axes: [Object.assign({ stroke: axisStroke, grid, ticks: { stroke: grid.stroke }, font: `11px ${cssVar("--font-mono") || "monospace"}` },
+               o.time !== false ? { size: 44, values: (u, splits) => {
+                 const span = splits.length > 1 ? splits[splits.length - 1] - splits[0] : 0;
+                 return splits.map(x => { const c = S2.tz.clock(x); if (c === "--") return ""; const [a, b] = c.split(" | ");
+                   return span > 2 * 86400 ? S2.tz.dateTime(x).split(" ").slice(0, 2).join(" ") : a.slice(4) + " UTC\n" + b.slice(4) + " PKT"; });
+               } } : {}),
              { stroke: axisStroke, grid, ticks: { stroke: grid.stroke }, size: 64, font: `11px ${cssVar("--font-mono") || "monospace"}`,
                values: (u, v) => v.map(x => (o.yFmt ? o.yFmt(x) : x)) }],
-      series: [{}].concat(o.series.map(s => {
+      series: [o.time !== false ? { value: (u, v) => (v === null || v === undefined ? "--" : S2.tz.dateTime(v)) } : {}].concat(o.series.map(s => {
         const c = cssVar("--" + (s.color || "accent"));
         return { label: s.label, stroke: c, width: 1.5, fill: s.fill ? c + "22" : undefined, points: { show: false },
                  value: (u, v) => (v === null || v === undefined ? "--" : o.yFmt ? o.yFmt(v) : v) };

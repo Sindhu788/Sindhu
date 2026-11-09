@@ -103,13 +103,18 @@
       </div>`;
     document.getElementById("edRefresh").onclick = () => S2.route();
     const put = (id, html) => { const n = document.getElementById(id); if (n && !o.stale()) n.innerHTML = html; };
-    const fail = (id, e) => put(id, S2.errorBlock(e));
-    S2.api("/api/edge-report", { timeout: 30000 }).then(r => {
+    // V4 V3-UI (found with real data: 600 closed trades): the edge report alone takes ~17 s and the drift report also reads every closed
+    // trade, so both at once ran past the old 30 s limit and showed "server slow". They now run one after the other with 90 s each,
+    // a "taking time" note, and a retry button.
+    put("edBody", `<p class="t-hint">Edge report ban raha hai: har band trade padha jaata hai, 15-60 sec lag sakte hain.</p>${S2.skeleton(4)}`);
+    const fail = (id, e, again) => { put(id, S2.errorBlock(e, id + "Retry")); const b = document.getElementById(id + "Retry"); if (b) b.onclick = again; };
+    const edge = () => S2.api("/api/edge-report", { timeout: 90000 }).then(r => {
       if (r && r.disclaimer) { const d = document.getElementById("edDiscText"); if (d) d.textContent = r.disclaimer; }
       put("edBody", edgeSection(r));
-    }).catch(e => fail("edBody", e));
-    S2.api("/api/drift-report", { timeout: 30000 }).then(r => put("edDrift", driftSection(r))).catch(e => fail("edDrift", e));
-    S2.api("/api/champion", { timeout: 30000 }).then(r => put("edChamp", championSection(r))).catch(e => fail("edChamp", e));
+    }).catch(e => fail("edBody", e, edge));
+    const drift = () => S2.api("/api/drift-report", { timeout: 90000 }).then(r => put("edDrift", driftSection(r))).catch(e => fail("edDrift", e, drift));
+    S2.api("/api/champion", { timeout: 30000 }).then(r => put("edChamp", championSection(r))).catch(e => put("edChamp", S2.errorBlock(e)));
+    edge().then(() => { if (!o.stale()) drift(); });
   }
 
   S2.pages.edge = { title: "Edge", crumb: "Honest numbers, paper trading only", render };
