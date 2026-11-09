@@ -73,3 +73,19 @@ The plan asks for the final Cloud numbers after 60 minutes of running on the fin
 ## Added tooling
 - `tools/gate_values.py`, `tests/test_gate_values.py`: gate printout and regression test (exit code 1 if any gate is weaker).
 - `tools/secret_scan.py`: scans `git ls-files`, prints `path:line: pattern-name` only.
+
+## F2 re-measure on Cloud — V4 (H3 commit 115b950, live since 20:32 UTC 8 Nov / 01:32 PKT 9 Nov)
+Window: 05:15–06:15 UTC (10:15–11:15 PKT) 9 Nov, about 9 h after the deploy. Source: Render `[scan-stages]` log lines and the Render memory metric (read-only).
+
+| Metric | Value now | Note |
+|---|---|---|
+| Scans per hour | 33 | engine running, 10 coins |
+| Memo scan (no new 15m candle) | 19–44 s, typical 23–25 s | ~99 DB statements, 0 candle requests |
+| Full scan (new 15m candle, 4 per hour) | 168 s, 184 s, 213 s, 218 s | 620 strategy evaluations, 990 timeframe frames, 1,083–1,639 DB statements; `open_risk_db` 13.7–37.6 s and `evaluate_strategies` 66–90 s are the biggest parts |
+| Candle download per full scan | 7–10 requests, 17–29 rows, 2.5–3.9 s | incremental only (0 cold, 0 backfill, 0 slow series) |
+| Memory | RSS 207–217 MB in scan lines; Render metric 201–219 MB hourly (20:32 UTC → 05:32 UTC) | limit 450 MB, target ≤ 400 MB: OK |
+| Errors per hour | about 2 log lines, all `[coingecko] top-coins fetch failed (HTTPError); using the last good list` (each line summarises 8–15 suppressed repeats) | V3-CG fallback in progress |
+| `/health` | GET 200, HEAD 200 (06:07 UTC) | report APIs `/api/edge-report`, `/api/safety-status` → 401 without login |
+
+Compared with Neon (scans 1,808–2,179 s), a full scan is now about 10× faster and a memo scan about 80× faster. Full scans still take ~3 min, so the `open_risk_db` stage (A6) is the next speed target.
+Local scan numbers and dashboard payload: NOT VERIFIED (not re-measured).
