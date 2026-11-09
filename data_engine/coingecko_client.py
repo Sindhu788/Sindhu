@@ -94,17 +94,48 @@ def _save_disk_cache(coins):
         os.replace(tmp, p)  # atomic
     except Exception:
         pass
+    _save_db_cache(coins)
+
+
+# Master plan V4 V3-CG: Render's disk is wiped on every restart, so on Postgres the last good list is ALSO kept in cloud_settings
+# (about 20 KB, written at most every _DB_SAVE_EVERY_S) and read when the disk file is missing.
+_DB_KEY = "coingecko_top_coins_last_good"
+_DB_SAVE_EVERY_S = 3600
+_db_saved_at = [0.0]
+
+
+def _save_db_cache(coins):
+    try:
+        from data_engine import db_backend, storage
+        if not db_backend.IS_POSTGRES or not coins or time.monotonic() - _db_saved_at[0] < _DB_SAVE_EVERY_S:
+            return
+        slim = [{k: c.get(k) for k in _DISK_KEEP if k in c} for c in coins if isinstance(c, dict)]
+        now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        storage.save_cloud_setting(_DB_KEY, {"saved_at_utc": now, "coins": slim}, now)
+        _db_saved_at[0] = time.monotonic()
+    except Exception:
+        pass
+
+
+def _load_db_cache():
+    try:
+        from data_engine import db_backend, storage
+        if not db_backend.IS_POSTGRES:
+            return None
+        return list((storage.get_cloud_setting(_DB_KEY) or {}).get("coins") or []) or None
+    except Exception:
+        return None
 
 
 def _load_disk_cache():
     p = _disk_cache_path()
     if not p:
-        return None
+        return _load_db_cache()
     try:
         with open(p, encoding="utf-8") as f:
             return list(json.load(f).get("coins") or [])
     except Exception:
-        return None
+        return _load_db_cache()
 
 
 def disk_cache_info():

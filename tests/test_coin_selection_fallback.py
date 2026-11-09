@@ -52,6 +52,9 @@ def test_fallback_excludes_symbols_with_no_ticker_data(monkeypatch):
 def test_fallback_returns_empty_when_exchange_tickers_also_fail(monkeypatch):
     monkeypatch.setattr(symbols, "get_top_market_cap_coins",
                          lambda limit: (_ for _ in ()).throw(RuntimeError("429 rate limited")))
+    # Master plan V4 V3-CG (changed on purpose): Binance/OKX volume and the last good list are tried before giving up; all off here.
+    monkeypatch.setattr(symbols, "_EXTRA_VOLUME_EXCHANGES", ())
+    monkeypatch.setattr(symbols, "load_last_good", lambda: None)
     tradeable = {"BTC": "BTC/USDT"}
     client = _client(tradeable, tickers_raise=True)
 
