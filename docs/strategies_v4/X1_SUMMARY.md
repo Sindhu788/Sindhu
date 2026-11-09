@@ -22,3 +22,10 @@ Same limitations as R1 (survivorship-biased 20-coin universe, trade-level random
 
 Exit ke teen tareeke (ATR trailing stop, time stop, 50 % partial profit + break-even) DON aur TSM-F par pehle register karke test kiye. Lockbox nahi khola, isliye koi bhi ROBUST nahi ho sakta. Kuch bhi live me on nahi kiya gaya.
 
+## Read this before the numbers
+
+- Every X1 family fails only the lockbox check, the same as R1-TSM-F. That says the exits do not break the base rules; it does not prove an edge.
+- 146 register tests "pass" FDR mainly because the random-entry null (same holding times, random timing) is easy to beat for trend rules in a
+  universe of coins chosen because they survived and grew. The FDR pass is therefore weak evidence here; the lockbox and the forward/shadow test decide.
+- Exits mostly cut the drawdown (DON: -66 % -> about -40 % with TRAIL or PTP) and give back return. The base pair was picked after R1 results
+  were seen (data snooping, see X1_PREREG.md).
