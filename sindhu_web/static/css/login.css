@@ -26,7 +26,7 @@ body.sx {
 /* ---------- top bar */
 .sx-top { position: fixed; z-index: 4; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
   padding: max(16px, env(safe-area-inset-top)) 24px 0; pointer-events: none; }
-.sx-brand { font: 700 15px/1 var(--sx-font); letter-spacing: .24em; color: #dff6ff; text-shadow: 0 0 14px rgba(60, 200, 255, .5); }
+.sx-brand { font: 700 24px/1 var(--sx-font); letter-spacing: .26em; color: #dff6ff; text-shadow: 0 0 14px rgba(60, 200, 255, .5); }
 .sx-open { pointer-events: auto; min-height: 42px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(60, 200, 255, .6);
   background: rgba(0, 71, 179, .2); color: var(--sx-ice); font: 600 14px/1 var(--sx-font); letter-spacing: .04em; cursor: pointer;
   box-shadow: 0 0 20px rgba(60, 200, 255, .24), inset 0 0 14px rgba(60, 200, 255, .1);
@@ -85,6 +85,7 @@ html:not([data-js]) .sx-open, html:not([data-js]) .sx-x { display: none; }
 
 /* ---------- phone: the panel takes the full width */
 @media (max-width: 599px) {
+  .sx-brand { font-size: 20px; }
   .sx-top { padding-left: 16px; padding-right: 16px; }
   .sx-panel { width: 100%; padding: 68px 20px 24px; border-left: 0; justify-content: flex-start; }
   .sx-panel h1 { font-size: 26px; margin-bottom: 20px; }
