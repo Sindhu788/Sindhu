@@ -27,26 +27,26 @@ Started: 8 Nov 2026, 17:50 UTC (22:50 PKT). Branch: masterplan/partA (deploys me
 | U1 | MUST | NOT STARTED | in progress (UI agent) | 18:00 UTC (23:00 PKT) |
 | U2 | MUST | NOT STARTED | in progress (UI agent) | 18:00 UTC (23:00 PKT) |
 | U3 | MUST | NOT STARTED | in progress (UI agent) | 18:00 UTC (23:00 PKT) |
-| U4 | MUST | NOT STARTED | in progress (settings agent) | 18:00 UTC (23:00 PKT) |
+| U4 | MUST | DONE | d268e40: Settings > Security, username/password change, scrypt hash, 12+ chars, common-password list, strength meter, lockout 5/15 min, other sessions signed out, audit without values, last logins with IP hash, env recovery kept; tests/test_account_settings_u4.py 22 passed + 76 auth tests. 1440 px screenshot and Postgres path NOT VERIFIED. | 06:50 UTC 9 Nov (11:50 PKT) |
 | O1 | MUST | NOT STARTED | in progress (ops agent) | 18:00 UTC (23:00 PKT) |
-| O2 | MUST | PARTIAL | V3 HANDOVER exists; V4 prompts in progress (docs agent) | 18:00 UTC (23:00 PKT) |
+| O2 | MUST | DONE | 022a8e6 + 3096add: docs/HANDOVER README + PROMPT_1..5 + LATER_PLANS | 06:50 UTC 9 Nov (11:50 PKT) |
 | SEC-A | MUST | PARTIAL | f5e4f5a secret scan; rerun before final deploy | 18:00 UTC (23:00 PKT) |
-| SEC-B | MUST | NOT STARTED | RLS SQL + plan in progress (docs agent); apply only on "RLS laga do" | 18:00 UTC (23:00 PKT) |
-| SEC-C | MUST | NOT STARTED | with U4 | 18:00 UTC (23:00 PKT) |
-| SEC-D | MUST | PARTIAL | login page has no trading words (V3); re-check with U5 | 18:00 UTC (23:00 PKT) |
-| SEC-E | MUST | PARTIAL | Supabase rotation guide (300e6e1); Telegram + dashboard password in progress | 18:00 UTC (23:00 PKT) |
-| U5 | SHOULD | NOT STARTED | in progress (login agent) | 18:00 UTC (23:00 PKT) |
-| M1 | SHOULD | NOT STARTED | | 18:00 UTC (23:00 PKT) |
+| SEC-B | MUST | DONE | 8169bf2: docs/RLS_PLAN.md + sql/rls_*.sql prepared, NOT applied (waits for 'RLS laga do') | 06:50 UTC 9 Nov (11:50 PKT) |
+| SEC-C | MUST | DONE | with U4 (d268e40) | 06:50 UTC 9 Nov (11:50 PKT) |
+| SEC-D | MUST | DONE | login page text only SINDHU + Sign in (4fbdef1, test_login_v3 forbidden-words test unchanged) | 06:50 UTC 9 Nov (11:50 PKT) |
+| SEC-E | MUST | DONE | 8169bf2: SECRETS_ROTATION for Supabase, Telegram, dashboard password | 06:50 UTC 9 Nov (11:50 PKT) |
+| U5 | SHOULD | DONE | 4fbdef1: Canvas 2D blue brain (400 nodes, 240 phone), slide-in glass panel, keyboard Tab/Enter/Esc, reduced-motion still frame, ~13 KB gz new; 80 login/public tests pass; screenshots docs/ui/v4/login_*. Real phone fps NOT VERIFIED. | 06:50 UTC 9 Nov (11:50 PKT) |
+| M1 | SHOULD | PARTIAL | 45b5d48 backend + stricter-only stop + /api/v4/mission (10 tests); page in progress (UI agent) | 06:50 UTC 9 Nov (11:50 PKT) |
 | R1-R4 | SHOULD | NOT STARTED | in progress (research agent) | 18:00 UTC (23:00 PKT) |
 | R5 | SHOULD | NOT STARTED | | 18:00 UTC (23:00 PKT) |
-| X1-X6 | SHOULD | NOT STARTED | | 18:00 UTC (23:00 PKT) |
-| A2-A7 | SHOULD | PARTIAL | A3/A6/A7 in progress (ops agent), A4/A5 in progress (docs agent) | 18:00 UTC (23:00 PKT) |
-| Review | SHOULD | NOT STARTED | in progress (docs agent) | 18:00 UTC (23:00 PKT) |
-| U6 | COULD | NOT STARTED | | 18:00 UTC (23:00 PKT) |
+| X1-X6 | SHOULD | NOT STARTED | X2-X6 in progress (risk agent); X1 exits need research backtest first | 06:50 UTC 9 Nov (11:50 PKT) |
+| A2-A7 | SHOULD | PARTIAL | A4 RUNBOOK + A5 CHANGELOG done (8169bf2, 4fbdef1); A2 backups (docs agent), A3/A6/A7 (ops agent) in progress | 06:50 UTC 9 Nov (11:50 PKT) |
+| Review | SHOULD | DONE | docs/PROJECT_REVIEW.md: 11 FIXED / 15 IN PROGRESS / 4 OWNER | 06:50 UTC 9 Nov (11:50 PKT) |
+| U6 | COULD | NOT STARTED | in progress (chart agent) | 06:50 UTC 9 Nov (11:50 PKT) |
 | M2 | COULD | NOT STARTED | | 18:00 UTC (23:00 PKT) |
-| D1-D5 | COULD | NOT STARTED | D3/D4 with R1 | 18:00 UTC (23:00 PKT) |
+| D1-D5 | COULD | NOT STARTED | D2 in progress (docs agent); D3/D4 with R1 | 06:50 UTC 9 Nov (11:50 PKT) |
 | A1 | COULD | PARTIAL | weekly scorecard exists (O2 of V3); vs BTC not yet | 18:00 UTC (23:00 PKT) |
-| P1 | COULD | NOT STARTED | in progress (docs agent) | 18:00 UTC (23:00 PKT) |
+| P1 | COULD | DONE | docs/PORTFOLIO_README.md (honest: 0 ROBUST) | 06:50 UTC 9 Nov (11:50 PKT) |
 | LATER | LATER | NOT STARTED | plans in docs/HANDOVER/LATER_PLANS.md (docs agent) | 18:00 UTC (23:00 PKT) |
 
 ## Gates
