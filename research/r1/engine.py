@@ -153,10 +153,12 @@ def slippage(p):
 
 
 # ------------------------------------------------------------------ simulator
-def simulate(p, targets, mode, eval_start_idx, end_idx=None, cost_mult=1.0, slip=None):
+def simulate(p, targets, mode, eval_start_idx, end_idx=None, cost_mult=1.0, slip=None, reduce=None):
     """targets[t]: weights decided at close t, executed at open t+1. NaN = keep.
     mode "hold": per coin, trade only on entry (current 0, target > 0, size = target) or exit (target 0); otherwise keep units.
     mode "rebalance": every non-NaN target is traded to (used for weekly cross-sectional rebalancing).
+    reduce[t] (optional, X1 partial take-profit): fraction of the current units of coin j sold at open t+1 (only when the target
+    does not exit the coin that day).
     No trading before eval_start_idx (decisions on day eval_start_idx-1 are the first executed). Returns equity at each close,
     gross exposure, closed positions and costs."""
     T, J = p.c.shape
@@ -201,6 +203,7 @@ def simulate(p, targets, mode, eval_start_idx, end_idx=None, cost_mult=1.0, slip
             del open_pos[j]
 
     pending = None
+    pending_reduce = None
     for t in range(end_idx + 1):
         if pending is not None:
             o = p.o[t]
@@ -222,6 +225,10 @@ def simulate(p, targets, mode, eval_start_idx, end_idx=None, cost_mult=1.0, slip
                     (sells if w < cur else buys).append((j, w))
             for j, w in sells:
                 trade(j, w * eq / o[j], o[j], t, rate[j], eq)
+            if pending_reduce is not None:
+                for j in np.where(pending_reduce > 0)[0]:
+                    if units[j] > 0 and not np.isnan(o[j]) and not (not np.isnan(pending[j]) and pending[j] == 0):
+                        trade(j, units[j] * (1 - min(1.0, float(pending_reduce[j]))), o[j], t, rate[j], eq)
             for j, w in buys:
                 want = w * eq / o[j] - units[j]
                 afford = max(0.0, cash) / (o[j] * (1 + rate[j]))
@@ -245,6 +252,7 @@ def simulate(p, targets, mode, eval_start_idx, end_idx=None, cost_mult=1.0, slip
         gross[t] = float(np.sum(held)) / equity[t] if equity[t] > 0 else 0.0
         if t < end_idx and t >= eval_start_idx - 1:
             pending = targets[t].copy()
+            pending_reduce = reduce[t] if reduce is not None else None
             ended = p.last_idx <= t
             pending[ended] = np.where(np.isnan(pending[ended]), np.nan, 0.0)
     return {"equity": equity, "gross": gross, "positions": positions, "costs": costs, "end_idx": end_idx}

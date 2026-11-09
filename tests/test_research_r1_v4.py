@@ -110,3 +110,43 @@ def test_register_all_is_idempotent(tmp_path):
     p = str(tmp_path / "reg.json")
     assert PR.register_all("abc1234", register_path=p) == 43
     assert PR.register_all("abc1234", register_path=p) == 0
+
+
+# ---------------------------------------------------------------- X1 exit overlays
+from research.r1 import exits as X, x1 as X1
+
+
+def _flat_panel(T=80):
+    p = _panel(T=T, J=1)
+    p.c[:] = 100.0; p.o[:] = 100.0; p.h[:] = 101.0; p.l[:] = 99.0      # ATR14 = 2
+    return p
+
+
+def test_trailing_stop_exits_and_blocks_reentry():
+    p = _flat_panel()
+    p.c[30:40, 0] = np.linspace(100, 120, 10); p.h[30:40, 0] = p.c[30:40, 0] + 1; p.l[30:40, 0] = p.c[30:40, 0] - 1
+    p.c[40:] = 105.0; p.h[40:] = 106.0; p.l[40:] = 104.0                # drop of 15 > 3 x ATR (ATR includes the drop day)
+    base = np.zeros((80, 1)); base[20:, 0] = 0.1
+    w, red = X.apply(p, base, "trail", 3.0)
+    assert w[20, 0] == 0.1 and w[40, 0] == 0.0 and w[60, 0] == 0.0        # exited, and not re-bought while the base stays on
+    base[65, 0] = 0.0
+    w, _ = X.apply(p, base, "trail", 3.0)
+    assert w[66, 0] == 0.1                                               # base reset -> may enter again
+
+
+def test_time_stop_and_partial_take_profit():
+    p = _flat_panel()
+    base = np.zeros((80, 1)); base[20:, 0] = 0.1
+    w, _ = X.apply(p, base, "time", 10)
+    assert w[29, 0] == 0.1 and w[30, 0] == 0.0                           # no progress after 10 candles
+    p.c[30:] = 105.0                                                     # +1R with k = 2 (R = 4)
+    p.c[50:] = 99.0                                                      # below break-even -> rest exits
+    w, red = X.apply(p, base, "partial", 2.0)
+    assert red[30, 0] == 0.5 and w[49, 0] == 0.1 and w[50, 0] == 0.0
+    sim = E.simulate(p, w, "hold", eval_start_idx=1, reduce=red)
+    assert len(sim["positions"]) == 1 and sim["positions"][0]["exit_t"] == 51
+
+
+def test_x1_grid_counts():
+    f = X1.families()
+    assert len(f) == 6 and sum(len(s["grid"]) for s in f.values()) == 108

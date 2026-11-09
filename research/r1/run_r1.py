@@ -128,10 +128,11 @@ def fnum(x, d=2):
     return f"{x:.{d}f}" if isinstance(x, (float, int)) and not isinstance(x, bool) else str(x)
 
 
-def evaluate_family(p, fam, sims, wins, corr, regime_note):
+def evaluate_family(p, fam, sims, wins, corr, regime_note, families=None):
     from data_platform import evidence_gate, monte_carlo_v4
     from research.r1 import engine as E, prereg as PR
-    grid = PR.FAMILIES[fam]["grid"]
+    families = families or PR.FAMILIES
+    grid = families[fam]["grid"]
     rows, oos_r, oos_g, oos_pos, prev_k, is_sh = [], [], [], [], None, []
     for w in wins:
         tr_a, tr_b = w["train"]
@@ -189,7 +190,7 @@ def evaluate_family(p, fam, sims, wins, corr, regime_note):
         c = corr.get(PR.test_id(fam, k), {})
         per_combo.append({"id": PR.test_id(fam, k), "params": params, "eval_2019_2026": m, "p_value": sim.get("p_value"),
                           "passes_fdr": c.get("passes_fdr")})
-    return {"family": fam, "name": PR.FAMILIES[fam]["name"], "label": label, "evidence_missing": missing, "checks": checks,
+    return {"family": fam, "name": families[fam]["name"], "label": label, "evidence_missing": missing, "checks": checks,
             "register_ids": [PR.test_id(fam, k) for k in range(len(grid))], "chosen_ids": chosen_ids,
             "walk_forward": rows, "is_sharpe_mean": round(is_mean, 3), "overfit": overfit, "oos": oos,
             "benchmarks": {"btc_buy_and_hold_oos": btc, "random_entry_oos": rnd}, "monte_carlo": mc, "per_combo": per_combo,
@@ -201,13 +202,13 @@ HINGLISH = {"ROBUST": "sab shartein paas", "PROMISING BUT FRAGILE": "kuch achha 
             "NO EDGE DEMONSTRATED": "benchmark se behtar saabit nahi hua", "TOO EARLY": "abhi data/trades kam hain"}
 
 
-def write_result(name, results, repro):
+def write_result(name, results, repro, prefix="R1"):
     os.makedirs(OUT_DOCS, exist_ok=True)
     body = {"result": name, "repro": repro, "families": results}
-    path = os.path.join(OUT_DOCS, f"R1_{name}_RESULT.json")
+    path = os.path.join(OUT_DOCS, f"{prefix}_{name}_RESULT.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(body, f, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
-    L = [f"# R1 {name}: result (development window; lockbox NOT opened)", "",
+    L = [f"# {prefix} {name}: result (development window; lockbox NOT opened)", "",
          f"Run {repro['run_at_utc']} | code {repro['code_commit']} | config {repro['config_hash']} | data {repro['data_version']} | "
          f"prereg {repro['prereg_commit']}", ""]
     for r in results:
@@ -237,7 +238,7 @@ def write_result(name, results, repro):
               f"Hinglish: {r['family']} ka nateeja **{r['label']}** - {HINGLISH.get(r['label'], '')}. Lockbox abhi khola nahi gaya, "
               "isliye ROBUST abhi mumkin hi nahi. Kuch bhi live engine me on nahi kiya gaya.", ""]
     L += ["Nothing here is promoted or enabled. Paper trading only; shadow mode (>= 2 weeks signals only) would come before any paper trade."]
-    with open(os.path.join(OUT_DOCS, f"R1_{name}_RESULT.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT_DOCS, f"{prefix}_{name}_RESULT.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
     return path
 
