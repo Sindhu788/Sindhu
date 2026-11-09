@@ -34,9 +34,9 @@ def _read_dotenv_url(path=None):
 
 
 def _ask_password(ask=getpass.getpass):
-    p1 = ask("New password (min 8 characters, hidden): ")
-    if len(p1) < 8:
-        raise SystemExit("Password too short: at least 8 characters. Nothing was changed.")
+    p1 = ask("New password (min 12 characters, hidden): ")
+    if len(p1) < 12:
+        raise SystemExit("Password too short: at least 12 characters. Nothing was changed.")
     p2 = ask("Same password again: ")
     if p1 != p2:
         raise SystemExit("The two passwords are different. Nothing was changed.")

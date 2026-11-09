@@ -308,6 +308,54 @@ def _review_strategy(strategy_id, strategy_name):
     return reason
 
 
+# ------------------------------------------------------------------ V4 X5 decay: halve, then pause (never un-paused automatically)
+def decay_state():
+    try:
+        return json.loads(_get("decay_state") or "{}")
+    except Exception:
+        return {}
+
+
+def note_decay(strategy_id, res, alert=None):
+    """Called by learning_wiring.run_decay_checks for every strategy check. Returns None | 'halve' | 'pause'. Never raises."""
+    try:
+        ensure()
+        from paper_trading import entry_rules_v4
+        state = decay_state()
+        sid = str(strategy_id)
+        new, action = entry_rules_v4.x5_update(state, sid, res)
+        if new != state.get(sid):
+            state[sid] = new
+            _set("decay_state", json.dumps(state))
+        if action == "halve":
+            _journal("info", f"x5_decay: {sid} in DECAY_WARNING -> MAIN_WALLET risk for this strategy x {entry_rules_v4.X5_FACTOR}",
+                     research={"strategy_id": sid}, gates={"recent_pf": res.get("recent_pf"), "long_pf": res.get("long_pf")})
+        if action == "pause":
+            p = paused()
+            if sid in p:
+                return None
+            why = (f"decay warning for {new.get('warn_checks')} checks in a row" if new.get("warn_checks", 0) >= entry_rules_v4.DECAY_PAUSE_CHECKS
+                   else "decay got worse (recent profit factor fell further)")
+            p[sid] = {"at": _now_iso(), "why": "x5_decay: " + why, "trades": res.get("n")}
+            _set("paused_strategies", json.dumps(p))
+            reason = f"auto-paused for MAIN_WALLET (V4 X5): {why} (research book continues; un-pause is manual)"
+            _journal("pause", reason, research={"strategy_id": sid})
+            try:
+                storage.create_paper_alert("wallet_strategy_paused", sid, sid, reason, "warning", _now_iso())
+            except Exception:
+                pass
+            try:
+                if alert is None:
+                    from paper_trading import alert_hooks
+                    alert = alert_hooks.fire
+                alert(f"Strategy paused for the wallet: {sid}", reason, "WARN")
+            except Exception:
+                pass
+        return action
+    except Exception:
+        return None
+
+
 # ------------------------------------------------------------------ offers and decisions
 def offer(research_pos, candidate=None, snapshot=None):
     """Called right after a research position was opened (all gates passed). Decided in settle(). Never raises."""
@@ -356,6 +404,11 @@ def refresh_marks(client, timeout_s=8.0):
         th.start()
         th.join(timeout_s)
         tick = box.get("t") or {}
+        try:                                     # master plan V4 X4: 24 h change + volume of this batch for the coin filter
+            from paper_trading import entry_rules_v4
+            entry_rules_v4.remember_tickers(tick)
+        except Exception:
+            pass
         n = 0
         for sym in syms:
             row = tick.get(sym) or tick.get(str(sym).replace("/", ""))
@@ -484,6 +537,18 @@ def _decide(o, now=None):
             return _reject(o, why_shock if why_shock.startswith("shock_pause") else "shock_pause: " + why_shock)
     except Exception:
         pass
+    # Master plan V4 X2/X3/X4 (stricter only, fail-soft): stop-loss cooldown per coin, news blackout re-check, top-20 / pump filter.
+    try:
+        from paper_trading import entry_rules_v4 as x4r
+        cutoff = datetime.fromtimestamp(now - x4r.X2_MAX_S, timezone.utc).isoformat()
+        closed_recent = _rows("SELECT symbol, timeframe, close_reason, closed_at FROM wallet_positions WHERE wallet_id = ? AND symbol = ? "
+                              "AND status = 'closed' AND closed_at >= ?", (WALLET_ID, pos["symbol"], cutoff))
+        for ok_x, why_x in (x4r.x2_check(closed_recent, pos["symbol"], pos.get("timeframe"), now), x4r.x3_check(now),
+                            x4r.x4_check(pos["symbol"])):
+            if not ok_x:
+                return _reject(o, why_x)
+    except Exception:
+        pass
     # Master plan V3 X12: drawdown from the equity peak. 5 % -> risk x 0.5, 8 % -> no entries until next UTC day, 12 % -> until owner ack.
     dd_factor = 1.0
     try:
@@ -553,6 +618,15 @@ def _decide(o, now=None):
             o["gates"] = dict(o["gates"], vol_regime_factor=vf)
     except Exception:
         pass
+    # Master plan V4 X5 (stricter only): a strategy in DECAY_WARNING trades the wallet at half risk until the warning clears.
+    try:
+        from paper_trading import entry_rules_v4
+        f5 = entry_rules_v4.x5_factor(decay_state(), pos.get("strategy_id"))
+        if f5 < 1.0:
+            risk_usd = risk_usd * f5
+            o["gates"] = dict(o["gates"], decay_risk_factor=f5)
+    except Exception:
+        pass
     fee_rate = s["fee_pct"] / 100
     free = max(0.0, cash())
     if free < s["min_notional_usd"] * (1 + fee_rate):
@@ -584,6 +658,16 @@ def _decide(o, now=None):
             break
         slip = new_slip
     o["gates"] = dict(o["gates"], assumed_slippage_pct=round(slip, 6), liquidity_1m_usd=liq)
+    # Master plan V4 X6 (stricter only): weekend (UTC) or thin 1-minute volume -> size x 0.5. Applied after the slippage estimate, so the
+    # assumed slippage stays the one for the larger size (conservative).
+    try:
+        from paper_trading import entry_rules_v4
+        f6, why6 = entry_rules_v4.x6_factor(now, liq)
+        if f6 < 1.0:
+            notional = notional * f6
+            o["gates"] = dict(o["gates"], x6_size_factor=f6, x6_reason=why6)
+    except Exception:
+        pass
     if notional < s["min_notional_usd"]:
         return _reject(o, f"below the minimum notional (${notional:.2f} < ${s['min_notional_usd']:.2f})")
     # Master plan V3 R1/R3 (stricter only, never relaxes a gate): portfolio heat cap 4 % and per-cluster risk cap 2 % of equity.
