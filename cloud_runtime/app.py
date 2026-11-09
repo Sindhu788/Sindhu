@@ -200,8 +200,8 @@ async def _lifespan(app: FastAPI):
     # never silently leaves the engine off just because nobody was there
     # to flip it back on, but also never force-starts it against the
     # CEO's explicit choice.
-    from paper_trading.engine import resume_engine_on_startup
-    resume_engine_on_startup()
+    from paper_trading import engine_autoresume   # master plan V4 O1: same rules + kill-switch order check + background retry
+    engine_autoresume.resume_on_startup()
 
     from paper_trading import telegram_bot as _telegram_bot
     _tg_enabled = _telegram_bot.load_settings().get("master_send_enabled", True)

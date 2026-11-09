@@ -109,10 +109,12 @@ def _status_reply(args=""):
 
 def _pause_reply(args=""):
     from paper_trading.engine import engine
+    from paper_trading import engine_autoresume          # master plan V4 O1: a deliberate stop also survives restarts
     if not engine.is_running():
+        engine_autoresume.record_desired(False, "telegram")
         return "Engine is already stopped."
     engine.stop()
-    pt_config.update(engine_enabled=False)
+    engine_autoresume.record_desired(False, "telegram")
     from sindhu_web import sync
     sync.notify("paper_trading", "stopped", "Paper Trading engine stopped via Telegram /pause")
     return "Engine stopped."
@@ -126,7 +128,8 @@ def _resume_reply(args=""):
         engine.start()
     except RuntimeError as e:
         return f"Could not resume: {e}"
-    pt_config.update(engine_enabled=True)
+    from paper_trading import engine_autoresume
+    engine_autoresume.record_desired(True, "telegram")
     from sindhu_web import sync
     sync.notify("paper_trading", "started", "Paper Trading engine started via Telegram /resume")
     return "Engine started."

@@ -226,8 +226,8 @@ async def _lifespan(app: FastAPI):
     # read fresh on every send -- nothing to restart there, only logged
     # here for visibility. Paper Trading's in-memory running flag does
     # NOT survive a restart on its own, so it needs an explicit resume.
-    from paper_trading.engine import resume_engine_on_startup
-    resume_engine_on_startup()
+    from paper_trading import engine_autoresume   # master plan V4 O1: same rules + kill-switch order check + background retry
+    engine_autoresume.resume_on_startup()
     from paper_trading import telegram_bot as _telegram_bot
     _tg_enabled = _telegram_bot.load_settings().get("master_send_enabled", True)
     log(f"[telegram] Sending is currently {'ON' if _tg_enabled else 'OFF'} "
