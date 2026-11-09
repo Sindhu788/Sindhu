@@ -1371,6 +1371,702 @@
     "n": 158,
     "pf": 0.5431413166061947
    }
+  },
+  {
+   "id": "v4:R1-DON:0",
+   "registered_at": "2026-11-09T06:10:30+00:00",
+   "strategy": "R1-DON Donchian breakout 1d",
+   "params": {
+    "n": 20,
+    "m": 10,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-DON:1",
+   "registered_at": "2026-11-09T06:10:30+00:00",
+   "strategy": "R1-DON Donchian breakout 1d",
+   "params": {
+    "n": 20,
+    "m": 20,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-DON:2",
+   "registered_at": "2026-11-09T06:10:30+00:00",
+   "strategy": "R1-DON Donchian breakout 1d",
+   "params": {
+    "n": 55,
+    "m": 10,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-DON:3",
+   "registered_at": "2026-11-09T06:10:30+00:00",
+   "strategy": "R1-DON Donchian breakout 1d",
+   "params": {
+    "n": 55,
+    "m": 20,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-DON:4",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-DON Donchian breakout 1d",
+   "params": {
+    "n": 100,
+    "m": 10,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-DON:5",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-DON Donchian breakout 1d",
+   "params": {
+    "n": 100,
+    "m": 20,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM:0",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-TSM TSMOM 1d, vol-scaled",
+   "params": {
+    "lookback": 30,
+    "target_vol": 0.5,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM:1",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-TSM TSMOM 1d, vol-scaled",
+   "params": {
+    "lookback": 30,
+    "target_vol": 1.0,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM:2",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-TSM TSMOM 1d, vol-scaled",
+   "params": {
+    "lookback": 60,
+    "target_vol": 0.5,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM:3",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-TSM TSMOM 1d, vol-scaled",
+   "params": {
+    "lookback": 60,
+    "target_vol": 1.0,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM:4",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-TSM TSMOM 1d, vol-scaled",
+   "params": {
+    "lookback": 90,
+    "target_vol": 0.5,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM:5",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-TSM TSMOM 1d, vol-scaled",
+   "params": {
+    "lookback": 90,
+    "target_vol": 1.0,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-REG:0",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-REG BTC moving-average regime, alone (long BTC while on)",
+   "params": {
+    "n": 150,
+    "band": 0.0,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-REG:1",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-REG BTC moving-average regime, alone (long BTC while on)",
+   "params": {
+    "n": 150,
+    "band": 0.02,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-REG:2",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-REG BTC moving-average regime, alone (long BTC while on)",
+   "params": {
+    "n": 200,
+    "band": 0.0,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-REG:3",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-REG BTC moving-average regime, alone (long BTC while on)",
+   "params": {
+    "n": 200,
+    "band": 0.02,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM:0",
+   "registered_at": "2026-11-09T06:10:31+00:00",
+   "strategy": "R1-XSM Cross-sectional momentum weekly (top-20 liquid, hold top 3-5)",
+   "params": {
+    "lookback": 28,
+    "hold": 3,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM:1",
+   "registered_at": "2026-11-09T06:10:32+00:00",
+   "strategy": "R1-XSM Cross-sectional momentum weekly (top-20 liquid, hold top 3-5)",
+   "params": {
+    "lookback": 28,
+    "hold": 5,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM:2",
+   "registered_at": "2026-11-09T06:10:32+00:00",
+   "strategy": "R1-XSM Cross-sectional momentum weekly (top-20 liquid, hold top 3-5)",
+   "params": {
+    "lookback": 56,
+    "hold": 3,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM:3",
+   "registered_at": "2026-11-09T06:10:32+00:00",
+   "strategy": "R1-XSM Cross-sectional momentum weekly (top-20 liquid, hold top 3-5)",
+   "params": {
+    "lookback": 56,
+    "hold": 5,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM:4",
+   "registered_at": "2026-11-09T06:10:32+00:00",
+   "strategy": "R1-XSM Cross-sectional momentum weekly (top-20 liquid, hold top 3-5)",
+   "params": {
+    "lookback": 84,
+    "hold": 3,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM:5",
+   "registered_at": "2026-11-09T06:10:32+00:00",
+   "strategy": "R1-XSM Cross-sectional momentum weekly (top-20 liquid, hold top 3-5)",
+   "params": {
+    "lookback": 84,
+    "hold": 5,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-ENS:0",
+   "registered_at": "2026-11-09T06:10:32+00:00",
+   "strategy": "R1-ENS Trend ensemble (Donchian 55/20 + TSMOM 90 + Ichimoku 9/26/52, >= 2 of 3, vol-targeted)",
+   "params": {
+    "target_vol": 0.5,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-ENS:1",
+   "registered_at": "2026-11-09T06:10:32+00:00",
+   "strategy": "R1-ENS Trend ensemble (Donchian 55/20 + TSMOM 90 + Ichimoku 9/26/52, >= 2 of 3, vol-targeted)",
+   "params": {
+    "target_vol": 0.75,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-ENS:2",
+   "registered_at": "2026-11-09T06:10:32+00:00",
+   "strategy": "R1-ENS Trend ensemble (Donchian 55/20 + TSMOM 90 + Ichimoku 9/26/52, >= 2 of 3, vol-targeted)",
+   "params": {
+    "target_vol": 1.0,
+    "filter": null
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-DON-F:0",
+   "registered_at": "2026-11-09T06:10:32+00:00",
+   "strategy": "R1-DON-F Donchian breakout 1d + BTC 200-day filter",
+   "params": {
+    "n": 20,
+    "m": 10,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-DON-F:1",
+   "registered_at": "2026-11-09T06:10:33+00:00",
+   "strategy": "R1-DON-F Donchian breakout 1d + BTC 200-day filter",
+   "params": {
+    "n": 20,
+    "m": 20,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-DON-F:2",
+   "registered_at": "2026-11-09T06:10:33+00:00",
+   "strategy": "R1-DON-F Donchian breakout 1d + BTC 200-day filter",
+   "params": {
+    "n": 55,
+    "m": 10,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-DON-F:3",
+   "registered_at": "2026-11-09T06:10:33+00:00",
+   "strategy": "R1-DON-F Donchian breakout 1d + BTC 200-day filter",
+   "params": {
+    "n": 55,
+    "m": 20,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-DON-F:4",
+   "registered_at": "2026-11-09T06:10:33+00:00",
+   "strategy": "R1-DON-F Donchian breakout 1d + BTC 200-day filter",
+   "params": {
+    "n": 100,
+    "m": 10,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-DON-F:5",
+   "registered_at": "2026-11-09T06:10:34+00:00",
+   "strategy": "R1-DON-F Donchian breakout 1d + BTC 200-day filter",
+   "params": {
+    "n": 100,
+    "m": 20,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM-F:0",
+   "registered_at": "2026-11-09T06:10:34+00:00",
+   "strategy": "R1-TSM-F TSMOM 1d + BTC 200-day filter",
+   "params": {
+    "lookback": 30,
+    "target_vol": 0.5,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM-F:1",
+   "registered_at": "2026-11-09T06:10:34+00:00",
+   "strategy": "R1-TSM-F TSMOM 1d + BTC 200-day filter",
+   "params": {
+    "lookback": 30,
+    "target_vol": 1.0,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM-F:2",
+   "registered_at": "2026-11-09T06:10:34+00:00",
+   "strategy": "R1-TSM-F TSMOM 1d + BTC 200-day filter",
+   "params": {
+    "lookback": 60,
+    "target_vol": 0.5,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM-F:3",
+   "registered_at": "2026-11-09T06:10:34+00:00",
+   "strategy": "R1-TSM-F TSMOM 1d + BTC 200-day filter",
+   "params": {
+    "lookback": 60,
+    "target_vol": 1.0,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM-F:4",
+   "registered_at": "2026-11-09T06:10:34+00:00",
+   "strategy": "R1-TSM-F TSMOM 1d + BTC 200-day filter",
+   "params": {
+    "lookback": 90,
+    "target_vol": 0.5,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-TSM-F:5",
+   "registered_at": "2026-11-09T06:10:34+00:00",
+   "strategy": "R1-TSM-F TSMOM 1d + BTC 200-day filter",
+   "params": {
+    "lookback": 90,
+    "target_vol": 1.0,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM-F:0",
+   "registered_at": "2026-11-09T06:10:34+00:00",
+   "strategy": "R1-XSM-F Cross-sectional momentum + BTC 200-day filter",
+   "params": {
+    "lookback": 28,
+    "hold": 3,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM-F:1",
+   "registered_at": "2026-11-09T06:10:34+00:00",
+   "strategy": "R1-XSM-F Cross-sectional momentum + BTC 200-day filter",
+   "params": {
+    "lookback": 28,
+    "hold": 5,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM-F:2",
+   "registered_at": "2026-11-09T06:10:35+00:00",
+   "strategy": "R1-XSM-F Cross-sectional momentum + BTC 200-day filter",
+   "params": {
+    "lookback": 56,
+    "hold": 3,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM-F:3",
+   "registered_at": "2026-11-09T06:10:35+00:00",
+   "strategy": "R1-XSM-F Cross-sectional momentum + BTC 200-day filter",
+   "params": {
+    "lookback": 56,
+    "hold": 5,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM-F:4",
+   "registered_at": "2026-11-09T06:10:35+00:00",
+   "strategy": "R1-XSM-F Cross-sectional momentum + BTC 200-day filter",
+   "params": {
+    "lookback": 84,
+    "hold": 3,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:R1-XSM-F:5",
+   "registered_at": "2026-11-09T06:10:35+00:00",
+   "strategy": "R1-XSM-F Cross-sectional momentum + BTC 200-day filter",
+   "params": {
+    "lookback": 84,
+    "hold": 5,
+    "filter": {
+     "n": 200,
+     "band": 0.0
+    }
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1 prereg f275173 (docs/strategies_v4/PREREG.md)",
+   "p_value": null,
+   "result": null
   }
  ]
 }
