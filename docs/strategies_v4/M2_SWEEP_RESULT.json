@@ -1,0 +1,92 @@
+{
+ "concept": "SWEEP",
+ "register_id": "v4:M2-SWEEP:0",
+ "label": "NO EDGE DEMONSTRATED",
+ "evidence_missing": [],
+ "checks": {
+  "OOS net return > 0": "False",
+  "not overfit (IS vs OOS PF)": true,
+  "beats BTC buy-and-hold (higher return AND smaller drawdown)": false,
+  "beats random entry (> 95th pct PF and return)": false,
+  "FDR pass": false,
+  ">= 100 OOS trades": true,
+  "lockbox passed": false
+ },
+ "in_sample_2025-11-01..oos_start": {
+  "trades": 251,
+  "profit_factor": 0.459,
+  "net_return_pct": -18.29,
+  "max_drawdown_pct": -18.72,
+  "win_rate_pct": 29.9,
+  "trades_per_day": 2.073,
+  "exits": {
+   "stop": 160,
+   "target": 58,
+   "time": 33,
+   "end": 0
+  }
+ },
+ "oos": {
+  "trades": 331,
+  "profit_factor": 0.607,
+  "net_return_pct": -12.0,
+  "max_drawdown_pct": -12.62,
+  "win_rate_pct": 37.5,
+  "trades_per_day": 2.737,
+  "exits": {
+   "stop": 185,
+   "target": 93,
+   "time": 53,
+   "end": 0
+  },
+  "period": "2026-03-02..2026-07-01"
+ },
+ "overfit": false,
+ "benchmarks": {
+  "btc_buy_and_hold_oos": {
+   "total_return_pct": -11.81,
+   "max_drawdown_pct": -29.36
+  },
+  "random_entry_oos": {
+   "n_runs": 1000,
+   "n_trades": 331,
+   "strategy_profit_factor": 0.6302047919271242,
+   "strategy_total_return": -1.1768647124295382,
+   "percentile_pf": 62.1,
+   "percentile_return": 39.2
+  }
+ },
+ "monte_carlo": {
+  "available": true,
+  "n": 10000,
+  "seed": 20261108,
+  "trades": 331,
+  "worst_drawdown_95_pct": 13.53,
+  "median_drawdown_pct": 12.49,
+  "risk_of_ruin_pct": 0.0,
+  "ruin_definition": "drawdown from the running peak >= 50 % at any point",
+  "final_equity_p5": 0.88,
+  "final_equity_median": 0.88
+ },
+ "trades_per_coin": {
+  "BTCUSDT": 69,
+  "ETHUSDT": 61,
+  "SOLUSDT": 58,
+  "XRPUSDT": 54,
+  "ZECUSDT": 57,
+  "BNBUSDT": 70,
+  "DOGEUSDT": 62,
+  "SUIUSDT": 57,
+  "TRXUSDT": 50,
+  "ASTERUSDT": 71
+ },
+ "repro": {
+  "config_hash": "e94761b7e86c2ce1",
+  "code_commit": "3a91cef3440adcc6e0947bacf106b0bebd0ad150",
+  "prereg_commit": "2fba916",
+  "data": "D:/sindhu_data candles via universe_v3.load (dev window)",
+  "run_at_utc": "2026-11-09 11:04"
+ },
+ "lockbox": "not opened",
+ "mode": "SHADOW ONLY - never wired to open trades"
+}

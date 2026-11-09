@@ -4371,8 +4371,10 @@
    "universe": "top 10 of UNIVERSE_RANKING.json",
    "window": "dev 2025-11-01..2026-07-08",
    "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.19480519480519481,
+   "result": {
+    "trades": 309
+   }
   },
   {
    "id": "v4:M2-CHOCH:0",
@@ -4388,8 +4390,10 @@
    "universe": "top 10 of UNIVERSE_RANKING.json",
    "window": "dev 2025-11-01..2026-07-08",
    "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.057942057942057944,
+   "result": {
+    "trades": 205
+   }
   },
   {
    "id": "v4:M2-SR_BOUNCE:0",
@@ -4405,8 +4409,10 @@
    "universe": "top 10 of UNIVERSE_RANKING.json",
    "window": "dev 2025-11-01..2026-07-08",
    "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.8241758241758241,
+   "result": {
+    "trades": 1840
+   }
   },
   {
    "id": "v4:M2-SWEEP:0",
@@ -4422,8 +4428,10 @@
    "universe": "top 10 of UNIVERSE_RANKING.json",
    "window": "dev 2025-11-01..2026-07-08",
    "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.939060939060939,
+   "result": {
+    "trades": 609
+   }
   },
   {
    "id": "v4:M2-OB:0",
@@ -4439,8 +4447,10 @@
    "universe": "top 10 of UNIVERSE_RANKING.json",
    "window": "dev 2025-11-01..2026-07-08",
    "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.0969030969030969,
+   "result": {
+    "trades": 519
+   }
   },
   {
    "id": "v4:M2-FVG:0",
@@ -4456,8 +4466,10 @@
    "universe": "top 10 of UNIVERSE_RANKING.json",
    "window": "dev 2025-11-01..2026-07-08",
    "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.6573426573426573,
+   "result": {
+    "trades": 812
+   }
   },
   {
    "id": "v4:M2-BRK_RETEST:0",
@@ -4473,8 +4485,10 @@
    "universe": "top 10 of UNIVERSE_RANKING.json",
    "window": "dev 2025-11-01..2026-07-08",
    "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.2757242757242757,
+   "result": {
+    "trades": 434
+   }
   },
   {
    "id": "v4:M2-DBL_BOTTOM:0",
@@ -4490,8 +4504,10 @@
    "universe": "top 10 of UNIVERSE_RANKING.json",
    "window": "dev 2025-11-01..2026-07-08",
    "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.3946053946053946,
+   "result": {
+    "trades": 279
+   }
   },
   {
    "id": "v4:M2-RANGE_BRK:0",
@@ -4507,8 +4523,10 @@
    "universe": "top 10 of UNIVERSE_RANKING.json",
    "window": "dev 2025-11-01..2026-07-08",
    "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.6163836163836164,
+   "result": {
+    "trades": 96
+   }
   },
   {
    "id": "v4:M2-TRIANGLE:0",
@@ -4524,8 +4542,10 @@
    "universe": "top 10 of UNIVERSE_RANKING.json",
    "window": "dev 2025-11-01..2026-07-08",
    "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.025974025974025976,
+   "result": {
+    "trades": 250
+   }
   }
  ]
 }
