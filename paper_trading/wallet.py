@@ -469,6 +469,13 @@ def _decide(o, now=None):
     hit, eq, start = daily_limit_hit()
     if hit:
         return _reject(o, f"daily loss limit: equity {eq:.2f} is {s['daily_loss_limit_pct']}% or more below today's start {start:.2f}")
+    # Master plan V4 M1 (stricter only): today's net paper P&L reached the $3 mission target -> no new entries until the next UTC day.
+    try:
+        from paper_trading import mission
+        if mission.target_reached():
+            return _reject(o, f"mission target reached today (net paper P&L >= ${mission.TARGET_USD:.2f}): no new entries until the next UTC day")
+    except Exception:
+        pass
     # Master plan V3 X05: a market-wide shock pauses NEW entries (stops/targets are managed elsewhere). Stricter only.
     try:
         from paper_trading import shock_watch

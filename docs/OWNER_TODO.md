@@ -396,3 +396,7 @@ Abhi faisla: **"Not yet"** (koi strategy retire nahi hui, kuch nahi badla). Prop
 - RLS SQL mein **FORCE nahi** rakha (app tables ki owner hai; FORCE se app khud block ho jati). Script lock timeout 5 s ke saath ek transaction mein hai - fail ho to kuch nahi badalta.
 - Sabse safe tareeqa recommend kiya: pehle Supabase Data API band (switch), RLS sirf "RLS laga do" ke baad.
 - V3 HANDOVER prompts ko naye 5 prompts mein baant diya (kuch content delete nahi hua, sirf jagah badli).
+
+### V4 choice log (06:40 UTC 9 Nov / 11:40 PKT)
+- **M1 Mission stop (safest option chosen):** jab aaj ka paper P&L +$3 ho jaaye, MAIN_WALLET us UTC din koi nayi entry nahi leta ("Target pura ✅"). Yeh rule sirf sakht hai (kam trades), risk kabhi nahi badhata. Forward test par asar: sirf un dino par jab +$3 pehle hi ho chuka ho; har aisi rok journal mein "mission target reached" ke saath likhi jaati hai, taaki baad mein alag ginti ho sake. Agar aap chahte ho ki forward test bilkul pehle jaisa rahe, likho "mission stop band karo".
+- **D5 WebSocket feed:** default OFF raha. Laptop par asli connection test pass hua. Cloud par chalana ho to Render env mein owner ko do flags lagane honge (SINDHU_WS_FEED aur SINDHU_WS_FEED_CLOUD) aur requirements mein `websockets` jodna hoga; abhi zaroorat nahi.
