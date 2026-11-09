@@ -328,13 +328,13 @@ def note_decay(strategy_id, res, alert=None):
             state[sid] = new
             _set("decay_state", json.dumps(state))
         if action == "halve":
-            _journal("info", f"x5_decay: {sid} in DECAY_WARNING -> MAIN_WALLET risk for this strategy x {entry_rules_v4.X5_FACTOR}",
+            _journal("info", f"x5_decay: {sid} in DECAY_WARNING -> MAIN_WALLET risk for this strategy x {entry_rules_v4._c('x5_risk_factor')}",
                      research={"strategy_id": sid}, gates={"recent_pf": res.get("recent_pf"), "long_pf": res.get("long_pf")})
         if action == "pause":
             p = paused()
             if sid in p:
                 return None
-            why = (f"decay warning for {new.get('warn_checks')} checks in a row" if new.get("warn_checks", 0) >= entry_rules_v4.DECAY_PAUSE_CHECKS
+            why = (f"decay warning for {new.get('warn_checks')} checks in a row" if new.get("warn_checks", 0) >= entry_rules_v4._c("x5_pause_checks")
                    else "decay got worse (recent profit factor fell further)")
             p[sid] = {"at": _now_iso(), "why": "x5_decay: " + why, "trades": res.get("n")}
             _set("paused_strategies", json.dumps(p))
@@ -526,7 +526,7 @@ def _decide(o, now=None):
     try:
         from paper_trading import mission
         if mission.target_reached():
-            return _reject(o, f"mission target reached today (net paper P&L >= ${mission.TARGET_USD:.2f}): no new entries until the next UTC day")
+            return _reject(o, f"mission target reached today (net paper P&L >= ${mission.target_usd():.2f}): no new entries until the next UTC day")
     except Exception:
         pass
     # Master plan V3 X05: a market-wide shock pauses NEW entries (stops/targets are managed elsewhere). Stricter only.
@@ -541,7 +541,7 @@ def _decide(o, now=None):
     # filter, very high futures funding (cache only, never a network call here).
     try:
         from paper_trading import entry_rules_v4 as x4r
-        cutoff = datetime.fromtimestamp(now - x4r.X2_MAX_S, timezone.utc).isoformat()
+        cutoff = datetime.fromtimestamp(now - x4r._c("x2_cooldown_max_s"), timezone.utc).isoformat()
         closed_recent = _rows("SELECT symbol, timeframe, close_reason, closed_at FROM wallet_positions WHERE wallet_id = ? AND symbol = ? "
                               "AND status = 'closed' AND closed_at >= ?", (WALLET_ID, pos["symbol"], cutoff))
         from paper_trading import futures_filter            # master plan V4 D1: crowded longs (very high perpetual funding)

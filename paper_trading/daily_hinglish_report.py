@@ -25,7 +25,16 @@ NV = "NOT VERIFIED"
 DASH = "—"
 MISSION_TARGET_USD = 3.0
 START_BALANCE_USD = 100.0
-REPORT_HOUR_PKT, REPORT_MINUTE_PKT = 23, 30            # = 18:30 UTC
+REPORT_HOUR_PKT, REPORT_MINUTE_PKT = 23, 30            # = 18:30 UTC (defaults; config/sindhu_v4.json can move it, V4 D5)
+
+
+def _v4(key, default):
+    """Master plan V4 D5: value from config/sindhu_v4.json (validated; risk values stricter-only); `default` when absent/invalid."""
+    try:
+        from paper_trading import config_v4
+        return config_v4.get(key)
+    except Exception:
+        return default
 STUCK_AFTER_S = 30 * 60
 MAX_SEND_ATTEMPTS = 3
 CHECK_EVERY_S = 300
@@ -158,9 +167,9 @@ def collect(now=None):
         "engine_running": eng["running"], "last_scan_at": eng["last_tick_at"], "kill_switch_active": _kill_switch(),
         "scans": scans, "errors": errors, "signals": w["signals"], "trades_opened": w["opened"], "trades_closed": w["closed"],
         "pnl_usd": pnl, "pnl_pct": None if pnl is None else round(pnl / START_BALANCE_USD * 100.0, 2),
-        "mission_target_usd": MISSION_TARGET_USD,
-        "mission_pct": None if pnl is None else round(pnl / MISSION_TARGET_USD * 100.0, 1),
-        "mission_met": None if pnl is None else pnl >= MISSION_TARGET_USD,
+        "mission_target_usd": _v4("mission_target_usd", MISSION_TARGET_USD),
+        "mission_pct": None if pnl is None else round(pnl / _v4("mission_target_usd", MISSION_TARGET_USD) * 100.0, 1),
+        "mission_met": None if pnl is None else pnl >= _v4("mission_target_usd", MISSION_TARGET_USD),
         "best_strategy": w["best"], "daily_limit_hit": flags["daily_limit_hit"], "equity": flags["equity"],
         "config_error": sysd.get("trading") == "disabled_config_error", "candles": sysd.get("candles"),
         "pnl_note": "P&L = aaj (PKT din) band hue MAIN_WALLET trades, fees ke baad; khule trades band hone par gine jaate hain.",
@@ -292,7 +301,7 @@ def _send(text):
 
 def report_due(now):
     p = now.astimezone(timefmt.PKT)
-    return (p.hour, p.minute) >= (REPORT_HOUR_PKT, REPORT_MINUTE_PKT)
+    return (p.hour, p.minute) >= (int(_v4("daily_report_hour_pkt", REPORT_HOUR_PKT)), int(_v4("daily_report_minute_pkt", REPORT_MINUTE_PKT)))
 
 
 def run_once(now=None):

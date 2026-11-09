@@ -11,6 +11,19 @@ from collections import OrderedDict
 from datetime import datetime, timedelta, timezone
 
 TARGET_USD = 3.0
+
+
+def _v4(key, default):
+    """Master plan V4 D5: value from config/sindhu_v4.json (validated; risk values stricter-only); `default` when absent/invalid."""
+    try:
+        from paper_trading import config_v4
+        return config_v4.get(key)
+    except Exception:
+        return default
+
+
+def target_usd():
+    return float(_v4("mission_target_usd", TARGET_USD))
 NV = "NOT VERIFIED"
 PAPER_LABEL = "PAPER TRADING — asli paisa nahi"
 TRUTH = ("$3 roz = $100 wallet par 3 % roz. Koi professional fund yeh lagataar nahi kar pata. Yeh page sirf imaandari se naapta hai; "
@@ -45,7 +58,7 @@ def target_reached(w=None):
     """True when today's net paper P&L is at or above the target. Any error -> False (the other gates still decide)."""
     try:
         net, _eq, _start = today_net(w)
-        return net >= TARGET_USD - 1e-9
+        return net >= target_usd() - 1e-9
     except Exception:
         return False
 
@@ -100,16 +113,16 @@ def status(days=30):
         if d < first:
             continue
         v = round(per_day.get(d, 0.0), 2)
-        cal.append({"day": d, "pnl": v, "hit": v >= TARGET_USD})
+        cal.append({"day": d, "pnl": v, "hit": v >= target_usd()})
     vals = [c["pnl"] for c in cal]
 
     def total(n):
         return round(sum(c["pnl"] for c in cal[-n:]), 2)
 
     return {
-        "label": PAPER_LABEL, "truth": TRUTH, "target_usd": TARGET_USD, "day_utc": today,
-        "today": {"net_usd": round(net, 2), "progress_pct": round(net / TARGET_USD * 100, 1), "pct_of_wallet": round(net / start * 100, 2) if start else None,
-                  "equity": round(eq, 2), "day_start_equity": round(start, 2), "target_reached": net >= TARGET_USD - 1e-9},
+        "label": PAPER_LABEL, "truth": TRUTH, "target_usd": target_usd(), "day_utc": today,
+        "today": {"net_usd": round(net, 2), "progress_pct": round(net / target_usd() * 100, 1), "pct_of_wallet": round(net / start * 100, 2) if start else None,
+                  "equity": round(eq, 2), "day_start_equity": round(start, 2), "target_reached": net >= target_usd() - 1e-9},
         "rules": ["Aaj ka P&L $3 ho jaaye to aaj koi nayi entry nahi (Target pura ✅).",
                   "Daily loss limit (-5 %) lage to aaj ke liye band.",
                   "Har trade ka risk MAIN_WALLET ke 1 % rule se zyada kabhi nahi."],

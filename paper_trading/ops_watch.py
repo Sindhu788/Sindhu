@@ -23,6 +23,15 @@ SCAN_FAIL_STREAK = 3
 ALERT_PCT = 80.0
 
 
+def _v4(key, default):
+    """Master plan V4 D5: value from config/sindhu_v4.json (validated; risk values stricter-only); `default` when absent/invalid."""
+    try:
+        from paper_trading import config_v4
+        return config_v4.get(key)
+    except Exception:
+        return default
+
+
 def _f_env(name, default):
     try:
         return float(os.environ.get(name, default))
@@ -136,11 +145,12 @@ def check_once(engine_obj=None, now=None, rss=None, latency_fn=None, size_fn=Non
             _st["memory_mb"] = round(rss, 1) if rss else None
             pct = _st["db_size_pct"]
             last_ok = _st["last_success_utc"]
-        if rss and rss > MEM_LIMIT_MB * ALERT_PCT / 100:
+        mem_pct = float(_v4("ops_mem_alert_pct", ALERT_PCT))
+        if rss and rss > MEM_LIMIT_MB * mem_pct / 100:
             alert_hooks.ops_alert("memory_high", f"Cloud memory high: {rss:.0f} MB",
-                                  f"Over {ALERT_PCT:.0f}% of the {MEM_LIMIT_MB:.0f} MB limit (plan 512 MB).")
+                                  f"Over {mem_pct:.0f}% of the {MEM_LIMIT_MB:.0f} MB limit (plan 512 MB).")
             raised.append("memory_high")
-        if pct is not None and pct > ALERT_PCT:
+        if pct is not None and pct > float(_v4("ops_db_alert_pct", ALERT_PCT)):
             alert_hooks.ops_alert("db_size_high", f"Database {pct:.0f}% full",
                                   f"{_st['db_size_mb']} MB of {DB_LIMIT_MB:.0f} MB. Writes fail at 100%: free space or raise the plan.")
             raised.append("db_size_high")

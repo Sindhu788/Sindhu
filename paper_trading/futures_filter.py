@@ -28,6 +28,15 @@ _cache = {}                         # base -> {"funding": float|None, "oi": floa
 _state = {"refreshing": False, "blocked": {}, "last_error": "", "last_refresh": 0.0, "wanted": set()}
 
 
+def _block():
+    """Master plan V4 D5: config/sindhu_v4.json d1_funding_block (stricter only), default FUNDING_BLOCK."""
+    try:
+        from paper_trading import config_v4
+        return float(config_v4.get("d1_funding_block"))
+    except Exception:
+        return FUNDING_BLOCK
+
+
 def _base(symbol):
     s = str(symbol or "").upper()
     if "/" in s:
@@ -150,9 +159,10 @@ def check(symbol, direction="long", now=None, background=True):
                 _refresh_bg(wanted)
             return True, ""
         f = e.get("funding")
-        if f is not None and f == f and f >= FUNDING_BLOCK:
+        block = _block()
+        if f is not None and f == f and f >= block:
             oi = e.get("oi")
-            return False, (f"d1_funding_high: {b} perpetual funding {f * 100:.3f}% per interval >= {FUNDING_BLOCK * 100:.2f}% "
+            return False, (f"d1_funding_high: {b} perpetual funding {f * 100:.3f}% per interval >= {block * 100:.2f}% "
                            f"(crowded longs; {e.get('source')}{', OI ' + format(oi, ',.0f') if oi else ''}): no new long")
     except Exception:
         pass
@@ -162,7 +172,7 @@ def check(symbol, direction="long", now=None, background=True):
 def status():
     with _lock:
         return {"cached_coins": len(_cache), "last_refresh": _state["last_refresh"], "last_error": _state["last_error"],
-                "blocked_sources": {k: v for k, v in _state["blocked"].items() if v > time.time()}, "threshold": FUNDING_BLOCK}
+                "blocked_sources": {k: v for k, v in _state["blocked"].items() if v > time.time()}, "threshold": _block()}
 
 
 def _reset_for_tests():

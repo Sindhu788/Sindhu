@@ -38,12 +38,28 @@ _TF_S = {"1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "1h": 3600, "2
          "12h": 43200, "1d": 86400, "3d": 259200, "1w": 604800}
 
 
+def _c(key):
+    """Master plan V4 D5: value from config/sindhu_v4.json (validated, stricter-only for risk values); the constants above are the
+    defaults and are used whenever the file is missing or invalid."""
+    try:
+        from paper_trading import config_v4
+        return config_v4.get(key)
+    except Exception:
+        return _DEFAULTS[key]
+
+
+_DEFAULTS = {"x2_cooldown_mult": X2_COOLDOWN_MULT, "x2_cooldown_min_s": X2_MIN_S, "x2_cooldown_max_s": X2_MAX_S, "x4_top_n": X4_TOP_N,
+             "x4_pump_pct": X4_PUMP_PCT, "x4_thin_24h_usd": X4_THIN_24H_USD, "x5_risk_factor": X5_FACTOR,
+             "x5_pause_checks": DECAY_PAUSE_CHECKS, "x5_worse_fraction": DECAY_WORSE_FRACTION, "x6_size_factor": X6_FACTOR,
+             "x6_min_liq_1m_usd": X6_MIN_LIQ_1M_USD}
+
+
 # ---------------------------------------------------------------- X2
 def cooldown_s(timeframe):
     tf = _TF_S.get(str(timeframe or "").strip())
     if not tf:
-        return X2_COOLDOWN_MULT * 3600                         # unknown timeframe: treat as 1h -> 6 h
-    return int(min(X2_MAX_S, max(X2_MIN_S, X2_COOLDOWN_MULT * tf)))
+        return _c("x2_cooldown_mult") * 3600                         # unknown timeframe: treat as 1h -> 6 h
+    return int(min(_c("x2_cooldown_max_s"), max(_c("x2_cooldown_min_s"), _c("x2_cooldown_mult") * tf)))
 
 
 def is_stop_exit(reason):
@@ -126,7 +142,7 @@ def _rank_ok(symbol):
     if len(ranked) < X4_MIN_RANKED:
         return None
     ranked.sort(reverse=True)
-    top = {s for _v, s in ranked[:X4_TOP_N]}
+    top = {s for _v, s in ranked[:_c("x4_top_n")]}
     key = symbol if symbol in _tickers else str(symbol).replace("/", "")
     if key not in _tickers:
         return None
@@ -140,14 +156,14 @@ def x4_check(symbol):
         if t:
             try:
                 ch, vol = float(t.get("change_pct")), float(t.get("volume_24h"))
-                if ch >= X4_PUMP_PCT and vol < X4_THIN_24H_USD:
+                if ch >= _c("x4_pump_pct") and vol < _c("x4_thin_24h_usd"):
                     return False, (f"x4_coin_filter: {symbol} is up {ch:.0f}% in 24 h on thin volume (${vol / 1e6:.1f} M < "
-                                   f"${X4_THIN_24H_USD / 1e6:.0f} M): pump guard")
+                                   f"${_c('x4_thin_24h_usd') / 1e6:.0f} M): pump guard")
             except (TypeError, ValueError):
                 pass
         ok = _rank_ok(symbol)
         if ok is False:
-            return False, f"x4_coin_filter: {symbol} is not in the top {X4_TOP_N} coins by 24 h volume right now"
+            return False, f"x4_coin_filter: {symbol} is not in the top {_c('x4_top_n')} coins by 24 h volume right now"
     except Exception:
         pass
     return True, ""
@@ -156,7 +172,7 @@ def x4_check(symbol):
 # ---------------------------------------------------------------- X5 (state lives in wallet_state "decay_state")
 def x5_factor(decay_state, strategy_id):
     st = (decay_state or {}).get(str(strategy_id or ""))
-    return X5_FACTOR if st and st.get("status") == "DECAY_WARNING" else 1.0
+    return _c("x5_risk_factor") if st and st.get("status") == "DECAY_WARNING" else 1.0
 
 
 def x5_update(decay_state, strategy_id, res):
@@ -179,8 +195,8 @@ def x5_update(decay_state, strategy_id, res):
     st["status"] = "DECAY_WARNING"
     st["recent_pf"] = rpf
     worse = (not first and rpf is not None and st.get("first_recent_pf") not in (None, 0)
-             and rpf == rpf and rpf < DECAY_WORSE_FRACTION * float(st["first_recent_pf"]))
-    if st["warn_checks"] >= DECAY_PAUSE_CHECKS or worse:
+             and rpf == rpf and rpf < _c("x5_worse_fraction") * float(st["first_recent_pf"]))
+    if st["warn_checks"] >= _c("x5_pause_checks") or worse:
         return st, "pause"
     return st, ("halve" if first else None)
 
@@ -199,11 +215,11 @@ def x6_factor(now, liq_1m_usd):
     except Exception:
         pass
     try:
-        if liq_1m_usd is not None and 0 < float(liq_1m_usd) < X6_MIN_LIQ_1M_USD:
-            why.append(f"thin 1-min volume (${float(liq_1m_usd):,.0f} < ${X6_MIN_LIQ_1M_USD:,.0f})")
+        if liq_1m_usd is not None and 0 < float(liq_1m_usd) < _c("x6_min_liq_1m_usd"):
+            why.append(f"thin 1-min volume (${float(liq_1m_usd):,.0f} < ${_c('x6_min_liq_1m_usd'):,.0f})")
     except (TypeError, ValueError):
         pass
-    return (X6_FACTOR, " + ".join(why)) if why else (1.0, "")
+    return (_c("x6_size_factor"), " + ".join(why)) if why else (1.0, "")
 
 
 def _reset_for_tests():
