@@ -20,6 +20,15 @@ _session = requests.Session()
 _CACHE_TTL_SECONDS = 300
 _cache = {"limit": None, "coins": None, "fetched_at": 0.0}
 _FAIL_BACKOFF_S = 900
+
+
+def _v4(key, default):
+    """Master plan V4 D5: value from config/sindhu_v4.json (validated; risk values stricter-only); `default` when absent/invalid."""
+    try:
+        from paper_trading import config_v4
+        return config_v4.get(key)
+    except Exception:
+        return default
 _backoff = {"until": 0.0}
 
 # Master plan V2 R1 (P5): one overall deadline for the whole top-coins fetch (all pages and retries), short connect/read
@@ -63,7 +72,7 @@ def get_top_market_cap_coins(limit=200):
         # market cap barely changes between scans. V2 R1: then the last good list on disk. Without either the error is raised.
         have = _cache["coins"] is not None or bool(_load_disk_cache())
         _log_fallback(exc, have)
-        _backoff["until"] = now + _FAIL_BACKOFF_S
+        _backoff["until"] = now + float(_v4("coingecko_fail_backoff_s", _FAIL_BACKOFF_S))
         if _cache["coins"] is not None:
             return _cache["coins"][:limit]
         disk = _load_disk_cache()

@@ -16,6 +16,15 @@ QUEUE_KEY = "alert_digest_queue_v3"
 MAX_QUEUE = 200
 WARN_DEDUPE_S = 30 * 60
 DIGEST_HOUR_UTC = 18
+
+
+def _v4(key, default):
+    """Master plan V4 D5: value from config/sindhu_v4.json (validated; risk values stricter-only); `default` when absent/invalid."""
+    try:
+        from paper_trading import config_v4
+        return config_v4.get(key)
+    except Exception:
+        return default
 _CRIT_WORDS = ("kill", "daily loss", "loss limit", "drawdown pause", "unreachable", "crash", "data feed down", "critical")
 _WARN_WORDS = ("stale", "delayed", "fail", "error", "abandon", "drift", "decay", "warning", "paused")
 _last_warn = {}
@@ -156,7 +165,7 @@ def send_weekly_if_due(sender, builder, now=None, force=False):
         st = _load_state()
         if st.get("last_weekly") == week:
             return {"sent": False, "reason": "nothing due"}
-        if not force and (now.weekday() != 6 or now.hour < DIGEST_HOUR_UTC):
+        if not force and (now.weekday() != _v4("weekly_report_weekday_utc", 6) or now.hour < _v4("weekly_report_hour_utc", DIGEST_HOUR_UTC)):
             return {"sent": False, "reason": "not yet"}
         text = redact_text(builder())
         if not text or not _ok(sender(text)):

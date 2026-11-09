@@ -1,0 +1,22 @@
+{
+  "mission_target_usd": 3.0,
+  "daily_report_hour_pkt": 23,
+  "daily_report_minute_pkt": 30,
+  "weekly_report_weekday_utc": 6,
+  "weekly_report_hour_utc": 18,
+  "x2_cooldown_mult": 6,
+  "x2_cooldown_min_s": 3600,
+  "x2_cooldown_max_s": 86400,
+  "x4_top_n": 20,
+  "x4_pump_pct": 40.0,
+  "x4_thin_24h_usd": 20000000.0,
+  "x5_risk_factor": 0.5,
+  "x5_pause_checks": 3,
+  "x5_worse_fraction": 0.8,
+  "x6_size_factor": 0.5,
+  "x6_min_liq_1m_usd": 5000.0,
+  "d1_funding_block": 0.0005,
+  "ops_mem_alert_pct": 80.0,
+  "ops_db_alert_pct": 80.0,
+  "coingecko_fail_backoff_s": 900
+}

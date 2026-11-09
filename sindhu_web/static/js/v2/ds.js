@@ -58,6 +58,10 @@
     dur(sec) { if (sec === null || sec === undefined || isNaN(sec)) return "--"; sec = Math.round(sec); if (sec < 120) return sec + " s"; if (sec < 7200) return Math.round(sec / 60) + " min"; return (sec / 3600).toFixed(1) + " h"; },
   };
   S2.cls = v => (v > 0 ? "up" : v < 0 ? "down" : "");
+  // V4 R5: the confidence figure is HIDDEN unless the server says a stored out-of-sample AUC >= 0.55 exists and the owner un-hid it
+  // (GET /api/v4/confidence-display, read once by shell.js). Default = hidden, also when that call fails.
+  S2.conf = { visible: false, text: "Confidence: chhupa hai (model abhi bharosemand nahi, AUC 0.46)" };
+  S2.confText = v => (S2.conf.visible && v !== null && v !== undefined && v !== "" ? (isNaN(v) ? String(v) : Number(v).toFixed(1) + "%") : S2.conf.text);
 
   // ---------- master plan V4 T1: UTC + Pakistan time (PKT = UTC+5, no daylight saving). Same rules as paper_trading/timefmt.py:
   // "14:05 UTC (19:05 PKT)"; both dates are shown when the UTC and PKT dates differ; missing or unreadable input -> "--".
@@ -371,10 +375,16 @@
     const opts = {
       width, height, padding: [8, 8, 0, 0], cursor: { y: false, points: { size: 6 } }, legend: { show: o.legend !== false, live: true },
       scales: { x: { time: o.time !== false } },
-      axes: [{ stroke: axisStroke, grid, ticks: { stroke: grid.stroke }, font: `11px ${cssVar("--font-mono") || "monospace"}` },
+      // V4 T1: time axis and cursor in UTC + PKT (not the browser's own zone): ticks "HH:MM UTC" over "HH:MM PKT", day ticks as the UTC date
+      axes: [Object.assign({ stroke: axisStroke, grid, ticks: { stroke: grid.stroke }, font: `11px ${cssVar("--font-mono") || "monospace"}` },
+               o.time !== false ? { size: 44, values: (u, splits) => {
+                 const span = splits.length > 1 ? splits[splits.length - 1] - splits[0] : 0;
+                 return splits.map(x => { const c = S2.tz.clock(x); if (c === "--") return ""; const [a, b] = c.split(" | ");
+                   return span > 2 * 86400 ? S2.tz.dateTime(x).split(" ").slice(0, 2).join(" ") : a.slice(4) + " UTC\n" + b.slice(4) + " PKT"; });
+               } } : {}),
              { stroke: axisStroke, grid, ticks: { stroke: grid.stroke }, size: 64, font: `11px ${cssVar("--font-mono") || "monospace"}`,
                values: (u, v) => v.map(x => (o.yFmt ? o.yFmt(x) : x)) }],
-      series: [{}].concat(o.series.map(s => {
+      series: [o.time !== false ? { value: (u, v) => (v === null || v === undefined ? "--" : S2.tz.dateTime(v)) } : {}].concat(o.series.map(s => {
         const c = cssVar("--" + (s.color || "accent"));
         return { label: s.label, stroke: c, width: 1.5, fill: s.fill ? c + "22" : undefined, points: { show: false },
                  value: (u, v) => (v === null || v === undefined ? "--" : o.yFmt ? o.yFmt(v) : v) };

@@ -15,7 +15,9 @@
   function kvBlock(obj) {
     if (obj === null || obj === undefined || obj === "") return '<span class="t-3">--</span>';
     if (typeof obj !== "object") return `<span>${esc(obj)}</span>`;
-    const rows = Object.entries(obj).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(typeof v === "object" ? JSON.stringify(v) : v)}</dd>`).join("");
+    // V4 R5: a confidence value is replaced by the "chhupa hai" text unless S2.conf allows it
+    const rows = Object.entries(obj).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${/confidence/i.test(k) && (typeof v !== "object" || v === null) ? esc(S2.confText(v))
+      : esc(typeof v === "object" ? JSON.stringify(v) : v)}</dd>`).join("");
     return `<dl class="kv" style="max-width:720px">${rows}</dl>`;
   }
 

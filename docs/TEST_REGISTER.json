@@ -2196,6 +2196,2356 @@
     "trades": 264,
     "final_equity": 122.3207
    }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:0",
+   "registered_at": "2026-11-09T06:48:12+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 0,
+    "n": 20,
+    "m": 10,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 540,
+    "final_equity": 149.6225
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:1",
+   "registered_at": "2026-11-09T06:48:12+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 0,
+    "n": 20,
+    "m": 10,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 525,
+    "final_equity": 144.4702
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:2",
+   "registered_at": "2026-11-09T06:48:12+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 0,
+    "n": 20,
+    "m": 10,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 524,
+    "final_equity": 103.5157
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:3",
+   "registered_at": "2026-11-09T06:48:12+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 1,
+    "n": 20,
+    "m": 20,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 433,
+    "final_equity": 64.5909
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:4",
+   "registered_at": "2026-11-09T06:48:12+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 1,
+    "n": 20,
+    "m": 20,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 420,
+    "final_equity": 164.2941
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:5",
+   "registered_at": "2026-11-09T06:48:12+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 1,
+    "n": 20,
+    "m": 20,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 400,
+    "final_equity": 174.3254
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:6",
+   "registered_at": "2026-11-09T06:48:12+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 2,
+    "n": 55,
+    "m": 10,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 332,
+    "final_equity": 99.3464
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:7",
+   "registered_at": "2026-11-09T06:48:12+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 2,
+    "n": 55,
+    "m": 10,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 320,
+    "final_equity": 64.1152
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:8",
+   "registered_at": "2026-11-09T06:48:13+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 2,
+    "n": 55,
+    "m": 10,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 324,
+    "final_equity": 42.0401
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:9",
+   "registered_at": "2026-11-09T06:48:13+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 3,
+    "n": 55,
+    "m": 20,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 273,
+    "final_equity": 35.8369
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:10",
+   "registered_at": "2026-11-09T06:48:13+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 3,
+    "n": 55,
+    "m": 20,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 267,
+    "final_equity": 51.7349
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:11",
+   "registered_at": "2026-11-09T06:48:13+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 3,
+    "n": 55,
+    "m": 20,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.004995004995004995,
+   "result": {
+    "trades": 263,
+    "final_equity": 51.8758
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:12",
+   "registered_at": "2026-11-09T06:48:13+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 4,
+    "n": 100,
+    "m": 10,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 231,
+    "final_equity": 46.5601
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:13",
+   "registered_at": "2026-11-09T06:48:13+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 4,
+    "n": 100,
+    "m": 10,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 221,
+    "final_equity": 39.5141
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:14",
+   "registered_at": "2026-11-09T06:48:13+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 4,
+    "n": 100,
+    "m": 10,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.003996003996003996,
+   "result": {
+    "trades": 223,
+    "final_equity": 23.6306
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:15",
+   "registered_at": "2026-11-09T06:48:13+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 5,
+    "n": 100,
+    "m": 20,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 183,
+    "final_equity": 33.0196
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:16",
+   "registered_at": "2026-11-09T06:48:13+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 5,
+    "n": 100,
+    "m": 20,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 180,
+    "final_equity": 33.1731
+   }
+  },
+  {
+   "id": "v4:X1-DON-TRAIL:17",
+   "registered_at": "2026-11-09T06:48:13+00:00",
+   "strategy": "X1-DON-TRAIL Donchian breakout 1d + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 5,
+    "n": 100,
+    "m": 20,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.005994005994005994,
+   "result": {
+    "trades": 177,
+    "final_equity": 35.5611
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:0",
+   "registered_at": "2026-11-09T06:48:13+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 0,
+    "n": 20,
+    "m": 10,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 551,
+    "final_equity": 17.7367
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:1",
+   "registered_at": "2026-11-09T06:48:14+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 0,
+    "n": 20,
+    "m": 10,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 532,
+    "final_equity": 83.0529
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:2",
+   "registered_at": "2026-11-09T06:48:14+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 0,
+    "n": 20,
+    "m": 10,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 521,
+    "final_equity": 97.7654
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:3",
+   "registered_at": "2026-11-09T06:48:14+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 1,
+    "n": 20,
+    "m": 20,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.029970029970029972,
+   "result": {
+    "trades": 432,
+    "final_equity": 12.8258
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:4",
+   "registered_at": "2026-11-09T06:48:14+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 1,
+    "n": 20,
+    "m": 20,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.005994005994005994,
+   "result": {
+    "trades": 416,
+    "final_equity": 67.5712
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:5",
+   "registered_at": "2026-11-09T06:48:14+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 1,
+    "n": 20,
+    "m": 20,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.012987012987012988,
+   "result": {
+    "trades": 391,
+    "final_equity": 144.4961
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:6",
+   "registered_at": "2026-11-09T06:48:14+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 2,
+    "n": 55,
+    "m": 10,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 327,
+    "final_equity": 48.3083
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:7",
+   "registered_at": "2026-11-09T06:48:14+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 2,
+    "n": 55,
+    "m": 10,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 325,
+    "final_equity": 55.0539
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:8",
+   "registered_at": "2026-11-09T06:48:14+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 2,
+    "n": 55,
+    "m": 10,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 321,
+    "final_equity": 49.1717
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:9",
+   "registered_at": "2026-11-09T06:48:14+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 3,
+    "n": 55,
+    "m": 20,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 263,
+    "final_equity": 28.1762
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:10",
+   "registered_at": "2026-11-09T06:48:14+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 3,
+    "n": 55,
+    "m": 20,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 254,
+    "final_equity": 34.1822
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:11",
+   "registered_at": "2026-11-09T06:48:15+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 3,
+    "n": 55,
+    "m": 20,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.029970029970029972,
+   "result": {
+    "trades": 252,
+    "final_equity": 83.4091
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:12",
+   "registered_at": "2026-11-09T06:48:15+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 4,
+    "n": 100,
+    "m": 10,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 225,
+    "final_equity": 33.9993
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:13",
+   "registered_at": "2026-11-09T06:48:15+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 4,
+    "n": 100,
+    "m": 10,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 220,
+    "final_equity": 33.5791
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:14",
+   "registered_at": "2026-11-09T06:48:15+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 4,
+    "n": 100,
+    "m": 10,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 223,
+    "final_equity": 24.7263
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:15",
+   "registered_at": "2026-11-09T06:48:15+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 5,
+    "n": 100,
+    "m": 20,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.029970029970029972,
+   "result": {
+    "trades": 179,
+    "final_equity": 13.971
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:16",
+   "registered_at": "2026-11-09T06:48:15+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 5,
+    "n": 100,
+    "m": 20,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.007992007992007992,
+   "result": {
+    "trades": 173,
+    "final_equity": 23.1305
+   }
+  },
+  {
+   "id": "v4:X1-DON-TIME:17",
+   "registered_at": "2026-11-09T06:48:15+00:00",
+   "strategy": "X1-DON-TIME Donchian breakout 1d + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 5,
+    "n": 100,
+    "m": 20,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.022977022977022976,
+   "result": {
+    "trades": 167,
+    "final_equity": 60.0887
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:0",
+   "registered_at": "2026-11-09T06:48:15+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 0,
+    "n": 20,
+    "m": 10,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 590,
+    "final_equity": 22.7095
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:1",
+   "registered_at": "2026-11-09T06:48:15+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 0,
+    "n": 20,
+    "m": 10,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 589,
+    "final_equity": 28.1638
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:2",
+   "registered_at": "2026-11-09T06:48:15+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 0,
+    "n": 20,
+    "m": 10,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 590,
+    "final_equity": 48.7844
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:3",
+   "registered_at": "2026-11-09T06:48:16+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 1,
+    "n": 20,
+    "m": 20,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 461,
+    "final_equity": 28.1977
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:4",
+   "registered_at": "2026-11-09T06:48:16+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 1,
+    "n": 20,
+    "m": 20,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 461,
+    "final_equity": 28.1832
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:5",
+   "registered_at": "2026-11-09T06:48:16+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 1,
+    "n": 20,
+    "m": 20,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 458,
+    "final_equity": 30.1809
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:6",
+   "registered_at": "2026-11-09T06:48:16+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 2,
+    "n": 55,
+    "m": 10,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 356,
+    "final_equity": 14.5401
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:7",
+   "registered_at": "2026-11-09T06:48:16+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 2,
+    "n": 55,
+    "m": 10,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 354,
+    "final_equity": 22.9382
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:8",
+   "registered_at": "2026-11-09T06:48:16+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 2,
+    "n": 55,
+    "m": 10,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 355,
+    "final_equity": 28.3204
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:9",
+   "registered_at": "2026-11-09T06:48:16+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 3,
+    "n": 55,
+    "m": 20,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 292,
+    "final_equity": 11.667
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:10",
+   "registered_at": "2026-11-09T06:48:16+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 3,
+    "n": 55,
+    "m": 20,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 290,
+    "final_equity": 17.2755
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:11",
+   "registered_at": "2026-11-09T06:48:17+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 3,
+    "n": 55,
+    "m": 20,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 289,
+    "final_equity": 19.1184
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:12",
+   "registered_at": "2026-11-09T06:48:17+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 4,
+    "n": 100,
+    "m": 10,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 242,
+    "final_equity": 12.2691
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:13",
+   "registered_at": "2026-11-09T06:48:17+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 4,
+    "n": 100,
+    "m": 10,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 241,
+    "final_equity": 14.9674
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:14",
+   "registered_at": "2026-11-09T06:48:17+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 4,
+    "n": 100,
+    "m": 10,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 242,
+    "final_equity": 17.4816
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:15",
+   "registered_at": "2026-11-09T06:48:17+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 5,
+    "n": 100,
+    "m": 20,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.003996003996003996,
+   "result": {
+    "trades": 193,
+    "final_equity": 7.6753
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:16",
+   "registered_at": "2026-11-09T06:48:17+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 5,
+    "n": 100,
+    "m": 20,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.006993006993006993,
+   "result": {
+    "trades": 193,
+    "final_equity": 8.4284
+   }
+  },
+  {
+   "id": "v4:X1-DON-PTP:17",
+   "registered_at": "2026-11-09T06:48:17+00:00",
+   "strategy": "X1-DON-PTP Donchian breakout 1d + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 5,
+    "n": 100,
+    "m": 20,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.00999000999000999,
+   "result": {
+    "trades": 193,
+    "final_equity": 12.7257
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:0",
+   "registered_at": "2026-11-09T06:48:17+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 1098,
+    "final_equity": 47.8205
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:1",
+   "registered_at": "2026-11-09T06:48:18+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 1069,
+    "final_equity": 71.7864
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:2",
+   "registered_at": "2026-11-09T06:48:18+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 1038,
+    "final_equity": 61.6371
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:3",
+   "registered_at": "2026-11-09T06:48:18+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 959,
+    "final_equity": 96.6996
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:4",
+   "registered_at": "2026-11-09T06:48:18+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 875,
+    "final_equity": 169.3707
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:5",
+   "registered_at": "2026-11-09T06:48:18+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 852,
+    "final_equity": 123.0047
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:6",
+   "registered_at": "2026-11-09T06:48:18+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 885,
+    "final_equity": 32.2142
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:7",
+   "registered_at": "2026-11-09T06:48:18+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 871,
+    "final_equity": 39.561
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:8",
+   "registered_at": "2026-11-09T06:48:18+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 841,
+    "final_equity": 39.7025
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:9",
+   "registered_at": "2026-11-09T06:48:18+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 819,
+    "final_equity": 64.4285
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:10",
+   "registered_at": "2026-11-09T06:48:19+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 779,
+    "final_equity": 70.0643
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:11",
+   "registered_at": "2026-11-09T06:48:19+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 730,
+    "final_equity": 67.4486
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:12",
+   "registered_at": "2026-11-09T06:48:19+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 738,
+    "final_equity": 10.885
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:13",
+   "registered_at": "2026-11-09T06:48:19+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 725,
+    "final_equity": 15.5719
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:14",
+   "registered_at": "2026-11-09T06:48:19+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 716,
+    "final_equity": 14.7585
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:15",
+   "registered_at": "2026-11-09T06:48:19+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "trail",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 686,
+    "final_equity": 19.2505
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:16",
+   "registered_at": "2026-11-09T06:48:19+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "trail",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 656,
+    "final_equity": 21.9335
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TRAIL:17",
+   "registered_at": "2026-11-09T06:48:20+00:00",
+   "strategy": "X1-TSMF-TRAIL TSMOM 1d + BTC 200-day filter + ATR trailing stop: exit when close < highest close since entry - k x ATR14 (k)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "trail",
+    "param": 4.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 628,
+    "final_equity": 23.2443
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:0",
+   "registered_at": "2026-11-09T06:48:20+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 1068,
+    "final_equity": 52.1804
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:1",
+   "registered_at": "2026-11-09T06:48:20+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 1038,
+    "final_equity": 70.3737
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:2",
+   "registered_at": "2026-11-09T06:48:20+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1026,
+    "final_equity": 99.4815
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:3",
+   "registered_at": "2026-11-09T06:48:20+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 910,
+    "final_equity": 87.6017
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:4",
+   "registered_at": "2026-11-09T06:48:20+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 859,
+    "final_equity": 119.9385
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:5",
+   "registered_at": "2026-11-09T06:48:21+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.004995004995004995,
+   "result": {
+    "trades": 838,
+    "final_equity": 186.2584
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:6",
+   "registered_at": "2026-11-09T06:48:21+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.012987012987012988,
+   "result": {
+    "trades": 842,
+    "final_equity": 55.0545
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:7",
+   "registered_at": "2026-11-09T06:48:21+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.01098901098901099,
+   "result": {
+    "trades": 827,
+    "final_equity": 54.4883
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:8",
+   "registered_at": "2026-11-09T06:48:21+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.016983016983016984,
+   "result": {
+    "trades": 802,
+    "final_equity": 45.2199
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:9",
+   "registered_at": "2026-11-09T06:48:21+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.016983016983016984,
+   "result": {
+    "trades": 719,
+    "final_equity": 78.5646
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:10",
+   "registered_at": "2026-11-09T06:48:22+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.016983016983016984,
+   "result": {
+    "trades": 703,
+    "final_equity": 44.8199
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:11",
+   "registered_at": "2026-11-09T06:48:22+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.01098901098901099,
+   "result": {
+    "trades": 675,
+    "final_equity": 51.2645
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:12",
+   "registered_at": "2026-11-09T06:48:22+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.00999000999000999,
+   "result": {
+    "trades": 690,
+    "final_equity": 18.9005
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:13",
+   "registered_at": "2026-11-09T06:48:22+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 670,
+    "final_equity": 40.3818
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:14",
+   "registered_at": "2026-11-09T06:48:22+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.003996003996003996,
+   "result": {
+    "trades": 649,
+    "final_equity": 43.4
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:15",
+   "registered_at": "2026-11-09T06:48:22+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "time",
+    "param": 10
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.01998001998001998,
+   "result": {
+    "trades": 582,
+    "final_equity": 28.7773
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:16",
+   "registered_at": "2026-11-09T06:48:22+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "time",
+    "param": 20
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.008991008991008992,
+   "result": {
+    "trades": 556,
+    "final_equity": 60.8764
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-TIME:17",
+   "registered_at": "2026-11-09T06:48:23+00:00",
+   "strategy": "X1-TSMF-TIME TSMOM 1d + BTC 200-day filter + time stop: exit after N candles if close <= entry (N)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "time",
+    "param": 40
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.00999000999000999,
+   "result": {
+    "trades": 534,
+    "final_equity": 85.2165
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:0",
+   "registered_at": "2026-11-09T06:48:23+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 1152,
+    "final_equity": 18.0584
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:1",
+   "registered_at": "2026-11-09T06:48:23+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1150,
+    "final_equity": 22.4876
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:2",
+   "registered_at": "2026-11-09T06:48:23+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1140,
+    "final_equity": 24.478
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:3",
+   "registered_at": "2026-11-09T06:48:23+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1084,
+    "final_equity": 28.2107
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:4",
+   "registered_at": "2026-11-09T06:48:23+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1067,
+    "final_equity": 40.0787
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:5",
+   "registered_at": "2026-11-09T06:48:24+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1029,
+    "final_equity": 44.9873
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:6",
+   "registered_at": "2026-11-09T06:48:24+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.01098901098901099,
+   "result": {
+    "trades": 909,
+    "final_equity": 16.1847
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:7",
+   "registered_at": "2026-11-09T06:48:24+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.012987012987012988,
+   "result": {
+    "trades": 908,
+    "final_equity": 17.9782
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:8",
+   "registered_at": "2026-11-09T06:48:24+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.007992007992007992,
+   "result": {
+    "trades": 900,
+    "final_equity": 18.8961
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:9",
+   "registered_at": "2026-11-09T06:48:24+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.006993006993006993,
+   "result": {
+    "trades": 864,
+    "final_equity": 25.1927
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:10",
+   "registered_at": "2026-11-09T06:48:25+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.011988011988011988,
+   "result": {
+    "trades": 855,
+    "final_equity": 28.6571
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:11",
+   "registered_at": "2026-11-09T06:48:25+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.01098901098901099,
+   "result": {
+    "trades": 820,
+    "final_equity": 27.8586
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:12",
+   "registered_at": "2026-11-09T06:48:25+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.00999000999000999,
+   "result": {
+    "trades": 749,
+    "final_equity": 11.6361
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:13",
+   "registered_at": "2026-11-09T06:48:25+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.004995004995004995,
+   "result": {
+    "trades": 745,
+    "final_equity": 12.8263
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:14",
+   "registered_at": "2026-11-09T06:48:26+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.004995004995004995,
+   "result": {
+    "trades": 732,
+    "final_equity": 16.7595
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:15",
+   "registered_at": "2026-11-09T06:48:26+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "partial",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.003996003996003996,
+   "result": {
+    "trades": 713,
+    "final_equity": 19.7228
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:16",
+   "registered_at": "2026-11-09T06:48:26+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "partial",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.004995004995004995,
+   "result": {
+    "trades": 703,
+    "final_equity": 22.6486
+   }
+  },
+  {
+   "id": "v4:X1-TSMF-PTP:17",
+   "registered_at": "2026-11-09T06:48:27+00:00",
+   "strategy": "X1-TSMF-PTP TSMOM 1d + BTC 200-day filter + initial stop entry - k x ATR14; 50 % off at +1R, stop to break-even (k)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "partial",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
+   "p_value": 0.003996003996003996,
+   "result": {
+    "trades": 680,
+    "final_equity": 28.225
+   }
+  },
+  {
+   "id": "v4:M2-BOS:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept BOS (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "BOS",
+    "volume_confirm": true,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": 0.19480519480519481,
+   "result": {
+    "trades": 309
+   }
+  },
+  {
+   "id": "v4:M2-CHOCH:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept CHOCH (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "CHOCH",
+    "volume_confirm": true,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": 0.057942057942057944,
+   "result": {
+    "trades": 205
+   }
+  },
+  {
+   "id": "v4:M2-SR_BOUNCE:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept SR_BOUNCE (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "SR_BOUNCE",
+    "volume_confirm": false,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": 0.8241758241758241,
+   "result": {
+    "trades": 1840
+   }
+  },
+  {
+   "id": "v4:M2-SWEEP:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept SWEEP (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "SWEEP",
+    "volume_confirm": false,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": 0.939060939060939,
+   "result": {
+    "trades": 609
+   }
+  },
+  {
+   "id": "v4:M2-OB:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept OB (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "OB",
+    "volume_confirm": false,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": 0.0969030969030969,
+   "result": {
+    "trades": 519
+   }
+  },
+  {
+   "id": "v4:M2-FVG:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept FVG (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "FVG",
+    "volume_confirm": false,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": 0.6573426573426573,
+   "result": {
+    "trades": 812
+   }
+  },
+  {
+   "id": "v4:M2-BRK_RETEST:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept BRK_RETEST (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "BRK_RETEST",
+    "volume_confirm": false,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": 0.2757242757242757,
+   "result": {
+    "trades": 434
+   }
+  },
+  {
+   "id": "v4:M2-DBL_BOTTOM:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept DBL_BOTTOM (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "DBL_BOTTOM",
+    "volume_confirm": true,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": 0.3946053946053946,
+   "result": {
+    "trades": 279
+   }
+  },
+  {
+   "id": "v4:M2-RANGE_BRK:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept RANGE_BRK (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "RANGE_BRK",
+    "volume_confirm": true,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": 0.6163836163836164,
+   "result": {
+    "trades": 96
+   }
+  },
+  {
+   "id": "v4:M2-TRIANGLE:0",
+   "registered_at": "2026-11-09T11:03:03+00:00",
+   "strategy": "M2 concept TRIANGLE (bias 4h, setup 1h, entry 15m)",
+   "params": {
+    "concept": "TRIANGLE",
+    "volume_confirm": true,
+    "stop_atr": 1.5,
+    "target_atr": 3.0,
+    "time_stop_15m": 96
+   },
+   "universe": "top 10 of UNIVERSE_RANKING.json",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.concepts_v4 prereg 2fba916 (docs/strategies_v4/M2_PREREG.md)",
+   "p_value": 0.025974025974025976,
+   "result": {
+    "trades": 250
+   }
   }
  ]
 }

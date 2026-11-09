@@ -127,7 +127,22 @@ def _v4_entry_rules_weekday():
         _er._is_weekend_real = orig
     except Exception:
         _er = None
+    # V4 D5: tests use the code defaults, not whatever config/sindhu_v4.json holds on this machine (tests that need a file set their own)
+    import os as _os
+    _old_cfg = _os.environ.get("SINDHU_CONFIG_V4")
+    _os.environ["SINDHU_CONFIG_V4"] = _os.path.join(_os.path.dirname(__file__), "__no_such_config_v4__.json")
+    try:
+        from paper_trading import config_v4 as _cv4
+        _cv4._reset_for_tests()
+    except Exception:
+        _cv4 = None
     yield
+    if _old_cfg is None:
+        _os.environ.pop("SINDHU_CONFIG_V4", None)
+    else:
+        _os.environ["SINDHU_CONFIG_V4"] = _old_cfg
+    if _cv4 is not None:
+        _cv4._reset_for_tests()
     if _er is not None:
         _er.is_weekend = _er._is_weekend_real
         _er._reset_for_tests()

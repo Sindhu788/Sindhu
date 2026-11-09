@@ -1,0 +1,251 @@
+{
+ "scans": 6054,
+ "signals_full": 1874,
+ "signals_tiered": 1874,
+ "difference_count": 0,
+ "evaluations_full": 9084,
+ "evaluations_tiered": 8752,
+ "skipped_by_gate": 332,
+ "disarms_recorded": 83,
+ "disarms_expired": 83,
+ "seconds_full": 14164.4,
+ "seconds_tiered": 8568.5,
+ "identical": true,
+ "runs": [
+  {
+   "coins": [
+    "BTCUSDT"
+   ],
+   "strategies": [
+    {
+     "id": "b36687e8401a",
+     "timeframes": {
+      "bias": "1d",
+      "entry": "1m"
+     }
+    },
+    {
+     "id": "b4caef4ee47d",
+     "timeframes": {
+      "bias": "1d",
+      "structure": "4h",
+      "entry": "1h"
+     }
+    }
+   ],
+   "window_utc": [
+    "2026-10-24T23:00:00+00:00",
+    "2026-10-31T23:00:00+00:00"
+   ],
+   "scan_every_min": 10,
+   "identical": true,
+   "scans": 1009,
+   "signals_full": 729,
+   "evaluations_full": 1178,
+   "evaluations_tiered": 1178,
+   "skipped_by_gate": 0,
+   "seconds_full": 1472.3,
+   "seconds_tiered": 1276.7,
+   "signals_by_strategy_full": {
+    "b36687e8401a": 645,
+    "b4caef4ee47d": 84
+   },
+   "difference_count": 0
+  },
+  {
+   "coins": [
+    "BTCUSDT"
+   ],
+   "strategies": [
+    {
+     "id": "480cc42075a4",
+     "timeframes": {
+      "bias": "1h",
+      "entry": "5m"
+     }
+    },
+    {
+     "id": "99fbf2454f8a",
+     "timeframes": {
+      "daily": "1d",
+      "4h": "4h",
+      "entry": "1h"
+     }
+    }
+   ],
+   "window_utc": [
+    "2026-10-24T23:00:00+00:00",
+    "2026-10-31T23:00:00+00:00"
+   ],
+   "scan_every_min": 10,
+   "identical": true,
+   "scans": 1009,
+   "signals_full": 7,
+   "evaluations_full": 1178,
+   "evaluations_tiered": 1178,
+   "skipped_by_gate": 0,
+   "seconds_full": 1764.1,
+   "seconds_tiered": 1477.8,
+   "signals_by_strategy_full": {
+    "480cc42075a4": 7
+   },
+   "difference_count": 0
+  },
+  {
+   "coins": [
+    "BTCUSDT"
+   ],
+   "strategies": [
+    {
+     "id": "8d527d2e0861",
+     "timeframes": {
+      "bias": "1h",
+      "entry": "5m"
+     }
+    },
+    {
+     "id": "59978271c6ce",
+     "timeframes": {
+      "bias": "1h",
+      "entry": "15m"
+     }
+    }
+   ],
+   "window_utc": [
+    "2026-10-24T23:00:00+00:00",
+    "2026-10-31T23:00:00+00:00"
+   ],
+   "scan_every_min": 10,
+   "identical": true,
+   "scans": 1009,
+   "signals_full": 93,
+   "evaluations_full": 1682,
+   "evaluations_tiered": 1350,
+   "skipped_by_gate": 332,
+   "seconds_full": 2347.9,
+   "seconds_tiered": 1456.5,
+   "signals_by_strategy_full": {
+    "59978271c6ce": 56,
+    "8d527d2e0861": 37
+   },
+   "difference_count": 0
+  },
+  {
+   "coins": [
+    "BTCUSDT"
+   ],
+   "strategies": [
+    {
+     "id": "d62e5015a93b",
+     "timeframes": {
+      "bias": "4h",
+      "entry": "5m"
+     }
+    },
+    {
+     "id": "86ceac60820b",
+     "timeframes": {
+      "bias": "1h",
+      "entry": "15m"
+     }
+    }
+   ],
+   "window_utc": [
+    "2026-10-24T23:00:00+00:00",
+    "2026-10-31T23:00:00+00:00"
+   ],
+   "scan_every_min": 10,
+   "identical": true,
+   "scans": 1009,
+   "signals_full": 56,
+   "evaluations_full": 1682,
+   "evaluations_tiered": 1682,
+   "skipped_by_gate": 0,
+   "seconds_full": 2393.8,
+   "seconds_tiered": 1651.2,
+   "signals_by_strategy_full": {
+    "d62e5015a93b": 56
+   },
+   "difference_count": 0
+  },
+  {
+   "coins": [
+    "BTCUSDT"
+   ],
+   "strategies": [
+    {
+     "id": "45a238de1868",
+     "timeframes": {
+      "bias": "1h",
+      "entry": "5m"
+     }
+    },
+    {
+     "id": "798166a860a3",
+     "timeframes": {
+      "bias": "1h",
+      "entry": "15m"
+     }
+    }
+   ],
+   "window_utc": [
+    "2026-10-24T23:00:00+00:00",
+    "2026-10-31T23:00:00+00:00"
+   ],
+   "scan_every_min": 10,
+   "identical": true,
+   "scans": 1009,
+   "signals_full": 445,
+   "evaluations_full": 1682,
+   "evaluations_tiered": 1682,
+   "skipped_by_gate": 0,
+   "seconds_full": 3613.1,
+   "seconds_tiered": 1144.6,
+   "signals_by_strategy_full": {
+    "45a238de1868": 88,
+    "798166a860a3": 357
+   },
+   "difference_count": 0
+  },
+  {
+   "coins": [
+    "BTCUSDT"
+   ],
+   "strategies": [
+    {
+     "id": "d3e441733525",
+     "timeframes": {
+      "structure": "15m",
+      "entry": "5m"
+     }
+    },
+    {
+     "id": "6c9dddb14b67",
+     "timeframes": {
+      "analysis": "1d",
+      "entry": "15m"
+     }
+    }
+   ],
+   "window_utc": [
+    "2026-10-24T23:00:00+00:00",
+    "2026-10-31T23:00:00+00:00"
+   ],
+   "scan_every_min": 10,
+   "identical": true,
+   "scans": 1009,
+   "signals_full": 544,
+   "evaluations_full": 1682,
+   "evaluations_tiered": 1682,
+   "skipped_by_gate": 0,
+   "seconds_full": 2573.2,
+   "seconds_tiered": 1561.7,
+   "signals_by_strategy_full": {
+    "6c9dddb14b67": 231,
+    "d3e441733525": 313
+   },
+   "difference_count": 0
+  }
+ ],
+ "differences": []
+}

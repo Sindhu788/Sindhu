@@ -61,7 +61,7 @@
       </aside>
       <div class="main">
         <header class="topbar2">
-          <span class="paper" title="No real money is used anywhere in SINDHU">PAPER<span class="long"> TRADING</span> &mdash; real paisa nahi</span>
+          <span class="paper" title="No real money is used anywhere in SINDHU">PAPER<span class="long"> TRADING</span> &mdash; asli paisa nahi</span>
           <span class="row" style="gap:6px" id="freshBox" data-tip="Candle data freshness"><span class="dot" id="freshDot"></span><span class="t-hint" id="freshTxt">data ...</span></span>
           <span class="grow"></span>
           <span class="t-hint mono" id="clock" aria-label="Time in UTC and Pakistan (PKT)" title="PKT = UTC+5"></span>
@@ -222,6 +222,10 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshStatus(); });
     tickClock(); setInterval(tickClock, 15000);
     refreshStatus(); state.timer = setInterval(refreshStatus, 60000);
+    S2.api("/api/v4/confidence-display", { noRedirect: true }).then(r => {          // V4 R5: stays hidden unless the server allows it
+      if (r && typeof r.text === "string" && r.text) S2.conf.text = r.text;
+      S2.conf.visible = !!(r && r.visible === true);
+    }).catch(() => {});
     route();
   }
   S2.status = state;

@@ -49,3 +49,10 @@ def daily_report_preview():
     from paper_trading import daily_hinglish_report as dr
     d = dr.collect()
     return {"ok": True, "text": dr.render_text(d), "data": d, "saved": False, "sent": False, **_meta()}
+
+
+@router.get("/api/v4/confidence-display")
+def confidence_display():
+    """V4 R5: whether the UI may show the confidence figure (hidden unless a stored out-of-sample AUC >= 0.55 exists AND the owner un-hid it)."""
+    from paper_trading import confidence_display as cd
+    return cd.status()

@@ -10,5 +10,5 @@ def mission_status():
     try:
         return mission.status()
     except Exception as exc:          # fail-soft: the page shows NOT VERIFIED instead of breaking
-        return {"label": mission.PAPER_LABEL, "truth": mission.TRUTH, "target_usd": mission.TARGET_USD,
+        return {"label": mission.PAPER_LABEL, "truth": mission.TRUTH, "target_usd": mission.target_usd(),
                 "status": mission.NV, "why": type(exc).__name__, "paper_only": True}

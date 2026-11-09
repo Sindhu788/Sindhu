@@ -156,8 +156,12 @@ def top_issues(card, edge=None, drift_flagged=None, limits=None, n=3):
     return [t[1] for t in items[:n]]
 
 
-def build_weekly_message(card, edge=None, drift_line=None, limits=None, strategy_counts=None, drift_flagged=None, now=None):
-    """Plain text (no markup), redacted, under 3500 chars. Shows only; never changes anything."""
+REMINDER = "Yaad rakho: ye paper trading hai, asli paisa nahi."
+
+
+def build_weekly_message(card, edge=None, drift_line=None, limits=None, strategy_counts=None, drift_flagged=None, now=None, weekly=None):
+    """Plain text (no markup), redacted, under 3500 chars. Shows only; never changes anything. V4 A1: `weekly` (weekly_review()) adds the
+    Hinglish week section; the reminder is always the last line."""
     now = now or datetime.now(timezone.utc)
     o = (card or {}).get("overall") or {}
     L = [f"SINDHU weekly scorecard {now.strftime('%Y-%m-%d')}, {timefmt.fmt_time(now)} (paper trading, read-only)"]   # V4 T1
@@ -180,11 +184,15 @@ def build_weekly_message(card, edge=None, drift_line=None, limits=None, strategy
     iss = top_issues(card, edge, drift_flagged, limits)
     L.append("Top issues:")
     L += [f"{i}. {t}" for i, t in enumerate(iss, 1)] or ["none"]
+    if weekly is not None:
+        L += [""] + weekly_lines(weekly, now)
+    body = "\n".join(L)
     try:
         from paper_trading.alerts_v3 import redact_text
-        return redact_text("\n".join(L))[:3500]
+        body = redact_text(body)
     except Exception:
-        return "\n".join(L)[:3500]
+        pass
+    return body[:3500 - len(REMINDER) - 1].rstrip() + "\n" + REMINDER
 
 
 def gather_weekly_message():
@@ -229,4 +237,123 @@ def gather_weekly_message():
         limits = limit_guardian.last() or None
     except Exception:
         pass
-    return build_weekly_message(card, edge, drift_line, limits, counts, flagged)
+    weekly = None
+    try:
+        weekly = weekly_review()
+    except Exception:
+        weekly = None
+    return build_weekly_message(card, edge, drift_line, limits, counts, flagged, weekly=weekly)
+
+
+# ---- master plan V4 A1: the week in Hinglish (MAIN_WALLET equity curve vs BTC buy-and-hold, best/worst strategy, mistakes) ----------
+_NV = "NOT VERIFIED"
+
+
+def wallet_week(rows, start_balance, now):
+    """Pure. rows: closed MAIN_WALLET positions {closed_at, pnl, strategy_name}. Realized equity at the end of each of the last 7 days
+    (24 h steps back from `now`; open positions are not marked to market), plus best/worst strategy of the week by summed P&L."""
+    from datetime import timedelta
+    week_start = now - timedelta(days=7)
+    before, inweek = 0.0, []
+    for r in rows:
+        t = _to_dt(r.get("closed_at"))
+        if t is None or r.get("pnl") is None:
+            continue
+        if t < week_start:
+            before += float(r["pnl"])
+        elif t <= now:
+            inweek.append((t, float(r["pnl"]), str(r.get("strategy_name") or r.get("strategy_id") or "?")))
+    eq0 = float(start_balance) + before
+    points = []
+    for d in range(6, -1, -1):
+        day_end = now - timedelta(days=d)
+        points.append((day_end, round(eq0 + sum(p for t, p, _ in inweek if t <= day_end), 2)))
+    eq = eq0 + sum(p for _t, p, _ in inweek)
+    by = {}
+    for _t, p, name in inweek:
+        by[name] = by.get(name, 0.0) + p
+    ranked = sorted(by.items(), key=lambda kv: kv[1])
+    return {"start_equity": round(eq0, 2), "end_equity": round(eq, 2), "pct": round((eq - eq0) / eq0 * 100, 2) if eq0 else None,
+            "points": points, "trades": len(inweek),
+            "best": (ranked[-1][0], round(ranked[-1][1], 2)) if ranked else None,
+            "worst": (ranked[0][0], round(ranked[0][1], 2)) if len(ranked) > 1 else None}
+
+
+def btc_week(current, previous, now):
+    """Pure. previous = {"price", "at"} saved by the last weekly report. Buy-and-hold % when it is 5-9 days old, else NOT VERIFIED."""
+    try:
+        cur = float(current) if current else None
+    except (TypeError, ValueError):
+        cur = None
+    if not cur:
+        return {"status": _NV, "why": "abhi BTC ka current price nahi mila"}
+    prev_at = _to_dt((previous or {}).get("at"))
+    try:
+        prev = float((previous or {}).get("price") or 0)
+    except (TypeError, ValueError):
+        prev = 0
+    if not prev or prev_at is None or not (5 <= (now - prev_at).total_seconds() / 86400 <= 9):
+        return {"status": _NV, "why": "pichhle hafte ka BTC price save nahi tha (agle hafte se milega)"}
+    return {"status": "OK", "pct": round((cur / prev - 1) * 100, 2), "since": prev_at}
+
+
+def weekly_lines(wk, now=None):
+    """Pure: the Hinglish week section (list of lines)."""
+    now = now or datetime.now(timezone.utc)
+    w, btc, tags = wk.get("wallet") or {}, wk.get("btc") or {}, wk.get("tags") or {}
+    L = [f"Hafte ka hisaab (MAIN_WALLET, $100 paper), {timefmt.fmt_datetime(now)} tak"]
+    if w:
+        L.append(f"Equity: ${w['start_equity']:.2f} -> ${w['end_equity']:.2f} ({w['pct']:+.2f}%), {w['trades']} trade band hue "
+                 "(sirf band trades; khuli positions shamil nahi)")
+        L.append("Roz ka equity: " + ", ".join(f"{t.day}/{t.month} ${e:.2f}" for t, e in w["points"]))
+    else:
+        L.append("Equity: " + _NV)
+    if btc.get("status") == "OK":
+        cmp = ""
+        if w and w.get("pct") is not None:
+            cmp = " -> wallet BTC se " + ("aage" if w["pct"] > btc["pct"] else "peeche" if w["pct"] < btc["pct"] else "barabar")
+        L.append(f"BTC buy-and-hold isi hafte: {btc['pct']:+.2f}% ({timefmt.fmt_datetime(btc['since'])} se){cmp}")
+    else:
+        L.append(f"BTC buy-and-hold: {_NV} ({btc.get('why', 'data nahi')})")
+    if w and w.get("best"):
+        L.append(f"Sabse achhi strategy: {w['best'][0][:40]} (${w['best'][1]:+.2f})")
+        if w.get("worst"):
+            L.append(f"Sabse kharab strategy: {w['worst'][0][:40]} (${w['worst'][1]:+.2f})")
+    else:
+        L.append("Strategy: is hafte koi wallet trade band nahi hua")
+    share = tags.get("share") or {}
+    if share:
+        top = sorted(share.items(), key=lambda kv: -kv[1])[:3]
+        L.append(f"Galtiyon se seekha (ab tak ke {tags.get('n_losses', 0)} losing trades): " + ", ".join(f"{k} {v * 100:.0f}%" for k, v in top))
+    else:
+        L.append("Galtiyon se seekha: abhi koi tag nahi")
+    return L
+
+
+def weekly_review(now=None, w=None):
+    """Live inputs for weekly_lines (each fail-soft). Saves this week's BTC mark for next week's comparison."""
+    import json as _json
+    now = now or datetime.now(timezone.utc)
+    out = {"wallet": None, "btc": {"status": _NV, "why": "wallet data nahi mila"}, "tags": {}}
+    try:
+        if w is None:
+            from paper_trading import wallet as w
+        w.ensure()
+        out["wallet"] = wallet_week(w.closed_positions(), w.START_BALANCE, now)
+        cur = w._marks.get("BTC/USDT") or w._marks.get("BTCUSDT")
+        try:
+            prev = _json.loads(w._get("weekly_btc_mark") or "{}")
+        except Exception:
+            prev = {}
+        out["btc"] = btc_week(cur, prev, now)
+        prev_at = _to_dt(prev.get("at"))
+        if cur and (prev_at is None or (now - prev_at).total_seconds() >= 5 * 86400):   # a retry the same week keeps last week's mark
+            w._set("weekly_btc_mark", _json.dumps({"price": float(cur), "at": now.isoformat()}))
+    except Exception:
+        pass
+    try:
+        from paper_trading import learning_wiring
+        out["tags"] = learning_wiring.tag_loss_share()
+    except Exception:
+        pass
+    return out
