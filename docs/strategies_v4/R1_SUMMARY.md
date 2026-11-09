@@ -40,3 +40,19 @@ Seedhi baat: in 5 strategies me se koi bhi ROBUST nahi hai. Har strategy ko pehl
   result file was written or read. Fixed in 59655c9 without changing any rule or parameter; the full run above is the second run.
 - The BTC 200-day average was warm from 2018-08-27 (PREREG estimated ~2018-07-19; the 2018-02-08 exchange-outage gap delays the strict
   200-candle window). Either way it was warm months before the first trade on 2019-01-01, unlike V3 ST02/06/09.
+
+## R5: trades per day and fee share (walk-forward OOS 2021-01-01..2026-07-07)
+
+Fee share = fees + slippage paid / gross P&L before costs (sum of |P&L + costs| over the OOS positions).
+
+| Family | OOS trades | Trades/day | Avg hold (days) | Fee share of gross P&L % | Exposure % |
+|---|---|---|---|---|---|
+| R1-REG | 17 | 0.0084 | 56.2 | 3.1 | 54.1 |
+| R1-DON-F | 275 | 0.1365 | 24.1 | 2.3 | 40.3 |
+| R1-TSM-F | 746 | 0.3704 | 12.3 | 3.3 | 40.7 |
+| R1-XSM-F | 177 | 0.0879 | 21.6 | 2.6 | 52.3 |
+| R1-DON | 240 | 0.1192 | 34.1 | 1.4 | 51.3 |
+| R1-ENS | 479 | 0.2378 | 21.9 | 2.8 | 52.3 |
+| R1-TSM | 1141 | 0.5665 | 11.8 | 3.6 | 61.1 |
+| R1-XSM | 370 | 0.1837 | 21.9 | 2.4 | 100.0 |
+
