@@ -208,7 +208,8 @@
             <label><input type="checkbox" id="lcMa" ${P.ma200 ? "checked" : ""}>200-day average</label>
             <label><input type="checkbox" id="lcDon" ${P.don ? "checked" : ""}>Donchian (20)</label>
             <label><input type="checkbox" id="lcIchi" ${P.ichi ? "checked" : ""}>Ichimoku cloud</label>
-            <label><input type="checkbox" id="lcMarks" ${P.marks ? "checked" : ""}>Markers</label></div></div>
+            <label><input type="checkbox" id="lcMarks" ${P.marks ? "checked" : ""}>Markers</label>
+            <label title="Chart-concept detections (M2) run in shadow mode and no detections file exists yet, so there is nothing to draw. This switch stays off until there is real data." style="opacity:.6;cursor:not-allowed"><input type="checkbox" id="lcConcepts" disabled aria-describedby="lcConceptsHint">Concept marks (shadow, soon)</label><span class="sr-only" id="lcConceptsHint">Not available yet: no concept detections exist.</span></div></div>
         <div class="lc-chart" id="lcChart" role="img" aria-label="BTC/USDT candle chart"></div>
         <div class="lc-legend"><span>🟡 setup mila</span><span>🟢 BUY (vote + risk pass)</span><span>🔴 risk ne roka (tap = reason)</span>
           <span>--- entry / stop / target (open paper trades)</span></div>
