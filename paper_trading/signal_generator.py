@@ -93,6 +93,8 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
     from paper_trading import resample_cache
     fetch = _cached_fetch if resample_cache.enabled() else None
     memo_on = candle_memo.enabled()            # master plan V3 S1: reuse the result while no candle of any role has closed
+    from paper_trading import tier_gate
+    tier_on = tier_gate.enabled()              # master plan V4 V3-S1: skip coins not armed by their higher-timeframe condition
     for s in strategies:
         cfg = s["config"]
         if research_only.is_research_only(cfg.timeframes.get("entry")):      # Day 6: OFF unless SINDHU_RESEARCH_ONLY_TIMEFRAMES is set
@@ -103,6 +105,10 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
                 if cached is not None:
                     candidates.append(cached)
                 continue
+        if tier_on and tier_gate.lookup(exchange, symbol, s, settings):
+            continue
+        if tier_on:
+            tier_gate.note_evaluated()
         try:
             ctx = MultiTimeframeContext(exchange, symbol, cfg.timeframes,
                                         start_ms={role: role_start_ms(settings, tf) for role, tf in cfg.timeframes.items()},
@@ -136,6 +142,8 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
         if signal is None or signal.action not in ("buy", "sell"):
             if memo_on:
                 candle_memo.store(exchange, symbol, s, ctx.frames, lessons, None)
+            if tier_on:
+                tier_gate.store_if_disarmed(exchange, symbol, s, strat, merged, i, ctx, settings)
             continue
 
         direction = "bullish" if signal.action == "buy" else "bearish"
