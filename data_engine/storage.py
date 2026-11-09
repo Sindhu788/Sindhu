@@ -4308,6 +4308,25 @@ def list_cloud_settings_by_prefix(prefix):
 
 
 def get_paper_strategy_config(strategy_id):
+    """Master plan V4 A6: served from the same 10 s strategy-config cache as list_paper_strategy_configs() (every writer clears
+    it), instead of one `SELECT strategy_id, enabled ...` round trip per call (~41 per Cloud scan). Same result shape."""
+    try:
+        cfg = _psc_map().get(strategy_id)
+    except Exception:
+        return _get_paper_strategy_config_db(strategy_id)
+    if cfg is None:
+        return {"strategy_id": strategy_id, "enabled": False, "priority": 5,
+                "supported_coins": [], "supported_market_types": [],
+                "risk_pct_override": None, "max_open_trades_override": None,
+                "htf_confluence_filter_enabled": None, "volume_spike_filter_enabled": None,
+                "trailing_stop_enabled": None}
+    out = dict(cfg)
+    out["supported_coins"] = list(cfg.get("supported_coins") or [])
+    out["supported_market_types"] = list(cfg.get("supported_market_types") or [])
+    return out
+
+
+def _get_paper_strategy_config_db(strategy_id):
     with get_conn() as conn:
         row = conn.execute(
             "SELECT strategy_id, enabled, priority, supported_coins_json, supported_market_types_json, updated_at, "
@@ -4352,15 +4371,20 @@ def _psc_invalidate():
         _psc_cache.update(at=0.0, val=None)
 
 
-def list_paper_strategy_configs():
-    import copy
+def _psc_map():
+    """The cached {strategy_id: config} map itself (callers must not mutate it; they copy what they hand out)."""
     with _psc_lock:
         if _psc_cache["val"] is not None and _cs_time.monotonic() - _psc_cache["at"] < _PSC_TTL_S:
-            return copy.deepcopy(_psc_cache["val"])
+            return _psc_cache["val"]
     val = _list_paper_strategy_configs_db()
     with _psc_lock:
         _psc_cache.update(at=_cs_time.monotonic(), val=val)
-    return copy.deepcopy(val)
+    return val
+
+
+def list_paper_strategy_configs():
+    import copy
+    return copy.deepcopy(_psc_map())
 
 
 def _list_paper_strategy_configs_db():

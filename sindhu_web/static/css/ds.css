@@ -208,7 +208,9 @@
 .topbar2 .dot.ok { background: var(--profit); } .topbar2 .dot.bad { background: var(--loss); } .topbar2 .dot.warn { background: var(--warn); }
 .topbar2 .ks-on { color: var(--loss); font-weight: 600; white-space: nowrap; }
 .topbar2 > * { flex: none; } .topbar2 > .grow { flex: 1; }
-@media (max-width: 900px) { .topbar2 #clock { display: none; } }
+@media (max-width: 900px) { .topbar2 #clock { font-size: 11px; } }
+@media (max-width: 600px) { .topbar2 #clock { display: grid; font-size: 10px; line-height: 1.15; } .topbar2 #clock .sep { display: none; } }
+@media (max-width: 420px) { .topbar2 { gap: 4px; } .topbar2 #freshBox { display: none; } }
 @media (max-width: 600px) { .topbar2 { gap: var(--space-2); } .topbar2 .paper .long, .topbar2 #freshTxt, .topbar2 .lbl-ks, .topbar2 .ks-on .lbl { display: none; } }
 .page { padding: var(--space-5); max-width: 1680px; width: 100%; }
 .page-h { display: flex; align-items: flex-end; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-5); }
@@ -269,3 +271,28 @@
 .v2 p a, .v2 .t-hint a, .v2 .notice a, .v2 .help a { text-decoration: underline; text-underline-offset: 2px; }
 #pageBody { min-height: calc(100vh - 220px); }                 /* V2 PG11: the footer does not jump when data replaces skeletons */
 .scroll-x { overflow-x: auto; max-width: 100%; }
+
+/* master plan V4 U1/U3: "Aaj ka haal" home, mission bar, reports */
+.paper-tag { display: inline-flex; align-items: center; gap: var(--space-2); padding: 4px 10px; border: 1px solid var(--warn); border-radius: 999px;
+  color: var(--warn); font-size: var(--fs-12); letter-spacing: .03em; background: var(--warn-soft); }
+.aaj-big { font-size: var(--fs-24); font-weight: 600; display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.aaj-big .icon { width: 22px; height: 22px; }
+.mission { display: grid; gap: var(--space-2); }
+.mission-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); align-items: baseline; }
+.mbar { height: 14px; border-radius: 999px; background: var(--line-soft); overflow: hidden; border: 1px solid var(--line); }
+.mbar > span { display: block; height: 100%; background: var(--profit); border-radius: 999px; transition: width var(--dur-2) var(--ease); }
+.mbar.neg { border-color: var(--loss); }
+.report-text { white-space: pre-wrap; word-break: break-word; font-size: var(--fs-13); line-height: 1.6; margin: 8px 0 0; padding: var(--space-3);
+  background: var(--surface-2, var(--hover)); border-radius: var(--radius-sm); }
+/* master plan V4 M1: Mission page ring and calendar dots */
+.mring-box { display: grid; justify-items: center; text-align: center; }
+.mring { width: 160px; height: 160px; }
+.mring-bg { fill: none; stroke: var(--line-soft); stroke-width: 12; }
+.mring-fg { fill: none; stroke: var(--profit); stroke-width: 12; stroke-linecap: round; }
+.mring-t { fill: var(--text); font: 600 24px var(--font-mono); }
+.mring-s { fill: var(--text-3); font: 12px var(--font-sans, sans-serif); }
+.mcal { display: flex; flex-wrap: wrap; gap: 6px; }
+.mdot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-3); vertical-align: middle; }
+.mdot.hit { background: var(--profit); border-color: var(--profit); }
+.mdot.loss { background: var(--loss-soft); border-color: var(--loss); }
+.mdot.sm { width: 10px; height: 10px; }

@@ -46,7 +46,7 @@
     { key: "entry_time", label: "Age", num: true, fmt: age, csv: r => tsIso(r.entry_time) },
   ];
   const walletClosedCols = [
-    { key: "closed_at", label: "Closed (UTC)", fmt: f.utc }, { key: "symbol", label: "Coin", render: v => `<span class="mono">${esc(v)}</span>` },
+    { key: "closed_at", label: "Closed (UTC + PKT)", fmt: f.utc }, { key: "symbol", label: "Coin", render: v => `<span class="mono">${esc(v)}</span>` },
     { key: "strategy_name", label: "Strategy", render: (v, r) => `${esc(String(v || "").slice(0, 36))} ${S2.badge(r.validation_class || "NOT VALIDATED")}` },
     { key: "entry_price", label: "Entry", num: true, fmt: f.price }, { key: "exit_price", label: "Exit", num: true, fmt: f.price },
     { key: "notional", label: "Size $", num: true, fmt: v => f.money(v) },
@@ -55,14 +55,14 @@
     { key: "close_reason", label: "Why closed" },
   ];
   const researchClosedCols = [
-    { key: "closed_at", label: "Closed (UTC)", fmt: f.utc }, { key: "symbol", label: "Coin", render: v => `<span class="mono">${esc(v)}</span>` },
+    { key: "closed_at", label: "Closed (UTC + PKT)", fmt: f.utc }, { key: "symbol", label: "Coin", render: v => `<span class="mono">${esc(v)}</span>` },
     { key: "strategy_name", label: "Strategy book", render: v => esc(String(v || "").slice(0, 40)) }, { key: "direction", label: "Side" },
     { key: "entry_price", label: "Entry", num: true, fmt: f.price }, { key: "exit_price", label: "Exit", num: true, fmt: f.price },
     { key: "pnl", label: "P&L $", num: true, fmt: f.signedMoney, cls: v => S2.cls(v) }, { key: "pnl_pct", label: "P&L %", num: true, fmt: v => f.signedPct(v), cls: v => S2.cls(v) },
     { key: "exit_reason", label: "Why closed" },
   ];
   const journalCols = [
-    { key: "created_at", label: "Time (UTC)", fmt: f.utc }, { key: "event", label: "Decision", render: v => esc(v) },
+    { key: "created_at", label: "Time (UTC + PKT)", fmt: f.utc }, { key: "event", label: "Decision", render: v => esc(v) },
     { key: "symbol", label: "Coin", render: v => (v ? `<span class="mono">${esc(v)}</span>` : "--") },
     { key: "strategy_name", label: "Strategy", render: v => esc(String(v || "--").slice(0, 36)) },
     { key: "price", label: "Price", num: true, fmt: f.price }, { key: "notional", label: "Size $", num: true, fmt: v => (v ? f.money(v) : "--") },
@@ -137,7 +137,7 @@
               filters: [{ key: "strategy_name", label: "Strategy" }], emptyTitle: "Koi skip nahi", emptyText: "Jab wallet koi signal chhodta hai (gate fail, cash nahi, duplicate), wajah yahan dikhegi." });
           } else {
             const d = await S2.api("/api/paper-trading/decisions?decision=rejected&limit=500"); if (o.stale()) return; body().innerHTML = "";
-            S2.table(body(), { columns: [{ key: "created_at", label: "Time (UTC)", fmt: f.utc }, { key: "symbol", label: "Coin", render: v => `<span class="mono">${esc(v)}</span>` },
+            S2.table(body(), { columns: [{ key: "created_at", label: "Time (UTC + PKT)", fmt: f.utc }, { key: "symbol", label: "Coin", render: v => `<span class="mono">${esc(v)}</span>` },
               { key: "strategy_name", label: "Strategy", render: v => esc(String(v || "").slice(0, 40)) }, { key: "timeframe", label: "TF" },
               { key: "reason", label: "Why rejected", render: v => `<span class="t-2">${esc(String(v || "").slice(0, 120))}</span>` }],
               rows: d.decisions || [], csv: "research_rejected", toolbar: bookSwitch(book, b => show(tab, b)), filters: [{ key: "strategy_name", label: "Strategy" }],

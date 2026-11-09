@@ -71,3 +71,9 @@ def get_summary(refresh: bool = False):
         return {**data, "cached": False, "age_s": 0.0}
     finally:
         _lock.release()
+
+
+# Master plan V4 U1/U3: the "Aaj ka haal" and daily-report read endpoints ride on this router, so both servers (local and Cloud), which
+# already include summary.router, get them without touching their app files.
+from sindhu_web.api import aaj_v4 as _aaj_v4  # noqa: E402
+router.include_router(_aaj_v4.router)

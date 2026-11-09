@@ -84,13 +84,18 @@ def main(argv=None):
     summary = {"name": cfg.name, "entry_tf": cfg.timeframes.get("entry"), "timeframes": dict(cfg.timeframes), "risk_pct": cfg.risk_pct}
     with open(os.path.join(out, "strategies_42.json"), "w", encoding="utf-8") as f:
         json.dump([{"id": a.strategy_id, "name": cfg.name, "group": "candidate", "entry_tf": summary["entry_tf"]}], f)
-    from data_platform import protocol_analyze, protocol_rigor, protocol_run
+    from data_platform import protocol_analyze, protocol_rigor, protocol_run, test_register
+    register_id = f"cand:{os.path.basename(out)}:{a.strategy_id}"
+    test_register.add(register_id, a.strategy_id, {}, "candidate evaluation", "development window",
+                      f"candidates/{os.path.basename(out)}")                # registered BEFORE the run (V4 V3-VAL)
     protocol_run.main(["--strategies", a.strategy_id, "--coins", str(a.coins), "--workers", str(a.workers), "--out", out])
     protocol_analyze.main([out])
     protocol_rigor.main(["--out", out, "--only", a.strategy_id, "--sims", str(a.sims)])
     res = {r["strategy_id"]: r for r in json.load(open(os.path.join(out, "protocol_results.json")))["results"]}[a.strategy_id]
     rig = json.load(open(os.path.join(out, "protocol_rigor.json")))["results"].get(a.strategy_id, {})
-    label = protocol_rigor.final_label(res["label"], rig)
+    if rig.get("null_p") is not None:
+        test_register.set_result(register_id, rig["null_p"], {"pf": rig.get("pf")})
+    label = protocol_rigor.final_label(res["label"], rig, register_id=register_id)
     claim = open(a.claim, encoding="utf-8").read() if a.claim else ""
     build_dossier(out, a.strategy_id, claim, res, rig, label, summary, removed, (time.time() - t0) / 60)
     print("DOSSIER:", os.path.join(out, "DOSSIER.md"), "| label", label)

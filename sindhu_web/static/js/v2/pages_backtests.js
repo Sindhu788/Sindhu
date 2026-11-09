@@ -94,7 +94,7 @@
       columns: [{ key: "name", label: "Strategy", render: v => esc(String(v).slice(0, 60)), cls: "wrap" }, { key: "vclass", label: "Verdict", render: v => S2.badge(v) },
         { key: "tf", label: "TF" }, { key: "trades", label: "Trades", num: true, fmt: v => f.num(v, 0) }, { key: "win", label: "Win rate", num: true, fmt: v => f.pct(v, 1) },
         { key: "pf", label: "PF", num: true, fmt: v => (v === null || v === undefined ? "--" : Number(v).toFixed(2)) },
-        { key: "pnl", label: "Net P&L", num: true, fmt: f.signedMoney, cls: v => S2.cls(v) }, { key: "at", label: "Computed", fmt: v => (v ? f.utc(v).slice(0, 10) : "--") }],
+        { key: "pnl", label: "Net P&L", num: true, fmt: f.signedMoney, cls: v => S2.cls(v) }, { key: "at", label: "Computed", fmt: f.utc }],
       emptyTitle: "Koi backtest nahi",
       expand: r => `<div class="ds-grid"><div class="span-6"><dl class="kv"><dt>Batch</dt><dd>${esc(r.batch || "--")}</dd><dt>Status</dt><dd>${esc(r.label || "--")}</dd></dl>
         <p class="t-hint" style="margin-top:8px">Library batches keep summary numbers only (no stored equity curve). Open the old Backtesting page to re-run with charts.</p></div>

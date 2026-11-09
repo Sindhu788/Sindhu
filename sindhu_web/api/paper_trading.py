@@ -73,7 +73,8 @@ def start_engine():
     # Batch 9, Task 3: persist this explicit choice immediately (not just
     # on a clean shutdown) so a restart -- including an ungraceful one --
     # restores the engine to ON.
-    pt_config.update(engine_enabled=True)
+    from paper_trading import engine_autoresume          # master plan V4 O1: choice + time, read on the next restart
+    engine_autoresume.record_desired(True, "dashboard")
     sync.notify("paper_trading", "started", "Paper Trading engine started")
     return {"ok": True}
 
@@ -81,9 +82,12 @@ def start_engine():
 @router.post("/api/paper-trading/stop")
 def stop_engine():
     stopped = engine.stop()
+    # Master plan V4 O1: a deliberate Stop is saved even when the loop had already ended on its own, so it stays stopped after
+    # the next restart.
+    from paper_trading import engine_autoresume
+    engine_autoresume.record_desired(False, "dashboard")
     if not stopped:
         raise HTTPException(400, "engine already stopped")
-    pt_config.update(engine_enabled=False)
     sync.notify("paper_trading", "stopped", "Paper Trading engine stopped")
     return {"ok": True}
 
@@ -1277,7 +1281,8 @@ def resume_local_after_cloud_pause():
     except RuntimeError as e:
         raise HTTPException(409, str(e))
     if started:
-        pt_config.update(engine_enabled=True)
+        from paper_trading import engine_autoresume
+        engine_autoresume.record_desired(True, "dashboard")
         sync.notify("paper_trading", "started", "Paper Trading engine resumed (manual, after a cloud-aware auto-stop)")
     return {"ok": True, "started": started}
 

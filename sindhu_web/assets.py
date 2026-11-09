@@ -25,9 +25,10 @@ ASSET_DIRS = ("css", "js", "vendor")
 BUNDLE_NAME = "js/v2.bundle.js"
 BUNDLE_FILES = ["js/v2/ds.js", "js/v2/shell.js", "js/v2/pages_home.js", "js/v2/pages_trades.js", "js/v2/pages_strategies.js",
                 "js/v2/pages_backtests.js", "js/v2/pages_settings.js", "js/v2/pages_system.js", "js/v2/pages_edge.js", "js/v2/pages_more.js",
+                "js/v2/pages_mission.js", "js/v2/pages_chart.js",   # V4 M1 / U6 (a missing file is skipped by _build)
                 "js/v2/uikit.js", "js/v2/palette.js"]
 LOGIN_BUNDLE_NAME = "js/login.bundle.js"
-LOGIN_BUNDLE_FILES = ["js/v2/core_sphere.js", "js/v2/login.js"]
+LOGIN_BUNDLE_FILES = ["js/v2/core_brain.js", "js/v2/login.js"]
 DYNAMIC_MODULES = ()   # files imported at runtime by a bundle (their hashed URL must be in the page's asset map); none since login v3
 # Login v3 (privacy): the ONLY static files a signed-out visitor may fetch -- what the sign-in and error pages use. Every other file under
 # /assets/ and /static/ needs a session (the security middleware asks is_public()), so the app's code is not readable from outside.

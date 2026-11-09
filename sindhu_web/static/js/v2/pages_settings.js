@@ -90,6 +90,133 @@
       S2.h("div", { html: valueHtml }));
   }
 
+  // ---------- Security (master plan V4 U4 / SEC-C): change username + password. Rules mirror sindhu_web/account_security.py.
+  // Times: `YYYY-MM-DD HH:MM UTC (HH:MM PKT)`, PKT = UTC+5 (no daylight saving). Uses the shared ds.js helper when it exists.
+  function utcPkt(iso) {
+    if (!iso) return "--";
+    if (S2.fmt && typeof S2.fmt.utcPkt === "function") return S2.fmt.utcPkt(iso);
+    const d = new Date(iso); if (isNaN(d)) return String(iso);
+    const u = d.toISOString(), p = new Date(d.getTime() + 5 * 3600 * 1000).toISOString();
+    return `${u.slice(0, 10)} ${u.slice(11, 16)} UTC (${p.slice(11, 16)} PKT${p.slice(0, 10) !== u.slice(0, 10) ? ", " + p.slice(0, 10) : ""})`;
+  }
+  const COMMON = new Set(("123456 123456789 12345678 1234567890 12345 1234567 111111 000000 123123 654321 666666 121212 112233 123321 159753 987654321 " +
+    "password passw0rd password1 password123 p@ssword p@ssw0rd qwerty qwertyuiop qwerty123 asdfgh asdfghjkl zxcvbnm 1q2w3e4r 1qaz2wsx " +
+    "abc123 abcdef abcdefgh iloveyou admin administrator root welcome welcome1 letmein login master monkey dragon football baseball " +
+    "sunshine princess shadow superman batman trustno1 freedom whatever starwars hello hello123 secret secret123 changeme default " +
+    "pakistan karachi lahore islamabad bismillah allah786 pakistan123 cricket ilovepakistan sindhu sindhupass owner dashboard trading " +
+    "crypto bitcoin").split(" "));
+  const SEQS = ["abcdefghijklmnopqrstuvwxyz", "0123456789", "qwertyuiopasdfghjklzxcvbnm", "1qaz2wsx3edc4rfv5tgb6yhn7ujm8ik9ol0p"];
+  const MIN_LEN = 12;
+  function isSeq(s) {
+    if (s.length < 4) return false;
+    return SEQS.some(q => { const loop = q.repeat(Math.floor(s.length / q.length) + 2); return loop.includes(s) || loop.split("").reverse().join("").includes(s); });
+  }
+  function isCommon(pw, user) {
+    const p = pw.trim().toLowerCase(), core = p.replace(/[^a-z]/g, "");
+    if (COMMON.has(p) || (core.length >= 4 && COMMON.has(core))) return true;
+    for (const w of COMMON) if (/^[a-z]{5,}$/.test(w) && core.includes(w) && core.length - w.length <= 3) return true;
+    if (new Set(p).size <= 2) return true;
+    if (isSeq(p.replace(/[^a-z0-9]/g, ""))) return true;
+    const u = (user || "").trim().toLowerCase();
+    return u.length >= 3 && (p === u || core === u.replace(/[^a-z]/g, ""));
+  }
+  const LABELS = ["bahut kamzor", "kamzor", "theek", "mazboot", "bahut mazboot"];
+  function strength(pw, user) {
+    if (!pw) return 0;
+    const classes = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter(r => r.test(pw)).length;
+    let s = (pw.length >= MIN_LEN) + (pw.length >= 16) + (pw.length >= 20) + (classes >= 3) + (classes === 4 && pw.length >= MIN_LEN);
+    if (/(.)\1\1/.test(pw)) s -= 1;
+    if (new Set(pw).size < pw.length / 3) s -= 1;
+    if (pw.length < MIN_LEN || isCommon(pw, user)) s = 0;
+    return Math.max(0, Math.min(4, s));
+  }
+  function meter(score, pw) {
+    const colors = ["var(--loss)", "var(--loss)", "var(--warn)", "var(--profit)", "var(--profit)"];
+    const bars = [0, 1, 2, 3].map(i => `<span style="flex:1;height:6px;border-radius:3px;background:${pw && i < Math.max(1, score) ? colors[score] : "var(--border, rgba(127,127,127,.25))"}"></span>`).join("");
+    return `<div style="display:flex;gap:4px" aria-hidden="true">${bars}</div><span class="help">Taaqat: <strong>${pw ? LABELS[score] : "--"}</strong>${pw && score < 2 ? " (kam se kam 'theek' chahiye)" : ""}</span>`;
+  }
+
+  async function renderSecurity(body, o) {
+    let info;
+    try { info = await S2.api("/api/settings/account"); }
+    catch (e) { body.innerHTML = `<p class="error">Account info load nahi hui: ${esc(e.message)}</p>`; return; }
+    if (o.stale()) return;
+    const lock = info.lockout || {};
+    const logins = info.logins || [], audit = info.audit || [];
+    const EVENT = { password_changed: "Password badla", username_changed: "Username badla", wrong_current_password: "Galat current password",
+      change_locked: "Badlav 15 min ke liye band (lockout)" };
+    body.innerHTML = `<div class="stack">
+      <div class="notice">${icon("lock")}<div><strong>Sign in ke do tareeqe.</strong> 1) Saved account (neeche badal sakte ho).
+        2) Recovery: username <span class="mono">owner</span> + Render ka DASHBOARD_PASSWORD ${info.env_recovery_configured ? '<span class="badge live">set</span>' : '<span class="badge">set nahi</span>'}.
+        Ye recovery hamesha chalta hai, lockout mein bhi. Account password bhool gaye? Recovery se login karo, phir yahan "Current password" mein DASHBOARD_PASSWORD likh kar naya password rakho.
+        Laptop tool: <span class="mono">python -m tools.reset_dashboard_user --list</span>.</div></div>
+      ${lock.locked ? `<div class="notice warn">${icon("triangle-alert")}<div>Bahut zyada galat current password. Badlav ${Math.max(1, Math.ceil(lock.wait_s / 60))} minute ke liye band hain. Sign in phir bhi chalta hai.</div></div>` : ""}
+      <div class="field-row"><div class="field"><span class="field-label">Account username</span><span class="help">saved account ka naam</span></div>
+        <div><span class="mono">${info.has_account ? esc(info.username) : "koi saved account nahi (sirf recovery login)"}</span></div></div>
+      <div class="field-row"><div class="field"><span class="field-label">Pichhla login</span><span class="help">waqt aur jagah (IP ka hash, asli IP save nahi hota)</span></div>
+        <div>${logins.length ? logins.map((l, i) => `<div class="${i ? "t-hint" : ""}"><span class="mono">${esc(utcPkt(l.at_utc))}</span> · IP#<span class="mono">${esc(l.ip_hash)}</span> · ${l.method === "env" ? "recovery login" : "account"}</div>`).join("") : '<span class="t-2">abhi koi record nahi</span>'}</div></div>
+
+      <form id="unForm" class="stack-sm" style="max-width:440px" autocomplete="off" ${info.has_account ? "" : "hidden"}>
+        <h4>Username badlo</h4>
+        <div class="field"><label for="unNew">Naya username</label><input class="input" id="unNew" autocomplete="username" required maxlength="32" value="${esc(info.username || "")}"><span class="help">3-32 characters: letters, numbers, . _ -</span></div>
+        <div class="field"><label for="unCur">Current password</label><input class="input" id="unCur" type="password" autocomplete="current-password" required></div>
+        <div class="field" id="unErrF"><span class="error" id="unErr" role="alert"></span></div>
+        <div><button class="btn primary" type="submit">Username save karo</button></div></form>
+
+      <form id="pwForm" class="stack-sm" style="max-width:440px" autocomplete="on">
+        <h4>${info.has_account ? "Password badlo" : "Account password rakho"}</h4>
+        <input type="text" name="username" autocomplete="username" value="${esc(info.username || "owner")}" hidden>
+        <div class="field"><label for="pwCur">Current password</label><input class="input" id="pwCur" type="password" autocomplete="current-password" required></div>
+        <div class="field"><label for="pwNew">Naya password</label><input class="input" id="pwNew" type="password" autocomplete="new-password" minlength="${MIN_LEN}" required aria-describedby="pwMeter">
+          <span class="help">kam se kam ${MIN_LEN} characters; aam passwords (password123, qwerty...) nahi chalenge. Lamba jumla sabse acha hai.</span></div>
+        <div id="pwMeter" aria-live="polite">${meter(0, "")}</div>
+        <div class="field"><label for="pwNew2">Naya password dobara</label><input class="input" id="pwNew2" type="password" autocomplete="new-password" required></div>
+        <div class="field" id="pwErrF"><span class="error" id="pwErr" role="alert"></span></div>
+        <div><button class="btn primary" type="submit">Password save karo</button></div></form>
+
+      <p class="t-hint">Badlav ke baad baaki sab devices/sessions se logout ho jata hai (ye wala chalta rahega). 5 galat current password = 15 minute ka lockout.
+        Session ${esc(info.session_idle_hours || 12)} ghante bina use ke khatam ho jata hai.</p>
+      <div><h4 style="margin-bottom:6px">Security log (aakhri ${audit.length})</h4>
+        ${audit.length ? `<div class="scroll-x" tabindex="0" role="region" aria-label="Security log"><table class="tbl dense"><thead><tr><th>Waqt</th><th>Kya hua</th><th>IP hash</th></tr></thead><tbody>${audit.map(a =>
+          `<tr><td class="mono">${esc(utcPkt(a.at_utc))}</td><td>${esc(EVENT[a.event] || a.event)}${a.sessions_signed_out ? ` · ${esc(a.sessions_signed_out)} session logout` : ""}</td><td class="mono">${esc(a.ip_hash)}</td></tr>`).join("")}</tbody></table></div>`
+          : '<p class="t-2">abhi koi badlav nahi</p>'}
+        <p class="t-hint">Log mein kabhi password ya naya naam nahi likha jata, sirf kya badla.</p></div>
+      <div id="totpBox"></div></div>`;
+
+    const user = () => info.username || "owner";
+    const pwNew = document.getElementById("pwNew"), pwMeter = document.getElementById("pwMeter");
+    pwNew.addEventListener("input", () => { pwMeter.innerHTML = meter(strength(pwNew.value, user()), pwNew.value); });
+    const fail = (fid, eid, msg) => { document.getElementById(fid).classList.add("invalid"); document.getElementById(eid).textContent = msg; };
+    const clear = (fid, eid) => { document.getElementById(fid).classList.remove("invalid"); document.getElementById(eid).textContent = ""; };
+
+    document.getElementById("pwForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const cur = document.getElementById("pwCur").value, nw = pwNew.value, nw2 = document.getElementById("pwNew2").value;
+      if (nw.length < MIN_LEN) return fail("pwErrF", "pwErr", `Naya password kam se kam ${MIN_LEN} characters`);
+      if (isCommon(nw, user())) return fail("pwErrF", "pwErr", "Ye password bahut aam hai. Koi aur chuno.");
+      if (strength(nw, user()) < 2) return fail("pwErrF", "pwErr", "Password kamzor hai. Lamba karo ya letters, number, symbol milao.");
+      if (nw !== nw2) return fail("pwErrF", "pwErr", "Dono naye password ek jaise nahi hain");
+      try {
+        const r = await S2.api("/api/settings/account/password", { method: "POST", body: { current_password: cur, new_password: nw, new_password_confirm: nw2 }, noRedirect: true });
+        clear("pwErrF", "pwErr"); e.target.reset();
+        S2.toast(`Saved ✓ password badal gaya${r.sessions_signed_out ? ` · ${r.sessions_signed_out} doosre session logout` : ""}`);
+        S2.route();
+      } catch (err) { fail("pwErrF", "pwErr", err.message); if (err.status === 429) S2.route(); }
+    });
+    document.getElementById("unForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const nu = document.getElementById("unNew").value.trim(), cur = document.getElementById("unCur").value;
+      if (!/^[A-Za-z0-9._-]{3,32}$/.test(nu)) return fail("unErrF", "unErr", "Username 3-32 characters: sirf letters, numbers, . _ -");
+      try {
+        const r = await S2.api("/api/settings/account/username", { method: "POST", body: { current_password: cur, new_username: nu }, noRedirect: true });
+        clear("unErrF", "unErr");
+        S2.toast(`Saved ✓ username ab: ${r.username}${r.sessions_signed_out ? ` · ${r.sessions_signed_out} doosre session logout` : ""}`);
+        S2.route();
+      } catch (err) { fail("unErrF", "unErr", err.message); if (err.status === 429) S2.route(); }
+    });
+    if (S2.renderTotp) S2.renderTotp(document.getElementById("totpBox"));
+  }
+
   async function render(el, o) {
     const [schema, paper, tg, det] = await Promise.all([
       S2.api("/api/v2/settings-schema"), S2.api("/api/paper-trading/settings"),
@@ -139,27 +266,7 @@
       if ("silent_hours_enabled" in tg) body.appendChild(toggleField("tg_silent", "Silent hours", `no messages ${tg.silent_hours_start_utc || "--"}-${tg.silent_hours_end_utc || "--"} UTC`, tg.silent_hours_enabled, v => saveTg("silent_hours_enabled", v)));
       if ("send_close_followups" in tg) body.appendChild(toggleField("tg_follow", "Close follow-ups", "send a message when a signalled trade closes", tg.send_close_followups, v => saveTg("send_close_followups", v)));
     } else if (current === "security") {
-      body.innerHTML = `<div class="stack">
-        <div class="notice">${icon("lock")}<div><strong>Two ways to sign in.</strong> 1) Username <span class="mono">owner</span> + the DASHBOARD_PASSWORD set on Render.
-          2) The saved account. Forgot it? On the laptop: <span class="mono">python -m tools.reset_dashboard_user --list</span>, then <span class="mono">--reset &lt;name&gt;</span> (add <span class="mono">--cloud</span> for Cloud). Steps: docs/OWNER_TODO.md.</div></div>
-        <form id="pwForm" class="stack-sm" style="max-width:420px" autocomplete="on">
-          <h4>Change the saved account's password</h4>
-          <input type="text" name="username" autocomplete="username" hidden>
-          <div class="field"><label for="pwCur">Current password</label><input class="input" id="pwCur" type="password" autocomplete="current-password" required></div>
-          <div class="field"><label for="pwNew">New password</label><input class="input" id="pwNew" type="password" autocomplete="new-password" minlength="8" required><span class="help">at least 8 characters</span></div>
-          <div class="field" id="pwErrF"><span class="error" id="pwErr" role="alert"></span></div>
-          <div><button class="btn primary" type="submit">Change password</button></div></form>
-        <div id="totpBox"></div>
-        <p class="t-hint">Sessions end after 12 hours without use. Logout is in the account menu (top right).</p></div>`;
-      document.getElementById("pwForm").addEventListener("submit", async e => {
-        e.preventDefault();
-        const cur = document.getElementById("pwCur").value, nw = document.getElementById("pwNew").value;
-        const ef = document.getElementById("pwErrF"), er = document.getElementById("pwErr");
-        if (nw.length < 8) { ef.classList.add("invalid"); er.textContent = "Naya password kam se kam 8 characters"; return; }
-        try { await S2.api("/api/auth/change-password", { method: "POST", body: { current_password: cur, new_password: nw }, noRedirect: true }); ef.classList.remove("invalid"); S2.toast("Saved ✓ password changed"); e.target.reset(); }
-        catch (err) { ef.classList.add("invalid"); er.textContent = err.status === 401 ? "Current password galat hai" : err.message; }
-      });
-      if (S2.renderTotp) S2.renderTotp(document.getElementById("totpBox"));
+      await renderSecurity(body, o);
     } else if (current === "look") {
       const seg = S2.h("div", { class: "segmented", role: "group", "aria-label": "Theme" });
       ["dark", "light"].forEach(t => {

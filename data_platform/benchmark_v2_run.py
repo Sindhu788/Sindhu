@@ -146,7 +146,11 @@ class Job:
                 verdict = "ROBUST"
             else:
                 verdict = "FRAGILE"
-            out[s] = {"verdict": verdict, "checks": checks, "oos_p": new_p[s], "bench_best_oos_sharpe": bench_sharpe,
+            # V4 V3-VAL: V2 had a BTC/equal-weight benchmark but NO random-entry runs -> a ROBUST/FRAGILE verdict is refused.
+            from data_platform import evidence_gate
+            verdict, missing = evidence_gate.enforce(verdict, {"buy_and_hold": results.get(("bench", "btc")), "random_entry": None},
+                                                     f"bv2:{s}")
+            out[s] = {"evidence_missing": missing, "verdict": verdict, "checks": checks, "oos_p": new_p[s], "bench_best_oos_sharpe": bench_sharpe,
                       "wf_positive_years": wf_pos, "wf_combined_return_pct": round(wf_total, 2), "neighbour_oos_returns_pct": nb,
                       "pooled_pf_x1": pf1, "pooled_pf_x1_5": pf15, "positions_full": full["positions"], "positions_oos": oos["positions"]}
         return out

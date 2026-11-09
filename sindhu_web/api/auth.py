@@ -259,6 +259,11 @@ def _auth_login(req, response, request):
     token = auth.create_session()
     _set_session_cookie(response, token, _is_https(request))
     _log_attempt(request, "ok")
+    try:                                                                             # U4 "last login" (time + IP hash only)
+        from sindhu_web import account_security
+        account_security.record_login(_client_key(request), "account" if account_ok else "env")
+    except Exception:
+        pass
     return {"ok": True}
 
 
@@ -272,9 +277,15 @@ def auth_logout(request: Request, response: Response):
 
 
 @router.post("/api/auth/change-password")
-def auth_change_password(req: ChangePasswordPayload):
-    if len(req.new_password) < 8:
-        raise HTTPException(400, "New password must be at least 8 characters.")
-    if not auth.change_password(req.current_password, req.new_password):
-        raise HTTPException(401, "Current password is incorrect.")
-    return {"ok": True}
+def auth_change_password(req: ChangePasswordPayload, request: Request):
+    """Older endpoint, kept for compatibility: now the SAME rules as Settings (U4) -- min 12 characters, common passwords refused,
+    wrong-current-password lockout, other sessions signed out, audit row. Browser requests must be same-origin."""
+    from sindhu_web.api import account_settings
+    account_settings._guard(request)
+    return account_settings.change_password_flow(request, req.current_password, req.new_password, req.new_password)
+
+
+# Master plan V4 U4: the Settings account API lives in its own file and rides on this router (so both apps pick it up unchanged).
+from sindhu_web.api import account_settings as _account_settings  # noqa: E402
+
+router.include_router(_account_settings.router)

@@ -39,7 +39,7 @@ def test_short_or_mismatched_password_changes_nothing(creds):
     auth.set_credentials("keep", "keep-password-1")
     with pytest.raises(SystemExit):
         tool.main(["--reset", "x"], ask=lambda p: "short", out=lambda s: None)
-    answers = iter(["aaaaaaaa1", "bbbbbbbb2"])
+    answers = iter(["aaaaaaaa1-long", "bbbbbbbb2-long"])
     with pytest.raises(SystemExit):
         tool.main(["--reset", "x"], ask=lambda p: next(answers), out=lambda s: None)
     assert auth.verify_password("keep", "keep-password-1")
@@ -51,3 +51,11 @@ def test_cloud_without_database_url_refuses(creds, monkeypatch, tmp_path):
     with pytest.raises(SystemExit) as e:
         tool.main(["--list", "--cloud"], out=lambda s: None)
     assert "DATABASE_URL" in str(e.value)
+
+
+def test_eleven_characters_is_too_short_now(creds):
+    """Master plan V4 SEC-C: the recovery tool uses the same 12-character minimum as Settings."""
+    auth.set_credentials("keep", "keep-password-1")
+    with pytest.raises(SystemExit):
+        tool.main(["--reset", "x"], ask=lambda p: "elevenchars", out=lambda s: None)
+    assert auth.verify_password("keep", "keep-password-1")

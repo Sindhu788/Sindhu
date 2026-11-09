@@ -1,6 +1,68 @@
 # SINDHU runbook - symptom -> check -> fix (copy-paste)
 
 Facts: Cloud = Render service `Sindhu-cloud--1` (srv-dabhrd8jo6nc739e08k0), URL https://sindhu-cloud-1.onrender.com, deploys on every push to `codex/trading-intelligence`, DB = Neon Postgres. Local = `D:\sindhu_runtime\start_local.cmd` (port 8420, safe mode). Rollback tag: `pre-recovery-backup` (= c223070, OLD Codex scanner - last resort only). Never paste tokens or DB URLs into chats or docs.
+**Update 8 Nov 2026 (V4):** the Cloud database is **Supabase** Postgres since 7 Nov 2026; every "Neon" below is history (Neon was the database until 6 Nov 2026). Live gates: H1 `259a29f`, H2 `28ba1b5`, H3 `115b950` (newer: docs/MASTER_PLAN_V4_STATE.md).
+
+## 0. Cloud band ho to kya karna hai (V4 A4, Hinglish, step by step)
+Likha: 8 Nov 2026, 18:45 UTC (23:45 PKT). Sab kuch tum khud kar sakte ho, Claude/Codex ki zaroorat nahi. Koi password ya token kisi chat, screenshot ya document mein mat daalna. **Ek waqt mein ek hi cheez badlo**, phir check karo.
+
+**Step 1 - Kya sach mein band hai? (2 minute)**
+1. Phone ya laptop par kholo: `https://sindhu-cloud-1.onrender.com/health`
+2. `{"status":"ok"}` dikhe = Cloud chal raha hai. Masla shayad engine OFF hai ya Telegram (neeche Step 6 aur section 1).
+3. Page 30-60 second ghoomta rahe = server so raha tha (free plan 15 minute baad sota hai). **1 minute ruko, phir dobara kholo.** Ab ok aaye to sab theek hai.
+4. Dobara bhi error / "Service Unavailable" / bilkul na khule = band hai. Step 2 par jao.
+
+**Step 2 - UptimeRobot dekho (1 minute)**
+1. uptimerobot.com -> login -> SINDHU wala monitor.
+2. "Down" kab se hai, yeh time note karo (UTC aur PKT dono; PKT = UTC + 5 ghante).
+3. Monitor khud "Paused" ho to **Resume** karo - is wajah se server so jata hai.
+4. Monitor ka URL `https://sindhu-cloud-1.onrender.com/health` aur keyword `ok` hona chahiye.
+
+**Step 3 - Render dashboard ke Events aur Logs (5 minute)**
+1. dashboard.render.com -> login -> SINDHU service (URL sindhu-cloud-1.onrender.com; purane docs mein naam `Sindhu-cloud--1`).
+2. **Events** kholo. Sabse upar wala deploy dekho:
+   - `Deploy live` = deploy theek; masla kahin aur (Step 4).
+   - `Update failed` / `Build failed` = naya deploy fail hua; Render pichla version chalata rehta hai. Step 5 (rollback) dekho agar site phir bhi band ho.
+   - Bahut saare "Instance restarted" / "Server unhealthy" = crash loop. Step 4.
+3. **Logs** kholo (Live tail), aakhri 15-30 minute. In lafzon ko dhoondo (search box):
+   | Log mein dikhe | Matlab | Kya karna |
+   |---|---|---|
+   | `password authentication failed` | DATABASE_URL ka password galat / badal gaya | Step 6 (DB check); `docs/SECRETS_ROTATION.md` section 4 |
+   | `quota`, `exceeded`, `too many connections` | database ki limit | Step 6 |
+   | `Killed`, `out of memory`, `[memory-guard]` 450 se upar | memory khatam (512 MB) | Step 4 (restart); baar baar ho to Step 7 (assistant) |
+   | `Application startup failed`, `Traceback`, `ModuleNotFoundError` | code ya deploy ka masla | Step 5 (rollback) |
+   | `Staying OFF` | server theek, engine band | login -> System page -> **Start** |
+   | kuch bhi nahi, sirf `scan finished: complete` | Cloud chal raha hai | masla browser/internet ka; Step 1 dobara |
+
+**Step 4 - Restart (2-4 minute)**
+1. Render -> SINDHU service -> upar dayen **Manual Deploy** -> **Restart service** (ya "Deploy latest commit"; Render menu ke exact naam badal sakte hain - NOT VERIFIED). Koi env variable mat chhuo.
+2. Events mein `Deploy live` ka intezaar (2-4 minute).
+3. `/health` dobara kholo -> `{"status":"ok"}`. Login karo -> System page: engine "Chal raha hai"; nahi to **Start** dabao.
+4. 15 minute baad Logs mein `scan finished: complete` aana chahiye.
+
+**Step 5 - Pichle deploy par wapas (rollback) - jab naya deploy ke baad se band hai**
+1. Render -> SINDHU service -> **Events** -> pichla deploy jo `Deploy live` tha aur theek chal raha tha (uska commit id note karo; known good: H3 `115b950`, H2 `28ba1b5`, H1 `259a29f`).
+2. Us deploy par **Rollback** (ya ⋯ menu -> "Rollback to this deploy") -> Confirm.
+3. 2-4 minute ruko -> `/health` -> ok. Login -> engine chal raha hai?
+4. Note: agla git push phir naya deploy karega. Isliye assistant ko batao (Step 8) ki kaunsa commit kharab tha. Detail: `docs/ROLLBACK.md`.
+
+**Step 6 - Database check (Supabase, 3 minute)**
+1. supabase.com -> login -> SINDHU project.
+2. Project ka status "Active / Healthy" hona chahiye. "Paused" ho to **Restore / Resume project** dabao (free project lambe waqt use na ho to pause ho sakta hai), 2-5 minute ruko, phir Render par Step 4 (restart).
+3. **Reports / Usage**: Database size 500 MB se kam? 80% (400 MB) se upar ho to backup lo (`tools\backup_cloud.py`) aur assistant se puraane data ko safai ka plan banwao - khud kuch delete mat karo.
+4. Agar tumne (ya kisi ne) DB password abhi badla tha: Render ka `DATABASE_URL` naye password wala hona chahiye - `docs/SECRETS_ROTATION.md` section 4 bilkul waise karo.
+
+**Step 7 - Abhi bhi band? Assistant se madad (kaunsa HANDOVER prompt)**
+| Haal | Prompt (copy-paste poora code block, kisi bhi coding assistant mein) |
+|---|---|
+| Cloud band, upar ke steps se theek nahi hua | `docs/HANDOVER/PROMPT_2_FIX_CLOUD_DOWN.md` |
+| Naye deploy ke baad toota, ya library update chahiye | `docs/HANDOVER/PROMPT_5_SAFE_UPGRADE.md` (part C = deploy + rollback) |
+| Pichla kaam adhoora reh gaya tha | `docs/HANDOVER/PROMPT_1_RESUME.md` |
+| Sab chal raha hai, sirf hafte ka haal chahiye | `docs/HANDOVER/PROMPT_4_WEEKLY_REVIEW.md` |
+Assistant ko yeh do: kab se band (UTC + PKT), Events mein kya likha, Logs ki 5-10 lines (password/token/URL wali line ho to us hisse ko `***` kar do). Assistant ko kabhi Render/Supabase ka password mat do; Render/Supabase ki settings tum khud badloge, woh sirf steps likhega.
+
+**Step 8 - Baad mein likh do**
+`docs/OWNER_TODO.md` ke end mein ek line: tareekh, time (UTC + PKT), kya hua, kya kiya. Agle assistant ke liye kaam aayega.
 
 ## 1. No signals in Telegram
 1. `curl https://sindhu-cloud-1.onrender.com/health` must say `"status":"ok"` and `"engine_running":true`. If the first call hangs ~40 s it was asleep (see 3).
@@ -273,3 +335,8 @@ Evidence for every statement is in docs/MASTER_PLAN_V3_STATE.md. Things not yet 
 
 ### 13.6 Public surface, security and handover
 Signed out the server shows only the sign-in page and `{"status":"ok"}` at `/health`. Checks and open owner items: docs/SECURITY_CHECKS_V3.md. Handover for another assistant: docs/HANDOVER_PACK.md.
+
+## V4 note — /health fields (09:00 UTC / 14:00 PKT 9 Nov)
+- Bina login: `/health` sirf `{"status":"ok"}` deta hai (UptimeRobot keyword "ok" isi par chalta hai; GET aur HEAD dono 200).
+- Login ke baad: `engine_running`, `last_scan_utc`, `last_scan_pkt`, `memory_mb`, `db_latency_ms`, `build` bhi dikhte hain. `/health/details` mein `ops` block (watcher, auto-resume ka faisla, haal ke alerts).
+- Engine restart/redeploy ke baad khud resume hota hai agar pehle chal raha tha; owner ka Stop, kill switch, maintenance ya safe start ho to band rehta hai (paper_trading/engine_autoresume.py).

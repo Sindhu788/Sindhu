@@ -18,5 +18,9 @@
 | `data/` | Local data and config, git-ignored (holds secrets on the laptop). Never commit. |
 | `archive/`, `ops/`, `dashboard/` | Archived rows/files from cleanups; operational helpers and older dashboard assets (purpose NOT VERIFIED in detail). |
 
-Key root files: `render.yaml` (Cloud start command), `run.py`, `web_main.py`, `pytest.ini`.
+| `sql/` | Prepared SQL that is NOT applied automatically (V4 SEC-B RLS plan: `rls_enable_all_public_tables.sql`, rollback, checks). Only the owner runs it, after writing "RLS laga do". |
+| `ops/` | `ops/local/start_local.cmd` (git copy of the laptop launcher), `ops/windows_tasks/install_tasks.cmd` (owner installs), `ops/soak/` (soak monitor). |
+
+Key root files: `render.yaml` (Cloud build `pip install -r requirements-cloud.txt` and start command), `run.py`, `web_main.py`, `pytest.ini`, `CHANGELOG.md` (V4 A5).
+Laptop folders outside git: `D:\sindhu_runtime` (start/stop scripts, logs), `D:\sindhu_data` (candle datasets), `D:\sindhu_backups` (weekly Cloud backups), venvs `D:\sindhu_venv_stable` and `D:\sindhu_venv_bt`.
 Not checked line by line here; where a purpose is not stated above it is NOT VERIFIED.

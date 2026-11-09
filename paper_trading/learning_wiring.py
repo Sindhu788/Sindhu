@@ -114,7 +114,8 @@ def lesson_allowed(strategy_id, symbol, market_state, session):
 
 # ------------------------------------------------------------------ X10
 def run_decay_checks(closed_trades=None, alert=None):
-    """One DecayMonitor per strategy from closed trades (oldest first). DECAY_WARNING -> alert (once per OK->WARNING change). Warn only."""
+    """One DecayMonitor per strategy from closed trades (oldest first). DECAY_WARNING -> alert (once per OK->WARNING change) and
+    V4 X5 in the wallet (risk x 0.5, then pause for MAIN_WALLET)."""
     out = {}
     try:
         if closed_trades is None:
@@ -137,9 +138,15 @@ def run_decay_checks(closed_trades=None, alert=None):
                 try:
                     alert(f"Strategy decay warning: {sid}",
                           f"Recent profit factor {res.get('recent_pf')} vs long-run {res.get('long_pf')} over {res['n']} trades. "
-                          "Warning only - nothing was paused or changed.", "WARN")
+                          "MAIN_WALLET risk for this strategy is halved; it is paused for the wallet if the warning stays or gets worse "
+                          "(research book unchanged).", "WARN")
                 except Exception:
                     pass
+            try:                                   # master plan V4 X5: halve -> pause for MAIN_WALLET (never un-paused automatically)
+                from paper_trading import wallet
+                wallet.note_decay(sid, res, alert=alert)
+            except Exception:
+                pass
     except Exception:
         pass
     return out

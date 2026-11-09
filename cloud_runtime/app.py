@@ -200,8 +200,10 @@ async def _lifespan(app: FastAPI):
     # never silently leaves the engine off just because nobody was there
     # to flip it back on, but also never force-starts it against the
     # CEO's explicit choice.
-    from paper_trading.engine import resume_engine_on_startup
-    resume_engine_on_startup()
+    from paper_trading import engine_autoresume   # master plan V4 O1: same rules + kill-switch order check + background retry
+    engine_autoresume.resume_on_startup()
+    from paper_trading import ops_watch            # master plan V4 O1/A3: DB latency/size, memory, scan-failure and stale-data alerts
+    ops_watch.start_thread()
 
     from paper_trading import telegram_bot as _telegram_bot
     _tg_enabled = _telegram_bot.load_settings().get("master_send_enabled", True)
@@ -446,8 +448,10 @@ def create_app():
     @app.get("/health/details")
     def health_details():
         """Login v3: needs a session (it used to be public). Process flags + master plan A17 self-check (no secrets)."""
-        from paper_trading import self_check
-        return {"status": "ok", **_process_flags(), **self_check.details()}
+        from paper_trading import self_check, ops_watch, engine_autoresume, alert_hooks
+        return {"status": "ok", **_process_flags(), **self_check.details(),
+                "ops": {**ops_watch.health_fields(), "watch": ops_watch.status(), "autoresume": engine_autoresume.status(),
+                        "recent_alerts": alert_hooks.recent_ops_alerts()[-10:]}}
 
     @app.api_route("/health", methods=["GET", "HEAD"])   # Master plan A1/P6: HEAD too (an uptime monitor sending HEAD got 405)
     async def health_check(request: Request = None):
@@ -456,6 +460,19 @@ def create_app():
         try:   # in-memory only: lets the dashboard / watchdog show whether an external pinger really reaches this service
             from paper_trading import instance_state
             instance_state.note_health_ping(request.headers.get("user-agent") if request is not None else None)
+        except Exception:
+            pass
+        # Master plan V4 O1: a signed-in owner also gets engine_running, last scan (UTC + PKT), memory MB, DB latency ms and build
+        # (all from memory: the DB latency is measured by ops_watch every minute). Anonymous callers (the uptime pinger) still get
+        # exactly {"status": "ok"}: no session lookup happens at all without a session cookie.
+        try:
+            from sindhu_web import auth as _auth
+            tok = request.cookies.get(_auth.SESSION_COOKIE) if request is not None else None
+            if tok:
+                from starlette.concurrency import run_in_threadpool
+                if await run_in_threadpool(_auth.is_valid_session, tok):
+                    from paper_trading import ops_watch
+                    return ops_watch.health_fields()
         except Exception:
             pass
         return {"status": "ok"}

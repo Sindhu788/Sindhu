@@ -91,13 +91,16 @@ def test_error_page_template_is_neutral():
 # ---------------------------------------------------------------- I2 / I3: English card, no forgot-password
 def test_sign_in_card_is_english_and_has_no_reset_help(client):
     html = client.get("/login").text
-    for text in ("Restricted system", "Sign in", "Username", "Password", "Show", "Caps Lock is on", "Authorized access only",
-                 "Skip intro", "Core online", "Enter", "SINDHU // CORE"):
-        assert text in html.replace("<span class=\"sx-sep\">//</span>", "//"), text
-    assert not RESET_HINTS.search(html)
+    for text in ("Sign in", "Username", "Password", "Show", "Caps Lock is on", "Authorized access only", ">SINDHU<",
+                 'for="sxUser"', 'for="sxPass"', 'name="username"', 'name="password"'):
+        assert text in html, text
+    # login v4 (owner's plan U5): the one allowed hint is the "Password bhool gaye?" toggle, whose note only says the owner sets a new
+    # password from the laptop / server settings. Still no reset link, env-variable name, host name or reset command anywhere.
+    assert html.count("Password bhool gaye?") == 1
+    assert not RESET_HINTS.search(html.replace("Password bhool gaye?", ""))
     js = open(os.path.join(STATIC, "js", "v2", "login.js"), encoding="utf-8").read()
     assert "Incorrect username or password." in js and not RESET_HINTS.search(js)
-    for old in ("lgForgot", "lgHelp", "login-scene", "galat", "koshish"):
+    for old in ("lgForgot", "lgHelp", "login-scene", "galat", "koshish", "mailto:", "/api/auth/forgot"):
         assert old not in html + js, old
 
 
@@ -139,14 +142,18 @@ def test_backoff_still_slows_guessing(client, monkeypatch):
 
 
 # ---------------------------------------------------------------- I5: intro rules in the shipped code
-def test_intro_once_per_session_and_reduced_motion_rules_are_in_the_code():
+def test_brain_motion_and_keyboard_rules_are_in_the_code():
+    # login v4 (U5): the intro is gone; the brain backdrop keeps the same motion rules
     js = open(os.path.join(STATIC, "js", "v2", "login.js"), encoding="utf-8").read()
-    core = open(os.path.join(STATIC, "js", "v2", "core_sphere.js"), encoding="utf-8").read()
-    assert "sessionStorage.getItem(KEY)" in js and "sessionStorage.setItem(KEY" in js
-    assert "prefers-reduced-motion: reduce" in js and "if (reduce || introSeen()) showLogin(true)" in js
+    core = open(os.path.join(STATIC, "js", "v2", "core_brain.js"), encoding="utf-8").read()
+    assert "prefers-reduced-motion: reduce" in js and "still: reduce" in js    # reduced motion = one still frame
     assert "visibilitychange" in core and "document.hidden" in core           # pauses in a hidden tab
+    assert "1000 / 60" in core and "phone ? 240" in core                       # 60 fps cap, <= 250 nodes on phones
     assert "core.stop()" in js                                                 # stops after sign-in
-    assert "still" in core and "low" in core                                   # still core + weak-device mode
+    assert "still" in core and "low" in core                                   # still frame + weak-device mode
+    assert '"Escape"' in js and "openPanel" in js and "focus(" in js           # Esc closes, focus moves into the panel
+    for bad in ("http", "import(", "fetch(", "XMLHttpRequest"):                # the backdrop never touches the network
+        assert bad not in core, bad
 
 
 def test_login_js_is_small_and_has_no_inline_script():

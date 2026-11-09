@@ -6,6 +6,7 @@ over-read. Works on SQLite (local) and Postgres (Cloud) through data_engine.stor
 import math
 from datetime import datetime, timezone
 
+from paper_trading import timefmt
 from paper_trading.pattern_stats import MIN_SAMPLE_SIZE, wilson_interval
 
 CALIBRATION_CUTOFF = "2026-09-17"          # confidence was recalibrated on this date; older trades are not comparable
@@ -102,7 +103,7 @@ def build(trades):
 
 def render_markdown(card, title="SINDHU weekly scorecard"):
     o = card["overall"]
-    L = [f"# {title}", "", f"Generated {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} (read-only; nothing is paused automatically).", "",
+    L = [f"# {title}", "", f"Generated {timefmt.fmt_datetime(datetime.now(timezone.utc))} (read-only; nothing is paused automatically).", "",
          f"**Overall:** {o['n']} closed trades, win rate {o['win_rate']}%, avg win {o['avg_win']}, avg loss {o['avg_loss']}, "
          f"expectancy {o['expectancy']}, profit factor {o['profit_factor']}, PnL {o['pnl']}.", "", "## By group", "",
          "| Group | Trades | Win % | Avg win | Avg loss | Expectancy | PF | PnL |", "|---|---|---|---|---|---|---|---|"]
@@ -159,7 +160,7 @@ def build_weekly_message(card, edge=None, drift_line=None, limits=None, strategy
     """Plain text (no markup), redacted, under 3500 chars. Shows only; never changes anything."""
     now = now or datetime.now(timezone.utc)
     o = (card or {}).get("overall") or {}
-    L = [f"SINDHU weekly scorecard {now.strftime('%Y-%m-%d')} (paper trading, read-only)"]
+    L = [f"SINDHU weekly scorecard {now.strftime('%Y-%m-%d')}, {timefmt.fmt_time(now)} (paper trading, read-only)"]   # V4 T1
     sc = strategy_counts or {}
     L.append("Strategies: " + (", ".join(f"{k} {v}" for k, v in sc.items()) if sc else "count NOT VERIFIED"))
     L.append(f"Closed trades {o.get('n', 0)}, win rate {o.get('win_rate')}%, profit factor {o.get('profit_factor')}, "

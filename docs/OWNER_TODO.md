@@ -220,7 +220,7 @@ paid plan, ya scanner ko din mein kuch ghante chalana (yeh tumhara faisla - bata
 
 ## LOGIN V3 (7 Nov 2026) - project ko bahar se private rakhna
 
-1. **GitHub repo Private karo** (agar Public hai): github.com/Sindhu788/Sindhu-cloud- -> Settings -> General -> neeche "Danger Zone" -> "Change repository visibility" -> Private -> confirm. Render ka deploy chalta rahega (Render ko GitHub access pehle se diya hua hai). Baad mein Render -> Sindhu-cloud--1 -> Events mein agla deploy "Live" dikhe to theek.
+1. **[DONE 8 Nov 2026 - owner ne dono repos private kar diye]** **GitHub repo Private karo** (agar Public hai): github.com/Sindhu788/Sindhu-cloud- -> Settings -> General -> neeche "Danger Zone" -> "Change repository visibility" -> Private -> confirm. Render ka deploy chalta rahega (Render ko GitHub access pehle se diya hua hai). Baad mein Render -> Sindhu-cloud--1 -> Events mein agla deploy "Live" dikhe to theek.
 2. **UptimeRobot / cron-job.org ka keyword "ok" hi rehne do.** /health ab sirf `{"status":"ok"}` deta hai (pehle commit, mode, start time bhi deta tha). Keyword "ok" ab bhi milega, HEAD bhi 200. Kuch badalna nahi.
 3. **(Optional, jab chaho) Render Start Command mein `--no-server-header` jodo:** Render -> Sindhu-cloud--1 -> Settings -> Build & Deploy -> Start Command ko yeh karo:
    `python -m uvicorn cloud_runtime.app:app --host 0.0.0.0 --port $PORT --no-server-header` -> Save. Code khud bhi yeh header hata deta hai, isliye yeh sirf extra safety hai. Ek waqt mein sirf yeh ek change; deploy "Live" hone ka wait karo.
@@ -299,7 +299,7 @@ Export mein password/session/Telegram token kabhi nahi jata. (Deploy H1 ke baad 
 
 ## 8 Nov 2026 - V3 security (SEC2-SEC5): owner ke kaam (maine kuch change nahi kiya, sirf check kiya)
 Detail: docs/SECURITY_CHECKS_V3.md. Repo mein koi secret nahi mila (tracked files + deploy branch history scan; values print nahi kiye).
-1. **Repo Private karo (SEC2):** GitHub -> Sindhu788/Sindhu-cloud- -> Settings -> sabse neeche Danger Zone -> Change visibility -> Private. Phir Render -> Sindhu-cloud--1 mein GitHub connection check karo; agla push deploy hota dikhe. Agar nahi, Render mein repo dobara connect karo.
+1. **[DONE 8 Nov 2026 - dono repos private, 2FA on]** **Repo Private karo (SEC2):** GitHub -> Sindhu788/Sindhu-cloud- -> Settings -> sabse neeche Danger Zone -> Change visibility -> Private. Phir Render -> Sindhu-cloud--1 mein GitHub connection check karo; agla push deploy hota dikhe. Agar nahi, Render mein repo dobara connect karo.
 2. **Supabase Data API (SEC3, sabse safe option):** Supabase -> Project Settings -> Data API -> disable (ya exposed schemas se public hatao). App Data API use nahi karti (seedha Postgres), isliye chalti rehni chahiye; phir /health par ok check karo. Bigde to wapas enable kar do. RLS ON karna alag option hai, pehle copy par test karo; pehla option kaafi hai. Mujhe database security badalne ki ijazat nahi hai, isliye maine kuch nahi chheda.
 3. **Secret rotation (SEC4), ek ek karke, docs/SECRETS_ROTATION.md:** guide ke step 4 mein Neon likha hai, ab database Supabase hai: Supabase -> Project Settings -> Database -> Reset database password -> Render DATABASE_URL mein naya pooler string -> Save -> restart ke baad /health check. Guide mein DASHBOARD_PASSWORD (owner login) aur SINDHU_MONITOR_PASSWORD ka zikr nahi; unhe bhi Render env se hi badlo.
 4. **Live check (login ke baad):** mere paas login nahi hai, isliye Cloud ki live surface is run mein nahi dekhi. Bina login sirf ok + login page dikhna chahiye.
@@ -310,3 +310,113 @@ Scheduled tasks abhi install karna baaki hai (maine installer nahi chalaya, Wind
   `D:\sindhu_clean\ops\windows_tasks\install_tasks.cmd`
 Yeh 6 tasks banata hai (folder "SINDHU"): Daily candle update 02:10, Daily health report 09:10 (sirf OWNER_CHAT_ID), Weekly scorecard Mon, Weekly backup Sun, Monthly export, Local app at logon. Hatane ke liye `remove_tasks.cmd`. Pehle TELEGRAM_BOT_TOKEN aur OWNER_CHAT_ID user variables set karo. Check: Task Scheduler -> "SINDHU".
 Sleep/power settings ka page: docs/SLEEP_GUIDE_HINGLISH.md.
+
+## V4 owner tasks (master plan V4 Section 14) - likha 8 Nov 2026, 18:50 UTC (23:50 PKT)
+Upar ki purani lists history ke liye rakhi hain (kuch delete nahi kiya). **Yahi section ab asli list hai.**
+Rule: **ek waqt mein ek kaam.** Har Render env change service ko restart karta hai (2-4 minute koi scan / signal nahi). Har kaam ke baad check karo, phir agla. Koi password/token kisi chat, screenshot, document ya assistant ko mat do.
+"SINDHU service" = Render par woh service jiska URL `sindhu-cloud-1.onrender.com` hai (purane docs mein naam `Sindhu-cloud--1`).
+
+**Pehle se HO GAYA (8 Nov 2026, owner ne bataya):**
+- [x] **GitHub repo private** - DONE: dono GitHub repos private kar diye (8 Nov). Upar ke sections (LOGIN V3 item 1, V3 security item 1) mein jo "Repo Private karo" likha hai, woh ab ho chuka hai.
+- [x] **GitHub 2FA** - DONE (8 Nov).
+- [x] **Cloud login** - DONE: Cloud par login kaam karta hai (8 Nov).
+
+### 1. Telegram `OWNER_CHAT_ID` set karna (Render env - sirf owner) - roz ki report aur alerts isi se aayenge
+1. Telegram mein apne SINDHU bot ki private chat kholo -> `/start` bhejo (warna bot tumhe message nahi bhej sakta).
+2. Apna numeric chat id pata karo: Telegram mein `@userinfobot` kholo -> `/start` -> woh "Id: 123..." jaisa number batayega. (Yeh id hai, password nahi, phir bhi public mat karo.)
+3. dashboard.render.com -> login -> SINDHU service -> left menu **Environment**.
+4. **Add Environment Variable** (agar `OWNER_CHAT_ID` pehle se hai to uske saamne **Edit**) -> Key: `OWNER_CHAT_ID` -> Value: sirf woh number (koi space nahi) -> **Save Changes**.
+5. Service restart hogi: **Events** mein `Deploy live` ka intezaar (2-4 minute).
+6. Check: `https://sindhu-cloud-1.onrender.com/health` -> `{"status":"ok"}`. Login -> Settings -> Telegram -> "Send test alert to my chat" **khud** dabao -> Telegram mein message aana chahiye.
+7. Render Logs mein ab `status-ping skipped -- personal_chat_id not configured` nahi aana chahiye.
+Masla ho: value ko dobara Edit karke number check karo; bot ko `/start` bheja tha ya nahi.
+
+### 2. Supabase database password badalna, phir Render mein naya `DATABASE_URL` (ek waqt mein ek cheez)
+Poori detail: `docs/SECRETS_ROTATION.md` section 4. Short:
+1. Pehle backup: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_clean\tools\backup_cloud.py` (username `owner`, password screen par nahi dikhega).
+2. Shaant waqt chuno (koi zaroori paper trade khula na ho). Ek browser tab mein Cloud par login rehne do.
+3. supabase.com -> SINDHU project -> **Project Settings -> Database -> Reset database password** -> password manager se lamba random password (24+ characters, sirf letters aur numbers). Session pooler connection string copy karo aur usmein naya password daalo. Yeh page band mat karo.
+4. **Turant** Render -> SINDHU service -> Environment -> `DATABASE_URL` -> Edit -> naya string paste -> Save Changes. **Sirf yehi ek variable.**
+5. `Deploy live` ka intezaar (2-4 minute). Check: `/health` ok; Logs mein `password authentication failed` NAHI; `scan finished: complete` aaye; login karke Paper Trading page data dikhaye.
+6. Sab theek ho tabhi purana string apne notes se mitao. Laptop par kahin `.env` mein purana string ho to update/delete karo.
+7. Galti ho jaye: Supabase mein phir se reset karo (apni choice ka password), wahi Render `DATABASE_URL` mein daalo. Data ko kuch nahi hota.
+Is din koi aur change (Telegram token, RLS, dashboard password) mat karo.
+
+### 3. Telegram bot token badalna - agar kabhi screen, chat, screenshot ya log mein dikha ho
+Detail: `docs/SECRETS_ROTATION.md` section 5.
+1. Telegram -> `@BotFather` -> `/mybots` -> SINDHU bot -> API Token -> **Revoke current token** -> naya token sirf password manager mein.
+2. Render -> SINDHU service -> Environment -> `TELEGRAM_BOT_TOKEN` -> Edit -> paste -> Save Changes -> `Deploy live` ka intezaar.
+3. Check: Settings -> Telegram -> test alert khud dabao (task 1 ke baad); Logs mein Telegram `401 Unauthorized` nahi.
+4. Dhyan: purana token wapas nahi aata. Purani Render services mein agar yeh variable hai to woh ab dead hai (task 7).
+
+### 4. RLS ka faisla
+- Likho **"RLS laga do"** to assistant tayyar SQL chalane ke steps dega (tum Supabase SQL Editor mein chalaoge); warna kuch nahi hoga.
+- Plan aur test: `docs/RLS_PLAN.md`; SQL: `sql/rls_enable_all_public_tables.sql` (wapas: `sql/rls_rollback_disable_all_public_tables.sql`; sirf dekhne ke liye: `sql/rls_check.sql`). App par asar nahi hona chahiye kyunki app tables ki owner hai aur script FORCE use nahi karti.
+- Sabse aasaan safe option bina SQL ke: Supabase -> Project Settings -> **Data API** -> disable (ya exposed schemas se `public` hatao). App Data API use nahi karti. Phir `/health` aur login check.
+- Maine (assistant) kuch nahi chalaya; Supabase ko haath nahi lagaya.
+
+### 5. C3 test ke liye ek alag test Postgres ka URL (live Supabase NAHI)
+1. Do raste: (a) supabase.com par ek **naya, alag** free project (naam `sindhu-test`) - free plan par 2 projects tak (NOT VERIFIED tumhare account ke liye); ya (b) laptop par Postgres install.
+2. Us test project ka connection string laptop par repo folder `D:\sindhu_clean` ki `.env` file mein ek line: `TEST_DATABASE_URL=<woh string>` (yeh file git mein nahi jaati). Chat mein mat bhejo.
+3. Assistant ko sirf itna batao: "TEST_DATABASE_URL .env mein daal diya". Tool `tools\settings_cycles.py --postgres` production URL ko khud mana kar deta hai.
+4. Kaam ke baad test project delete kar sakte ho (sirf test wala, asli nahi).
+
+### 6. Laptop par `install_tasks.cmd` chalana + soak monitor ke dauran laptop jaagta rahe
+1. Pehle Windows user variables (sirf agar laptop se reports bhejni hain): Settings -> System -> About -> Advanced system settings -> Environment Variables -> User variables -> New: `TELEGRAM_BOT_TOKEN`, `OWNER_CHAT_ID`.
+2. Double-click: `D:\sindhu_clean\ops\windows_tasks\install_tasks.cmd` (apne normal Windows user se; admin nahi chahiye). Check: Task Scheduler -> folder "SINDHU" mein 6 tasks. Hatana ho: `remove_tasks.cmd`.
+3. Soak monitor chal raha hai (10 Nov tak): laptop **charger par**, Settings -> System -> Power -> Screen and sleep -> "When plugged in, put my device to sleep" = **Never**. Lid band karne par sleep na ho (Control Panel -> Power Options -> "Choose what closing the lid does" -> Plugged in: Do nothing). Detail: `docs/SLEEP_GUIDE_HINGLISH.md`.
+
+### 7. Purani Render services suspend karna (sirf nayi SINDHU service chalni chahiye)
+1. dashboard.render.com -> services list. SINDHU service (URL sindhu-cloud-1.onrender.com) ko **haath mat lagao**.
+2. Baaki har service (pehle dekhi gayi: `Sindhu-cloud-` jo `main` branch deploy karti hai, `Trading-best-`, `Trading-best-1`, `Trading-best-2`, `alpha-signal-bot`, `Trading-main future`, `sindhu-agency`) ko ek ek karke kholo.
+3. Har ek mein: **Environment** -> agar `TELEGRAM_BOT_TOKEN` / `BOT_TOKEN` dikhe to note karo (yeh hamare bot se takra sakti hai).
+4. Jo service tum use nahi karte: **Settings** -> neeche **Suspend Service** -> confirm. **Delete mat karo** (Suspend baad mein Resume ho sakta hai).
+5. Static site `zaiqa-royale-portfolio` ko chhodo (koi asar nahi).
+6. Faida: free plan ke 750 ghante/mahina sirf SINDHU ke liye bachenge, aur purana bot duplicate messages nahi bhejega.
+7. Baad mein check: SINDHU `/health` ok, Telegram par duplicate messages nahi.
+
+### 8. Deploy ke baad weekly backup ek baar chalana (phir har Sunday)
+Supabase free par automatic backup NAHI hota.
+1. Laptop par Command Prompt kholo.
+2. Chalao: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_clean\tools\backup_cloud.py`
+3. Username: `owner` (ya tumhara saved username). Password type karo (screen par nahi dikhega) -> Enter.
+4. File banegi: `D:\sindhu_backups\cloud_<date>.zip` (aakhri 8 rakhi jaati hain).
+5. Check: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_clean\tools\restore_test.py D:\sindhu_backups\cloud_<date>.zip` -> aakhir mein "mismatches: none" aana chahiye.
+6. Mahine mein ek baar `D:\sindhu_backups` ki copy doosri drive / cloud storage par rakho.
+7. Agar `install_tasks.cmd` (task 6) lag gaya to "Weekly backup Sun" task yeh khud karega; phir bhi pehli baar haath se chala ke dekh lo.
+
+### 9. 74 strategies retire karne ka faisla
+Abhi faisla: **"Not yet"** (koi strategy retire nahi hui, kuch nahi badla). Proposal: `docs/ST11_PRUNING_PROPOSAL.md`. Jab chaho likho "retire kar do" - pehle archive banega, phir hi kuch badlega.
+
+### 10. Baad mein (koi jaldi nahi)
+- **GitHub Student Pack:** GitHub support ticket kholo (education benefits) - status tumhare account mein hi dikhega.
+- **Custom domain:** plan `docs/HANDOVER/LATER_PLANS.md` section L3 (domain kharidna, Render Custom Domains, DNS CNAME).
+
+### Maine (assistant) khud kya chuna - V4 docs (8 Nov 2026, 18:50 UTC (23:50 PKT))
+- RLS SQL mein **FORCE nahi** rakha (app tables ki owner hai; FORCE se app khud block ho jati). Script lock timeout 5 s ke saath ek transaction mein hai - fail ho to kuch nahi badalta.
+- Sabse safe tareeqa recommend kiya: pehle Supabase Data API band (switch), RLS sirf "RLS laga do" ke baad.
+- V3 HANDOVER prompts ko naye 5 prompts mein baant diya (kuch content delete nahi hua, sirf jagah badli).
+
+### V4 choice log (06:40 UTC 9 Nov / 11:40 PKT)
+- **M1 Mission stop (safest option chosen):** jab aaj ka paper P&L +$3 ho jaaye, MAIN_WALLET us UTC din koi nayi entry nahi leta ("Target pura ✅"). Yeh rule sirf sakht hai (kam trades), risk kabhi nahi badhata. Forward test par asar: sirf un dino par jab +$3 pehle hi ho chuka ho; har aisi rok journal mein "mission target reached" ke saath likhi jaati hai, taaki baad mein alag ginti ho sake. Agar aap chahte ho ki forward test bilkul pehle jaisa rahe, likho "mission stop band karo".
+- **D5 WebSocket feed:** default OFF raha. Laptop par asli connection test pass hua. Cloud par chalana ho to Render env mein owner ko do flags lagane honge (SINDHU_WS_FEED aur SINDHU_WS_FEED_CLOUD) aur requirements mein `websockets` jodna hoga; abhi zaroorat nahi.
+
+## V4 A2 - automatic weekly Cloud backup (laptop) - likha 9 Nov 2026
+Naya script `ops\windows_tasks\cloud_backup_v4.py`: Cloud export download karta hai (`/api/backup/export`, koi password/token export mein nahi), `D:\sindhu_runtime\backups\<UTC time>\cloud_export.zip` mein rakhta hai, har baar **restore test** karta hai (temp SQLite mein har table ki row count match), temp folder delete, aakhri 8 backups rakhta hai, `D:\sindhu_runtime\backups\BACKUP_LOG.md` mein ek line.
+`install_tasks.cmd` ka "Weekly backup" task (Sunday 03:30 laptop time) ab yahi naya script chalata hai (purana `weekly_backup.py` Neon file maangta tha, ab kaam nahi karta; file history ke liye rakhi hai).
+**Tumhe ek baar karna hai (login Windows Credential Manager mein, kisi file mein nahi):**
+1. Command Prompt kholo (apne normal user se).
+2. Likho: `cmdkey /generic:SINDHU_CLOUD_BACKUP /user:owner /pass` -> Enter -> woh password type karo jis se Cloud par login karte ho (screen par nahi dikhega) -> Enter. (Saved account use karte ho to `owner` ki jagah apna username.)
+3. Test: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_clean\ops\windows_tasks\cloud_backup_v4.py` -> aakhir mein `backup OK ... mismatches: none` aana chahiye.
+4. Task lagana/update karna: `D:\sindhu_clean\ops\windows_tasks\install_tasks.cmd` dobara double-click (purane tasks overwrite ho jaate hain).
+5. Password badlo to credential bhi update karo: wahi `cmdkey ... /pass` command dobara. Hatana ho: `cmdkey /delete:SINDHU_CLOUD_BACKUP`.
+Maine chuna (safe): **weekly**, daily nahi - export Render ki 512 MB memory mein zip banata hai aur daily ka bojh measure nahi hua. Live Cloud par is script ka pehla run NOT VERIFIED (mere paas login nahi). `D:\sindhu_clean` mein yeh code tab aayega jab woh folder naye commit tak update ho.
+
+### V4 X2-X6 choice log (9 Nov 2026) - sirf MAIN_WALLET, sab rules sirf sakht (kabhi size bada nahi)
+- **X2 cooldown:** stop-loss ke baad usi coin mein nayi wallet entry nahi: timeframe x 6 (1h -> 6 ghante, 1d -> 24 ghante, 15m -> 1.5 ghante), kam se kam 1 ghanta, zyada se zyada 24 ghante. Take-profit ke baad cooldown nahi.
+- **X3 news blackout:** pehle se bana hua V3 X06 hi use hota hai: `<DATA_DIR>\macro_events.json` (namuna `docs\macro_events_EXAMPLE.json`) mein CPI/FOMC ke UTC time aap likhte ho; event se 30 min pehle se 120 min baad tak nayi entry nahi (engine + wallet dono check). File na ho ya 45 din purani ho to filter kuch nahi karta (System page par likha aata hai) - **is liye har mahine list update karna aapka kaam hai.**
+- **X4 coin filter:** sirf us scan ke exchange ticker data ke top 20 coins (24h volume, stable coins chhod kar); 24h mein +40% aur $20M se kam volume = pump, entry nahi. Data na mile to entry allowed (fail-soft). Coin ki history kitni purani hai yeh check NAHI hota (Cloud par sasta source nahi) - NOT COVERED.
+- **X5 decay:** DECAY_WARNING par us strategy ka wallet risk x 0.5; 3 checks lagataar warning ya recent profit factor 20% aur gire to wallet ke liye pause + alert. Pause kabhi khud nahi hatta: hatane ke liye owner `wallet.unpause` (Paused list).
+- **X6 weekend/kam volume:** Shanivar/Itwar (UTC) ya coin ka 1-minute volume $5,000 se kam -> size x 0.5 (ek hi baar, dono ho to bhi 0.5).
+- Login reset tool (`tools.reset_dashboard_user`) ab bhi kam se kam 12 characters maangta hai (Settings jaisa).
+- **"Aaj" ki do ginti (safest option chosen, 07:30 UTC / 12:30 PKT 9 Nov):** Home ka P&L tile aur roz ki report PKT din ke band trades (fees ke baad) ginte hain. Mission page aur mission bar wallet ka UTC din (equity abhi minus din ki shuruaat, khule trades bhi) ginte hain — yahi din -5 % daily loss limit bhi use karti hai, isliye safety rules aapas mein milte hain. Dono screen par label ke saath hain; numbers alag ho sakte hain. Ek karna ho to likho "aaj ek jaisa karo".

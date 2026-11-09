@@ -113,3 +113,21 @@ def _reset_login_throttle():
     except Exception:
         pass
     yield
+
+
+@pytest.fixture(autouse=True)
+def _v4_entry_rules_weekday():
+    """Master plan V4 X6 halves the wallet size on Sat/Sun UTC. Tests must not depend on the day they run: pin 'weekday' here
+    (tests/test_wallet_v4_entry_rules.py switches it on explicitly). Also clears the X4 ticker batch."""
+    try:
+        from paper_trading import entry_rules_v4 as _er
+        _er._reset_for_tests()
+        orig = _er.is_weekend
+        _er.is_weekend = lambda ts: False
+        _er._is_weekend_real = orig
+    except Exception:
+        _er = None
+    yield
+    if _er is not None:
+        _er.is_weekend = _er._is_weekend_real
+        _er._reset_for_tests()

@@ -29,7 +29,7 @@
     const eng = sys.engine || {};
     el.innerHTML = `
       <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Paper engine</h3>
-        <span class="t-hint">${eng.last_tick_at ? "last scan finished " + esc(f.ago(eng.last_tick_at)) : "no scan finished yet"}</span></div>
+        <span class="t-hint">${eng.last_tick_at ? "last scan finished " + esc(f.agoAt(eng.last_tick_at)) : "no scan finished yet"}</span></div>
         <div class="card-b row wrap" style="gap:12px;align-items:center">
           <span class="${eng.running ? "up" : "down"}" id="syEngState">${eng.running ? icon("circle-check") + " running" : icon("circle-x") + " stopped"}</span>
           ${eng.running ? `<button class="btn sm danger" id="syEngStop" type="button">${icon("power")}Stop engine</button>`
@@ -41,12 +41,12 @@
       <div class="ds-grid">
         <div class="card span-3"><div class="stat"><span class="k">Trading</span><span class="v ${det.trading === "enabled" ? "up" : "down"}">${esc(det.trading || "--")}</span><span class="d">${Object.keys(det.config_errors || {}).length} config errors</span></div></div>
         <div class="card span-3"><div class="stat"><span class="k">Memory (RSS)</span><span class="v">${f.num(mem.rss_mb, 0)} MB</span><span class="d">soft ${esc(mem.soft_mb)} / hard ${esc(mem.hard_mb)} MB &middot; ${esc(mem.level || "--")}</span></div></div>
-        <div class="card span-3"><div class="stat"><span class="k">Scans finished</span><span class="v">${f.num(det.scans_finished, 0)}</span><span class="d">since start ${esc(f.ago(health.started_at))}</span></div></div>
+        <div class="card span-3"><div class="stat"><span class="k">Scans finished</span><span class="v">${f.num(det.scans_finished, 0)}</span><span class="d">since start ${esc(f.agoAt(health.started_at))}</span></div></div>
         <div class="card span-3"><div class="stat"><span class="k">Database round trip</span><span class="v">${lat.p50_ms !== null && lat.p50_ms !== undefined ? f.num(lat.p50_ms, 0) + " ms" : "--"}</span>
-          <span class="d">${lat.samples ? `p95 ${f.num(lat.p95_ms, 0)} ms, ${lat.samples} x SELECT 1, ${esc(f.ago(lat.at))}` : "measured on Cloud (Postgres) only"}</span></div></div>
+          <span class="d">${lat.samples ? `p95 ${f.num(lat.p95_ms, 0)} ms, ${lat.samples} x SELECT 1, ${esc(f.agoAt(lat.at))}` : "measured on Cloud (Postgres) only"}</span></div></div>
       </div>
       <div class="ds-grid" style="margin-top:16px">
-        <div class="card span-6"><div class="card-h"><h3>Last scan, per stage</h3><span class="t-hint">${ls.at ? esc(f.ago(ls.at)) : "no scan finished yet"}</span></div>
+        <div class="card span-6"><div class="card-h"><h3>Last scan, per stage</h3><span class="t-hint">${ls.at ? esc(f.agoAt(ls.at)) : "no scan finished yet"}</span></div>
           <div class="card-b">${ls.total_s ? `<dl class="kv"><dt>Total</dt><dd>${f.dur(ls.total_s)}</dd>
             <dt>Database (scan thread)</dt><dd>${db.share_pct !== undefined ? `${esc(db.share_pct)} % &middot; ${f.num(db.statements, 0)} statements ${f.num(db.statement_s, 0)} s, ${f.num(db.commits, 0)} commits ${f.num(db.commit_s, 0)} s` : "--"}</dd>
             <dt>RSS at end</dt><dd>${f.num(ls.rss_mb, 0)} MB</dd></dl>
@@ -58,11 +58,11 @@
       </div>
       <div class="ds-grid" style="margin-top:16px">
         <div class="card span-6"><div class="card-h"><h3>Data freshness</h3></div><div class="card-b" id="syFresh"></div></div>
-        <div class="card span-6"><div class="card-h"><h3>Background checks</h3><span class="t-hint">self-check ${esc(f.ago(sc.at || sc.checked_at))}</span></div><div class="card-b">
+        <div class="card span-6"><div class="card-h"><h3>Background checks</h3><span class="t-hint">self-check ${esc(f.agoAt(sc.at || sc.checked_at))}</span></div><div class="card-b">
           ${checks.length ? `<dl class="kv">${checks.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${ok(v.ok)} <span class="t-3">${esc(typeof v.detail === "object" ? Object.entries(v.detail || {}).map(([a, b]) => a + " " + b).join(", ") : (v.detail || ""))}</span></dd>`).join("")}</dl>` : S2.empty("Self-check abhi chala nahi", "Start ke ~20 s baad chalta hai.", "clock")}
           <dl class="kv" style="margin-top:12px"><dt>Database breaker</dt><dd>${det.db_breaker ? (det.db_breaker.open ? '<span class="down">open</span>' : '<span class="up">closed</span>') : "--"}</dd>
           <dt>Full-refetch queue</dt><dd>${det.refetch_queue ? `${esc(det.refetch_queue.queue)} waiting (limit ${esc(det.refetch_queue.limit === null ? "none" : det.refetch_queue.limit)} per scan)` : "--"}</dd>
-          <dt>Top-coins list on disk</dt><dd>${det.top_coins_cache ? `${esc(det.top_coins_cache.coins)} coins, saved ${esc(f.ago(det.top_coins_cache.saved_at_utc))}` : "--"}</dd>
+          <dt>Top-coins list on disk</dt><dd>${det.top_coins_cache ? `${esc(det.top_coins_cache.coins)} coins, saved ${esc(f.agoAt(det.top_coins_cache.saved_at_utc))}` : "--"}</dd>
           <dt>Log lines, last full hour</dt><dd>${det.log_lines && det.log_lines.last_full_hour !== null && det.log_lines.last_full_hour !== undefined ? f.num(det.log_lines.last_full_hour, 0) : "--"}</dd></dl></div></div>
       </div>
       <div class="ds-grid" style="margin-top:16px">
@@ -93,7 +93,7 @@
         <div class="row wrap" style="margin-top:8px;gap:6px">${c.stale_examples.map(s => `<span class="badge stale">${esc(s)}</span>`).join("")}</div></details>` : ""}`
       : S2.empty("Local mode", "Candles come from the local database here; freshness is tracked on Cloud.", "database");
     S2.table(document.getElementById("syScans"), { rows: sys.scans || [], search: false, pageSize: 10,
-      columns: [{ key: "completed_at", label: "Finished (UTC)", fmt: f.utc }, { key: "outcome", label: "Outcome", render: v => (v === "complete" ? `<span class="up">complete</span>` : `<span class="warnc">${esc(v)}</span>`) },
+      columns: [{ key: "completed_at", label: "Finished (UTC + PKT)", fmt: f.utc }, { key: "outcome", label: "Outcome", render: v => (v === "complete" ? `<span class="up">complete</span>` : `<span class="warnc">${esc(v)}</span>`) },
         { key: "coins_scanned", label: "Coins", num: true }, { key: "accepted", label: "Opened", num: true }, { key: "errors", label: "Errors", num: true, cls: v => (v ? "down" : "") },
         { key: "dur", label: "Took", num: true, get: r => (Date.parse(r.completed_at) - Date.parse(r.started_at)) / 1000, fmt: f.dur }],
       emptyTitle: "Koi scan record nahi", emptyText: "Scan receipts are written when the engine runs." });

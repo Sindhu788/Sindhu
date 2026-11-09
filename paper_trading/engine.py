@@ -636,6 +636,11 @@ class PaperTradingEngine:
                           f"{self._current_scan['errors']} errors, {time.monotonic() - self._scan_t0:.0f}s")
             except Exception:
                 self._log('[paper-trading] Scan receipt could not be persisted; diagnostics coverage is incomplete.')
+            try:                                   # master plan V4 O1/A3: consecutive scan failures -> owner alert (never raises)
+                from paper_trading import ops_watch
+                ops_watch.record_scan(self._current_scan.get('outcome'), self._current_scan.get('reason'))
+            except Exception:
+                pass
             self._current_scan = None
             global _SCANS_FINISHED
             _SCANS_FINISHED += 1

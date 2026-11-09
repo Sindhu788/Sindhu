@@ -34,6 +34,7 @@ import requests
 from data_engine import config as base_config, db_backend, storage, feature_toggles
 from paper_trading import confluence as confluence_mod, pattern_stats, signal_explainer
 from paper_trading import strategy_groups
+from paper_trading import timefmt as _timefmt   # master plan V4 T1
 
 # Lightweight cloud runner support: on a fresh deploy (or any restart of a
 # container with no persistent volume mounted at data/config/), the local
@@ -367,7 +368,7 @@ def _live_stats_text():
         f"Open trades: {status['open_trades']}",
         f"Combined balance: ${status['balance']:.2f}",
         f"Signals sent today: {signals_today}",
-        f"Last updated: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+        f"Last updated: {_timefmt.fmt_datetime(datetime.now(timezone.utc))}",   # master plan V4 T1: UTC + PKT
     ]
     return "\n".join(lines)
 

@@ -5,20 +5,30 @@
   const S2 = window.S2, h = S2.h, esc = S2.esc, icon = S2.icon;
   S2.pages = S2.pages || {};
 
+  // master plan V4 U2: main menu has at most 6 items; every other page sits under "Advanced" (#/more); /legacy stays reachable but
+  // is not in any menu (the Advanced page links it inside a closed "old pages" section).
   const NAV = [
-    { id: "home", label: "Home", icon: "house" },
+    { id: "home", label: "Aaj ka haal", icon: "house" },
+    { id: "mission", label: "Mission", icon: "wallet" },
+    { id: "chart", label: "Chart", icon: "trending-up" },
+    { id: "edge", label: "Edge", icon: "flask-conical" },
+    { id: "system", label: "System", icon: "activity" },
+    { id: "settings", label: "Settings", icon: "settings" },
+  ];
+  const ADVANCED = [
+    { id: "wallet", label: "Wallet (detail)", icon: "wallet" },
     { id: "trades", label: "Trades", icon: "arrow-left-right" },
     { id: "strategies", label: "Strategies", icon: "layers" },
     { id: "backtests", label: "Backtests", icon: "flask-conical" },
-    { id: "settings", label: "Settings", icon: "settings" },
-    { id: "edge", label: "Edge", icon: "trending-up" },
-    { id: "system", label: "System", icon: "activity" },
+    { id: "reports", label: "Reports", icon: "file-text" },
   ];
-  const TABBAR = ["home", "trades", "strategies", "backtests"];
+  const TABBAR = ["home", "mission", "chart", "system"];
   // old hash ids (legacy app) -> new page; anything else opens in /legacy so no bookmark breaks
   const OLD = { wallet: "home", paper_trading: "trades", strategies: "strategies", backtesting: "backtests", settings: "settings",
                 configuration_panel: "settings", control_center: "system", project_status: "system" };
   S2.NAV = NAV;
+  S2.ADVANCED = ADVANCED;
+  const ADV_IDS = new Set(ADVANCED.map(a => a.id).concat(["more", "ui-kit"]));
   // every page id of the old dashboard (app.js PAGES), so old bookmarks keep working; anything else is a real 404
   const LEGACY_IDS = new Set(["ai_center", "backtest_history", "backtesting", "ceo", "challenge_mode", "clarification_center", "compare", "configuration_panel", "control_center", "data", "evolution", "evolution_history", "external_signals", "home", "incidents", "knowledge", "knowledge_compiler", "live_logs", "market", "memory_core", "paper_trading", "pipeline_history", "practice_mode", "project_status", "reports", "risk_department", "self_learning", "settings", "signal_tracker", "sindhu_strategy", "strategies", "strategy_lab", "strategy_lifecycle", "strategy_overview", "strategy_wizard", "telegram_dashboard", "wallet", "web_sourced_strategies"]);
 
@@ -37,14 +47,14 @@
   function shellHtml() {
     const nav = NAV.map(n => `<a href="#/${n.id}" data-id="${n.id}">${icon(n.icon, "lg")}<span class="lbl">${n.label}</span></a>`).join("");
     const tabs = TABBAR.map(id => { const n = NAV.find(x => x.id === id); return `<a href="#/${id}" data-id="${id}">${icon(n.icon)}<span>${n.label}</span></a>`; }).join("") +
-      `<a href="#/more" data-id="more">${icon("ellipsis")}<span>More</span></a>`;
+      `<a href="#/more" data-id="more">${icon("ellipsis")}<span>Advanced</span></a>`;
     return `
     <a class="sr-only" href="#main">Skip to content</a>
     <div class="shell" id="shell">
       <aside class="side" aria-label="Main menu">
         <div class="brand"><span class="mark">S</span><span class="word">SINDHU</span></div>
         <nav>${nav}<div class="sep"></div>
-          <a href="#/more" data-id="more">${icon("ellipsis", "lg")}<span class="lbl">More / Legacy</span></a>
+          <a href="#/more" data-id="more">${icon("ellipsis", "lg")}<span class="lbl">Advanced</span></a>
         </nav>
         <div class="foot"><span>Paper trading only</span><span class="mono" id="sideBuild"></span></div>
         <button class="btn ghost sm" id="railBtn" type="button" aria-label="Collapse menu" style="margin:8px 4px 0">${icon("panel-left")}</button>
@@ -54,14 +64,13 @@
           <span class="paper" title="No real money is used anywhere in SINDHU">PAPER<span class="long"> TRADING</span> &mdash; real paisa nahi</span>
           <span class="row" style="gap:6px" id="freshBox" data-tip="Candle data freshness"><span class="dot" id="freshDot"></span><span class="t-hint" id="freshTxt">data ...</span></span>
           <span class="grow"></span>
-          <span class="t-hint mono" id="clock" aria-label="UTC time"></span>
+          <span class="t-hint mono" id="clock" aria-label="Time in UTC and Pakistan (PKT)" title="PKT = UTC+5"></span>
           <span id="ksBox" class="row" style="gap:8px"></span>
           <button class="btn ghost icon-only" id="themeBtn" type="button"></button>
           <span style="position:relative">
             <button class="btn ghost icon-only" id="userBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account" data-tip="Account">${icon("user")}</button>
             <div class="menu" id="userMenu" role="menu" hidden>
               <a href="#/settings?g=security" role="menuitem">${icon("lock")}Password &amp; login</a>
-              <a href="/legacy" role="menuitem">${icon("external-link")}Old dashboard (legacy)</a>
               <button type="button" role="menuitem" id="logoutBtn">${icon("log-out")}Logout</button>
             </div>
           </span>
@@ -124,7 +133,11 @@
     }
   }
 
-  function tickClock() { const el = document.getElementById("clock"); if (el) el.textContent = new Date().toISOString().slice(11, 16) + " UTC"; }
+  function tickClock() {          // V4 T1: "UTC 14:05 | PKT 19:05" (two short lines on a phone, see ds.css)
+    const el = document.getElementById("clock"); if (!el) return;
+    const [u, p] = S2.tz.clock().split(" | ");
+    el.innerHTML = `<span>${esc(u)}</span><span class="sep"> | </span><span>${esc(p || "")}</span>`;
+  }
 
   function parseHash() {
     let raw = (location.hash || "").replace(/^#\/?/, "");
@@ -143,7 +156,8 @@
       id = "404";
     }
     state.route = id;
-    document.querySelectorAll("[data-id]").forEach(a => { if (a.dataset.id === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    const navId = ADV_IDS.has(id) ? "more" : id;             // an Advanced page lights up the Advanced item
+    document.querySelectorAll("[data-id]").forEach(a => { if (a.dataset.id === navId) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const page = S2.pages[id];
     const main = document.getElementById("main");
     document.title = (page.title ? page.title + " - " : "") + "SINDHU";
@@ -167,11 +181,22 @@
     render(el) {
       el.innerHTML = `<div class="card"><div class="empty">${icon("circle-help")}<h4>Yeh page nahi mila</h4>
         <p>Link purana ho sakta hai. Neeche se apni jagah chuno, ya purane dashboard mein dekho.</p>
-        <div class="row wrap"><a class="btn primary" href="#/home">${icon("house")}Home</a><a class="btn" href="/legacy">${icon("external-link")}Old dashboard</a></div></div></div>`;
+        <div class="row wrap"><a class="btn primary" href="#/home">${icon("house")}Aaj ka haal</a><a class="btn" href="#/more">${icon("ellipsis")}Advanced</a></div></div></div>`;
     },
   };
 
+  // V4 U2: honest placeholders, registered only when no real page exists (another change builds Mission and Chart)
+  function placeholder(id, title, text) {
+    if (S2.pages[id]) return;
+    S2.pages[id] = { title, crumb: "Jald aa raha hai", render(el) {
+      el.innerHTML = `<div class="card"><div class="empty">${icon("clock")}<h4>Jald aa raha hai</h4><p>${esc(text)}</p>
+        <div class="row wrap"><a class="btn primary" href="#/home">${icon("house")}Aaj ka haal</a></div></div></div>`;
+    } };
+  }
+
   function start() {
+    placeholder("mission", "Mission", "Mission page ($3 roz ka paper target) abhi ban raha hai. Aaj ki progress \"Aaj ka haal\" page par hai.");
+    placeholder("chart", "Chart", "Live chart page abhi ban raha hai. Is page par abhi koi data nahi dikhaya jata.");
     let t = "dark";
     try { t = localStorage.getItem("sindhu_theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) { /* default */ }
     document.getElementById("app").innerHTML = shellHtml();

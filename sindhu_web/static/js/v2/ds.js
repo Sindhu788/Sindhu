@@ -46,8 +46,10 @@
     signedPct(v, dp) { if (v === null || v === undefined || isNaN(v)) return "--"; const n = Number(v); return (n > 0 ? "+" : "") + n.toFixed(dp === undefined ? 2 : dp) + "%"; },
     num(v, dp) { if (v === null || v === undefined || isNaN(v)) return "--"; return Number(v).toLocaleString("en-US", { maximumFractionDigits: dp === undefined ? 2 : dp, minimumFractionDigits: dp || 0 }); },
     price(v) { if (v === null || v === undefined || isNaN(v)) return "--"; const n = Number(v); const dp = n >= 1000 ? 2 : n >= 1 ? 4 : n >= 0.01 ? 6 : 8; return n.toFixed(dp); },
-    utc(iso) { if (!iso) return "--"; const d = new Date(iso); if (isNaN(d)) return String(iso); return d.toISOString().slice(0, 16).replace("T", " ") + " UTC"; },
-    time(iso) { if (!iso) return "--"; const d = new Date(iso); if (isNaN(d)) return "--"; return d.toISOString().slice(11, 16); },
+    // master plan V4 T1: every shown time is UTC + PKT (see S2.tz below); kept names so every page picks it up
+    utc(iso) { return S2.tz.dateTime(iso); },
+    time(iso) { return S2.tz.time(iso); },
+    agoAt(iso) { const t = S2.tz.time(iso); return t === "--" ? "--" : S2.fmt.ago(iso) + " (" + t + ")"; },
     ago(iso) {
       if (!iso) return "--"; const t = Date.parse(iso); if (isNaN(t)) return "--";
       const s = Math.max(0, Math.round((Date.now() - t) / 1000));
@@ -56,6 +58,47 @@
     dur(sec) { if (sec === null || sec === undefined || isNaN(sec)) return "--"; sec = Math.round(sec); if (sec < 120) return sec + " s"; if (sec < 7200) return Math.round(sec / 60) + " min"; return (sec / 3600).toFixed(1) + " h"; },
   };
   S2.cls = v => (v > 0 ? "up" : v < 0 ? "down" : "");
+
+  // ---------- master plan V4 T1: UTC + Pakistan time (PKT = UTC+5, no daylight saving). Same rules as paper_trading/timefmt.py:
+  // "14:05 UTC (19:05 PKT)"; both dates are shown when the UTC and PKT dates differ; missing or unreadable input -> "--".
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const p2 = n => String(n).padStart(2, "0");
+  function toDate(v) {
+    if (v === null || v === undefined || v === "" || typeof v === "boolean") return null;
+    let d;
+    if (v instanceof Date) d = v;
+    else if (typeof v === "number" || /^\s*-?\d+(\.\d+)?\s*$/.test(String(v))) { const n = Number(v); d = new Date(Math.abs(n) >= 1e11 ? n : n * 1000); }
+    else {
+      let s = String(v).trim();
+      if (/^\d{4}-\d{2}-\d{2} \d/.test(s)) s = s.replace(" ", "T");
+      if (/^\d{4}-\d{2}-\d{2}T[\d:.]+$/.test(s)) s += "Z";               // no zone = UTC (the server stores UTC)
+      d = new Date(s);
+    }
+    return isNaN(d) ? null : d;
+  }
+  const parts = d => ({ y: d.getUTCFullYear(), m: d.getUTCMonth(), day: d.getUTCDate(), hh: p2(d.getUTCHours()), mm: p2(d.getUTCMinutes()) });
+  const pktOf = d => new Date(d.getTime() + 5 * 3600 * 1000);
+  S2.tz = {
+    toDate,
+    time(v) {
+      const d = toDate(v); if (!d) return "--";
+      const u = parts(d), p = parts(pktOf(d));
+      if (u.day !== p.day || u.m !== p.m || u.y !== p.y) return `${u.day} ${MON[u.m]} ${u.hh}:${u.mm} UTC (${p.day} ${MON[p.m]} ${p.hh}:${p.mm} PKT)`;
+      return `${u.hh}:${u.mm} UTC (${p.hh}:${p.mm} PKT)`;
+    },
+    dateTime(v) {
+      const d = toDate(v); if (!d) return "--";
+      const u = parts(d), p = parts(pktOf(d));
+      const pk = (u.day !== p.day || u.m !== p.m || u.y !== p.y) ? `${p.day} ${MON[p.m]} ${p.hh}:${p.mm}` : `${p.hh}:${p.mm}`;
+      return `${u.day} ${MON[u.m]} ${u.y} ${u.hh}:${u.mm} UTC (${pk} PKT)`;
+    },
+    clock(v) {
+      const d = v === undefined ? new Date() : toDate(v); if (!d) return "--";
+      const u = parts(d), p = parts(pktOf(d));
+      return `UTC ${u.hh}:${u.mm} | PKT ${p.hh}:${p.mm}`;
+    },
+    pktDay(v) { const d = v === undefined ? new Date() : toDate(v); if (!d) return "--"; const p = parts(pktOf(d)); return `${p.day} ${MON[p.m]}`; },
+  };
 
   // ---------- API (same-origin cookie session). Every write carries X-Sindhu-Token (fetched from the same-origin /api/token; a
   // cross-site page cannot read it), which is the anti-CSRF check of sindhu_web/security.py.

@@ -1,0 +1,255 @@
+{
+ "result": "ensemble",
+ "repro": {
+  "run_at_utc": "2026-11-09 06:32",
+  "code_commit": "6600a5384b4a62da637285ad5e4724abc139b854",
+  "prereg_commit": "f275173",
+  "data_version": "47d7150b0da72ecb",
+  "data": "D:/sindhu_data/daily 2018-01-01..2026-07-07, 20 coins",
+  "config_hash": "efcf5d84f2b55613"
+ },
+ "families": [
+  {
+   "family": "R1-ENS",
+   "name": "Trend ensemble (Donchian 55/20 + TSMOM 90 + Ichimoku 9/26/52, >= 2 of 3, vol-targeted)",
+   "label": "NO EDGE DEMONSTRATED",
+   "evidence_missing": [],
+   "checks": {
+    "OOS net return > 0": true,
+    "walk-forward not overfit": true,
+    "beats BTC buy-and-hold (higher return AND smaller drawdown)": false,
+    "beats random entry (> 95th pct for PF and return)": false,
+    "FDR pass (every chosen setting)": false,
+    ">= 100 OOS trades": true,
+    "lockbox passed": false
+   },
+   "register_ids": [
+    "v4:R1-ENS:0",
+    "v4:R1-ENS:1",
+    "v4:R1-ENS:2"
+   ],
+   "chosen_ids": [
+    "v4:R1-ENS:0",
+    "v4:R1-ENS:1",
+    "v4:R1-ENS:2"
+   ],
+   "walk_forward": [
+    {
+     "test_year": 2021,
+     "test": [
+      "2021-01-01",
+      "2021-12-31"
+     ],
+     "chosen_k": 2,
+     "chosen": {
+      "target_vol": 1.0
+     },
+     "train_sharpe": 1.555,
+     "test_return_pct": 1223.54,
+     "test_sharpe": 2.544
+    },
+    {
+     "test_year": 2022,
+     "test": [
+      "2022-01-01",
+      "2022-12-31"
+     ],
+     "chosen_k": 2,
+     "chosen": {
+      "target_vol": 1.0
+     },
+     "train_sharpe": 2.102,
+     "test_return_pct": -57.15,
+     "test_sharpe": -2.278
+    },
+    {
+     "test_year": 2023,
+     "test": [
+      "2023-01-01",
+      "2023-12-31"
+     ],
+     "chosen_k": 0,
+     "chosen": {
+      "target_vol": 0.5
+     },
+     "train_sharpe": 1.454,
+     "test_return_pct": 113.56,
+     "test_sharpe": 1.946
+    },
+    {
+     "test_year": 2024,
+     "test": [
+      "2024-01-01",
+      "2024-12-31"
+     ],
+     "chosen_k": 0,
+     "chosen": {
+      "target_vol": 0.5
+     },
+     "train_sharpe": 0.552,
+     "test_return_pct": 57.75,
+     "test_sharpe": 1.143
+    },
+    {
+     "test_year": 2025,
+     "test": [
+      "2025-01-01",
+      "2025-12-31"
+     ],
+     "chosen_k": 0,
+     "chosen": {
+      "target_vol": 0.5
+     },
+     "train_sharpe": 1.515,
+     "test_return_pct": 17.12,
+     "test_sharpe": 0.583
+    },
+    {
+     "test_year": 2026,
+     "test": [
+      "2026-01-01",
+      "2026-07-07"
+     ],
+     "chosen_k": 1,
+     "chosen": {
+      "target_vol": 0.75
+     },
+     "train_sharpe": 0.924,
+     "test_return_pct": -2.27,
+     "test_sharpe": -0.035
+    }
+   ],
+   "is_sharpe_mean": 1.35,
+   "overfit": false,
+   "oos": {
+    "period": "2021-01-01..2026-07-07",
+    "total_return_pct": 2087.17,
+    "sharpe": 1.138,
+    "max_drawdown_pct": -76.83,
+    "exposure_pct": 52.3,
+    "trades": 479,
+    "profit_factor": 1.514,
+    "win_rate_pct": 24.0,
+    "trades_per_day": 0.2378,
+    "avg_hold_days": 21.9,
+    "coins": 20,
+    "costs_share_of_gross_pnl_pct": 2.8
+   },
+   "benchmarks": {
+    "btc_buy_and_hold_oos": {
+     "total_return_pct": 118.42,
+     "cagr_pct": 15.21,
+     "sharpe": 0.534,
+     "max_drawdown_pct": -76.63,
+     "exposure_pct": 100.0,
+     "days": 2014
+    },
+    "random_entry_oos": {
+     "n_runs": 1000,
+     "seed": 7,
+     "n_trades": 479,
+     "strategy_profit_factor": 2.0089940817613705,
+     "strategy_total_return": 28.440459859390355,
+     "percentile_pf": 78.8,
+     "percentile_return": 81.3,
+     "inside_central_90": true,
+     "pf_dist": {
+      "p5": 1.2577021635845633,
+      "p50": 1.738012600825388,
+      "p95": 2.351320646522235
+     },
+     "return_dist": {
+      "p5": 7.618727074502487,
+      "p50": 20.820130505094816,
+      "p95": 35.476443670703965
+     }
+    }
+   },
+   "monte_carlo": {
+    "available": true,
+    "n": 10000,
+    "seed": 20261108,
+    "trades": 479,
+    "worst_drawdown_95_pct": 29.31,
+    "median_drawdown_pct": 19.5,
+    "risk_of_ruin_pct": 0.0,
+    "ruin_definition": "drawdown from the running peak >= 50 % at any point",
+    "final_equity_p5": 7.7906,
+    "final_equity_median": 7.7906
+   },
+   "per_combo": [
+    {
+     "id": "v4:R1-ENS:0",
+     "params": {
+      "target_vol": 0.5
+     },
+     "eval_2019_2026": {
+      "total_return_pct": 6173.2,
+      "cagr_pct": 73.38,
+      "sharpe": 1.232,
+      "max_drawdown_pct": -70.23,
+      "exposure_pct": 45.7,
+      "days": 2745,
+      "trades": 621,
+      "profit_factor": 2.044,
+      "win_rate_pct": 25.6,
+      "trades_per_day": 0.2262,
+      "avg_hold_days": 24.8,
+      "coins": 20,
+      "costs_share_of_gross_pnl_pct": 2.6
+     },
+     "p_value": 0.02197802197802198,
+     "passes_fdr": false
+    },
+    {
+     "id": "v4:R1-ENS:1",
+     "params": {
+      "target_vol": 0.75
+     },
+     "eval_2019_2026": {
+      "total_return_pct": 8982.56,
+      "cagr_pct": 82.13,
+      "sharpe": 1.23,
+      "max_drawdown_pct": -74.57,
+      "exposure_pct": 51.4,
+      "days": 2745,
+      "trades": 563,
+      "profit_factor": 1.942,
+      "win_rate_pct": 27.0,
+      "trades_per_day": 0.2051,
+      "avg_hold_days": 25.3,
+      "coins": 20,
+      "costs_share_of_gross_pnl_pct": 2.5
+     },
+     "p_value": 0.027972027972027972,
+     "passes_fdr": false
+    },
+    {
+     "id": "v4:R1-ENS:2",
+     "params": {
+      "target_vol": 1.0
+     },
+     "eval_2019_2026": {
+      "total_return_pct": 9528.1,
+      "cagr_pct": 83.55,
+      "sharpe": 1.227,
+      "max_drawdown_pct": -75.32,
+      "exposure_pct": 54.1,
+      "days": 2745,
+      "trades": 527,
+      "profit_factor": 1.876,
+      "win_rate_pct": 27.3,
+      "trades_per_day": 0.192,
+      "avg_hold_days": 26.1,
+      "coins": 20,
+      "costs_share_of_gross_pnl_pct": 2.4
+     },
+     "p_value": 0.029970029970029972,
+     "passes_fdr": false
+    }
+   ],
+   "lockbox": "not opened (2026-07-08..2026-11-04 untouched; ROBUST impossible until the single final lockbox evaluation)",
+   "notes": "BTC 200-day average warm from 2018-08-27 (data loaded from 2018-01-01, trading from 2019-01-01); regime first on 2019-04-02; share of evaluation days with the regime on: 57.8 %."
+  }
+ ]
+}

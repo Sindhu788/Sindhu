@@ -1,9 +1,12 @@
-/* Home v2 (master plan V2 PG2 / W4): MAIN_WALLET first. Data: cached /api/summary (30 s) + /api/wallet/equity; charts lazy-load. */
+/* Home = "Aaj ka haal" (master plan V4 U1): one simple Hinglish screen from /api/v4/aaj (engine, today's scans/signals/trades, paper P&L,
+   mission bar, red line only when the owner must act). The old detailed home (MAIN_WALLET, equity, events; V2 PG2) is now the Advanced
+   page "wallet". Data there: cached /api/summary (30 s) + /api/wallet/equity; charts lazy-load. */
 (function () {
   "use strict";
   const S2 = window.S2, esc = S2.esc, icon = S2.icon, f = S2.fmt;
 
-  const EVENT_TEXT = { opened: "Opened", closed: "Closed", rejected: "Skipped", paused: "Paused", unpause: "Un-paused", daily_limit: "Daily limit" };
+  const EVENT_TEXT = { opened: "Opened", closed: "Closed", rejected: "Skipped", paused: "Paused", unpause: "Un-paused", daily_limit: "Daily limit",
+    entry: "Opened", exit: "Closed", reject: "Skipped", pause: "Paused" };
 
   function eventRow(e) {
     const ev = String(e.event || "");
@@ -55,7 +58,7 @@
       document.getElementById("homeStats").innerHTML = `
         <div class="card span-3"><div class="stat"><span class="k">${icon("wallet")}Wallet equity</span><span class="v big">${f.money(w.equity)}</span>
           <span class="d"><span class="${S2.cls(totPct)}">${f.signedPct(totPct)}</span> since start (${f.money(w.start_balance)}) &middot; cash ${f.money(w.cash)}</span></div></div>
-        <div class="card span-3"><div class="stat"><span class="k">${icon("clock")}Today (UTC)</span><span class="v ${S2.cls(w.day_pnl)}">${f.signedMoney(w.day_pnl)}</span>
+        <div class="card span-3"><div class="stat"><span class="k">${icon("clock")}Today (UTC day)</span><span class="v ${S2.cls(w.day_pnl)}">${f.signedMoney(w.day_pnl)}</span>
           <span class="d">${f.signedPct(dayPct)} &middot; ${w.entries_blocked_today ? '<span class="down">daily limit hit: no new entries</span>' : `limit -${esc((w.rules || {}).daily_loss_limit_pct)}%`}</span></div></div>
         <div class="card span-3"><div class="stat"><span class="k">${icon("arrow-left-right")}Open positions</span><span class="v">${esc(w.open_positions ?? "--")}<span class="t-3" style="font-size:16px"> / ${esc(maxOpen ?? "--")}</span></span>
           <span class="d">${esc(w.closed_trades ?? 0)} closed &middot; realized <span class="${S2.cls(w.realized_pnl)}">${f.signedMoney(w.realized_pnl)}</span></span></div></div>
@@ -74,7 +77,7 @@
       const progress = eg.scan_in_progress ? `Scanning coin ${esc(eg.scan_index ?? "?")} of ${esc(eg.scan_total ?? "?")}` : "Idle between scans";
       document.getElementById("homeScan").innerHTML = `<dl class="kv">
         <dt>Status</dt><dd>${eg.running ? esc(progress) : '<span class="warnc">engine not running</span>'}</dd>
-        <dt>Last scan</dt><dd>${eg.last_tick_at ? esc(f.ago(eg.last_tick_at)) : "--"}</dd>
+        <dt>Last scan</dt><dd>${eg.last_tick_at ? esc(f.agoAt(eg.last_tick_at)) : "--"}</dd>
         <dt>Last scan took</dt><dd>${f.dur(eg.last_tick_seconds)}</dd>
         <dt>Next scan in</dt><dd id="nextScan">--</dd></dl>`;
       const tick = () => {
@@ -122,5 +125,67 @@
     idle(() => { if (!o.stale()) charts(); });
   }
 
-  S2.pages.home = { title: "Home", crumb: "MAIN_WALLET · $100 paper", render };
+  S2.pages.wallet = { title: "Wallet (detail)", crumb: "Advanced · MAIN_WALLET · $100 paper", render };
+
+  // ------------------------------------------------------------------ V4 U1: "Aaj ka haal"
+  const NV = `<span class="badge nv" title="Naapa nahi gaya">NOT VERIFIED</span>`;
+  const isNum = v => typeof v === "number" && isFinite(v);
+  const n0 = v => (isNum(v) ? f.num(v, 0) : NV);
+
+  // V4 M1: the bar uses the Mission page numbers (/api/v4/mission: wallet's UTC day, equity now minus equity at day start, open trades
+  // marked), so home and Mission always agree. Missing -> NOT VERIFIED.
+  function missionBar(m) {
+    const t = (m && m.today) || {};
+    const d = { pnl_usd: t.net_usd, mission_pct: t.progress_pct, mission_met: t.target_reached };
+    const target = (m && m.target_usd) || 3;
+    const head = `<strong><a href="#/mission">Mission: $${target.toFixed(2)} roz (paper)</a></strong>`;
+    if (!isNum(d.pnl_usd) || !isNum(d.mission_pct)) return `<div class="mission"><div class="mission-h">${head}${NV}</div>
+      <div class="mbar" role="img" aria-label="Mission progress not verified"><span style="width:0"></span></div></div>`;
+    const pct = d.mission_pct, w = Math.max(0, Math.min(100, pct));
+    return `<div class="mission"><div class="mission-h">${head}
+        <span class="mono ${S2.cls(d.pnl_usd)}">${f.signedMoney(d.pnl_usd)} / $${target.toFixed(2)} &middot; ${esc(pct.toFixed(0))}% ${d.mission_met ? "&#9989;" : "&#10060;"}</span></div>
+      <div class="mbar${pct < 0 ? " neg" : ""}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${w.toFixed(0)}" aria-label="Mission progress"><span style="width:${w}%"></span></div>
+      <div class="t-hint">${pct < 0 ? "Aaj nuksan hai, isliye bar khaali hai. " : ""}Wallet ka UTC din (${esc((m && m.day_utc) || "--")}), khule trades bhi shamil. Ek din ka nateeja kuch sabit nahi karta.</div></div>`;
+  }
+
+  async function renderToday(el, o) {
+    o.actions.innerHTML = `<button class="btn sm" id="ahRefresh" type="button">${icon("refresh-cw")}Refresh</button>`;
+    async function load(force) {
+      let d, m = null;
+      const mp = S2.api("/api/v4/mission", { timeout: 25000 }).catch(() => null);
+      try { d = await S2.api("/api/v4/aaj" + (force ? "?refresh=true" : ""), { timeout: 25000 }); m = await mp; }
+      catch (e) { if (!o.stale()) { el.innerHTML = S2.errorBlock(e, "ahRetry"); const b = document.getElementById("ahRetry"); if (b) b.onclick = () => load(true); } return; }
+      if (o.stale()) return;
+      const run = d.engine_running;
+      const eng = run === true ? `<span class="up">${icon("circle-check")} Chal raha hai</span>` : run === false ? `<span class="down">${icon("circle-x")} Ruka hua hai</span>` : NV;
+      const last = d.last_scan_at ? `${esc(f.time(d.last_scan_at))} <span class="t-3">&middot; ${esc(f.ago(d.last_scan_at))}</span>` : `<span class="t-3">abhi koi scan poora nahi hua</span>`;
+      const issues = d.issues || [];
+      const pnlCls = S2.cls(d.pnl_usd);
+      el.innerHTML = `
+        <div class="paper-tag" role="note">${icon("info")}<strong>PAPER TRADING &mdash; asli paisa nahi</strong></div>
+        ${issues.length ? `<div class="notice err" role="alert" style="margin-top:12px">${icon("triangle-alert")}<div><strong>Dhyan do:</strong> ${issues.map(esc).join("; ")}</div></div>` : ""}
+        <div class="card" style="margin-top:12px"><div class="card-b">
+          <div class="aaj-big">Engine: ${eng}</div>
+          <div class="t-2" style="margin-top:4px">Aakhri scan: ${last}</div></div></div>
+        <div class="ds-grid" style="margin-top:12px">
+          <div class="card span-3"><div class="stat"><span class="k">${icon("refresh-cw")}Aaj ke scans</span><span class="v big">${n0(d.scans)}</span>
+            <span class="d">errors: ${isNum(d.errors) ? `<span class="${d.errors ? "down" : ""}">${f.num(d.errors, 0)}</span>` : "NOT VERIFIED"}</span></div></div>
+          <div class="card span-3"><div class="stat"><span class="k">${icon("bell")}Aaj ke signals</span><span class="v big">${n0(d.signals)}</span>
+            <span class="d">wallet ko pesh hue (khule + ruke)</span></div></div>
+          <div class="card span-3"><div class="stat"><span class="k">${icon("arrow-left-right")}Trades aaj</span><span class="v big">${n0(d.trades_opened)} <span class="t-3" style="font-size:16px">khule</span></span>
+            <span class="d">${isNum(d.trades_closed) ? f.num(d.trades_closed, 0) : "NOT VERIFIED"} band hue</span></div></div>
+          <div class="card span-3"><div class="stat"><span class="k">${icon("wallet")}Aaj ka paper P&amp;L</span><span class="v big ${pnlCls}">${isNum(d.pnl_usd) ? f.signedMoney(d.pnl_usd) : NV}</span>
+            <span class="d ${pnlCls}">${isNum(d.pnl_pct) ? f.signedPct(d.pnl_pct) + " of $100" : "NOT VERIFIED"}</span></div></div>
+        </div>
+        <div class="card" style="margin-top:12px"><div class="card-b">${missionBar(m)}</div></div>
+        <p class="t-hint" style="margin-top:12px">Aaj = Pakistan ka din, ${esc(f.time(d.window_start))} se ab tak. ${esc(d.pnl_note || "")}
+          Updated ${esc(f.time(d.generated_at))}. Baaki detail: <a href="#/wallet">Wallet</a>, <a href="#/reports">Reports</a>, <a href="#/more">Advanced</a>.</p>`;
+    }
+    document.getElementById("ahRefresh").addEventListener("click", () => load(true));
+    await load(false);
+    const iv = setInterval(() => { if (o.stale()) clearInterval(iv); else if (!document.hidden) load(false); }, 60000);
+    S2._cleanup = () => clearInterval(iv);
+  }
+
+  S2.pages.home = { title: "Aaj ka haal", crumb: "Simple view · paper trading only", render: renderToday };
 })();

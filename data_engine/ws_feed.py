@@ -4,7 +4,8 @@ Design rules:
   * OFF by default everywhere. Enabled only if SINDHU_WS_FEED is truthy; on Cloud (SINDHU_CLOUD_MODE) it additionally needs
     SINDHU_WS_FEED_CLOUD. Nothing here touches the network at import time.
   * The transport is injected (WsTransport interface). The real transport (WebsocketsTransport) lazy-imports the `websockets`
-    package, which is only in requirements.lock.txt and NOT in requirements*.txt. It is NOT VERIFIED against the live exchange.
+    package, which is only in requirements.lock.txt and NOT in requirements*.txt. Verified on the laptop on 8 Nov 2026 (4 closed
+    candles for BTCUSDT/ETHUSDT, OHLCV identical to the REST klines); NOT VERIFIED on Cloud (Render) - stays off there.
   * Only CLOSED 1m candles are stored. A forming candle (is_closed False) is dropped and never used for decisions.
   * Memory bounded: per-symbol deque(maxlen) and a cap on the number of subscribed symbols.
   * Fail-soft: every transport error is caught, counted, and followed by reconnect with exponential backoff. If the feed is stale
@@ -60,8 +61,9 @@ class WsTransport:
 
 
 class WebsocketsTransport(WsTransport):
-    """Real Binance kline_1m transport. NOT VERIFIED: never run against the live exchange."""
-    URL = "wss://stream.binance.com:9443/stream?streams="
+    """Real Binance kline_1m transport (public market data only, no keys). Port 9443 timed out from the laptop on 8 Nov 2026;
+    port 443 and the binance.vision market-data host both worked, so those are tried in order."""
+    URLS = ("wss://stream.binance.com:443/stream?streams=", "wss://data-stream.binance.vision/stream?streams=")
 
     def __init__(self):
         self._ws = None
@@ -69,7 +71,14 @@ class WebsocketsTransport(WsTransport):
     def connect(self, symbols):
         from websockets.sync.client import connect  # lazy; ImportError is handled by the feed as a connect failure
         streams = "/".join(f"{s.lower()}@kline_1m" for s in symbols)
-        self._ws = connect(self.URL + streams, open_timeout=10, max_size=2 ** 16)
+        last = None
+        for base in self.URLS:
+            try:
+                self._ws = connect(base + streams, open_timeout=10, max_size=2 ** 16)
+                return
+            except Exception as exc:   # try the next host; the feed treats a final failure as a connect failure
+                last = exc
+        raise last
 
     def recv(self, timeout):
         import json
@@ -276,3 +285,42 @@ def status():
         return {"enabled": is_enabled(), "running": False, "connected": False, "symbols": [], "buffered": {},
                 "stale": True, "transport_verified": False}
     return _feed.status()
+
+
+# ------------------------------------------------------------------ engine wiring (V4 V3-D5), all no-ops while the flag is OFF
+def arm_if_enabled(exchange, symbol, interval):
+    """Called by live_candles for every request. Arms binance 1m symbols (capped) and starts the feed thread. Never raises."""
+    try:
+        if interval != "1m" or exchange != "binance" or not is_enabled():
+            return False
+        f = get_feed()
+        sym = str(symbol).upper()
+        if sym not in f._symbols and len(f._symbols) < f._max_symbols:
+            f.set_symbols(f._symbols + [sym])
+        return f.start()
+    except Exception:
+        return False
+
+
+def fallback_frame(exchange, symbol, interval, base_df):
+    """Used ONLY when the REST incremental fetch failed. Returns base_df with fresh, contiguous, CLOSED ws minutes appended (or with
+    base's last - possibly still forming - row replaced by its closed ws version), or None when the feed cannot help (flag off, stale,
+    gap, wrong series). REST stays authoritative: the next successful REST fetch re-downloads from the last row and overwrites it."""
+    try:
+        if interval != "1m" or exchange != "binance" or not is_enabled() or base_df is None or base_df.empty:
+            return None
+        rows = get_feed().closed_rows(symbol)
+        if not rows:
+            return None
+        last_ms = int(base_df.index[-1].value // 1_000_000)
+        tail = sorted(r for r in rows if r[0] >= last_ms)
+        if not tail or tail[0][0] not in (last_ms, last_ms + MINUTE_MS):
+            return None
+        n = 1
+        while n < len(tail) and tail[n][0] - tail[n - 1][0] == MINUTE_MS:
+            n += 1
+        add = _rows_to_df(tail[:n])[_OUT_COLUMNS].astype(base_df.dtypes.to_dict())
+        keep = base_df[base_df.index < add.index[0]]
+        return pd.concat([keep, add])
+    except Exception:
+        return None
