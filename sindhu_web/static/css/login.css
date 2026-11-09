@@ -1,4 +1,4 @@
-/* SINDHU sign-in (login v4): full-screen blue neural brain, glass panel from the right. Self-contained: no other stylesheet loads here.
+/* SINDHU sign-in (login v4): core sphere in the centre, glass panel from the right. Self-contained: no other stylesheet loads here.
    Also styles the plain error page (.sx-card). */
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url("../vendor/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
@@ -21,7 +21,7 @@ body.sx {
 }
 .sx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; z-index: 0; pointer-events: none;
   transition: filter .5s var(--sx-ease); }
-[data-panel="open"] .sx-canvas { filter: blur(2px) brightness(.5) saturate(.9); }
+[data-panel="open"] .sx-canvas { filter: brightness(.85); }
 
 /* ---------- top bar */
 .sx-top { position: fixed; z-index: 4; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;

@@ -42,7 +42,7 @@ Started: 8 Nov 2026, 17:50 UTC (22:50 PKT). Branch: masterplan/partA (deploys me
 | X1-X6 | SHOULD | DONE | X1 5ac9112 (6 families PROMISING BUT FRAGILE, fail lockbox only); X2-X6 341ec09 stricter-only wallet rules; no live run yet | 11:25 UTC 9 Nov (16:25 PKT) |
 | A2-A7 | SHOULD | PARTIAL | A3 ops alerts, A4 runbook, A5 changelog, A6 caches (1b47c9f, 3a01c50), A7 retry cap done; A2 laptop weekly backup script + restore test built (6600a53) but never run live: needs owner cmdkey step + install_tasks.cmd | 11:25 UTC 9 Nov (16:25 PKT) |
 | Review | SHOULD | DONE | docs/PROJECT_REVIEW.md: 11 FIXED / 15 IN PROGRESS / 4 OWNER | 06:50 UTC 9 Nov (11:50 PKT) |
-| U6 | COULD | PARTIAL | 1606e42: BTC live chart (Lightweight Charts 4.2.3 vendored) works at 390/1440 with Binance public feed; 2 untraced 404 console errors at 1440; OKX fallback and marker drawing on real decisions NOT VERIFIED; CSP widened for exchanges only on the signed-in page | 11:25 UTC 9 Nov (16:25 PKT) |
+| U6 | COULD | DONE | 1606e42 + e87a3c4: BTC live chart at 390/1440 with Binance public feed, favicon link added (the 404s could not be reproduced; cause inferred), disabled Concept-marks toggle; OKX fallback and markers on real decisions NOT VERIFIED | 11:45 UTC 9 Nov (16:45 PKT) |
 | M2 | COULD | DONE | 42ecb23: 10 detectors + 10 pre-registered tests, shadow only; 9 NO EDGE DEMONSTRATED, CHOCH PROMISING BUT FRAGILE (15m entry instead of 1m/5m) | 11:25 UTC 9 Nov (16:25 PKT) |
 | D1-D5 | COULD | DONE | D1 32e68fe funding filter (OKX path on Cloud NOT VERIFIED), D2 3942d0d session stats, D3/D4 in R1 runs (Monte Carlo + config hash), D5 187d6b8 config/sindhu_v4.json | 11:25 UTC 9 Nov (16:25 PKT) |
 | A1 | COULD | DONE | 32e68fe weekly Hinglish report with BTC comparison (first week shows NOT VERIFIED by design); real Sunday send NOT VERIFIED | 11:25 UTC 9 Nov (16:25 PKT) |
@@ -54,4 +54,5 @@ Started: 8 Nov 2026, 17:50 UTC (22:50 PKT). Branch: masterplan/partA (deploys me
 |---|---|
 | H3 | DONE 20:32 UTC 8 Nov (01:32 PKT 9 Nov), 115b950 |
 | H4 | DONE 11:05 UTC 9 Nov (16:05 PKT), 1d1c1ac, tree = tested commit 5df745e; suite 3,192 passed + 4 cloud_runtime subprocess timeouts and 1 env_flag timeout under load (pass alone 33/33). /health 200, report APIs 401, auto-resume proven |
-| H5-H7 | next deploy (H5) = everything after 5df745e: chart, R5, S1 gate (OFF), config file, funding filter, weekly report, session stats; needs a full suite on the exact commit |
+| H5 | DONE 11:34 UTC 9 Nov (16:34 PKT), 9507ecd (tree = tested commit e87a3c4). Full suite on e87a3c4: 3,257 passed, 0 failed (3 shards, 11:31 UTC). /health 200 GET+HEAD, new APIs 401 without login, no errors in the first 6 min. 15-min log check passed (11:34-11:51 UTC): 0 errors, RSS 241-248 MB, warm scans 16-23 s, full scan 170 s, auto-resume worked again |
+| H6-H7 | not needed separately: their contents (U5, M1, R1, X1-X6, U6, M2, D1-D5, A1) were shipped in H4/H5 |

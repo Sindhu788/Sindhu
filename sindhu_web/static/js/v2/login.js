@@ -1,5 +1,5 @@
-/* SINDHU sign-in (login v4). First view: the full-screen brain. "Sign in" (top right) slides a glass panel in from the right;
-   the brain dims behind it. Esc / the close button / a click outside closes it. The form works without the animation or JS styling. */
+/* SINDHU sign-in (login v4). First view: the core sphere in the centre. "Sign in" (top right) slides a glass panel in from the right;
+   the core moves aside behind it. Esc / the close button / a click outside closes it. The form works without the animation or JS styling. */
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -7,12 +7,13 @@
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   let mode = "login", csrf = "", core = null, open = false;
 
-  // ---------- brain backdrop
+  // ---------- core backdrop
   function startCore() {
-    if (!window.SXBrain) return;
+    if (!window.SXCore) return;
     const cores = navigator.hardwareConcurrency || 8, mem = navigator.deviceMemory || 8;
     try {
-      core = window.SXBrain.create($("sxCanvas"), { low: cores <= 4 || mem <= 4, still: reduce });
+      core = window.SXCore.create($("sxCanvas"), { low: cores <= 4 || mem <= 4, still: reduce });
+      core.layout("center", true);
       core.start();
     } catch (e) { core = null; }
   }
@@ -29,7 +30,7 @@
     card.inert = false; card.removeAttribute("aria-hidden");
     root.setAttribute("data-panel", "open");
     $("sxOpen").setAttribute("aria-expanded", "true");
-    if (core) core.dim(true);
+    if (core) core.layout("side", reduce);
     requestAnimationFrame(() => $("sxUser").focus({ preventScroll: true }));
   }
   function closePanel() {
@@ -39,7 +40,7 @@
     card.inert = true; card.setAttribute("aria-hidden", "true");
     root.setAttribute("data-panel", "closed");
     $("sxOpen").setAttribute("aria-expanded", "false");
-    if (core) core.dim(false);
+    if (core) core.layout("center", reduce);
     $("sxOpen").focus({ preventScroll: true });
   }
 
