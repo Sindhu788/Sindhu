@@ -201,3 +201,7 @@ def safety_status():
 # Master plan V4 M1: the Mission API is mounted through this router (same login protection), so server.py needs no change.
 from sindhu_web.api import mission_v4 as _mission_v4  # noqa: E402
 router.include_router(_mission_v4.router)
+
+# Master plan V4 D2: session statistics (Asia / Europe / US), read-only, same router and login protection.
+from sindhu_web.api import session_stats_v4 as _session_stats_v4  # noqa: E402
+router.include_router(_session_stats_v4.router)
