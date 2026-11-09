@@ -400,3 +400,14 @@ Abhi faisla: **"Not yet"** (koi strategy retire nahi hui, kuch nahi badla). Prop
 ### V4 choice log (06:40 UTC 9 Nov / 11:40 PKT)
 - **M1 Mission stop (safest option chosen):** jab aaj ka paper P&L +$3 ho jaaye, MAIN_WALLET us UTC din koi nayi entry nahi leta ("Target pura ✅"). Yeh rule sirf sakht hai (kam trades), risk kabhi nahi badhata. Forward test par asar: sirf un dino par jab +$3 pehle hi ho chuka ho; har aisi rok journal mein "mission target reached" ke saath likhi jaati hai, taaki baad mein alag ginti ho sake. Agar aap chahte ho ki forward test bilkul pehle jaisa rahe, likho "mission stop band karo".
 - **D5 WebSocket feed:** default OFF raha. Laptop par asli connection test pass hua. Cloud par chalana ho to Render env mein owner ko do flags lagane honge (SINDHU_WS_FEED aur SINDHU_WS_FEED_CLOUD) aur requirements mein `websockets` jodna hoga; abhi zaroorat nahi.
+
+## V4 A2 - automatic weekly Cloud backup (laptop) - likha 9 Nov 2026
+Naya script `ops\windows_tasks\cloud_backup_v4.py`: Cloud export download karta hai (`/api/backup/export`, koi password/token export mein nahi), `D:\sindhu_runtime\backups\<UTC time>\cloud_export.zip` mein rakhta hai, har baar **restore test** karta hai (temp SQLite mein har table ki row count match), temp folder delete, aakhri 8 backups rakhta hai, `D:\sindhu_runtime\backups\BACKUP_LOG.md` mein ek line.
+`install_tasks.cmd` ka "Weekly backup" task (Sunday 03:30 laptop time) ab yahi naya script chalata hai (purana `weekly_backup.py` Neon file maangta tha, ab kaam nahi karta; file history ke liye rakhi hai).
+**Tumhe ek baar karna hai (login Windows Credential Manager mein, kisi file mein nahi):**
+1. Command Prompt kholo (apne normal user se).
+2. Likho: `cmdkey /generic:SINDHU_CLOUD_BACKUP /user:owner /pass` -> Enter -> woh password type karo jis se Cloud par login karte ho (screen par nahi dikhega) -> Enter. (Saved account use karte ho to `owner` ki jagah apna username.)
+3. Test: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_clean\ops\windows_tasks\cloud_backup_v4.py` -> aakhir mein `backup OK ... mismatches: none` aana chahiye.
+4. Task lagana/update karna: `D:\sindhu_clean\ops\windows_tasks\install_tasks.cmd` dobara double-click (purane tasks overwrite ho jaate hain).
+5. Password badlo to credential bhi update karo: wahi `cmdkey ... /pass` command dobara. Hatana ho: `cmdkey /delete:SINDHU_CLOUD_BACKUP`.
+Maine chuna (safe): **weekly**, daily nahi - export Render ki 512 MB memory mein zip banata hai aur daily ka bojh measure nahi hua. Live Cloud par is script ka pehla run NOT VERIFIED (mere paas login nahi). `D:\sindhu_clean` mein yeh code tab aayega jab woh folder naye commit tak update ho.
