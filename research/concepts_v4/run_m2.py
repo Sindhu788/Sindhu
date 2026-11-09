@@ -54,7 +54,9 @@ def _arr(df):
 
 
 def _ms(idx):
-    return (idx.asi8 // 1_000_000).astype(np.int64)
+    """Epoch milliseconds whatever the index unit (stored frames are datetime64[ms], test frames [ns]). Fix after run 1 crashed."""
+    import pandas as pd
+    return np.asarray(pd.DatetimeIndex(idx).as_unit("ms").asi8, dtype=np.int64)
 
 
 def simulate_concept(concept, f1h, f4h, f15, slip):
