@@ -4369,6 +4369,12 @@ _psc_lock = threading.Lock()
 def _psc_invalidate():
     with _psc_lock:
         _psc_cache.update(at=0.0, val=None)
+        _psp_cache.update(at=0.0, val=None)
+
+
+# Master plan V4 A6: is_strategy_paused() ran once per approved candidate (part of open_risk_db, x31-x86 per Cloud scan). Same table,
+# same writers (set_strategy_paused is one of the wrapped writers below), so it shares the 10 s cache and its invalidation.
+_psp_cache = {"at": 0.0, "val": None}
 
 
 def _psc_map():
@@ -5948,6 +5954,24 @@ def set_strategy_paused(strategy_id, paused, reason, now_iso):
 
 
 def is_strategy_paused(strategy_id):
+    try:
+        with _psc_lock:
+            val = _psp_cache["val"] if _cs_time.monotonic() - _psp_cache["at"] < _PSC_TTL_S else None
+        if val is None:
+            with get_conn() as conn:
+                rows = conn.execute("SELECT strategy_id, paused, paused_reason, paused_at FROM paper_strategy_config").fetchall()
+            val = {r[0]: (r[1], r[2], r[3]) for r in rows}
+            with _psc_lock:
+                _psp_cache.update(at=_cs_time.monotonic(), val=val)
+        row = val.get(strategy_id)
+    except Exception:
+        return _is_strategy_paused_db(strategy_id)
+    if not row or not row[0]:
+        return False, None, None
+    return True, row[1], row[2]
+
+
+def _is_strategy_paused_db(strategy_id):
     with get_conn() as conn:
         row = conn.execute(
             "SELECT paused, paused_reason, paused_at FROM paper_strategy_config WHERE strategy_id=?",
