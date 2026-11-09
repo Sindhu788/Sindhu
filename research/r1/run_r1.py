@@ -94,7 +94,8 @@ def random_entry(p, positions, a, b, return_p=False):
         return None
     tr, frames = bm_trades(p, positions)
     used = {t["symbol"] for t in tr}
-    start, end = E.day_str(int(p.days[max(0, a - 1)])), E.day_str(int(p.days[b]))
+    import pandas as pd                                       # fix after run 1: tz-aware bounds (frames have a UTC index)
+    start, end = pd.Timestamp(int(p.days[max(0, a - 1)]), unit="ms", tz="UTC"), pd.Timestamp(int(p.days[b]), unit="ms", tz="UTC")
     try:
         r = bm.random_entry_benchmark(tr, {s: frames[s] for s in used}, n_runs=N_RANDOM, seed=RANDOM_SEED, start=start, end=end,
                                       return_runs=return_p)

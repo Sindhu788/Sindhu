@@ -62,8 +62,8 @@ def universe_symbols(data_dir=DATA_DIR):
 
 def load_panel(symbols=None, data_dir=DATA_DIR, start=DATA_START, end_ms=EVAL_END_MS):
     """Development-window panel. Refuses (LockboxAccessError) if end_ms reaches the lockbox."""
-    import pyarrow.parquet as pq
     lockbox_v3.check_window(ms(start), end_ms + DAY_MS)            # candle of end day closes exactly at LOCKBOX_START -> allowed
+    import pyarrow.parquet as pq
     symbols = symbols or universe_symbols(data_dir)
     days = np.arange(ms(start), end_ms + 1, DAY_MS, dtype="int64")
     pos = {int(d): i for i, d in enumerate(days)}
