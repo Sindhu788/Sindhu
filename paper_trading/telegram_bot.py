@@ -1406,9 +1406,11 @@ def format_signal_message(position, confluence_result=None, reliability_result=N
         f"{L['take_profit']}: {_format_price(position.get('take_profit'))}",
         f"{L['duration']}: {duration_text}" if duration_text else f"{L['duration']}: --",
     ]
-    # Day 6 Step 16: SINDHU_HIDE_CONFIDENCE=1 hides the confidence figure (it did not predict wins out of sample, docs/SIGNAL_QUALITY.md). OFF by default.
-    if confidence is not None and str(os.environ.get("SINDHU_HIDE_CONFIDENCE", "")).strip().lower() not in ("1", "true", "yes", "on"):
-        lines.append(f"{L['confidence']}: {confidence:g}%")
+    # Master plan V4 R5 (was Day 6 Step 16, opt-in): the confidence figure is HIDDEN by default (AUC 0.463 out of sample, worse than a coin
+    # flip). It is shown only when a stored out-of-sample AUC >= 0.55 exists AND SINDHU_HIDE_CONFIDENCE=0; see paper_trading/confidence_display.py.
+    if confidence is not None:
+        from paper_trading import confidence_display as _cd
+        lines.append(f"{L['confidence']}: {confidence:g}%" if _cd.visible() else _cd.hidden_text())
     # Master plan A14 (P13): EVERY signal message ends with the disclaimer and the strategy's backtest validation class (was opt-in via
     # SINDHU_SIGNAL_DISCLAIMER, which is now ignored: there is no way to send a signal without it).
     lines.append(f"Backtest validation: {validation_class(position.get('strategy_id'))}")

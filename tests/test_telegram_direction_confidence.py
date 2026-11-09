@@ -7,8 +7,18 @@ printed verbatim, never rounded/adjusted further and never fabricated
 when missing.
 """
 
+import pytest
+
 from data_engine import config as base_config
 from paper_trading import telegram_bot
+
+
+@pytest.fixture(autouse=True)
+def _confidence_visible(monkeypatch):
+    """These tests check HOW the figure is printed when it may be shown. Since master plan V4 R5 it is hidden by default
+    (tests/test_hide_confidence.py covers that rule), so here the display rule is switched to 'visible'."""
+    from paper_trading import confidence_display
+    monkeypatch.setattr(confidence_display, "visible", lambda: True)
 
 
 def _position(**overrides):
