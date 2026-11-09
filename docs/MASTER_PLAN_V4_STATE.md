@@ -54,5 +54,5 @@ Started: 8 Nov 2026, 17:50 UTC (22:50 PKT). Branch: masterplan/partA (deploys me
 |---|---|
 | H3 | DONE 20:32 UTC 8 Nov (01:32 PKT 9 Nov), 115b950 |
 | H4 | DONE 11:05 UTC 9 Nov (16:05 PKT), 1d1c1ac, tree = tested commit 5df745e; suite 3,192 passed + 4 cloud_runtime subprocess timeouts and 1 env_flag timeout under load (pass alone 33/33). /health 200, report APIs 401, auto-resume proven |
-| H5 | DONE 11:34 UTC 9 Nov (16:34 PKT), 9507ecd (tree = tested commit e87a3c4). Full suite on e87a3c4: 3,257 passed, 0 failed (3 shards, 11:31 UTC). /health 200 GET+HEAD, new APIs 401 without login, no errors in the first 6 min. Post-deploy scans and 15-min log check: see below |
+| H5 | DONE 11:34 UTC 9 Nov (16:34 PKT), 9507ecd (tree = tested commit e87a3c4). Full suite on e87a3c4: 3,257 passed, 0 failed (3 shards, 11:31 UTC). /health 200 GET+HEAD, new APIs 401 without login, no errors in the first 6 min. 15-min log check passed (11:34-11:51 UTC): 0 errors, RSS 241-248 MB, warm scans 16-23 s, full scan 170 s, auto-resume worked again |
 | H6-H7 | not needed separately: their contents (U5, M1, R1, X1-X6, U6, M2, D1-D5, A1) were shipped in H4/H5 |

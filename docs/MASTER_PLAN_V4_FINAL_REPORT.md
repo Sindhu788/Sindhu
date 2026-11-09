@@ -1,9 +1,9 @@
-# MASTER PLAN V4 — FINAL REPORT (draft, 9 Nov 2026, 11:40 UTC / 16:40 PKT)
+# MASTER PLAN V4 — FINAL REPORT (9 Nov 2026, 11:55 UTC / 16:55 PKT, deployed commit 9507ecd = Gate H5)
 
 Honest status. Anything not measured is marked NOT VERIFIED. Paper trading only; no safety gate or MAIN_WALLET limit was weakened (every new rule is stricter-only; `tests/test_gate_values.py` and the wallet `DEFAULTS` tests pin the values). Source of truth for every row: `docs/MASTER_PLAN_V4_STATE.md`.
 
 ## 1. Kya poora hua (with proof)
-Audited progress (DONE + ½ PARTIAL over 38 items): **89.5 %** = 31 DONE / 6 PARTIAL / 1 BLOCKED / 0 NOT STARTED. (State file is the live count; this line is updated at the final gate.)
+Audited progress (DONE + ½ PARTIAL over 38 items, BLOCKED counts 0): **90.8 %** = 32 DONE / 5 PARTIAL / 1 BLOCKED / 0 NOT STARTED. Full suite on the exact deployed tree (e87a3c4): **3,257 passed, 0 failed**.
 
 | Area | Result | Proof |
 |---|---|---|
@@ -42,8 +42,8 @@ Funding-rate carry, meta-labeling (needs AUC ≥ 0.55), custom domain, TOTP, thi
 ## 5. Mission page numbers so far
 NOT VERIFIED locally (MAIN_WALLET trades are on Cloud). Read them after login at `/` → Mission.
 
-## 6. Cloud health (11:11 UTC / 16:11 PKT 9 Nov, after H4)
-Memory RSS 244-247 MB (limit 450). Warm scan 17 s; first scan on the new instance 330 s (cold start); full 15-minute scans before H4: 168-240 s (evaluate_strategies ~92 s, open_risk_db ~46 s). Errors since H4: none (CoinGecko is now one "fallback used" line). `/health` 200 GET/HEAD; report/settings/mission APIs 401 without login. DB size NOT VERIFIED here.
+## 6. Cloud health (11:51 UTC / 16:51 PKT 9 Nov, 17 min after H5)
+Memory RSS 241-248 MB (limit 450). Warm scan 16-23 s; first scan on each new instance 330-343 s (cold start); full 15-minute scan 170 s (was 240 s before H5; evaluate_strategies ~70 s, open_risk_db ~12 s). Errors in the 17 min after H5: none; two expected warnings (public signals blocked, 4 restarts in 24 h from the two deploys). Auto-resume worked again on the new instance. CoinGecko is now one "fallback used" line. `/health` 200 GET/HEAD; report/settings/mission APIs 401 without login. DB size NOT VERIFIED here.
 
 ## 7. Owner tasks (docs/OWNER_TODO.md, Hinglish)
 OWNER_CHAT_ID in Render; rotate Supabase password / Telegram token one at a time; RLS decision (say "RLS laga do" or not); disposable Postgres URL for C3; `install_tasks.cmd` + `cmdkey` for the weekly backup; suspend old Render services; run one backup after deploy; decide the 74-strategy retirement ("Not yet" so far); decide whether ranking should stop using confidence (it still picks the winner when several strategies fire on a coin; forward test would change); optional `SINDHU_TIER_ARMING=1`.
