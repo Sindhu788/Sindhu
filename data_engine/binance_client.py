@@ -4,6 +4,7 @@ import requests
 from data_engine.config import BINANCE_BASE_URL, MAX_RETRIES
 
 _session = requests.Session()
+_MAX_WAIT_S = 30.0
 
 
 def _get(path, params=None):
@@ -19,8 +20,12 @@ def _get(path, params=None):
             return resp.json()
 
         if resp.status_code == 429 or resp.status_code == 418:
-            wait = int(resp.headers.get("Retry-After", 5 * attempt))
-            time.sleep(wait)
+            # Master plan V4 A7: a huge or non-numeric Retry-After must never stall (or crash) a scan: at most _MAX_WAIT_S.
+            try:
+                wait = float(resp.headers.get("Retry-After", 5 * attempt))
+            except (TypeError, ValueError):
+                wait = 5.0 * attempt
+            time.sleep(max(0.0, min(wait, _MAX_WAIT_S)))
             continue
 
         if resp.status_code >= 500:
