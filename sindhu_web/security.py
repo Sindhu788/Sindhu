@@ -235,6 +235,12 @@ async def token_guard_middleware(request: Request, call_next):
 # ---- master plan V2 LG4: security headers on every HTML response (and nosniff everywhere)
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
        "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
+# Master plan V4 U6: only the signed-in app page ("/", served after the login check) may also open the exchanges' PUBLIC market-data
+# feeds, so the live chart's browser connects to them directly (the server is not loaded). Read-only public data, no keys. The
+# sign-in page and every other HTML response keep connect-src 'self' (no exchange name on the public page).
+MARKET_FEEDS = ("https://data-api.binance.vision https://api.binance.com wss://data-stream.binance.vision wss://stream.binance.com "
+                "https://www.okx.com wss://ws.okx.com:8443")
+CSP_APP = CSP.replace("connect-src 'self';", "connect-src 'self' " + MARKET_FEEDS + ";")
 _HTML_HEADERS = {"Content-Security-Policy": CSP, "Referrer-Policy": "strict-origin-when-cross-origin",
                  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()", "X-Frame-Options": "DENY"}
 
@@ -244,8 +250,9 @@ async def security_headers_middleware(request, call_next):
     try:
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         if response.headers.get("content-type", "").startswith("text/html"):
+            app_page = request.url.path == "/" and response.status_code == 200
             for k, v in _HTML_HEADERS.items():
-                response.headers.setdefault(k, v)
+                response.headers.setdefault(k, CSP_APP if app_page and k == "Content-Security-Policy" else v)
     except Exception:
         pass
     return response

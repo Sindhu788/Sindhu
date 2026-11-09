@@ -202,6 +202,10 @@ def safety_status():
 from sindhu_web.api import mission_v4 as _mission_v4  # noqa: E402
 router.include_router(_mission_v4.router)
 
+# Master plan V4 U6: the live-chart events API (/api/v4/chart/btc), mounted the same way (login-protected, server.py unchanged).
+from sindhu_web.api import chart_v4 as _chart_v4  # noqa: E402
+router.include_router(_chart_v4.router)
+
 # Master plan V4 D2: session statistics (Asia / Europe / US), read-only, same router and login protection.
 from sindhu_web.api import session_stats_v4 as _session_stats_v4  # noqa: E402
 router.include_router(_session_stats_v4.router)

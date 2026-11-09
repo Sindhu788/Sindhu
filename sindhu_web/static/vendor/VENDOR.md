@@ -10,6 +10,7 @@ the files below were extracted (nothing was executed). Licenses are kept next to
 | lucide-static | 0.460.0 | ISC | the one icon set (SVG sprite of the icons we use) |
 | @fontsource-variable/inter | 5.1.0 | OFL-1.1 | UI font (latin subset, variable weight) |
 | @fontsource/jetbrains-mono | 5.1.1 | OFL-1.1 | numbers, prices, IDs (latin, 400 + 600) |
+| lightweight-charts | 4.2.3 | Apache-2.0 | live BTC chart (V4 U6), loaded only on the Chart page; added 2026-11-09, tarball sha512 matched the registry `integrity` |
 
 | File | Bytes | SHA-256 | From |
 |---|---|---|---|
@@ -22,7 +23,10 @@ the files below were extracted (nothing was executed). Licenses are kept next to
 | `fonts/jetbrains-mono-latin-600-normal.woff2` | 21,860 | `400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147` | jetbrains-mono-5.1.1.tgz |
 | `fonts/LICENSE.jetbrains-mono.txt` | 4,397 | `bb1c26eb6fe1839e3759548777c8a35b9495ce4878a4b833b1b63d43ff313a4b` | jetbrains-mono-5.1.1.tgz |
 | `lucide-sprite.svg` | 9,361 | `999084823f466b34751aa161b372226c79c59860803be0849d3fb752e4806d20` | lucide-static-0.460.0.tgz (52 icons) |
+| `lightweight-charts-4.2.3.standalone.production.js` | 163,684 | `c7dda807d662a95b3d257119ed315cec669e3bdf5aaece75c480a39307f23540` | lightweight-charts-4.2.3.tgz (dist/, unchanged) |
+| `LICENSE.lightweight-charts.txt` | 11,347 | `70c9d5382506dd184465425c08a99ad9bd6d9ac1313c252968ba0b585e5ef823` | lightweight-charts-4.2.3.tgz |
 | `LICENSE.lucide.txt` | 880 | `1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc` | lucide-static-0.460.0.tgz |
 
-Attribution: uPlot (c) Leon Sorokin; Lucide (c) Lucide Contributors; Inter (c) The Inter Project Authors; JetBrains Mono (c) JetBrains s.r.o.
+Attribution: uPlot (c) Leon Sorokin; Lucide (c) Lucide Contributors; Inter (c) The Inter Project Authors; JetBrains Mono (c) JetBrains s.r.o.;
+TradingView Lightweight Charts(TM) (c) TradingView, Inc., Apache-2.0 (the chart shows the TradingView attribution logo and the page links tradingview.com).
 Removed in login v3 (Nov 2026): three 0.160.1 (the sign-in page now draws with canvas 2D).
