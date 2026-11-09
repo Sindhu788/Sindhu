@@ -53,6 +53,8 @@ def apply(p, base, kind, param):
                 ex = not np.isnan(a[t, j]) and c < hi - param * a[t, j]
             elif kind == "time":
                 ex = (t - t0) >= param and c <= entry
+            elif kind == "fixed":      # X7: stop = entry - k ATR, target = entry + 2 k ATR (close based)
+                ex = not np.isnan(r_unit) and (c <= entry - r_unit or c >= entry + 2.0 * r_unit)
             elif kind == "partial":
                 if not partial_done and not np.isnan(r_unit) and c >= entry + r_unit:
                     reduce[t, j] = 0.5
