@@ -1,7 +1,7 @@
 # SINDHU runbook - symptom -> check -> fix (copy-paste)
 
 Facts: Cloud = Render service `Sindhu-cloud--1` (srv-dabhrd8jo6nc739e08k0), URL https://sindhu-cloud-1.onrender.com, deploys on every push to `codex/trading-intelligence`, DB = Neon Postgres. Local = `D:\sindhu_runtime\start_local.cmd` (port 8420, safe mode). Rollback tag: `pre-recovery-backup` (= c223070, OLD Codex scanner - last resort only). Never paste tokens or DB URLs into chats or docs.
-**Update 8 Nov 2026 (V4):** the Cloud database is **Supabase** Postgres since 7 Nov 2026; every "Neon" below is history (Neon was the database until 6 Nov 2026). Live gates: H1 `259a29f`, H2 `28ba1b5`.
+**Update 8 Nov 2026 (V4):** the Cloud database is **Supabase** Postgres since 7 Nov 2026; every "Neon" below is history (Neon was the database until 6 Nov 2026). Live gates: H1 `259a29f`, H2 `28ba1b5`, H3 `115b950` (newer: docs/MASTER_PLAN_V4_STATE.md).
 
 ## 0. Cloud band ho to kya karna hai (V4 A4, Hinglish, step by step)
 Likha: 8 Nov 2026, 18:45 UTC (23:45 PKT). Sab kuch tum khud kar sakte ho, Claude/Codex ki zaroorat nahi. Koi password ya token kisi chat, screenshot ya document mein mat daalna. **Ek waqt mein ek hi cheez badlo**, phir check karo.
@@ -41,7 +41,7 @@ Likha: 8 Nov 2026, 18:45 UTC (23:45 PKT). Sab kuch tum khud kar sakte ho, Claude
 4. 15 minute baad Logs mein `scan finished: complete` aana chahiye.
 
 **Step 5 - Pichle deploy par wapas (rollback) - jab naya deploy ke baad se band hai**
-1. Render -> SINDHU service -> **Events** -> pichla deploy jo `Deploy live` tha aur theek chal raha tha (uska commit id note karo; known good: H2 `28ba1b5`, H1 `259a29f`).
+1. Render -> SINDHU service -> **Events** -> pichla deploy jo `Deploy live` tha aur theek chal raha tha (uska commit id note karo; known good: H3 `115b950`, H2 `28ba1b5`, H1 `259a29f`).
 2. Us deploy par **Rollback** (ya ⋯ menu -> "Rollback to this deploy") -> Confirm.
 3. 2-4 minute ruko -> `/health` -> ok. Login -> engine chal raha hai?
 4. Note: agla git push phir naya deploy karega. Isliye assistant ko batao (Step 8) ki kaunsa commit kharab tha. Detail: `docs/ROLLBACK.md`.

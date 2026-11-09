@@ -3,7 +3,7 @@
 All times are commit author times from `git log --format='%h %ad %s'`, shown as `HH:MM UTC (HH:MM PKT)` (PKT = UTC+5). "Deployed" means the commit went live on the Cloud service (Render, `sindhu-cloud-1.onrender.com`, branch `codex/trading-intelligence`); deploy times come from docs/ROLLBACK.md. Paper trading only in every version. No version demonstrated a trading edge.
 The build id is shown in the dashboard footer (`build <commit>-<hash>`, since V2) and in `/health/details` after login.
 
-## V4 - in progress (started 8 Nov 2026, 17:50 UTC (22:50 PKT)) - NOT deployed yet
+## V4 - in progress (started 8 Nov 2026, 17:50 UTC (22:50 PKT)) - V4 features NOT deployed yet (H3 carried only V3 work)
 Plan: docs/MASTER_PLAN_V4.md; live status: docs/MASTER_PLAN_V4_STATE.md. Commits so far on `masterplan/partA` (not merged to the deploy branch):
 - `9aba467` 17:51 UTC (22:51 PKT) 8 Nov - fix outdated L2 lesson test; add MASTER_PLAN_V4.md. `e36fb60` 17:56 UTC (22:56 PKT) - V4 state file.
 - `022a8e6` 18:14 UTC (23:14 PKT) - O2 HANDOVER folder: Hinglish/English README, 5 prompts with the hard rules, LATER_PLANS.
@@ -13,12 +13,15 @@ Plan: docs/MASTER_PLAN_V4.md; live status: docs/MASTER_PLAN_V4_STATE.md. Commits
 - `72a8ee2` 18:28 UTC (23:28 PKT) - V4 owner tasks in OWNER_TODO (repo private / 2FA marked DONE).
 - `d9abaf0` 20:29 UTC (01:29 PKT, 9 Nov) - V3-WIRE proof: cluster, same-bet and heat caps fire through the live wallet path.
 - `65950c0` 20:31 UTC (01:31 PKT, 9 Nov) - T1/U3 backend: UTC+PKT formatter, daily Hinglish report, `/api/v4/aaj`, `/api/v4/daily-reports`.
-- This file (A5), docs/PROJECT_REVIEW.md, docs/PORTFOLIO_README.md.
+- Later commits (R1 pre-registration `f275173`/`040738a`, U5 login `4fbdef1`, Z1 `737c438`, ...): see `git log`. This file, docs/PROJECT_REVIEW.md and docs/PORTFOLIO_README.md landed inside `4fbdef1` (shared index), wording fixes after it.
 Next gate: H4 (Section 0 complete, full suite green, deploy, `/health` OK 15 min).
 
-## V3 - Gate H2 - `28ba1b5` - committed 8 Nov 2026, 14:38 UTC (19:38 PKT); deployed 14:41 UTC (19:41 PKT) - LIVE
+## V3 - Gate H3 - merge `115b950` (tree = `9aba467`) - deployed 8 Nov 2026, 20:32 UTC (9 Nov 01:32 PKT) - LIVE
+All post-H2 V3 work (soak monitor, WebSocket module off, L1/L2/X10/R2 wiring, Z1 evidence, V3 docs, UI1 Edge page and chips) plus the L2 test fix. Full suite on `9aba467`: 3,046 passed, 1 timing flake that passes alone. 9.5 h later: /health GET+HEAD 200, memory 201-219 MB, warm scans ~20 s (docs/MASTER_PLAN_V4_STATE.md, `e7af522`).
+
+## V3 - Gate H2 - `28ba1b5` - committed 8 Nov 2026, 14:38 UTC (19:38 PKT); deployed 14:41 UTC (19:41 PKT)
 S3 bounded resampled-candle cache; D3/D4 free context data and second-exchange cross-check; X06 macro event window, X07 stablecoin depeg pause, X08 same-bet cap, X09 capacity check; X01 signal expiry, X02 liquidity slippage, X05 shock pause, X12 drawdown throttle; X11 champion vs challenger (never promotes), X15 alert levels + daily digest, X16 drift report, X17 config change log (looser changes need confirm), X20 honest edge report; reports API, safety tiles on the System page; docs.
-After H2, committed but not deployed: `a00008f` soak monitor + WebSocket module, `b96d6b1` carry-over audit (25 DONE / 34 PARTIAL), `dd241cc` L1/L2/X10/R2 wired, `f5e4f5a` Z1 evidence (gate values, secret scan, zero-trade check), `300e6e1` V3 docs, `b9f9b49` 17:12 UTC (22:12 PKT) UI1 Edge page and status chips.
+After H2 (deployed later with H3): `a00008f` soak monitor + WebSocket module, `b96d6b1` carry-over audit (25 DONE / 34 PARTIAL), `dd241cc` L1/L2/X10/R2 wired, `f5e4f5a` Z1 evidence (gate values, secret scan, zero-trade check), `300e6e1` V3 docs, `b9f9b49` 17:12 UTC (22:12 PKT) UI1 Edge page and status chips.
 
 ## V3 - Gate H1 - `259a29f` - committed 8 Nov 2026, 11:40 UTC (16:40 PKT); deployed 11:46 UTC (16:46 PKT)
 Speed (S1 candle-close memo, S5 memory release, S6 cached strategy config, S9 7-day fast-role window): warm scan about 24 s on Supabase. Safety gates (D1 closed-candle guard tests, D2 data quality, X03 feed guard, X04 clock drift), wallet heat 4% and cluster 2% caps, X13 lockbox + test register, X14 reproducibility block, X18 owner-only backup export, X19 limit guardian, ST1-ST10 pre-registered research (0 ROBUST), Login V3 (private public surface), engine Start/Stop card on the System page.

@@ -1,7 +1,7 @@
 # Project review - 30 points (master plan V4 Section 10)
 
-Checked against the repo on 8 Nov 2026, 20:40 UTC (9 Nov 01:40 PKT), branch `masterplan/partA` at `65950c0` (+ this commit). Live Cloud is still Gate H2 `28ba1b5`.
-Status: **FIXED** (evidence in repo) / **IN PROGRESS** (partly done or being built) / **OWNER** (needs the owner) / **LATER** (plan only). A point is FIXED only when a file or commit proves it; nothing on Cloud after H2 is live yet.
+Checked against the repo on 8 Nov 2026, 20:40 UTC (9 Nov 01:40 PKT), branch `masterplan/partA` at `65950c0` (+ this commit). Live Cloud: Gate H3 merge `115b950` (= `9aba467`, deployed 8 Nov 20:32 UTC (9 Nov 01:32 PKT)); no V4 feature is live yet.
+Status: **FIXED** (evidence in repo) / **IN PROGRESS** (partly done or being built) / **OWNER** (needs the owner) / **LATER** (plan only). A point is FIXED only when a file or commit proves it; V4 work is not on Cloud yet.
 
 ## A. 10 mistakes
 | # | Point | Status | Proof (one line) |
@@ -14,7 +14,7 @@ Status: **FIXED** (evidence in repo) / **IN PROGRESS** (partly done or being bui
 | 6 | Many strategies failed, mostly 1m/15m | IN PROGRESS | ST1-ST10 0 ROBUST (docs/STRATEGIES_V3_SUMMARY.md); V4 R1 daily strategies work started (research/r1/, uncommitted at review time) - NOT VERIFIED |
 | 7 | Heavy scan on a tiny free server | IN PROGRESS | Scan ~24 s, RSS 216-245 MB after H1 (S1 memo `5c5d132`, S9 `977fb50`, S5 `40cb102`); full tiered bias->armed->entry (V3-S1) still PARTIAL; V4 state says ~350 MB of 450 MB |
 | 8 | Two tools and branches (Codex + Claude) mixed code | IN PROGRESS | Codex cleanup `cf5dc40` (docs/CODEX_CLEANUP.md); one deploy branch rule; old Render service on `main` still to suspend (owner task 7); several local branches remain |
-| 9 | Moving on while tests failed | IN PROGRESS | V4 rule 8; failing test found on `b9f9b49` fixed in `9aba467` before H4; CI .github/workflows/tests.yml runs but Render does not wait for it (owner setting, OWNER_TODO section M) |
+| 9 | Moving on while tests failed | IN PROGRESS | V4 rule 8; failing test found on `b9f9b49` fixed in `9aba467`, full suite 3,046 passed before the H3 deploy; CI .github/workflows/tests.yml runs but Render does not wait for it (owner setting, OWNER_TODO section M) |
 | 10 | Plan too big for the time | IN PROGRESS | V4 Section 3 tiers MUST/SHOULD/COULD/LATER and "drop COULD first"; V3 ended ~70% audited (docs/CARRY_OVER_AUDIT.md) - outcome for V4 not known yet |
 
 ## B. 10 suggestions
