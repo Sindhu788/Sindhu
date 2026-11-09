@@ -95,6 +95,7 @@
     el.innerHTML = `
       <div class="notice" id="edDisc">${icon("info")}<div><strong>Paper trading and backtests only.</strong> <span id="edDiscText">These numbers are from paper trading and backtests. They do not predict future results.</span>
         Each strategy is labelled TOO EARLY, NO EDGE DEMONSTRATED or PROMISING BUT FRAGILE. Nothing here is proof of an edge. Anything not measured says ${NV}.</div></div>
+      <p class="t-hint" style="margin-top:8px">Loaded ${esc(f.time(new Date()))}.</p>
       <h3 style="margin:20px 0 10px">Edge report</h3><div id="edBody">${S2.skeleton(4)}</div>
       <div class="ds-grid" style="margin-top:20px">
         <div class="card span-6"><div class="card-h"><h3>Backtest vs live</h3><span class="t-hint">drift, 30 days</span></div><div class="card-b" id="edDrift">${S2.skeleton(3)}</div></div>
