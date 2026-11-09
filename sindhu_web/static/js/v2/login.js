@@ -1,66 +1,46 @@
-/* SINDHU sign-in (login v3). Phase 1: short intro (once per browser session; never with reduced motion).
-   Phase 2: the core moves aside and the sign-in card slides in. The form works without the animation. */
+/* SINDHU sign-in (login v4). First view: the full-screen brain. "Sign in" (top right) slides a glass panel in from the right;
+   the brain dims behind it. Esc / the close button / a click outside closes it. The form works without the animation or JS styling. */
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
-  const KEY = "sx_intro_done";
-  const BOOT = ["Neural core initializing", "Memory lattice mapped", "Data streams 48 / 48 synchronized",
-                "Reasoning layer coherent", "Identity check awaiting operator"];
-  const INTRO_MS = 5600;
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let mode = "login", csrf = "", core = null, timers = [], phase = "";
+  let mode = "login", csrf = "", core = null, open = false;
 
-  const narrow = () => window.innerWidth < 820;
-  function setPhase(p) { phase = p; root.setAttribute("data-phase", p); }
-  function introSeen() { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
-  function markSeen() { try { sessionStorage.setItem(KEY, "1"); } catch (e) { /* private mode */ } }
-
-  // ---------- core animation
+  // ---------- brain backdrop
   function startCore() {
-    if (!window.SXCore) return;
+    if (!window.SXBrain) return;
     const cores = navigator.hardwareConcurrency || 8, mem = navigator.deviceMemory || 8;
     try {
-      core = window.SXCore.create($("sxCanvas"), { low: cores <= 4 || mem <= 4, still: reduce });
+      core = window.SXBrain.create($("sxCanvas"), { low: cores <= 4 || mem <= 4, still: reduce });
+      core.start();
     } catch (e) { core = null; }
   }
 
-  // ---------- phase 1: intro
-  function runIntro() {
-    setPhase("intro");
-    $("sxCard").inert = true;
-    if (core) { core.layout("center", true); core.start(); }
-    const log = $("sxLog"), bar = $("sxBar");
-    BOOT.forEach((line, i) => timers.push(setTimeout(() => {
-      const li = document.createElement("li");
-      li.textContent = line;
-      log.appendChild(li);
-    }, 500 + i * 1000)));
-    const t0 = performance.now();
-    const tick = () => {
-      const p = Math.min(1, (performance.now() - t0) / INTRO_MS);
-      bar.style.transform = "scaleX(" + p.toFixed(3) + ")";
-      $("sxPct").textContent = Math.round(p * 100) + "%";
-      if (p < 1) timers.push(setTimeout(tick, 50)); else ready();
-    };
-    tick();
+  // ---------- panel
+  function focusables() {
+    return Array.from($("sxCard").querySelectorAll("button, input, [href], [tabindex]:not([tabindex='-1'])"))
+      .filter(el => !el.disabled && !el.closest("[hidden]") && el.offsetParent !== null);
   }
-
-  function ready() {
-    if (phase !== "intro") return;
-    setPhase("ready");
-    $("sxEnter").focus({ preventScroll: true });
+  function openPanel() {
+    if (open) return;
+    open = true;
+    const card = $("sxCard");
+    card.inert = false; card.removeAttribute("aria-hidden");
+    root.setAttribute("data-panel", "open");
+    $("sxOpen").setAttribute("aria-expanded", "true");
+    if (core) core.dim(true);
+    requestAnimationFrame(() => $("sxUser").focus({ preventScroll: true }));
   }
-
-  // ---------- phase 2: sign-in card
-  function showLogin(instant) {
-    timers.forEach(clearTimeout); timers = [];
-    markSeen();
-    setPhase("login");
-    if (instant) root.setAttribute("data-instant", "1");
-    $("sxCard").inert = false;
-    if (core) { core.layout(narrow() ? "top" : "side", instant || reduce); core.start(); }
-    setTimeout(() => $("sxUser").focus({ preventScroll: true }), instant ? 0 : 450);
+  function closePanel() {
+    if (!open) return;
+    open = false;
+    const card = $("sxCard");
+    card.inert = true; card.setAttribute("aria-hidden", "true");
+    root.setAttribute("data-panel", "closed");
+    $("sxOpen").setAttribute("aria-expanded", "false");
+    if (core) core.dim(false);
+    $("sxOpen").focus({ preventScroll: true });
   }
 
   // ---------- form
@@ -133,15 +113,26 @@
     const caps = e => { if (e.getModifierState) $("sxCaps").hidden = !e.getModifierState("CapsLock"); };
     ["sxUser", "sxPass", "sxPass2"].forEach(id => { $(id).addEventListener("keydown", caps); $(id).addEventListener("keyup", caps); });
     $("sxForm").addEventListener("submit", submit);
-    $("sxSkip").addEventListener("click", () => showLogin(false));
-    $("sxEnter").addEventListener("click", () => showLogin(false));
-    document.addEventListener("keydown", e => {
-      if (phase === "ready" && e.key === "Enter") { e.preventDefault(); showLogin(false); }
-      else if ((phase === "intro" || phase === "ready") && e.key === "Escape") showLogin(false);
+    $("sxOpen").addEventListener("click", openPanel);
+    $("sxClose").addEventListener("click", closePanel);
+    $("sxScrim").addEventListener("click", closePanel);
+    const lost = $("sxLost");
+    lost.addEventListener("click", () => {
+      const note = $("sxLostNote"), show = note.hidden;
+      note.hidden = !show;
+      lost.setAttribute("aria-expanded", String(show));
     });
-    window.addEventListener("resize", () => { if (phase === "login" && core) core.layout(narrow() ? "top" : "side", true); });
-    const clock = () => { $("sxClock").textContent = new Date().toISOString().slice(11, 19) + " UTC"; };
-    clock(); setInterval(clock, 1000);
+    document.addEventListener("keydown", e => {
+      if (!open) return;
+      if (e.key === "Escape") { e.preventDefault(); closePanel(); return; }
+      if (e.key !== "Tab") return;
+      const f = focusables();                                    // keep Tab inside the open panel
+      if (!f.length) return;
+      const first = f[0], lastEl = f[f.length - 1];
+      if (!$("sxCard").contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    });
     try { $("sxBuild").textContent = JSON.parse($("sx-build").textContent || '""'); } catch (e) { /* none */ }
   }
 
@@ -154,10 +145,13 @@
   }
 
   function boot() {
+    root.setAttribute("data-js", "1");
     root.setAttribute("data-motion", reduce ? "reduced" : "full");
+    root.setAttribute("data-panel", "closed");
+    const card = $("sxCard");
+    card.inert = true; card.setAttribute("aria-hidden", "true");
     wire();
     startCore();
-    if (reduce || introSeen()) showLogin(true); else runIntro();
     status();
     getCsrf();
   }
