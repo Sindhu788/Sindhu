@@ -2211,8 +2211,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 540,
+    "final_equity": 149.6225
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:1",
@@ -2228,8 +2231,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 525,
+    "final_equity": 144.4702
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:2",
@@ -2245,8 +2251,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 524,
+    "final_equity": 103.5157
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:3",
@@ -2262,8 +2271,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 433,
+    "final_equity": 64.5909
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:4",
@@ -2279,8 +2291,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 420,
+    "final_equity": 164.2941
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:5",
@@ -2296,8 +2311,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 400,
+    "final_equity": 174.3254
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:6",
@@ -2313,8 +2331,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 332,
+    "final_equity": 99.3464
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:7",
@@ -2330,8 +2351,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 320,
+    "final_equity": 64.1152
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:8",
@@ -2347,8 +2371,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 324,
+    "final_equity": 42.0401
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:9",
@@ -2364,8 +2391,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 273,
+    "final_equity": 35.8369
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:10",
@@ -2381,8 +2411,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 267,
+    "final_equity": 51.7349
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:11",
@@ -2398,8 +2431,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.004995004995004995,
+   "result": {
+    "trades": 263,
+    "final_equity": 51.8758
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:12",
@@ -2415,8 +2451,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 231,
+    "final_equity": 46.5601
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:13",
@@ -2432,8 +2471,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 221,
+    "final_equity": 39.5141
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:14",
@@ -2449,8 +2491,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.003996003996003996,
+   "result": {
+    "trades": 223,
+    "final_equity": 23.6306
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:15",
@@ -2466,8 +2511,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 183,
+    "final_equity": 33.0196
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:16",
@@ -2483,8 +2531,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 180,
+    "final_equity": 33.1731
+   }
   },
   {
    "id": "v4:X1-DON-TRAIL:17",
@@ -2500,8 +2551,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.005994005994005994,
+   "result": {
+    "trades": 177,
+    "final_equity": 35.5611
+   }
   },
   {
    "id": "v4:X1-DON-TIME:0",
@@ -2517,8 +2571,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 551,
+    "final_equity": 17.7367
+   }
   },
   {
    "id": "v4:X1-DON-TIME:1",
@@ -2534,8 +2591,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 532,
+    "final_equity": 83.0529
+   }
   },
   {
    "id": "v4:X1-DON-TIME:2",
@@ -2551,8 +2611,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 521,
+    "final_equity": 97.7654
+   }
   },
   {
    "id": "v4:X1-DON-TIME:3",
@@ -2568,8 +2631,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.029970029970029972,
+   "result": {
+    "trades": 432,
+    "final_equity": 12.8258
+   }
   },
   {
    "id": "v4:X1-DON-TIME:4",
@@ -2585,8 +2651,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.005994005994005994,
+   "result": {
+    "trades": 416,
+    "final_equity": 67.5712
+   }
   },
   {
    "id": "v4:X1-DON-TIME:5",
@@ -2602,8 +2671,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.012987012987012988,
+   "result": {
+    "trades": 391,
+    "final_equity": 144.4961
+   }
   },
   {
    "id": "v4:X1-DON-TIME:6",
@@ -2619,8 +2691,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 327,
+    "final_equity": 48.3083
+   }
   },
   {
    "id": "v4:X1-DON-TIME:7",
@@ -2636,8 +2711,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 325,
+    "final_equity": 55.0539
+   }
   },
   {
    "id": "v4:X1-DON-TIME:8",
@@ -2653,8 +2731,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 321,
+    "final_equity": 49.1717
+   }
   },
   {
    "id": "v4:X1-DON-TIME:9",
@@ -2670,8 +2751,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 263,
+    "final_equity": 28.1762
+   }
   },
   {
    "id": "v4:X1-DON-TIME:10",
@@ -2687,8 +2771,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 254,
+    "final_equity": 34.1822
+   }
   },
   {
    "id": "v4:X1-DON-TIME:11",
@@ -2704,8 +2791,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.029970029970029972,
+   "result": {
+    "trades": 252,
+    "final_equity": 83.4091
+   }
   },
   {
    "id": "v4:X1-DON-TIME:12",
@@ -2721,8 +2811,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 225,
+    "final_equity": 33.9993
+   }
   },
   {
    "id": "v4:X1-DON-TIME:13",
@@ -2738,8 +2831,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 220,
+    "final_equity": 33.5791
+   }
   },
   {
    "id": "v4:X1-DON-TIME:14",
@@ -2755,8 +2851,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 223,
+    "final_equity": 24.7263
+   }
   },
   {
    "id": "v4:X1-DON-TIME:15",
@@ -2772,8 +2871,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.029970029970029972,
+   "result": {
+    "trades": 179,
+    "final_equity": 13.971
+   }
   },
   {
    "id": "v4:X1-DON-TIME:16",
@@ -2789,8 +2891,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.007992007992007992,
+   "result": {
+    "trades": 173,
+    "final_equity": 23.1305
+   }
   },
   {
    "id": "v4:X1-DON-TIME:17",
@@ -2806,8 +2911,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.022977022977022976,
+   "result": {
+    "trades": 167,
+    "final_equity": 60.0887
+   }
   },
   {
    "id": "v4:X1-DON-PTP:0",
@@ -2823,8 +2931,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 590,
+    "final_equity": 22.7095
+   }
   },
   {
    "id": "v4:X1-DON-PTP:1",
@@ -2840,8 +2951,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 589,
+    "final_equity": 28.1638
+   }
   },
   {
    "id": "v4:X1-DON-PTP:2",
@@ -2857,8 +2971,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 590,
+    "final_equity": 48.7844
+   }
   },
   {
    "id": "v4:X1-DON-PTP:3",
@@ -2874,8 +2991,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 461,
+    "final_equity": 28.1977
+   }
   },
   {
    "id": "v4:X1-DON-PTP:4",
@@ -2891,8 +3011,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 461,
+    "final_equity": 28.1832
+   }
   },
   {
    "id": "v4:X1-DON-PTP:5",
@@ -2908,8 +3031,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 458,
+    "final_equity": 30.1809
+   }
   },
   {
    "id": "v4:X1-DON-PTP:6",
@@ -2925,8 +3051,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 356,
+    "final_equity": 14.5401
+   }
   },
   {
    "id": "v4:X1-DON-PTP:7",
@@ -2942,8 +3071,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 354,
+    "final_equity": 22.9382
+   }
   },
   {
    "id": "v4:X1-DON-PTP:8",
@@ -2959,8 +3091,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 355,
+    "final_equity": 28.3204
+   }
   },
   {
    "id": "v4:X1-DON-PTP:9",
@@ -2976,8 +3111,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 292,
+    "final_equity": 11.667
+   }
   },
   {
    "id": "v4:X1-DON-PTP:10",
@@ -2993,8 +3131,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 290,
+    "final_equity": 17.2755
+   }
   },
   {
    "id": "v4:X1-DON-PTP:11",
@@ -3010,8 +3151,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 289,
+    "final_equity": 19.1184
+   }
   },
   {
    "id": "v4:X1-DON-PTP:12",
@@ -3027,8 +3171,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 242,
+    "final_equity": 12.2691
+   }
   },
   {
    "id": "v4:X1-DON-PTP:13",
@@ -3044,8 +3191,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 241,
+    "final_equity": 14.9674
+   }
   },
   {
    "id": "v4:X1-DON-PTP:14",
@@ -3061,8 +3211,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 242,
+    "final_equity": 17.4816
+   }
   },
   {
    "id": "v4:X1-DON-PTP:15",
@@ -3078,8 +3231,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.003996003996003996,
+   "result": {
+    "trades": 193,
+    "final_equity": 7.6753
+   }
   },
   {
    "id": "v4:X1-DON-PTP:16",
@@ -3095,8 +3251,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.006993006993006993,
+   "result": {
+    "trades": 193,
+    "final_equity": 8.4284
+   }
   },
   {
    "id": "v4:X1-DON-PTP:17",
@@ -3112,8 +3271,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.00999000999000999,
+   "result": {
+    "trades": 193,
+    "final_equity": 12.7257
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:0",
@@ -3129,8 +3291,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 1098,
+    "final_equity": 47.8205
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:1",
@@ -3146,8 +3311,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 1069,
+    "final_equity": 71.7864
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:2",
@@ -3163,8 +3331,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 1038,
+    "final_equity": 61.6371
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:3",
@@ -3180,8 +3351,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 959,
+    "final_equity": 96.6996
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:4",
@@ -3197,8 +3371,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 875,
+    "final_equity": 169.3707
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:5",
@@ -3214,8 +3391,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 852,
+    "final_equity": 123.0047
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:6",
@@ -3231,8 +3411,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 885,
+    "final_equity": 32.2142
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:7",
@@ -3248,8 +3431,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 871,
+    "final_equity": 39.561
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:8",
@@ -3265,8 +3451,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 841,
+    "final_equity": 39.7025
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:9",
@@ -3282,8 +3471,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 819,
+    "final_equity": 64.4285
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:10",
@@ -3299,8 +3491,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 779,
+    "final_equity": 70.0643
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:11",
@@ -3316,8 +3511,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 730,
+    "final_equity": 67.4486
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:12",
@@ -3333,8 +3531,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 738,
+    "final_equity": 10.885
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:13",
@@ -3350,8 +3551,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 725,
+    "final_equity": 15.5719
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:14",
@@ -3367,8 +3571,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 716,
+    "final_equity": 14.7585
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:15",
@@ -3384,8 +3591,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 686,
+    "final_equity": 19.2505
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:16",
@@ -3401,8 +3611,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 656,
+    "final_equity": 21.9335
+   }
   },
   {
    "id": "v4:X1-TSMF-TRAIL:17",
@@ -3418,8 +3631,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 628,
+    "final_equity": 23.2443
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:0",
@@ -3435,8 +3651,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 1068,
+    "final_equity": 52.1804
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:1",
@@ -3452,8 +3671,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 1038,
+    "final_equity": 70.3737
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:2",
@@ -3469,8 +3691,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1026,
+    "final_equity": 99.4815
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:3",
@@ -3486,8 +3711,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 910,
+    "final_equity": 87.6017
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:4",
@@ -3503,8 +3731,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 859,
+    "final_equity": 119.9385
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:5",
@@ -3520,8 +3751,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.004995004995004995,
+   "result": {
+    "trades": 838,
+    "final_equity": 186.2584
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:6",
@@ -3537,8 +3771,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.012987012987012988,
+   "result": {
+    "trades": 842,
+    "final_equity": 55.0545
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:7",
@@ -3554,8 +3791,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.01098901098901099,
+   "result": {
+    "trades": 827,
+    "final_equity": 54.4883
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:8",
@@ -3571,8 +3811,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.016983016983016984,
+   "result": {
+    "trades": 802,
+    "final_equity": 45.2199
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:9",
@@ -3588,8 +3831,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.016983016983016984,
+   "result": {
+    "trades": 719,
+    "final_equity": 78.5646
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:10",
@@ -3605,8 +3851,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.016983016983016984,
+   "result": {
+    "trades": 703,
+    "final_equity": 44.8199
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:11",
@@ -3622,8 +3871,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.01098901098901099,
+   "result": {
+    "trades": 675,
+    "final_equity": 51.2645
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:12",
@@ -3639,8 +3891,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.00999000999000999,
+   "result": {
+    "trades": 690,
+    "final_equity": 18.9005
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:13",
@@ -3656,8 +3911,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.002997002997002997,
+   "result": {
+    "trades": 670,
+    "final_equity": 40.3818
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:14",
@@ -3673,8 +3931,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.003996003996003996,
+   "result": {
+    "trades": 649,
+    "final_equity": 43.4
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:15",
@@ -3690,8 +3951,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.01998001998001998,
+   "result": {
+    "trades": 582,
+    "final_equity": 28.7773
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:16",
@@ -3707,8 +3971,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.008991008991008992,
+   "result": {
+    "trades": 556,
+    "final_equity": 60.8764
+   }
   },
   {
    "id": "v4:X1-TSMF-TIME:17",
@@ -3724,8 +3991,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.00999000999000999,
+   "result": {
+    "trades": 534,
+    "final_equity": 85.2165
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:0",
@@ -3741,8 +4011,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.000999000999000999,
+   "result": {
+    "trades": 1152,
+    "final_equity": 18.0584
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:1",
@@ -3758,8 +4031,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1150,
+    "final_equity": 22.4876
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:2",
@@ -3775,8 +4051,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1140,
+    "final_equity": 24.478
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:3",
@@ -3792,8 +4071,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1084,
+    "final_equity": 28.2107
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:4",
@@ -3809,8 +4091,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1067,
+    "final_equity": 40.0787
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:5",
@@ -3826,8 +4111,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.001998001998001998,
+   "result": {
+    "trades": 1029,
+    "final_equity": 44.9873
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:6",
@@ -3843,8 +4131,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.01098901098901099,
+   "result": {
+    "trades": 909,
+    "final_equity": 16.1847
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:7",
@@ -3860,8 +4151,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.012987012987012988,
+   "result": {
+    "trades": 908,
+    "final_equity": 17.9782
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:8",
@@ -3877,8 +4171,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.007992007992007992,
+   "result": {
+    "trades": 900,
+    "final_equity": 18.8961
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:9",
@@ -3894,8 +4191,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.006993006993006993,
+   "result": {
+    "trades": 864,
+    "final_equity": 25.1927
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:10",
@@ -3911,8 +4211,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.011988011988011988,
+   "result": {
+    "trades": 855,
+    "final_equity": 28.6571
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:11",
@@ -3928,8 +4231,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.01098901098901099,
+   "result": {
+    "trades": 820,
+    "final_equity": 27.8586
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:12",
@@ -3945,8 +4251,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.00999000999000999,
+   "result": {
+    "trades": 749,
+    "final_equity": 11.6361
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:13",
@@ -3962,8 +4271,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.004995004995004995,
+   "result": {
+    "trades": 745,
+    "final_equity": 12.8263
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:14",
@@ -3979,8 +4291,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.004995004995004995,
+   "result": {
+    "trades": 732,
+    "final_equity": 16.7595
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:15",
@@ -3996,8 +4311,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.003996003996003996,
+   "result": {
+    "trades": 713,
+    "final_equity": 19.7228
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:16",
@@ -4013,8 +4331,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.004995004995004995,
+   "result": {
+    "trades": 703,
+    "final_equity": 22.6486
+   }
   },
   {
    "id": "v4:X1-TSMF-PTP:17",
@@ -4030,8 +4351,11 @@
    "universe": "universe_v2 (20 coins, daily)",
    "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
    "source": "research.r1.x1 prereg 5df745e (docs/strategies_v4/X1_PREREG.md)",
-   "p_value": null,
-   "result": null
+   "p_value": 0.003996003996003996,
+   "result": {
+    "trades": 680,
+    "final_equity": 28.225
+   }
   }
  ]
 }
