@@ -4906,6 +4906,122 @@
     "trades": 701,
     "final_equity": 3.3184
    }
+  },
+  {
+   "id": "v4:ST-PB4H:0",
+   "registered_at": "2026-11-16T16:21:57+00:00",
+   "strategy": "ST-PB4H net 1:2 (4h, daily bias, BTC 200d)",
+   "params": {
+    "rsi_lo": 40,
+    "rsi_hi": 55,
+    "dist": 0.5
+   },
+   "universe": "MAIN_WALLET allowlist (10 coins)",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:ST-PB4H:1",
+   "registered_at": "2026-11-16T16:21:57+00:00",
+   "strategy": "ST-PB4H net 1:2 (4h, daily bias, BTC 200d)",
+   "params": {
+    "rsi_lo": 40,
+    "rsi_hi": 55,
+    "dist": 0.75
+   },
+   "universe": "MAIN_WALLET allowlist (10 coins)",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:ST-PB4H:2",
+   "registered_at": "2026-11-16T16:21:57+00:00",
+   "strategy": "ST-PB4H net 1:2 (4h, daily bias, BTC 200d)",
+   "params": {
+    "rsi_lo": 35,
+    "rsi_hi": 50,
+    "dist": 0.5
+   },
+   "universe": "MAIN_WALLET allowlist (10 coins)",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:ST-PB4H:3",
+   "registered_at": "2026-11-16T16:21:57+00:00",
+   "strategy": "ST-PB4H net 1:2 (4h, daily bias, BTC 200d)",
+   "params": {
+    "rsi_lo": 35,
+    "rsi_hi": 50,
+    "dist": 0.75
+   },
+   "universe": "MAIN_WALLET allowlist (10 coins)",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:ST-BR4H:0",
+   "registered_at": "2026-11-16T16:21:58+00:00",
+   "strategy": "ST-BR4H net 1:2 (4h, daily bias, BTC 200d)",
+   "params": {
+    "lookback": 20,
+    "window": 6
+   },
+   "universe": "MAIN_WALLET allowlist (10 coins)",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:ST-BR4H:1",
+   "registered_at": "2026-11-16T16:21:58+00:00",
+   "strategy": "ST-BR4H net 1:2 (4h, daily bias, BTC 200d)",
+   "params": {
+    "lookback": 20,
+    "window": 10
+   },
+   "universe": "MAIN_WALLET allowlist (10 coins)",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:ST-BR4H:2",
+   "registered_at": "2026-11-16T16:21:58+00:00",
+   "strategy": "ST-BR4H net 1:2 (4h, daily bias, BTC 200d)",
+   "params": {
+    "lookback": 30,
+    "window": 6
+   },
+   "universe": "MAIN_WALLET allowlist (10 coins)",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md)",
+   "p_value": null,
+   "result": null
+  },
+  {
+   "id": "v4:ST-BR4H:3",
+   "registered_at": "2026-11-16T16:21:58+00:00",
+   "strategy": "ST-BR4H net 1:2 (4h, daily bias, BTC 200d)",
+   "params": {
+    "lookback": 30,
+    "window": 10
+   },
+   "universe": "MAIN_WALLET allowlist (10 coins)",
+   "window": "dev 2025-11-01..2026-07-08",
+   "source": "research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md)",
+   "p_value": null,
+   "result": null
   }
  ]
 }
