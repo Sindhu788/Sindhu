@@ -30,7 +30,7 @@ from sindhu_web.api import (
     risk_department as risk_department_api, memory_core as memory_core_api,
     dashboard_scores as dashboard_scores_api, project_meta as project_meta_api,
     time_machine as time_machine_api, timeline_compare as timeline_compare_api,
-    report_builder as report_builder_api, ops_checks as ops_checks_api, wallet as wallet_api, summary as summary_api, v2_pages as v2_pages_api,
+    report_builder as report_builder_api, ops_checks as ops_checks_api, wallet as wallet_api, summary as summary_api, v2_pages as v2_pages_api, private_access_api,
 )
 
 _STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
@@ -283,6 +283,11 @@ def create_app():
         return await token_guard_middleware(request, call_next)
 
     @app.middleware("http")
+    async def _private_access(request: Request, call_next):         # Prompt 2: entry link, access code, guest role (outside the token guard)
+        from sindhu_web import private_access
+        return await private_access.middleware(request, call_next)
+
+    @app.middleware("http")
     async def _security_headers(request: Request, call_next):     # master plan V2 LG4 (CSP etc. on every HTML page)
         from sindhu_web.security import security_headers_middleware
         return await security_headers_middleware(request, call_next)
@@ -318,7 +323,7 @@ def create_app():
                    incidents_api.router, weekly_snapshot_api.router, infra_weekly_digest_api.router,
                    self_learning_api.router, risk_department_api.router, memory_core_api.router,
                    dashboard_scores_api.router, project_meta_api.router, time_machine_api.router,
-                   timeline_compare_api.router, report_builder_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router):
+                   timeline_compare_api.router, report_builder_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router, private_access_api.router):
         app.include_router(router)
     from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18 (same export as Cloud, behind login)
     app.include_router(_backup_v3.router)

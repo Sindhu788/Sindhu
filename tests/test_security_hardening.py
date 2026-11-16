@@ -7,7 +7,7 @@ def test_security_headers_on_every_response(test_db):
     for path in ("/health", "/login", "/api/paper-trading/status"):
         r = c.get(path)
         assert r.headers["x-content-type-options"] == "nosniff" and r.headers["x-frame-options"] == "DENY"
-        assert r.headers["referrer-policy"] == "same-origin"
+        assert r.headers["referrer-policy"] == "no-referrer"       # Prompt 2 P2-2 (was same-origin)
 
 
 def test_login_is_throttled_per_client_and_expires(test_db, monkeypatch):

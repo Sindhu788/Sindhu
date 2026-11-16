@@ -221,6 +221,11 @@ def _loop(engine_obj_getter, every):
             check_once(engine_obj_getter())
         except Exception:
             pass
+        try:                                     # Prompt 2: guest-link "5 minutes left" / "expired" notices (never raises)
+            from sindhu_web import private_access
+            private_access.tick()
+        except Exception:
+            pass
         time.sleep(every)
 
 
