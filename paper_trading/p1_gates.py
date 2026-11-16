@@ -29,6 +29,7 @@ BAD_STATES = {"trending_down": "REGIME_DOWN", "volatile": "REGIME_VOLATILE"}
 PKT = timezone(timedelta(hours=5))
 _BTC_TTL_STATE_S = 120.0
 _BTC_TTL_MA_S = 3600.0
+_FAIL_RETRY_S = 300.0                 # after a failed read, wait 5 minutes before trying the network again
 _BTC_STALE_OK_S = 48 * 3600.0         # a failed refresh may reuse the last good 200-day reading for at most 48 h, then the gate fails closed
 _cache = {}
 
@@ -92,6 +93,9 @@ def btc_state(exchange, now=None):
     hit = _cache.get(("state", exchange))
     if hit and now - hit[0] < _BTC_TTL_STATE_S:
         return hit[1]
+    failed = _cache.get(("state_fail", exchange))
+    if failed and now - failed < _FAIL_RETRY_S:
+        return hit[1] if hit and now - hit[0] < 900 else None
     try:
         from paper_trading import market_state
         snap = market_state.classify(exchange, "BTC/USDT")
@@ -101,6 +105,7 @@ def btc_state(exchange, now=None):
     if val is not None:
         _cache[("state", exchange)] = (now, val)
         return val
+    _cache[("state_fail", exchange)] = now
     return hit[1] if hit and now - hit[0] < 900 else None
 
 
@@ -112,6 +117,9 @@ def btc_vs_ma(exchange, now=None):
     hit = _cache.get(("ma", exchange, n))
     if hit and now - hit[0] < _BTC_TTL_MA_S:
         return hit[1]
+    failed = _cache.get(("ma_fail", exchange, n))
+    if failed and now - failed < _FAIL_RETRY_S:                    # a failed read is not retried on every offer (no repeated downloads)
+        return hit[1] if hit and now - hit[0] < _BTC_STALE_OK_S else None
     val = None
     try:
         from data_engine.resample import get_ohlcv
@@ -126,7 +134,13 @@ def btc_vs_ma(exchange, now=None):
         val = None
     if val is not None:
         _cache[("ma", exchange, n)] = (now, val)
+        try:                                                        # one evidence line per hourly refresh (Render log)
+            from data_engine.logging_setup import log
+            log(f"[p1-regime] BTC close {val[0]:.0f} vs {n}-day average {val[1]:.0f}: {'ABOVE (longs allowed by this rule)' if val[0] >= val[1] else 'BELOW (no new long)'}")
+        except Exception:
+            pass
         return val
+    _cache[("ma_fail", exchange, n)] = now
     return hit[1] if hit and now - hit[0] < _BTC_STALE_OK_S else None
 
 

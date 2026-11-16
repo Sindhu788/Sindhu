@@ -404,3 +404,17 @@ def test_f8_waits_for_open_positions(w, monkeypatch):
 
 def test_f8_a_new_wallet_is_epoch_2(w):
     assert w.epoch_info()["epoch"] == 2 and w.epoch_info()["archived_epoch1_trades"] == 0
+
+
+def test_failed_btc_reads_are_not_retried_every_call(monkeypatch):
+    g._cache.clear()
+    calls = []
+
+    def boom(*a, **k):
+        calls.append(1)
+        raise RuntimeError("no data")
+    monkeypatch.setattr("data_engine.resample.get_ohlcv", boom)
+    assert g.btc_vs_ma("okx", 1000.0) is None and g.btc_vs_ma("okx", 1100.0) is None
+    assert len(calls) == 1                                  # second call inside the 5-minute window does not hit the network
+    assert g.btc_vs_ma("okx", 1400.0) is None and len(calls) == 2
+    g._cache.clear()
