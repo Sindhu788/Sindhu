@@ -3,14 +3,12 @@ Base: branch prompt3/brain in D:\sindhu_p3 = Prompt 2 (410434b) + Prompt 1 (76d3
 | id | status | commit | time UTC / PKT | next action |
 |---|---|---|---|---|
 | BASE | DONE | 05de116 | 2026-11-16 | - |
-| A1 prereg + register | DONE | d8434ae | 2026-11-16 | - |
-| A2/A3 rules + tests | DONE | 9516527 | 2026-11-16 | 11 tests in tests/test_p3_rules.py |
-| A4 backtest | DONE | ac105e2 | 2026-11-16 | result: 0 trades, TOO EARLY (BTC below 200d whole window). docs/strategies_v4/P3_ST4H_RESULT.md |
-| A5 shadow wiring | DONE (NOT VERIFIED live) | ac105e2 | 2026-11-16 | paper_trading/shadow_st4h.py, 4 tests; never run against a live exchange |
-| B login brain | IN_PROGRESS | this commit | 2026-11-16 | core_brain.js renders (WebGL, no console errors) but is TOO DIM/small at 800x450; last brightness edit may not have reached the browser (check the bundle cache in sindhu_web/assets.py, restart dev server). Then tune, take docs/design/login_desktop.png + login_mobile.png, test sign-in flash, reduced motion, no-WebGL. |
-| C design system | TODO | | | start with Home; open Settings > Guest links on the dev server |
-| E brain home | TODO | | | core_brain.js already has compact mode, setMood(), pulse() for it |
-| D wrap-up | TODO | | | full suite detached; PROMPT3_BACKLOG.md; PROMPT3_FINAL_REPORT.md |
+| A1-A4 | DONE | d8434ae, 9516527, ac105e2 | 2026-11-16 | result 0 trades, TOO EARLY |
+| A5 shadow wiring | PARTIAL | ac105e2 | 2026-11-16 | watch first Render day for SHADOW_ST4H journal rows |
+| B login brain | PARTIAL | 2c751ef, b7e020c | 2026-11-16 19:00 / 00:00 | polish folds; check flash, reduced motion, no-WebGL, fps in a browser |
+| C design system | PARTIAL | b7e020c | 2026-11-16 19:00 / 00:00 | tokens + Home + Guest links done; next Wallet, Strategies, Chart (backlog 2) |
+| E brain home | DONE (E7 partial) | b7e020c | 2026-11-16 19:00 / 00:00 | - |
+| D wrap-up | DONE | 0a57b1f + report commit | 2026-11-16 19:10 / 00:10 | read /tmp/fullP3.log and /tmp/fullP3_{0,1,2}.txt; put the result into PROMPT3_FINAL_REPORT.md |
+| DEPLOY | BLOCKED | | | needs Prompt 1 and Prompt 2 live on Render and the full suite green |
 
-Known: tests/test_v2_login_and_assets.py::test_html_500_never_shows_a_traceback fails on this branch (45 others in the 3 login files pass); not yet checked whether it already fails on the Prompt 2 branch.
-Dev server: python scripts/dev_local_server.py (port 8431, isolated data, test owner in %TEMP%/sindhu_p3_dev/dev_owner.txt; slow first start ~40 s).
+Dev server: python scripts/dev_local_server.py (port 8431; first start ~40 s; restart it after Python changes).
