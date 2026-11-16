@@ -157,19 +157,22 @@
         <label>Kitni der<select id="glTtl">${ttl.map(t => `<option value="${t}">${TT[t] || t}</option>`).join("")}</select></label>
         <label>Kitni baar khul sakta hai<select id="glUses">${Array.from({ length: cap }, (_, i) => `<option>${i + 1}</option>`).join("")}</select></label>
         <button class="btn primary" type="submit">Link banao</button></form>
-      <div id="glNew"></div>
+      <div id="glNew" style="min-width:0;max-width:100%;overflow-wrap:anywhere"></div>
       <h4>Banaye hue links</h4><div id="glList"></div>
       <p><button class="btn danger" id="glRevokeAll" type="button">Sab links band karo</button></p>
       <h4>Guest notices</h4><div id="glNotices" class="t-2"></div>`;
     const mins = s => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m` : `${Math.floor(s / 60)}m`;
-    box.querySelector("#glList").innerHTML = d.links.length ? `<table class="table"><tr><th>Naam</th><th>Halat</th><th>Bacha</th><th>Use</th><th>Pehli baar khula</th><th></th></tr>${d.links.map(l =>
+    const paint = d => {                                       // Prompt 3 fix: also called after "Link banao", so the new link shows in the list at once
+    box.querySelector("#glList").innerHTML = d.links.length ? `<div style="overflow-x:auto"><table class="table"><tr><th>Naam</th><th>Halat</th><th>Bacha</th><th>Use</th><th>Pehli baar khula</th><th></th></tr>${d.links.map(l =>
       `<tr><td>${esc(l.label)}</td><td>${esc(SL[l.status] || l.status)}</td><td>${l.status === "active" ? mins(l.seconds_left) : "-"}</td><td>${l.uses}/${l.max_uses}</td>
-       <td>${esc(l.first_opened_text || "-")}</td><td>${l.status === "active" || l.status === "used_up" ? `<button class="btn" data-rv="${esc(l.id)}">Band karo</button>` : ""}</td></tr>`).join("")}</table>` : `<p class="t-2">Abhi koi link nahi.</p>`;
+       <td>${esc(l.first_opened_text || "-")}</td><td>${l.status === "active" || l.status === "used_up" ? `<button class="btn" data-rv="${esc(l.id)}">Band karo</button>` : ""}</td></tr>`).join("")}</table></div>` : `<p class="t-2">Abhi koi link nahi.</p>`;
     box.querySelector("#glNotices").innerHTML = (d.notices || []).slice(0, 10).map(n => `<div>${esc(String(n.created_at).slice(0, 16).replace("T", " "))} UTC · ${esc(n.text)}</div>`).join("") || "Koi notice nahi.";
     box.querySelectorAll("[data-rv]").forEach(b => b.addEventListener("click", async () => {
       try { await S2.api(`/api/guest-links/${b.dataset.rv}/revoke`, { method: "POST" }); S2.toast("Link band ✓"); box.remove(); renderGuestLinks(body); }
       catch (e) { S2.toast(e.message); }
     }));
+    };
+    paint(d);
     box.querySelector("#glRevokeAll").addEventListener("click", async () => {
       if (!confirm("Sab guest links abhi band kar dun?")) return;
       try { const r = await S2.api("/api/guest-links/revoke-all", { method: "POST" }); S2.toast(`${r.revoked} link band ✓`); box.remove(); renderGuestLinks(body); }
@@ -180,9 +183,10 @@
       try {
         const r = await S2.api("/api/guest-links", { method: "POST", body: { label: box.querySelector("#glLabel").value.trim(), ttl: box.querySelector("#glTtl").value, max_uses: Number(box.querySelector("#glUses").value) } });
         box.querySelector("#glNew").innerHTML = `<div class="notice"><div><strong>Abhi copy karo: ye dobara nahi dikhega.</strong><br>
-          Link: <span class="mono" id="glUrl">${esc(r.url)}</span> <button class="btn" type="button" data-cp="glUrl">Copy</button><br>
+          Link: <span class="mono" id="glUrl" style="overflow-wrap:anywhere">${esc(r.url)}</span> <button class="btn" type="button" data-cp="glUrl">Copy</button><br>
           Password: <span class="mono" id="glPw">${esc(r.password)}</span> <button class="btn" type="button" data-cp="glPw">Copy</button><br>
           Khatam hoga: ${esc(r.expires_text)} · Khul sakta hai: ${r.max_uses} baar. Dono ko alag alag raaste se bhejo.</div></div>`;
+        try { paint(await S2.api("/api/guest-links")); } catch (x) { /* the list refreshes on the next visit */ }
         box.querySelectorAll("[data-cp]").forEach(b => b.addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText(document.getElementById(b.dataset.cp).textContent); S2.toast("Copied ✓"); }));
       } catch (err) { S2.toast(err.message); }
     });

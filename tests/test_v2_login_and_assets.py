@@ -225,6 +225,7 @@ def test_html_500_never_shows_a_traceback(client, monkeypatch):
     monkeypatch.setattr(auth, "is_valid_session", lambda t: True)
     import cloud_runtime.app as cloud
     c = TestClient(cloud.app, raise_server_exceptions=False, follow_redirects=False)
+    c.cookies.set(auth.SESSION_COOKIE, "x")      # Prompt 2: without any session cookie "/" is the neutral 404 before a session lookup
     r = c.get("/", headers={"accept": "text/html"})
     assert r.status_code == 500 and "Something went wrong" in r.text and "secret detail" not in r.text and "Traceback" not in r.text
 
