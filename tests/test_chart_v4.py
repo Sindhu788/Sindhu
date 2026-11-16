@@ -108,7 +108,7 @@ def test_endpoint_without_any_trace_says_not_verified(client):
 def test_exchange_feeds_allowed_only_on_the_signed_in_app_page(client):
     login_csp = client.get("/login").headers["content-security-policy"]
     assert "connect-src 'self';" in login_csp and "binance" not in login_csp.lower() and "okx" not in login_csp.lower()
-    assert client.get("/").status_code in (302, 303, 307)                           # signed out: redirect, no app CSP needed
+    assert client.get("/").status_code in (302, 303, 307, 404)                      # signed out: Prompt 2 neutral 404 (was a redirect), no app CSP
     _login(client)
     csp = client.get("/").headers["content-security-policy"]
     for host in ("https://data-api.binance.vision", "wss://data-stream.binance.vision", "wss://stream.binance.com", "wss://ws.okx.com:8443"):
