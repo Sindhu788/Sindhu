@@ -607,9 +607,15 @@ async def middleware(request, call_next):
             return r
         return box_page("/guest-access", "password")
 
+    # unknown paths (bot probes) cost nothing: same neutral 404, no session or database lookup
+    from sindhu_web import security as _sec
+    if not _sec._matches_any_route(request):
+        return neutral_404()
+
     # ---- guest session: read-only allowlist, everything else is 403
-    grow = await run_in_threadpool(guest_from_request, request)
-    owner_session = await run_in_threadpool(auth.is_valid_session, request.cookies.get(auth.SESSION_COOKIE))
+    grow = await run_in_threadpool(guest_from_request, request) if request.cookies.get(GUEST_COOKIE) else None
+    sess = request.cookies.get(auth.SESSION_COOKIE)
+    owner_session = bool(sess) and await run_in_threadpool(auth.is_valid_session, sess)
     if grow is not None and not owner_session:
         if guest_allowed(method, path):
             request.scope["sx_guest_ok"] = grow["id"]
