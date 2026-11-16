@@ -156,7 +156,7 @@ def test_guest_flow_read_only_and_403_matrix(client, pa):
     v = client.get("/api/guest/view")
     assert v.status_code == 200 and {"equity", "cash", "open", "closed"} <= set(v.json())
     assert "strategy" not in v.text.lower() and "token" not in v.text.lower()
-    for method, path in (("get", "/api/wallet"), ("get", "/api/guest-links"), ("post", "/api/guest-links"), ("post", "/api/wallet/resume"),
+    for method, path in (("get", "/api/wallet"), ("get", "/api/guest-links"), ("post", "/api/guest-links"), ("post", "/api/wallet/unpause/x"),
                          ("get", "/health/details"), ("get", "/api/token"), ("get", "/"), ("get", "/legacy"), ("get", "/api/settings"),
                          ("post", "/api/auth/logout"), ("get", "/static/js/app.js"), ("delete", "/api/guest-links/x"),
                          ("post", "/api/guest/view"), ("put", "/api/guest/view")):
