@@ -23,6 +23,7 @@ RULES = {
     "NO_ELIGIBLE_STRATEGY": ("amber", "amber", "Abhi koi strategy pass nahi hui, isliye Sindhu sirf dekh raha hai (shadow mode)."),
     "DAILY_LOSS_LIMIT": ("red", "red", "Aaj ki loss limit lag gayi hai, isliye Sindhu kal tak ruka hua hai."),
     "PAUSED": ("red", "red", "Wallet ruka hua hai. Dobara chalane ke liye aap ki ijazat chahiye."),
+    "ENGINE_STOPPED": ("amber", "amber", "Engine abhi band hai, isliye koi scan nahi ho raha."),
     "UNKNOWN": ("amber", "amber", "Halat abhi maloom nahi ho saki. Thori der mein dobara dekhein."),
 }
 EVENT_TEXT = {"opened": "Trade khola", "closed": "Trade band kiya", "rejected": "Signal chhor diya", "shadow": "Sirf dekha (shadow)",
@@ -107,9 +108,11 @@ def build():
     from paper_trading import ops_watch, wallet
     idle = _safe(wallet.idle_state, {"state": "UNKNOWN", "reason": "not available", "idle": True})
     state = idle.get("state") if idle.get("state") in RULES else "UNKNOWN"
-    mood, light, sentence = RULES[state]
     s = _safe(wallet.summary, {}) or {}
     hf = _safe(ops_watch.health_fields, {}) or {}
+    if state == "ACTIVE" and hf.get("engine_running") is False:      # ready on paper, but nothing is scanning
+        state, idle = "ENGINE_STOPPED", dict(idle, reason="engine is not running: no scans, no new trades")
+    mood, light, sentence = RULES[state]
     st = _safe(ops_watch.status, {}) or {}
     scan = _safe(_last_scan)
     return {

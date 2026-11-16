@@ -92,12 +92,12 @@
     "else if(kind<2.5){size=3.4*persp;a=0.95*sin(3.14159*f)*uAct;}" +
     "else{size=aDat.w*uScale*1.6;a=aDat.x*(0.93+0.07*sin(uT*0.4));}" +
     "gl_PointSize=size*uPx;vA=a*(1.0+uFlash*1.6);vK=kind;}";
-  var FS = "precision mediump float;varying float vA;varying float vK;uniform vec3 uCol;" +
+  var FS = "precision mediump float;varying float vA;varying float vK;uniform vec3 uCol;uniform float uGain;" +
     "void main(){float r=length(gl_PointCoord-0.5)*2.0;float g=clamp(1.0-r,0.0,1.0);g=vK>2.5?g*g*g:(vK<0.5?g:g*g);" +
-    "vec3 c=mix(uCol,vec3(0.80,0.94,1.0),(vK>0.5&&vK<2.5)?0.55:clamp(vA*0.25,0.0,0.5));gl_FragColor=vec4(c*g*vA,1.0);}";
+    "vec3 c=mix(uCol,mix(uCol,vec3(1.0),0.7),(vK>0.5&&vK<2.5)?0.55:clamp(vA*0.25,0.0,0.5));gl_FragColor=vec4(c*g*vA*uGain,1.0);}";
   var LVS = "attribute vec4 aL;uniform mat3 uRot;uniform vec2 uView;uniform vec2 uOff;uniform float uScale;uniform float uGain;varying float vA;" +
     "void main(){vec3 q=uRot*aL.xyz;float persp=2.7/(2.7-q.z);gl_Position=vec4(q.xy*persp*uScale*uView+uOff,0.0,1.0);vA=aL.w*uGain;}";
-  var LFS = "precision mediump float;varying float vA;uniform vec3 uCol;void main(){gl_FragColor=vec4(mix(uCol,vec3(0.8,0.94,1.0),0.4)*vA,1.0);}";
+  var LFS = "precision mediump float;varying float vA;uniform vec3 uCol;void main(){gl_FragColor=vec4(mix(uCol,vec3(1.0),0.3)*vA,1.0);}";
 
   function prog(gl, vs, fs) {
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
@@ -109,7 +109,7 @@
   function create(canvas, opt) {
     opt = opt || {};
     var low = !!opt.low, still = !!opt.still, compact = !!opt.compact;
-    var G = build(compact ? 8000 : low ? 16000 : 38000, compact ? 160 : low ? 280 : 480, compact ? 50 : low ? 90 : 170);
+    var G = build(compact ? 4200 : low ? 16000 : 38000, compact ? 160 : low ? 280 : 480, compact ? 50 : low ? 90 : 170);
     var gl = null;
     try { gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" }) || canvas.getContext("experimental-webgl"); } catch (e) { gl = null; }
     var W = 1, H = 1, dpr = 1, running = false, raf = 0, t0 = performance.now(), tHold = 0;
@@ -182,8 +182,8 @@
       if (!still && !compact && t > arc.next) newArc(t);
       if (t < arc.until) { gl.uniform1f(gl.getUniformLocation(L, "uGain"), AR() < 0.75 ? 1 : 0.2); att(L, "aL", bufs.arc, 4); gl.drawArrays(gl.LINES, 0, 54); }
       gl.useProgram(P); uni(P, t, m, sc);
-      gl.uniform1f(gl.getUniformLocation(P, "uT"), t); gl.uniform1f(gl.getUniformLocation(P, "uPx"), dpr * Math.max(1.0, Math.min(W, H) / dpr / 760) * (compact ? 1.5 : 1));
-      gl.uniform1f(gl.getUniformLocation(P, "uFlash"), flashV); gl.uniform1f(gl.getUniformLocation(P, "uAct"), act);
+      gl.uniform1f(gl.getUniformLocation(P, "uT"), t); gl.uniform1f(gl.getUniformLocation(P, "uPx"), dpr * Math.max(1.0, Math.min(W, H) / dpr / 760) * (compact ? 0.85 : 1));
+      gl.uniform1f(gl.getUniformLocation(P, "uGain"), compact ? 0.5 : 1); gl.uniform1f(gl.getUniformLocation(P, "uFlash"), flashV); gl.uniform1f(gl.getUniformLocation(P, "uAct"), act);
       att(P, "aPos", bufs.pos, 3); att(P, "aDat", bufs.dat, 4); att(P, "aEnd", bufs.end, 3);
       gl.drawArrays(gl.POINTS, 0, G.n);
     }

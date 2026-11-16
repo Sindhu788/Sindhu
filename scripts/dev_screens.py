@@ -8,13 +8,13 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "design")
-BASE = "http://127.0.0.1:" + os.environ.get("PORT", "8431")
+BASE = "http://localhost:" + os.environ.get("PORT", "8431")
 user, pw = open(os.path.join(os.environ.get("SINDHU_DEV_DATA") or os.path.join(tempfile.gettempdir(), "sindhu_p3_dev"), "dev_owner.txt")).read().split()[:2]
 tag, pages = sys.argv[1], sys.argv[2:] or ["login"]
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
     for name, vp in (("desktop", {"width": 1440, "height": 900}), ("mobile", {"width": 390, "height": 844})):
-        ctx = b.new_context(viewport=vp, device_scale_factor=1)
+        ctx = b.new_context(viewport=vp, device_scale_factor=1, bypass_csp=True)
         pg = ctx.new_page()
         errs = []
         pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
@@ -29,9 +29,9 @@ with sync_playwright() as p:
             if not pg.is_visible("#sxUser"):
                 pg.click("#sxOpen"); pg.wait_for_timeout(600)
             pg.fill("#sxUser", user); pg.fill("#sxPass", pw); pg.click("#sxSubmit")
-            pg.wait_for_url(BASE + "/", timeout=15000)
+            pg.wait_for_timeout(4000)
             for h in rest:
-                pg.goto(BASE + "/#" + ("" if h == "home" else h)); pg.wait_for_timeout(3500)
+                pg.goto(BASE + "/#/" + ("" if h == "home" else h), wait_until="commit"); pg.wait_for_timeout(5000)
                 pg.screenshot(path=os.path.join(OUT, f"{h}_{name}_{tag}.png"), full_page=(name == "mobile"))
                 sw = pg.evaluate("document.documentElement.scrollWidth")
                 print(h, name, "scrollWidth", sw, "viewport", vp["width"])
