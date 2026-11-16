@@ -86,7 +86,7 @@
       if (r.ok && d.ok !== false) {                                    // success: the brain brightens once, then the app opens (<= 600 ms)
         if (core && core.flash && !reduce) {
           core.flash(); document.documentElement.setAttribute("data-leave", "1");
-          setTimeout(() => { if (core) core.stop(); location.replace("/"); }, 480);
+          setTimeout(() => { if (core) core.stop(); location.replace("/"); }, 360);
         } else { if (core) core.stop(); location.replace("/"); }
         return;
       }
