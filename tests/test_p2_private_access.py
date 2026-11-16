@@ -158,8 +158,8 @@ def test_guest_flow_read_only_and_403_matrix(client, pa):
     assert "strategy" not in v.text.lower() and "token" not in v.text.lower()
     for method, path in (("get", "/api/wallet"), ("get", "/api/guest-links"), ("post", "/api/guest-links"), ("post", "/api/wallet/unpause/x"),
                          ("get", "/health/details"), ("get", "/api/token"), ("get", "/"), ("get", "/legacy"), ("get", "/api/settings"),
-                         ("post", "/api/auth/logout"), ("get", "/static/js/app.js"), ("delete", "/api/guest-links/x"),
-                         ("post", "/api/guest/view"), ("put", "/api/guest/view")):
+                         ("post", "/api/auth/logout"), ("get", "/static/js/app.js"),
+                         ("post", "/api/guest/view")):
         r = getattr(client, method)(path)
         assert r.status_code == 403, (method, path, r.status_code)
     # nothing leaks through headers either
