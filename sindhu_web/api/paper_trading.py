@@ -54,7 +54,10 @@ def _on_engine_event(payload):
 
 @router.get("/api/paper-trading/status")
 def get_status():
-    return engine.status()
+    st = engine.status()
+    if isinstance(st, dict):                          # Prompt 1 F5: the research engine is not a wallet
+        st = dict(st, label="research, not a wallet (MAIN_WALLET is the only wallet)")
+    return st
 
 
 @router.get("/api/paper-trading/health-check")
