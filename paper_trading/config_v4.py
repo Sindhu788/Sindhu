@@ -44,6 +44,19 @@ SPEC = {
     "ops_mem_alert_pct":         (80.0, float, (50.0, 80.0), "lower"),   # alert earlier = stricter (80 % of 450 MB = 360 MB)
     "ops_db_alert_pct":          (80.0, float, (50.0, 80.0), "lower"),
     "coingecko_fail_backoff_s":  (900, int, (60, 3600), None),
+    # ---- Prompt 1 (16 Nov 2026): loss-stopping gates for MAIN_WALLET. All STRICTER-only: a value looser than the default is rejected.
+    # List values must be a sub-set of the default list ("subset"); an empty list is allowed (= nothing may trade).
+    "main_wallet_allowed_validation_classes": (["ROBUST", "FRAGILE"], list, None, "subset"),
+    "main_wallet_allowed_timeframes":         (["4h", "1d"], list, None, "subset"),
+    "main_wallet_coin_allowlist":             (["BTC/USDT", "ETH/USDT", "SOL/USDT", "ZEC/USDT", "XRP/USDT", "BNB/USDT", "NEAR/USDT",
+                                                "TRX/USDT", "ADA/USDT", "AVAX/USDT"], list, None, "subset"),
+    "p1_min_target_pct":         (1.0, float, (1.0, 20.0), "higher"),    # F3: target distance >= max(this, cost multiple x round trip, ATR multiple x ATR%)
+    "p1_min_target_cost_mult":   (4.0, float, (4.0, 50.0), "higher"),
+    "p1_min_target_atr_mult":    (1.5, float, (1.5, 20.0), "higher"),
+    "p1_min_net_rr":             (2.0, float, (2.0, 20.0), "higher"),    # F3: (target - cost) / (stop + cost)
+    "p1_wallet_pause_min_trades": (20, int, (5, 20), "lower"),           # F6: wallet-level auto-pause after this many closed trades in the epoch
+    "p1_wallet_pause_pf_below":   (0.9, float, (0.9, 3.0), "higher"),    #     if the wallet profit factor is below this
+    "p1_btc_ma_days":             (200, int, (200, 400), "higher"),      # F2: BTC must be above this simple moving average of the daily close
 }
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,11 +70,16 @@ def path():
 
 
 def defaults():
-    return {k: v[0] for k, v in SPEC.items()}
+    return {k: (list(v[0]) if isinstance(v[0], list) else v[0]) for k, v in SPEC.items()}
 
 
 def _coerce(key, raw):
-    default, typ, (lo, hi), _s = SPEC[key]
+    default, typ, rng, _s = SPEC[key]
+    if typ is list:                                    # Prompt 1: list of strings that must be a subset of the default list
+        if not isinstance(raw, list) or any(not isinstance(x, str) for x in raw):
+            return None
+        return list(dict.fromkeys(raw)) if set(raw) <= set(default) else None
+    lo, hi = rng
     if isinstance(raw, bool):
         return None
     try:
@@ -95,8 +113,14 @@ def validate(data):
     for key, raw in data.items():
         if key not in SPEC:
             continue
-        default, _t, (lo, hi), stricter = SPEC[key]
+        default, _t, rng, stricter = SPEC[key]
+        lo, hi = rng if rng else (None, None)
         v = _coerce(key, raw)
+        if v is None and _t is list:
+            why = f"{key}={raw!r} is not a list that is a sub-set of the safe default {default!r}: rejected, default used"
+            problems.append(why)
+            _log_once(key, default, raw, "looser_rejected", why)
+            continue
         if v is None:
             looser = stricter is not None and isinstance(raw, (int, float)) and not isinstance(raw, bool) and (
                 (stricter == "lower" and raw > default) or (stricter == "higher" and raw < default))
