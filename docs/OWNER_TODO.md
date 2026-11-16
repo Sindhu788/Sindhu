@@ -428,6 +428,13 @@ Maine chuna (safe): **weekly**, daily nahi - export Render ki 512 MB memory mein
 - **Live Chart (U6) ke liye CSP:** login ke baad wale page par browser ko Binance/OKX ke public market-data address se judne ki ijazat di gayi (sindhu_web/security.py). Login page par purana sakht rule hi hai. Koi key ya trading nahi — sirf public price.
 - **Live Chart (U6) lines aur library:** chart ki 200-day / Donchian / Ichimoku lines sirf *display ke liye* hain (browser mein, exchange ki candles par, engine jaisi formula; engine ke apne numbers thode alag ho sakte hain) — page par yahi likha hai. Chart library (TradingView Lightweight Charts 4.2.3, Apache-2.0) hamare apne server se aati hai, CDN nahi; uska attribution chart par dikhta hai. Scan checklist mein "Vote" abhi NOT VERIFIED hai (engine har scan ka vote count save nahi karta). "Concept marks" (M2) abhi band toggle hai, jab tak detections file na bane.
 
+## Prompt 2 (16 Nov): private entry link, access code, guest links
+Poori detail: `docs/PRIVATE_ACCESS.md`. Ek waqt mein ek step, har step ke baad Render save + 2 minute + check.
+1. **SINDHU_ENTRY_TOKEN** (Render > Environment): 48+ characters, sirf letters/numbers/`-`/`_`. Sirf Render mein likho, chat ya GitHub mein kabhi nahi. Phir `https://<site>/enter/<token>` ek baar kholo, sign-in page aana chahiye. (Jab tak set nahi, purana `/login` khula rehta hai: koi lockout nahi.)
+2. **SINDHU_ENTRY_CODE**: apna chhota secret code, sirf Render mein. Ab entry link ke baad code ka box aata hai, phir sign-in.
+3. **OWNER_CHAT_ID** (pehle se pending): iske bina guest notices Telegram par nahi aate, sirf Settings list mein dikhte hain.
+4. **Google Search Console**: agar site pehle kabhi index hui thi to "Removals" mein URL hatao (noindex headers ab laga diye hain, par purani entry hatane ka tareeqa yahi hai).
+5. Purane links/keys ki rotation (pehle ki list) abhi bhi pending hai.
 ## Prompt 1 (16 Nov 2026): loss-stopping fixes - decisions taken without asking, and what is left for the owner
 - **MAIN_WALLET restarted as epoch 2 (F8).** Epoch 1 (62 trades, -$10.52, PF 0.14, all FAILED strategies) is archived, not deleted (`MAIN_WALLET#E1`; Supabase schema `archive`). Epoch 2 starts automatically when the 2 open epoch-1 positions close. Rules and config hash: docs/FORWARD_TEST_EPOCH2.md. Epoch-1 results are not comparable.
 - **The wallet will mostly sit in cash.** Only 1 of 42 classified strategies is allowed (FRAGILE, 1d Ichimoku) and every other signal is "shadow" (journaled, no trade). That is the intended result of the rules, not a bug. If you want more signals the honest route is more validated strategies (new pre-registered research), not looser gates.

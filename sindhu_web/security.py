@@ -191,6 +191,9 @@ async def token_guard_middleware(request: Request, call_next):
     if not _matches_any_route(request):                  # login v3: the same plain 404 for everyone, no page, no framework text
         return PlainTextResponse("Not found", status_code=404, headers={"Cache-Control": "no-store"})
 
+    if request.scope.get("sx_guest_ok"):         # Prompt 2: private_access.middleware already vetted this read-only guest request
+        return await call_next(request)
+
     client_host = request.client.host if request.client else None
     if not _is_lan_client(client_host):
         return JSONResponse({"detail": "access restricted to the local network"}, status_code=403)
@@ -249,6 +252,14 @@ async def security_headers_middleware(request, call_next):
     response = await call_next(request)
     try:
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        # Prompt 2 P2-2: never indexed, cached or referred, on EVERY response (pages, API, errors, redirects)
+        response.headers["X-Robots-Tag"] = "noindex, nofollow, noarchive, nosnippet"
+        if response.headers.get("content-type", "").startswith("text/html"):
+            response.headers["Cache-Control"] = "no-store"          # pages are never kept by a browser or proxy
+        else:
+            response.headers.setdefault("Cache-Control", "no-store")
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers.setdefault("X-Frame-Options", "DENY")
         if response.headers.get("content-type", "").startswith("text/html"):
             app_page = request.url.path == "/" and response.status_code == 200
             for k, v in _HTML_HEADERS.items():

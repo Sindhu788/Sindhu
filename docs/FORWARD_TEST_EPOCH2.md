@@ -21,3 +21,6 @@ Epoch-1 data is archived, not deleted: `wallet_id = MAIN_WALLET#E1` (+ `epoch = 
 
 ## Verdict conditions (default, fixed now)
 No verdict **before 60 days AND before 50 closed trades** (both must be reached). Then: profit factor with a bootstrap 95 % confidence interval, expectancy per trade after costs, max drawdown, versus BTC buy-and-hold over the same days. Honest expectation: with only one eligible strategy that fires rarely, 50 trades may take far longer than 60 days; in that case the verdict simply waits, and "no trades" is a legitimate, reported result. Verdict labels follow the project rules (no ROBUST without the sealed lockbox and a forward test that passed).
+
+## Status after the deploy (2026-11-16 23:27 UTC / 2026-11-17 04:27 PKT)
+Gates live since 2026-11-16 19:08 UTC (deploy f98b693). Epoch 2 start: **pending** (`epoch2_pending = 1`); one epoch-1 position is still open. The start time will be `epoch_started_at` in `/api/wallet` once it closes; it is not known yet.

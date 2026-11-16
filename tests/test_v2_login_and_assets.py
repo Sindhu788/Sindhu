@@ -136,7 +136,7 @@ def test_public_endpoints_stay_public_and_others_need_login(client):
         assert client.get(path).status_code == 401, path
     for path in ("/", "/legacy", "/ui-kit"):
         r = client.get(path)
-        assert r.status_code in (302, 303, 307) and r.headers["location"].endswith("/login"), path
+        assert r.status_code == 404 and r.text == "Not found", path          # Prompt 2 P2-3 (changed on purpose): neutral 404 instead of a redirect to /login
 
 
 # ---------------------------------------------------------------- headers, no inline script
@@ -146,7 +146,7 @@ def test_html_has_security_headers(client):
     csp = r.headers["content-security-policy"]
     assert "script-src 'self'" in csp and "frame-ancestors 'none'" in csp and "unsafe-eval" not in csp and "default-src 'self'" in csp
     assert r.headers["x-content-type-options"] == "nosniff" and r.headers["referrer-policy"] and r.headers["permissions-policy"]
-    assert r.headers["cache-control"] == "no-cache"
+    assert r.headers["cache-control"] == "no-store"          # Prompt 2 P2-2 (was no-cache)
 
 
 @pytest.mark.parametrize("name", ["login.html", "app2.html", "index.html", "concepts.html", "activity_log.html"])
@@ -225,6 +225,7 @@ def test_html_500_never_shows_a_traceback(client, monkeypatch):
     monkeypatch.setattr(auth, "is_valid_session", lambda t: True)
     import cloud_runtime.app as cloud
     c = TestClient(cloud.app, raise_server_exceptions=False, follow_redirects=False)
+    c.cookies.set(auth.SESSION_COOKIE, "x")      # Prompt 2: without any session cookie "/" is the neutral 404 before a session lookup
     r = c.get("/", headers={"accept": "text/html"})
     assert r.status_code == 500 and "Something went wrong" in r.text and "secret detail" not in r.text and "Traceback" not in r.text
 

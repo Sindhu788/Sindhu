@@ -77,7 +77,7 @@ from sindhu_web.api import timeline_compare as timeline_compare_api
 from sindhu_web.api import report_builder as report_builder_api
 from sindhu_web.api import activity as activity_api
 from sindhu_web.api import ops_checks as ops_checks_api
-from sindhu_web.api import wallet as wallet_api
+from sindhu_web.api import wallet as wallet_api, private_access_api
 from sindhu_web.api import summary as summary_api
 from sindhu_web.api import v2_pages as v2_pages_api
 # 2026-09-16 audit: the CEO Control Room (this deployment's default landing
@@ -334,6 +334,11 @@ def create_app():
         return await token_guard_middleware(request, call_next)
 
     @app.middleware("http")
+    async def _private_access(request: Request, call_next):         # Prompt 2: entry link, access code, guest role (outside the token guard)
+        from sindhu_web import private_access
+        return await private_access.middleware(request, call_next)
+
+    @app.middleware("http")
     async def _security_headers(request: Request, call_next):     # master plan V2 LG4 (CSP etc. on every HTML page)
         from sindhu_web.security import security_headers_middleware
         return await security_headers_middleware(request, call_next)
@@ -397,7 +402,7 @@ def create_app():
     for router in (paper_trading_api.router, ws.router, auth_api.router, system_api.router, strategy_lifecycle_api.router,
                    risk_department_api.router, memory_core_api.router, dashboard_scores_api.router,
                    project_meta_api.router, timeline_compare_api.router, report_builder_api.router,
-                   activity_api.router, settings_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router):
+                   activity_api.router, settings_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router, private_access_api.router):
         app.include_router(router)
     from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18: owner-only export (behind login)
     app.include_router(_backup_v3.router)
@@ -449,7 +454,8 @@ def create_app():
     def health_details():
         """Login v3: needs a session (it used to be public). Process flags + master plan A17 self-check (no secrets)."""
         from paper_trading import self_check, ops_watch, engine_autoresume, alert_hooks
-        return {"status": "ok", **_process_flags(), **self_check.details(),
+        from sindhu_web import private_access as _pa
+        return {"status": "ok", **_process_flags(), **self_check.details(), **_pa.status_fields(),
                 "ops": {**ops_watch.health_fields(), "watch": ops_watch.status(), "autoresume": engine_autoresume.status(),
                         "recent_alerts": alert_hooks.recent_ops_alerts()[-10:]}}
 

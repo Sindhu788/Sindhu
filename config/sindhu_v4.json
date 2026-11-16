@@ -1,4 +1,10 @@
 {
+  "entry_code_max_fails_ip": 5,
+  "entry_code_max_fails_global": 20,
+  "entry_code_window_s": 3600,
+  "entry_code_lockout_s": 900,
+  "guest_max_uses_cap": 5,
+  "guest_password_max_fails": 3,
   "mission_target_usd": 3.0,
   "daily_report_hour_pkt": 23,
   "daily_report_minute_pkt": 30,

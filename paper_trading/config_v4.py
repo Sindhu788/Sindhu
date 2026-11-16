@@ -18,6 +18,12 @@ import threading
 # key: (default, type, (min, max), stricter)   stricter: "lower" = a smaller value is stricter, "higher" = larger is stricter,
 #                                              None = neutral (not a risk value; any value inside the range is accepted)
 SPEC = {
+    "entry_code_max_fails_ip":     (5, int, (1, 5), "lower"),          # P2-5: wrong access codes per IP per window before lockout
+    "entry_code_max_fails_global":  (20, int, (1, 20), "lower"),       # P2-5: wrong access codes in total per window
+    "entry_code_window_s":         (3600, int, (600, 3600), "higher"),
+    "entry_code_lockout_s":        (900, int, (900, 86400), "higher"),
+    "guest_max_uses_cap":          (5, int, (1, 5), "lower"),          # P2-6: most uses a guest link may be given
+    "guest_password_max_fails":    (3, int, (1, 3), "lower"),          # P2-6: wrong guest passwords before the link locks for good
     "mission_target_usd":        (3.0, float, (0.5, 3.0), "lower"),     # target reached -> no new entries that day: lower = stops earlier
     "daily_report_hour_pkt":     (23, int, (0, 23), None),
     "daily_report_minute_pkt":   (30, int, (0, 59), None),

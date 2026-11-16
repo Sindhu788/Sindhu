@@ -136,6 +136,62 @@
     return `<div style="display:flex;gap:4px" aria-hidden="true">${bars}</div><span class="help">Taaqat: <strong>${pw ? LABELS[score] : "--"}</strong>${pw && score < 2 ? " (kam se kam 'theek' chahiye)" : ""}</span>`;
   }
 
+  // Prompt 2 P2-8: guest links (owner only). The link and the password are shown ONCE after creating; they are never stored in plain text.
+  async function renderGuestLinks(body) {
+    const box = S2.h("div", { class: "stack", id: "guestBox" });
+    body.appendChild(box);
+    let d;
+    try { d = await S2.api("/api/guest-links"); }
+    catch (e) { box.innerHTML = `<p class="error">Guest links load nahi hue: ${esc(e.message)}</p>`; return; }
+    const st = d.status || {}, ttl = (d.options || {}).ttl || ["30m", "1h", "1d"], cap = (d.options || {}).max_uses_cap || 5;
+    const TT = { "30m": "30 minute", "1h": "1 ghanta", "1d": "1 din" };
+    const SL = { active: "chal raha", expired: "khatam (time)", revoked: "band kiya", locked: "lock (galat password)", used_up: "use ho chuka" };
+    const warn = (st.warnings || []).map(w => `<li>${esc(w)}</li>`).join("");
+    box.innerHTML = `<h3>Guest links (sirf dekhne ke liye)</h3>
+      <p class="t-2">Kisi ko apna dashboard sirf <strong>dekhne</strong> ke liye dikhana ho to yahan se ek temporary link banao. Link ke saath ek alag password milta hai,
+        dono <strong>alag alag raaste se</strong> bhejo (jaise link WhatsApp pe, password phone call pe). Guest kuch badal nahi sakta, koi key/setting/log nahi dekh sakta.
+        Link time khatam hone par ya tumhare "Band karo" dabane par turant band ho jata hai.</p>
+      ${warn ? `<div class="notice"><div><strong>Dhyan:</strong><ul>${warn}</ul>Steps: docs/PRIVATE_ACCESS.md</div></div>` : ""}
+      <form id="glForm" class="row" style="gap:8px;flex-wrap:wrap;align-items:end">
+        <label>Naam (label)<input id="glLabel" maxlength="60" placeholder="jaise Ali" required></label>
+        <label>Kitni der<select id="glTtl">${ttl.map(t => `<option value="${t}">${TT[t] || t}</option>`).join("")}</select></label>
+        <label>Kitni baar khul sakta hai<select id="glUses">${Array.from({ length: cap }, (_, i) => `<option>${i + 1}</option>`).join("")}</select></label>
+        <button class="btn primary" type="submit">Link banao</button></form>
+      <div id="glNew" style="min-width:0;max-width:100%;overflow-wrap:anywhere"></div>
+      <h4>Banaye hue links</h4><div id="glList"></div>
+      <p><button class="btn danger" id="glRevokeAll" type="button">Sab links band karo</button></p>
+      <h4>Guest notices</h4><div id="glNotices" class="t-2"></div>`;
+    const mins = s => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m` : `${Math.floor(s / 60)}m`;
+    const paint = d => {                                       // Prompt 3 fix: also called after "Link banao", so the new link shows in the list at once
+    box.querySelector("#glList").innerHTML = d.links.length ? `<div style="overflow-x:auto"><table class="table"><tr><th>Naam</th><th>Halat</th><th>Bacha</th><th>Use</th><th>Pehli baar khula</th><th></th></tr>${d.links.map(l =>
+      `<tr><td>${esc(l.label)}</td><td>${esc(SL[l.status] || l.status)}</td><td>${l.status === "active" ? mins(l.seconds_left) : "-"}</td><td>${l.uses}/${l.max_uses}</td>
+       <td>${esc(l.first_opened_text || "-")}</td><td>${l.status === "active" || l.status === "used_up" ? `<button class="btn" data-rv="${esc(l.id)}">Band karo</button>` : ""}</td></tr>`).join("")}</table></div>` : `<p class="t-2">Abhi koi link nahi.</p>`;
+    box.querySelector("#glNotices").innerHTML = (d.notices || []).slice(0, 10).map(n => `<div>${esc(String(n.created_at).slice(0, 16).replace("T", " "))} UTC · ${esc(n.text)}</div>`).join("") || "Koi notice nahi.";
+    box.querySelectorAll("[data-rv]").forEach(b => b.addEventListener("click", async () => {
+      try { await S2.api(`/api/guest-links/${b.dataset.rv}/revoke`, { method: "POST" }); S2.toast("Link band ✓"); box.remove(); renderGuestLinks(body); }
+      catch (e) { S2.toast(e.message); }
+    }));
+    };
+    paint(d);
+    box.querySelector("#glRevokeAll").addEventListener("click", async () => {
+      if (!confirm("Sab guest links abhi band kar dun?")) return;
+      try { const r = await S2.api("/api/guest-links/revoke-all", { method: "POST" }); S2.toast(`${r.revoked} link band ✓`); box.remove(); renderGuestLinks(body); }
+      catch (e) { S2.toast(e.message); }
+    });
+    box.querySelector("#glForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      try {
+        const r = await S2.api("/api/guest-links", { method: "POST", body: { label: box.querySelector("#glLabel").value.trim(), ttl: box.querySelector("#glTtl").value, max_uses: Number(box.querySelector("#glUses").value) } });
+        box.querySelector("#glNew").innerHTML = `<div class="notice"><div><strong>Abhi copy karo: ye dobara nahi dikhega.</strong><br>
+          Link: <span class="mono" id="glUrl" style="overflow-wrap:anywhere">${esc(r.url)}</span> <button class="btn" type="button" data-cp="glUrl">Copy</button><br>
+          Password: <span class="mono" id="glPw">${esc(r.password)}</span> <button class="btn" type="button" data-cp="glPw">Copy</button><br>
+          Khatam hoga: ${esc(r.expires_text)} · Khul sakta hai: ${r.max_uses} baar. Dono ko alag alag raaste se bhejo.</div></div>`;
+        try { paint(await S2.api("/api/guest-links")); } catch (x) { /* the list refreshes on the next visit */ }
+        box.querySelectorAll("[data-cp]").forEach(b => b.addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText(document.getElementById(b.dataset.cp).textContent); S2.toast("Copied ✓"); }));
+      } catch (err) { S2.toast(err.message); }
+    });
+  }
+
   async function renderSecurity(body, o) {
     let info;
     try { info = await S2.api("/api/settings/account"); }
@@ -215,6 +271,7 @@
       } catch (err) { fail("unErrF", "unErr", err.message); if (err.status === 429) S2.route(); }
     });
     if (S2.renderTotp) S2.renderTotp(document.getElementById("totpBox"));
+    await renderGuestLinks(body);
   }
 
   async function render(el, o) {
