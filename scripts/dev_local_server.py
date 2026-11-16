@@ -14,6 +14,7 @@ os.makedirs(DATA, exist_ok=True)
 os.environ["SINDHU_DATA_DIR"] = DATA
 os.environ["SINDHU_SAFE_START"] = "1"
 os.environ["SINDHU_OPEN_BROWSER"] = "0"
+os.environ["SINDHU_ASSETS_DEV"] = "1"          # rebuild the asset manifest on every request so JS/CSS edits show at once
 os.environ.setdefault("PORT", "8431")
 for k in ("SINDHU_ENTRY_TOKEN", "SINDHU_ENTRY_CODE", "DATABASE_URL", "TELEGRAM_BOT_TOKEN"):
     os.environ.pop(k, None)

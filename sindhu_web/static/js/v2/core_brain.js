@@ -12,11 +12,11 @@
   function rng(seed) { var s = seed >>> 0; return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
 
   function fold(x, y, z) {                        // 0 in a sulcus (narrow dark line), 1 on a gyrus
-    var k = 6.2, a = x * k, b = y * k, c = z * k;
+    var k = 6.4, a = x * k, b = y * k, c = z * k;
     var f = (Math.sin(a * 1.3 + 1.7 * Math.sin(b * 1.1 + 0.9 * Math.sin(c * 1.2))) +
              Math.sin(b * 1.5 + 1.9 * Math.sin(c * 0.9 + 1.3 * Math.sin(a * 1.4))) +
              Math.sin(c * 1.2 + 1.6 * Math.sin(a * 1.0 + 1.1 * Math.sin(b * 1.6)))) / 3;
-    var g = Math.abs(f) / 0.26;
+    var g = Math.abs(f) / 0.3;
     return g > 1 ? 1 : g * g * (3 - 2 * g);
   }
 
@@ -35,9 +35,9 @@
       if (uy < -0.25 && ux > 0.2) py -= 0.1 * Math.exp(-((uz - 0.15) * (uz - 0.15)) / 0.12) * (ux - 0.2);   // temporal lobe
       px += 0.185;
       var g = fold(px, py, pz);
-      if (R() > 0.1 + 0.9 * g) continue;
+      if (R() > 0.03 + 0.97 * g * g) continue;
       var k = 1 + 0.05 * (g - 0.6), side = R() < 0.5 ? -1 : 1;
-      add(px * k * side, py * k + 0.08, pz * k, 0.3 + 0.7 * g, 0, 1);
+      add(px * k * side, py * k + 0.08, pz * k, 0.2 + 0.8 * g, 0, 1);
       surf.push(pos.length / 3 - 1); made++;
     }
     for (var i = 0; i < nCer; i++) {              // cerebellum: fine horizontal leaves
@@ -86,7 +86,7 @@
     "if(kind>1.5&&kind<2.5){f=fract(uT*0.22*aDat.w+aDat.y);p=mix(aPos,aEnd,f);}" +
     "float wave=smoothstep(0.90,1.0,sin(dot(aPos,vec3(0.6,1.1,2.4))*2.2-uT*0.55))+0.7*smoothstep(0.93,1.0,sin(dot(aPos,vec3(-1.7,0.4,1.3))*2.6-uT*0.36+1.3));" +
     "vec3 q=uRot*p;float z=q.z;float persp=2.7/(2.7-z);gl_Position=vec4(q.xy*persp*uScale*uView+uOff,0.0,1.0);" +
-    "float dof=abs(z-0.3);float tw=0.8+0.2*sin(uT*1.3+aDat.y*6.2832);float size;float a;" +
+    "float dof=abs(z-0.3);float tw=0.88+0.12*sin(uT*1.3+aDat.y*6.2832);float size;float a;" +
     "if(kind<0.5){size=(2.3+dof*2.2)*persp;a=aDat.x*aDat.x*(0.95+1.3*wave*uAct)*tw/(1.0+dof*dof*2.6);a*=0.22+0.78*smoothstep(-0.7,0.6,z);}" +
     "else if(kind<1.5){size=(2.0+dof*1.6)*persp;a=0.42*tw*uAct;}" +
     "else if(kind<2.5){size=3.4*persp;a=0.95*sin(3.14159*f)*uAct;}" +
@@ -128,7 +128,7 @@
       if (compact) return { cx: 0, cy: 0, r: 0.8 };
       if (name === "side" && !narrow) return { cx: -0.36, cy: 0, r: 0.72 };
       if (name === "side" || name === "top") return { cx: 0, cy: 0.5, r: 0.36 };
-      return { cx: 0, cy: narrow ? 0.06 : 0, r: narrow ? 0.9 : 0.98 };
+      return { cx: 0, cy: narrow ? 0.06 : 0, r: narrow ? 0.86 : 0.9 };
     }
     function layout(name, instant) { lay = target(name); if (instant) cur = { cx: lay.cx, cy: lay.cy, r: lay.r }; if (!running) renderOnce(); }
     function rot(yaw, pitch) {
