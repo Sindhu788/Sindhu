@@ -4546,6 +4546,366 @@
    "result": {
     "trades": 250
    }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:0",
+   "registered_at": "2026-11-16T12:51:31+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "fixed",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.07992007992007992,
+   "result": {
+    "trades": 1156,
+    "final_equity": 2.5555
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:1",
+   "registered_at": "2026-11-16T12:51:31+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "fixed",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.02197802197802198,
+   "result": {
+    "trades": 1150,
+    "final_equity": 3.7114
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:2",
+   "registered_at": "2026-11-16T12:51:31+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 0,
+    "lookback": 30,
+    "target_vol": 0.5,
+    "exit": "fixed",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.03496503496503497,
+   "result": {
+    "trades": 1137,
+    "final_equity": 5.1212
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:3",
+   "registered_at": "2026-11-16T12:51:32+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "fixed",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.11188811188811189,
+   "result": {
+    "trades": 1094,
+    "final_equity": 3.0097
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:4",
+   "registered_at": "2026-11-16T12:51:32+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "fixed",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.059940059940059943,
+   "result": {
+    "trades": 1057,
+    "final_equity": 4.6352
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:5",
+   "registered_at": "2026-11-16T12:51:32+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 1,
+    "lookback": 30,
+    "target_vol": 1.0,
+    "exit": "fixed",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.054945054945054944,
+   "result": {
+    "trades": 1031,
+    "final_equity": 7.1721
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:6",
+   "registered_at": "2026-11-16T12:51:32+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "fixed",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.42357642357642356,
+   "result": {
+    "trades": 910,
+    "final_equity": 1.9047
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:7",
+   "registered_at": "2026-11-16T12:51:32+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "fixed",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.42857142857142855,
+   "result": {
+    "trades": 904,
+    "final_equity": 2.3098
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:8",
+   "registered_at": "2026-11-16T12:51:32+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 2,
+    "lookback": 60,
+    "target_vol": 0.5,
+    "exit": "fixed",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.23776223776223776,
+   "result": {
+    "trades": 896,
+    "final_equity": 4.0414
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:9",
+   "registered_at": "2026-11-16T12:51:32+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "fixed",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.4255744255744256,
+   "result": {
+    "trades": 870,
+    "final_equity": 1.9504
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:10",
+   "registered_at": "2026-11-16T12:51:33+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "fixed",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.4325674325674326,
+   "result": {
+    "trades": 858,
+    "final_equity": 2.5764
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:11",
+   "registered_at": "2026-11-16T12:51:33+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 3,
+    "lookback": 60,
+    "target_vol": 1.0,
+    "exit": "fixed",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.2857142857142857,
+   "result": {
+    "trades": 826,
+    "final_equity": 4.6774
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:12",
+   "registered_at": "2026-11-16T12:51:33+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "fixed",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.951048951048951,
+   "result": {
+    "trades": 756,
+    "final_equity": 1.0707
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:13",
+   "registered_at": "2026-11-16T12:51:33+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "fixed",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.6933066933066933,
+   "result": {
+    "trades": 754,
+    "final_equity": 1.5842
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:14",
+   "registered_at": "2026-11-16T12:51:33+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 4,
+    "lookback": 90,
+    "target_vol": 0.5,
+    "exit": "fixed",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.3956043956043956,
+   "result": {
+    "trades": 747,
+    "final_equity": 2.5721
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:15",
+   "registered_at": "2026-11-16T12:51:33+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "fixed",
+    "param": 1.5
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.9020979020979021,
+   "result": {
+    "trades": 728,
+    "final_equity": 0.9695
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:16",
+   "registered_at": "2026-11-16T12:51:34+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "fixed",
+    "param": 2.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.6453546453546454,
+   "result": {
+    "trades": 720,
+    "final_equity": 1.6566
+   }
+  },
+  {
+   "id": "v4:X7-TSMF-RR2:17",
+   "registered_at": "2026-11-16T12:51:34+00:00",
+   "strategy": "X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14)",
+   "params": {
+    "base_k": 5,
+    "lookback": 90,
+    "target_vol": 1.0,
+    "exit": "fixed",
+    "param": 3.0
+   },
+   "universe": "universe_v2 (20 coins, daily)",
+   "window": "dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01)",
+   "source": "research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md)",
+   "p_value": 0.3126873126873127,
+   "result": {
+    "trades": 701,
+    "final_equity": 3.3184
+   }
   }
  ]
 }

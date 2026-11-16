@@ -14,6 +14,8 @@ def get_wallet(journal_limit: int = 20, closed_limit: int = 0):
     s["open"] = wallet.open_positions()
     s["journal"] = wallet.journal(max(1, min(int(journal_limit), 500)))
     s["reconciliation"] = wallet.reconcile()
+    s["gate_stats"] = wallet.gate_stats()                 # Prompt 1: shadow signals and rejections by reason code
+    s["epoch_info"] = wallet.epoch_info()
     # master plan V2 PG3: last mark price per open symbol (live P&L) and, on request, the closed wallet trades (newest first)
     s["marks"] = {p["symbol"]: wallet._marks.get(p["symbol"]) for p in s["open"]}
     if closed_limit:
@@ -41,3 +43,12 @@ def unpause(strategy_id: str):
     if not wallet.unpause(strategy_id):
         raise HTTPException(404, "strategy is not paused for MAIN_WALLET")
     return {"ok": True}
+
+
+@router.post("/api/wallet/resume")
+def resume(note: str = ""):
+    """Prompt 1 F6: the owner's acknowledgement that ends a WHOLE-WALLET pause (profit factor < 0.9 after 20 closed trades). Needs the login
+    session + X-Sindhu-Token like every state-changing request. The profit-factor window restarts at this moment."""
+    if not wallet.resume_wallet(note):
+        raise HTTPException(404, "MAIN_WALLET is not paused")
+    return {"ok": True, "idle": wallet.idle_state()}

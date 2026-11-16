@@ -146,3 +146,14 @@ def _v4_entry_rules_weekday():
     if _er is not None:
         _er.is_weekend = _er._is_weekend_real
         _er._reset_for_tests()
+
+
+@pytest.fixture(autouse=True)
+def _p1_gates_off_for_legacy_wallet_tests(request, monkeypatch):
+    """Prompt 1 gates (class/timeframe/coin/regime/net-RR/wallet pause) are ON in production and in tests/test_p1_*.py. Older wallet tests
+    exercise the earlier rules with FAILED/1h/any-coin offers, so the module flag is switched off for them (a test-only switch: nothing in
+    production code sets it)."""
+    from paper_trading import p1_gates
+    name = getattr(request.node.module, "__name__", "").rsplit(".", 1)[-1]
+    monkeypatch.setattr(p1_gates, "ENABLED", name.startswith("test_p1_"))
+    p1_gates._cache.clear()
