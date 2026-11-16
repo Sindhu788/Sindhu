@@ -2,13 +2,18 @@
 Base: branch prompt3/brain in D:\sindhu_p3 = Prompt 2 (410434b) + Prompt 1 (76d3dac) merged at 05de116. Do not touch other worktrees.
 | id | status | commit | time UTC / PKT | next action |
 |---|---|---|---|---|
-| BASE | DONE | 05de116 | 2026-11-16 | - |
-| A1-A4 | DONE | d8434ae, 9516527, ac105e2 | 2026-11-16 | result 0 trades, TOO EARLY |
-| A5 shadow wiring | PARTIAL | ac105e2 | 2026-11-16 | watch first Render day for SHADOW_ST4H journal rows |
-| B login brain | PARTIAL | 2c751ef, b7e020c | 2026-11-16 19:00 / 00:00 | polish folds; check flash, reduced motion, no-WebGL, fps in a browser |
-| C design system | PARTIAL | b7e020c | 2026-11-16 19:00 / 00:00 | tokens + Home + Guest links done; next Wallet, Strategies, Chart (backlog 2) |
-| E brain home | DONE (E7 partial) | b7e020c | 2026-11-16 19:00 / 00:00 | - |
-| D wrap-up | DONE | 0a57b1f + report commit | 2026-11-16 19:10 / 00:10 | read /tmp/fullP3.log and /tmp/fullP3_{0,1,2}.txt; put the result into PROMPT3_FINAL_REPORT.md |
-| DEPLOY | BLOCKED | | | needs Prompt 1 and Prompt 2 live on Render and the full suite green |
+| BASE | DONE | 05de116 (+ merges 3f8c476) | 2026-11-16 | contains Prompt 1 afe5c97 and Prompt 2 0638ce6 |
+| A1 prereg + register | DONE | d8434ae | 2026-11-16 | - |
+| A2 ST-PB4H rules + tests | DONE | 9516527 | 2026-11-16 | - |
+| A3 ST-BR4H rules + tests | DONE | 9516527 | 2026-11-16 | - |
+| A4 validation run | DONE | ac105e2 | 2026-11-16 | 0 trades, TOO EARLY (BTC below 200d all window) |
+| A5 shadow wiring | DONE (live rows: see final report) | ac105e2 | 2026-11-16 | - |
+| B login | DONE | 12b33b3, ce57194 | 2026-11-16 23:30 / 04:30 | REPLACED by owner update: brain version (core_brain.js, 2c751ef) removed cleanly; refined core sphere built in core_sphere.js |
+| C tokens + Home + Guest links | DONE | b7e020c | 2026-11-16 | - |
+| C shared layer on all pages | DONE | 50c7f95 | 2026-11-16 23:20 / 04:20 | per-page redesign of hierarchy is backlog 2 |
+| E Home panel (sphere), sentence, feed, light, vitals, cards, endpoint | DONE | b7e020c, 50c7f95 | 2026-11-16 | - |
+| D quality, backlog, full suite | DONE | 3f8c476 | 2026-11-16 23:51 / 04:51 | suite 3,351 passed, 4 skipped, 0 failed |
+| DEPLOY | see final report | | | order: Prompt 1 (done), Prompt 2 (done), Prompt 3 |
 
-Dev server: python scripts/dev_local_server.py (port 8431; first start ~40 s; restart it after Python changes).
+This session also took over the stalled Prompt 1 (deploy, Render check, final report) and Prompt 2 (P2-8 browser check, P2-12) steps.
+Dev server: python scripts/dev_local_server.py (port 8431; first start ~40 s; restart it after Python changes). Suite outputs: D:\sindhu_suites.
