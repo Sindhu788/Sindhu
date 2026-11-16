@@ -335,3 +335,24 @@
   .sb-list time { grid-column: 2; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .card, .btn, .badge { transition: none; } }
+
+/* ---------- Prompt 3 Part C: shared page behaviour. Enter transition, phone tap targets, wide tables as cards on a phone. */
+.page-in { animation: page-in var(--dur-2, 220ms) ease-out both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.up, .down { font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .btn, button.btn, .tabs a, .tabs button, select, input[type="text"], input[type="password"], input[type="number"], input:not([type]) { min-height: var(--tap, 44px); }
+  .card-b, .card { max-width: 100%; }
+  .card-b { overflow-x: auto; }
+  table[data-rt] { display: block; width: 100%; border: 0; }
+  table[data-rt] thead, table[data-rt] tr.rt-head { display: none; }
+  table[data-rt] tbody { display: block; }
+  table[data-rt] tr { display: block; margin: 0 0 10px; padding: 6px 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--surface-2); }
+  table[data-rt] td { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 6px 0; border: 0;
+    border-bottom: 1px solid var(--line-soft); text-align: right; white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+  table[data-rt] td:last-child { border-bottom: 0; }
+  table[data-rt] td[data-label]::before { content: attr(data-label); flex: none; max-width: 45%; text-align: left; color: var(--text-3); font-size: 12px; font-family: var(--font); }
+  table[data-rt] td:empty { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .page-in { animation: none; } }
+@media (max-width: 720px) { #main button, #main .btn, #main select { min-height: var(--tap, 44px); } }

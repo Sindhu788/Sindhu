@@ -54,7 +54,7 @@
     "if(aK.x<0.5){a=0.045+0.33*front*front;}else if(aK.x<1.5){a=(0.10+0.90*front)*(0.72+0.28*sin(uT*1.1+aK.y*6.2832));}else{a=0.07+0.17*smoothstep(-1.6,1.6,z);}" +
     "if(uMirror>0.5){a*=0.10*smoothstep(-3.3,-1.3,q.y);}gl_PointSize=(1.3+1.7*front)*persp*uPx;vA=a;vP=aK.x;}";
   var GFS = "precision mediump float;varying float vA;varying float vP;uniform vec3 uCol;" +
-    "void main(){float g=1.0;vec3 c=uCol;if(vP>0.5&&vP<1.5){g=clamp(1.0-length(gl_PointCoord-0.5)*2.0,0.0,1.0);c=mix(uCol,vec3(0.80,0.96,1.0),0.55);}gl_FragColor=vec4(c*g*vA,1.0);}";
+    "void main(){float g=1.0;vec3 c=uCol;if(vP>0.5&&vP<1.5){g=clamp(1.0-length(gl_PointCoord-0.5)*2.0,0.0,1.0);c=mix(uCol,vec3(1.0),0.4);}gl_FragColor=vec4(c*g*vA,1.0);}";
   var SVS = "attribute vec4 aS;attribute float aA;uniform vec2 uView;uniform vec2 uOff;uniform float uScale;varying float vA;" +
     "void main(){float persp=3.4/(3.4-aS.z);gl_Position=vec4(aS.xy*persp*uScale*uView+uOff,0.0,1.0);gl_PointSize=aS.w;vA=aA;}";
   var SFS = "precision mediump float;varying float vA;uniform vec3 uCol;" +
