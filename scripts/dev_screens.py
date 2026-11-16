@@ -14,7 +14,7 @@ tag, pages = sys.argv[1], sys.argv[2:] or ["login"]
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
     for name, vp in (("desktop", {"width": 1440, "height": 900}), ("mobile", {"width": 390, "height": 844})):
-        ctx = b.new_context(viewport=vp, device_scale_factor=1, bypass_csp=True)
+        ctx = b.new_context(viewport=vp, device_scale_factor=1, bypass_csp=True, reduced_motion="reduce")
         pg = ctx.new_page()
         errs = []
         pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)

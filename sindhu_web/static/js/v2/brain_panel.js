@@ -54,7 +54,7 @@
     host.innerHTML = shell();
     let brain = null, lastScan = null, stopped = false;
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    try { if (window.SXBrain) { brain = window.SXBrain.create(document.getElementById("sbCanvas"), { compact: true, still: reduce }); brain.start(); } } catch (e) { brain = null; }
+    try { if (window.SXCore) { brain = window.SXCore.create(document.getElementById("sbCanvas"), { compact: true, still: reduce }); brain.start(); } } catch (e) { brain = null; }
     async function load() {
       if (stopped || document.hidden) return;
       let d;

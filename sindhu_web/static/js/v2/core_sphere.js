@@ -1,325 +1,176 @@
-/* SINDHU sign-in: holographic core sphere, canvas 2D (no library, no network).
-   ~800 shell points on a noisy breathing shell + ~260 inner points, 3 nearest-neighbour links each, a few long chords,
-   short jagged arcs, ~70 inbound streams with trails, 2 dotted orbit rings, bloom (blurred copy added over the sharp copy).
-   Quality drops by itself on slow devices. Exposes window.SXCore.create(canvas, {low, still}). */
+/* SINDHU core sphere (Prompt 3 update, replaces the brain). WebGL, no library, no network, no image files.
+   A slowly rotating wireframe globe (latitude / longitude lines every 15 degrees, front brighter than back), about 1,500 small light
+   points on its surface, a small softly breathing white-blue core, one thin horizontal light streak through the core across the screen,
+   two thin orbit rings each carrying one bright dot at its own speed, navy-to-black background, low glow, fine film grain and a faint
+   floor reflection. Pauses when the tab is hidden. prefers-reduced-motion -> one static frame. No WebGL -> one static 2D frame.
+   API: window.SXCore.create(canvas, {low, still, compact, mood}) ->
+     { start, pause, stop, layout(name, instant), renderOnce, flash(), pulse(), setMood("blue"|"amber"|"red"), running, quality } */
 (function () {
   "use strict";
-  const TAU = Math.PI * 2;
-  const CYAN = "95,227,255", WHITE = "214,248,255", AMBER = "255,180,90";
+  var TAU = Math.PI * 2, DEG = Math.PI / 180;
+  var MOODS = { blue: [0.20, 0.62, 1.0], amber: [1.0, 0.62, 0.20], red: [0.70, 0.20, 0.17] };
+  var RINGS = [{ r: 1.36, tx: 17 * DEG, tz: 14 * DEG, v: 0.46, ph: 0.6 }, { r: 1.62, tx: 27 * DEG, tz: -19 * DEG, v: -0.29, ph: 3.4 }];
 
-  function rng(seed) {
-    let s = seed >>> 0;
-    return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
-  }
-  const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-  function build(R) {
-    const NS = 800, NC = 260, N = NS + NC;
-    const dir = new Float32Array(N * 3), r0 = new Float32Array(N), ph = new Float32Array(N);
-    for (let i = 0; i < NS; i++) {                       // even shell (golden-angle spiral) with a little jitter
-      const y = 1 - 2 * (i + 0.5) / NS, rad = Math.sqrt(1 - y * y), th = i * 2.399963 + (R() - 0.5) * 0.2;
-      dir[i * 3] = Math.cos(th) * rad; dir[i * 3 + 1] = y; dir[i * 3 + 2] = Math.sin(th) * rad;
-      r0[i] = 1; ph[i] = R() * TAU;
-    }
-    for (let i = NS; i < N; i++) {                        // inner core, denser towards the centre
-      const u = R() * 2 - 1, th = R() * TAU, rad = Math.sqrt(1 - u * u);
-      dir[i * 3] = Math.cos(th) * rad; dir[i * 3 + 1] = u; dir[i * 3 + 2] = Math.sin(th) * rad;
-      r0[i] = 0.1 + 0.42 * Math.pow(R(), 1.6); ph[i] = R() * TAU;
-    }
-    // 3 nearest neighbours per point, inside its own group (shell-shell, inner-inner); each pair once
-    const seen = new Set(), links = [];
-    const bx = i => dir[i * 3] * r0[i], by = i => dir[i * 3 + 1] * r0[i], bz = i => dir[i * 3 + 2] * r0[i];
-    for (let i = 0; i < N; i++) {
-      const lo = i < NS ? 0 : NS, hi = i < NS ? NS : N;
-      const best = [[1e9, -1], [1e9, -1], [1e9, -1]];
-      const x = bx(i), y = by(i), z = bz(i);
-      for (let j = lo; j < hi; j++) {
-        if (j === i) continue;
-        const dx = bx(j) - x, dy = by(j) - y, dz = bz(j) - z, d = dx * dx + dy * dy + dz * dz;
-        if (d < best[2][0]) { best[2] = [d, j]; best.sort((a, b) => a[0] - b[0]); }
-      }
-      for (const [, j] of best) {
-        if (j < 0) continue;
-        const key = i < j ? i * 4096 + j : j * 4096 + i;
-        if (!seen.has(key)) { seen.add(key); links.push(i, j); }
-      }
-    }
-    const chords = [];                                     // long faint chords through the inside
-    while (chords.length < 36) {
-      const a = Math.floor(R() * NS), b = Math.floor(R() * NS);
-      const dot = dir[a * 3] * dir[b * 3] + dir[a * 3 + 1] * dir[b * 3 + 1] + dir[a * 3 + 2] * dir[b * 3 + 2];
-      if (dot < -0.3) chords.push(a, b);
-    }
-    return { NS, NC, N, dir, r0, ph, links: new Uint16Array(links), chords: new Uint16Array(chords) };
+  function rng(seed) { var s = seed >>> 0; return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+  function ringPoint(k, a) {                       // a point on orbit ring k at angle a (ring lies in XZ, then tilted about X and Z)
+    var g = RINGS[k], x = Math.cos(a) * g.r, y = 0, z = Math.sin(a) * g.r;
+    var y1 = y * Math.cos(g.tx) - z * Math.sin(g.tx), z1 = y * Math.sin(g.tx) + z * Math.cos(g.tx);
+    return [x * Math.cos(g.tz) - y1 * Math.sin(g.tz), x * Math.sin(g.tz) + y1 * Math.cos(g.tz), z1];
   }
 
-  function create(canvas, opts) {
-    opts = opts || {};
-    const ctx = canvas.getContext("2d");
-    const glow = document.createElement("canvas"), gx = glow.getContext("2d");
-    const glow2 = document.createElement("canvas"), g2 = glow2.getContext("2d");
-    const R = rng(20261107);
-    const G = build(R);
-    const sx = new Float32Array(G.N), sy = new Float32Array(G.N), sd = new Float32Array(G.N);
-    let low = !!opts.low, still = !!opts.still;
-    let W = 0, H = 0, dpr = 1;
-    let raf = 0, running = false, dead = false, last = 0, t = 0, frames = 0, prevNow = 0;
-    const samples = [];
-    const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
-    // layout: centre + radius, animated between named targets
-    let lay = { cx: 0.5, cy: 0.47, r: 0.27 }, from = null, to = null, lt0 = 0, ldur = 1100, target = "center";
-
-    const NSTREAM = 70, TRAIL = 7;
-    const streams = [];
-    for (let i = 0; i < NSTREAM; i++) streams.push(newStream(R(), true));
-    function newStream(_, scatter) {
-      return { a: R() * TAU, inc: (R() - 0.5) * 2.4, s: scatter ? R() : 0, v: 0.10 + R() * 0.12, spin: 3 + R() * 3,
-        tx: new Float32Array(TRAIL), ty: new Float32Array(TRAIL), n: 0 };
+  function build(nPts) {
+    var v = [], R = rng(20261117), SEG = 72, i, j, a, b;
+    function seg(p, q, kind) { v.push(p[0], p[1], p[2], kind, 0, q[0], q[1], q[2], kind, 0); }
+    for (i = -75; i <= 75; i += 15) {              // latitude circles
+      var y = Math.sin(i * DEG), rr = Math.cos(i * DEG);
+      for (j = 0; j < SEG; j++) { a = j / SEG * TAU; b = (j + 1) / SEG * TAU; seg([Math.cos(a) * rr, y, Math.sin(a) * rr], [Math.cos(b) * rr, y, Math.sin(b) * rr], 0); }
     }
-    const arcs = [];
-
-    function targetFor(name) {
-      const narrow = W / dpr < 820;
-      if (name === "side" && !narrow) return { cx: 0.3, cy: 0.5, r: 0.3 };
-      if (name === "side" || name === "top") return { cx: 0.5, cy: 0.2, r: 0.22 };
-      return { cx: 0.5, cy: 0.46, r: 0.27 };
+    for (i = 0; i < 180; i += 15) {                // longitude great circles
+      var cl = Math.cos(i * DEG), sl = Math.sin(i * DEG);
+      for (j = 0; j < SEG; j++) { a = j / SEG * TAU; b = (j + 1) / SEG * TAU; seg([Math.cos(a) * cl, Math.sin(a), Math.cos(a) * sl], [Math.cos(b) * cl, Math.sin(b), Math.cos(b) * sl], 0); }
     }
-    function layout(name, instant) {
-      target = name;
-      const goal = targetFor(name);
-      if (instant || still) { lay = goal; from = to = null; if (still) renderOnce(); return; }
-      from = { ...lay }; to = goal; lt0 = performance.now();
+    for (var k = 0; k < 2; k++) for (j = 0; j < 120; j++) seg(ringPoint(k, j / 120 * TAU), ringPoint(k, (j + 1) / 120 * TAU), 2);
+    var nLine = v.length / 5;
+    for (i = 0; i < nPts; i++) {                   // surface light points (even spiral with a little jitter)
+      var yy = 1 - 2 * (i + 0.5) / nPts, rad = Math.sqrt(1 - yy * yy), th = i * 2.399963 + (R() - 0.5) * 0.5;
+      v.push(Math.cos(th) * rad, yy, Math.sin(th) * rad, 1, R());
     }
+    return { data: new Float32Array(v), nLine: nLine, nPts: nPts };
+  }
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, low ? 1 : 1.25);
-      const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
-      W = Math.max(1, Math.round(w * dpr)); H = Math.max(1, Math.round(h * dpr));
-      canvas.width = W; canvas.height = H;
-      glow.width = Math.max(1, W >> 2); glow.height = Math.max(1, H >> 2);
-      glow2.width = Math.max(1, W >> 3); glow2.height = Math.max(1, H >> 3);
-      if (!from) lay = targetFor(target);
-      if (still || !running) renderOnce();
+  var BVS = "attribute vec2 aP;void main(){gl_Position=vec4(aP,0.0,1.0);}";
+  var BFS = "precision mediump float;uniform vec2 uC;uniform float uR;uniform vec3 uCol;uniform float uT;uniform float uFlash;uniform float uStreak;" +
+    "float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+uT*3.0)*43758.5453);}" +
+    "void main(){vec2 p=gl_FragCoord.xy;vec2 d=(p-uC)/uR;float r=length(d);" +
+    "vec3 c=mix(vec3(0.006,0.016,0.045),vec3(0.0,0.0,0.004),smoothstep(0.0,2.8,r));" +
+    "c+=uCol*0.045*exp(-r*r*0.8);" +
+    "float w=0.010*(1.0+uFlash*5.0);float s=exp(-abs(d.y)/w)*(0.08+0.6/(1.0+d.x*d.x*(1.4-uFlash)))*uStreak;" +
+    "c+=mix(uCol,vec3(0.86,0.95,1.0),0.6)*s*(0.6+uFlash);" +
+    "vec2 f=vec2(d.x*0.9,(d.y+1.5)*6.0);c+=uCol*0.05*exp(-dot(f,f)*0.7);" +
+    "c+=(h(p)-0.5)*0.02;gl_FragColor=vec4(max(c,0.0),1.0);}";
+  var GVS = "attribute vec3 aPos;attribute vec2 aK;uniform mat3 uRot;uniform vec2 uView;uniform vec2 uOff;uniform float uScale;uniform float uPx;uniform float uT;uniform float uMirror;" +
+    "varying float vA;varying float vP;void main(){vec3 q=aK.x<1.5?uRot*aPos:aPos;float z=q.z;if(uMirror>0.5){q.y=-q.y-2.36;}" +
+    "float persp=3.4/(3.4-z);gl_Position=vec4(q.xy*persp*uScale*uView+uOff,0.0,1.0);float front=smoothstep(-1.0,1.0,z);float a;" +
+    "if(aK.x<0.5){a=0.045+0.33*front*front;}else if(aK.x<1.5){a=(0.10+0.90*front)*(0.72+0.28*sin(uT*1.1+aK.y*6.2832));}else{a=0.07+0.17*smoothstep(-1.6,1.6,z);}" +
+    "if(uMirror>0.5){a*=0.10*smoothstep(-3.3,-1.3,q.y);}gl_PointSize=(1.3+1.7*front)*persp*uPx;vA=a;vP=aK.x;}";
+  var GFS = "precision mediump float;varying float vA;varying float vP;uniform vec3 uCol;" +
+    "void main(){float g=1.0;vec3 c=uCol;if(vP>0.5&&vP<1.5){g=clamp(1.0-length(gl_PointCoord-0.5)*2.0,0.0,1.0);c=mix(uCol,vec3(0.80,0.96,1.0),0.55);}gl_FragColor=vec4(c*g*vA,1.0);}";
+  var SVS = "attribute vec4 aS;attribute float aA;uniform vec2 uView;uniform vec2 uOff;uniform float uScale;varying float vA;" +
+    "void main(){float persp=3.4/(3.4-aS.z);gl_Position=vec4(aS.xy*persp*uScale*uView+uOff,0.0,1.0);gl_PointSize=aS.w;vA=aA;}";
+  var SFS = "precision mediump float;varying float vA;uniform vec3 uCol;" +
+    "void main(){float g=clamp(1.0-length(gl_PointCoord-0.5)*2.0,0.0,1.0);g=g*g*g;gl_FragColor=vec4(mix(uCol,vec3(0.90,0.97,1.0),0.75)*g*vA,1.0);}";
+
+  function prog(gl, vs, fs) {
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "shader"); return s; }
+    var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link"); return p;
+  }
+
+  function create(canvas, opt) {
+    opt = opt || {};
+    var low = !!opt.low, still = !!opt.still, compact = !!opt.compact;
+    var G = build(compact ? 700 : 1500), gl = null;
+    try { gl = canvas.getContext("webgl", { alpha: false, antialias: true, powerPreference: "low-power" }) || canvas.getContext("experimental-webgl"); } catch (e) { gl = null; }
+    var W = 1, H = 1, dpr = 1, running = false, stopped = false, raf = 0, t0 = performance.now(), tHold = 0;
+    var lay = { cx: 0, cy: 0, r: 0.5 }, cur = { cx: 0, cy: 0, r: 0.5 }, ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+    var col = (MOODS[opt.mood] || MOODS.blue).slice(), colT = col.slice(), flashV = 0, act = 1, actT = 1;
+    var PB, PG, PS, bufs = {}, spr = new Float32Array(4 * 5), U = {};
+
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, low || compact ? 1.25 : 2);
+      W = Math.max(1, Math.floor((canvas.clientWidth || window.innerWidth) * dpr)); H = Math.max(1, Math.floor((canvas.clientHeight || window.innerHeight) * dpr));
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      if (gl) gl.viewport(0, 0, W, H);
     }
-
-    function project(time) {
-      const { dir, r0, ph, NS, N } = G;
-      const yaw = time * 0.11 + ptr.x * 0.35, pitch = 0.32 + ptr.y * 0.22;
-      const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const S = Math.min(W, H) * lay.r, cx = W * lay.cx, cy = H * lay.cy, D = 3.4;
-      const breathe = 1 + 0.03 * Math.sin(time * 0.9);
-      for (let i = 0; i < N; i++) {
-        const x0 = dir[i * 3], y0 = dir[i * 3 + 1], z0 = dir[i * 3 + 2];
-        let r;
-        if (i < NS) r = breathe * (1 + 0.055 * Math.sin(3.1 * x0 + time * 0.7) * Math.sin(2.7 * y0 - time * 0.5) * Math.sin(2.3 * z0 + time * 0.6)
-                                     + 0.012 * Math.sin(time * 2.1 + ph[i]));
-        else r = r0[i] * (1 + 0.09 * Math.sin(time * 1.6 + ph[i]));
-        const x = x0 * r, y = y0 * r, z = z0 * r;
-        const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;           // yaw
-        const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;               // pitch
-        const f = D / (D - z2);
-        sx[i] = cx + x1 * S * f; sy[i] = cy - y2 * S * f; sd[i] = (z2 + 1.2) / 2.4;
-      }
-      return { yaw, pitch, S, cx, cy, D, cyw, syw, cp, sp };
+    function target(name) {
+      var narrow = W / dpr < 760;
+      if (compact) return { cx: 0, cy: 0.06, r: 0.5 };
+      if (name === "side" && !narrow) return { cx: -0.34, cy: 0.04, r: 0.44 };
+      if (name === "side" || name === "top") return { cx: 0, cy: 0.52, r: 0.3 };
+      return { cx: 0, cy: 0.06, r: narrow ? 0.5 : 0.46 };
     }
-
-    function toScreen(P, x, y, z) {
-      const x1 = x * P.cyw + z * P.syw, z1 = -x * P.syw + z * P.cyw;
-      const y2 = y * P.cp - z1 * P.sp, z2 = y * P.sp + z1 * P.cp;
-      const f = P.D / (P.D - z2);
-      return [P.cx + x1 * P.S * f, P.cy - y2 * P.S * f, (z2 + 1.2) / 2.4];
+    function layout(name, instant) { lay = target(name); if (instant) cur = { cx: lay.cx, cy: lay.cy, r: lay.r }; if (!running) renderOnce(); }
+    function rot(yaw, pitch) {
+      var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      return [cy, sy * sp, -sy * cp, 0, cp, sp, sy, -cy * sp, cy * cp];
     }
-
-    function draw(time, dt) {
-      const P = project(time);
-      const step = low ? 2 : 1;
-      ctx.globalCompositeOperation = "source-over";
-      ctx.clearRect(0, 0, W, H);
-      // inner glow
-      const cg = ctx.createRadialGradient(P.cx, P.cy, 0, P.cx, P.cy, P.S * 0.9);
-      cg.addColorStop(0, "rgba(" + CYAN + ",0.16)"); cg.addColorStop(1, "rgba(" + CYAN + ",0)");
-      ctx.fillStyle = cg; ctx.fillRect(P.cx - P.S, P.cy - P.S, P.S * 2, P.S * 2);
-      // links in 3 depth buckets: one path each
-      const L = G.links, bucket = [[], [], []];
-      for (let k = 0; k < L.length; k += 2 * step) {
-        const a = L[k], b = L[k + 1], d = (sd[a] + sd[b]) / 2;
-        bucket[d < 0.38 ? 0 : d < 0.6 ? 1 : 2].push(a, b);
-      }
-      ctx.lineWidth = 0.7 * dpr;
-      const la = [0.05, 0.11, 0.22];
-      for (let q = 0; q < 3; q++) {
-        const arr = bucket[q]; if (!arr.length) continue;
-        ctx.strokeStyle = "rgba(" + CYAN + "," + la[q] + ")";
-        ctx.beginPath();
-        for (let k = 0; k < arr.length; k += 2) { ctx.moveTo(sx[arr[k]], sy[arr[k]]); ctx.lineTo(sx[arr[k + 1]], sy[arr[k + 1]]); }
-        ctx.stroke();
-      }
-      ctx.strokeStyle = "rgba(" + CYAN + ",0.045)";
-      ctx.beginPath();
-      for (let k = 0; k < G.chords.length; k += 2) { ctx.moveTo(sx[G.chords[k]], sy[G.chords[k]]); ctx.lineTo(sx[G.chords[k + 1]], sy[G.chords[k + 1]]); }
-      ctx.stroke();
-      // points
-      for (let q = 0; q < 3; q++) {
-        ctx.fillStyle = q === 2 ? "rgba(" + WHITE + ",0.95)" : "rgba(" + CYAN + "," + (q ? 0.6 : 0.28) + ")";
-        ctx.beginPath();                                   // one path per depth bucket: far fewer draw calls
-        for (let i = 0; i < G.N; i += step) {
-          const d = sd[i], b = d < 0.38 ? 0 : d < 0.6 ? 1 : 2;
-          if (b !== q) continue;
-          const s = (i < G.NS ? 0.7 + 1.5 * d : 0.9 + 1.2 * d) * dpr;
-          ctx.rect(sx[i] - s / 2, sy[i] - s / 2, s, s);
-        }
-        ctx.fill();
-      }
-      // dotted orbit rings
-      rings(P, time);
-      // inbound streams with trails
-      if (!still) streamsDraw(P, dt);
-      // short jagged arcs between neighbours on the front
-      if (!still) arcsDraw(dt);
-      // bloom: the bright parts drawn again into a quarter-size canvas (cheap), softened once more at 1/8, added over the sharp copy
-      if (!low && opts.bloom !== false) bloom(bucket[2]);
-      ctx.globalCompositeOperation = "source-over";
+    function u(p, name) { var k = p === PB ? "b" : p === PG ? "g" : "s"; return U[k + name] || (U[k + name] = gl.getUniformLocation(p, name)); }
+    function att(p, name, n, stride, off) { var l = gl.getAttribLocation(p, name); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, stride, off); }
+    function initGL() {
+      PB = prog(gl, BVS, BFS); PG = prog(gl, GVS, GFS); PS = prog(gl, SVS, SFS);
+      bufs.quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufs.quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      bufs.geo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufs.geo); gl.bufferData(gl.ARRAY_BUFFER, G.data, gl.STATIC_DRAW);
+      bufs.spr = gl.createBuffer();
+      gl.disable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 1);
     }
-
-    function bloom(front) {
-      const k = glow.width / W;
-      gx.setTransform(1, 0, 0, 1, 0, 0);
-      gx.globalCompositeOperation = "source-over";
-      gx.clearRect(0, 0, glow.width, glow.height);
-      gx.setTransform(k, 0, 0, k, 0, 0);
-      gx.globalCompositeOperation = "lighter";
-      gx.lineWidth = 3 * dpr;
-      gx.strokeStyle = "rgba(" + CYAN + ",0.22)";
-      gx.beginPath();
-      for (let j = 0; j < front.length; j += 2) { gx.moveTo(sx[front[j]], sy[front[j]]); gx.lineTo(sx[front[j + 1]], sy[front[j + 1]]); }
-      gx.stroke();
-      gx.fillStyle = "rgba(" + CYAN + ",0.5)";
-      gx.beginPath();
-      for (let i = 0; i < G.N; i++) {
-        if (sd[i] < 0.5) continue;
-        const s = 6 * dpr;
-        gx.rect(sx[i] - s / 2, sy[i] - s / 2, s, s);
-      }
-      gx.fill();
-      g2.clearRect(0, 0, glow2.width, glow2.height);
-      g2.drawImage(glow, 0, 0, glow2.width, glow2.height);
-      ctx.globalCompositeOperation = "lighter";
-      ctx.globalAlpha = 0.5; ctx.drawImage(glow, 0, 0, W, H);
-      ctx.globalAlpha = 0.7; ctx.drawImage(glow2, 0, 0, W, H);
-      ctx.globalAlpha = 1;
+    function common(p, sc) {
+      var mn = Math.min(W, H);
+      gl.uniform2f(u(p, "uView"), mn / W, mn / H); gl.uniform2f(u(p, "uOff"), cur.cx + ptr.x * 0.01, cur.cy - ptr.y * 0.01);
+      gl.uniform1f(u(p, "uScale"), sc); gl.uniform3f(u(p, "uCol"), col[0], col[1], col[2]);
     }
-
-    function rings(P, time) {
-      const spec = [[1.34, 1.18, time * 0.05, 140], [1.62, 1.42, -time * 0.035, 180]];
-      for (const [rad, tilt, rot, n] of spec) {
-        const ct = Math.cos(tilt), st = Math.sin(tilt);
-        ctx.fillStyle = "rgba(" + CYAN + ",0.42)";
-        for (let k = 0; k < n; k++) {
-          if (k % 4 === 3) continue;                       // dotted with gaps
-          const a = k / n * TAU + rot, x = Math.cos(a) * rad, z0 = Math.sin(a) * rad;
-          const [px, py, d] = toScreen(P, x, -z0 * st * 0.3, z0 * ct);
-          const s = (0.6 + d) * dpr;
-          ctx.fillRect(px - s / 2, py - s / 2, s, s);
-        }
-        const a = rot * 6, [hx, hy] = toScreen(P, Math.cos(a) * rad, -Math.sin(a) * rad * st * 0.3, Math.sin(a) * rad * ct);
-        ctx.fillStyle = "rgba(" + WHITE + ",0.9)"; ctx.fillRect(hx - 1.5 * dpr, hy - 1.5 * dpr, 3 * dpr, 3 * dpr);
-      }
-    }
-
-    function streamsDraw(P, dt) {
-      const n = low ? NSTREAM >> 1 : NSTREAM;
-      ctx.lineWidth = 1 * dpr;
-      for (let i = 0; i < n; i++) {
-        const p = streams[i];
-        p.s += p.v * dt;
-        if (p.s >= 1) { streams[i] = newStream(0, false); continue; }
-        const r = 0.08 + 2.3 * Math.pow(1 - p.s, 1.35), th = p.a + p.s * p.spin, ph = p.inc * (1 - p.s * 0.6);
-        const [x, y, d] = toScreen(P, Math.cos(th) * Math.cos(ph) * r, Math.sin(ph) * r, Math.sin(th) * Math.cos(ph) * r);
-        for (let k = TRAIL - 1; k > 0; k--) { p.tx[k] = p.tx[k - 1]; p.ty[k] = p.ty[k - 1]; }
-        p.tx[0] = (x - P.cx) / P.S; p.ty[0] = (y - P.cy) / P.S; p.n = Math.min(TRAIL, p.n + 1);   // relative to the core, so trails follow it when it moves
-        const fade = Math.min(1, p.s * 6) * (0.4 + 0.6 * d);
-        if (p.n > 1) {
-          ctx.strokeStyle = "rgba(" + CYAN + "," + (0.35 * fade).toFixed(3) + ")";
-          ctx.beginPath(); ctx.moveTo(P.cx + p.tx[0] * P.S, P.cy + p.ty[0] * P.S);
-          for (let k = 1; k < p.n; k++) ctx.lineTo(P.cx + p.tx[k] * P.S, P.cy + p.ty[k] * P.S);
-          ctx.stroke();
-        }
-        ctx.fillStyle = "rgba(" + WHITE + "," + (0.9 * fade).toFixed(3) + ")";
-        ctx.fillRect(x - dpr, y - dpr, 2 * dpr, 2 * dpr);
-      }
-    }
-
-    function arcsDraw(dt) {
-      if (arcs.length < (low ? 3 : 7) && R() < (low ? 0.05 : 0.11)) {
-        for (let tries = 0; tries < 6; tries++) {
-          const k = Math.floor(R() * (G.links.length / 2)) * 2, a = G.links[k], b = G.links[k + 1];
-          if (sd[a] > 0.5 && sd[b] > 0.5) { arcs.push({ a, b, life: 0.18 + R() * 0.22, age: 0, warm: R() < 1 / 14 }); break; }
-        }
-      }
-      for (let i = arcs.length - 1; i >= 0; i--) {
-        const s = arcs[i]; s.age += dt;
-        if (s.age >= s.life) { arcs.splice(i, 1); continue; }
-        const x0 = sx[s.a], y0 = sy[s.a], x1 = sx[s.b], y1 = sy[s.b];
-        const nx = -(y1 - y0), ny = x1 - x0, len = Math.hypot(nx, ny) || 1, al = 1 - s.age / s.life;
-        ctx.strokeStyle = "rgba(" + (s.warm ? AMBER : WHITE) + "," + (0.95 * al).toFixed(3) + ")";
-        ctx.lineWidth = 1.2 * dpr;
-        ctx.beginPath(); ctx.moveTo(x0, y0);
-        for (let k = 1; k < 6; k++) {
-          const u = k / 6, j = (R() - 0.5) * 9 * dpr;
-          ctx.lineTo(x0 + (x1 - x0) * u + nx / len * j, y0 + (y1 - y0) * u + ny / len * j);
-        }
-        ctx.lineTo(x1, y1); ctx.stroke();
-      }
-    }
-
-    function frame(now) {
-      if (!running) return;
-      raf = requestAnimationFrame(frame);
-      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
-      last = now; t += dt;
-      // weak device: after a warm-up (first frames include start-up stalls), the median of 60 frames decides; slow -> fewer points, no bloom
-      frames++;
-      if (!low && frames > 30 && samples.length < 60) {
-        samples.push(now - prevNow);
-        if (samples.length === 60) {
-          const m = samples.slice().sort((x, y) => x - y)[30];
-          if (m > 26) { low = true; resize(); }
-        }
-      }
-      prevNow = now;
-      canvas.dataset.quality = low ? "low" : "full";
+    function frame(t) {
+      for (var k in cur) cur[k] += (lay[k] - cur[k]) * 0.07;
       ptr.x += (ptr.tx - ptr.x) * 0.05; ptr.y += (ptr.ty - ptr.y) * 0.05;
-      if (from && to) {
-        const u = Math.min(1, (now - lt0) / ldur), e = ease(u);
-        lay = { cx: from.cx + (to.cx - from.cx) * e, cy: from.cy + (to.cy - from.cy) * e, r: from.r + (to.r - from.r) * e };
-        if (u >= 1) { from = to = null; }
+      for (var c = 0; c < 3; c++) col[c] += (colT[c] - col[c]) * 0.05;
+      act += (actT - act) * 0.05; flashV *= 0.94;
+      var yaw = t * 0.085 + ptr.x * 0.16, pitch = 0.3 + ptr.y * 0.1, m = rot(yaw, pitch), sc = cur.r;
+      if (!gl) return draw2d(m, sc);
+      var mn = Math.min(W, H), Rpx = sc * mn / 2, cxp = W / 2 + (cur.cx + ptr.x * 0.01) * W / 2, cyp = H / 2 + (cur.cy - ptr.y * 0.01) * H / 2;
+      gl.disable(gl.BLEND);                                  // background: gradient, glow, streak, floor glow, grain
+      gl.useProgram(PB); gl.bindBuffer(gl.ARRAY_BUFFER, bufs.quad); att(PB, "aP", 2, 0, 0);
+      gl.uniform2f(u(PB, "uC"), cxp, cyp); gl.uniform1f(u(PB, "uR"), Rpx); gl.uniform3f(u(PB, "uCol"), col[0], col[1], col[2]);
+      gl.uniform1f(u(PB, "uT"), still ? 1 : t % 60); gl.uniform1f(u(PB, "uFlash"), flashV); gl.uniform1f(u(PB, "uStreak"), (compact ? 0.7 : 1) * (0.55 + 0.45 * act));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+      gl.useProgram(PG); gl.bindBuffer(gl.ARRAY_BUFFER, bufs.geo); att(PG, "aPos", 3, 20, 0); att(PG, "aK", 2, 20, 12);
+      common(PG, sc); gl.uniformMatrix3fv(u(PG, "uRot"), false, m); gl.uniform1f(u(PG, "uT"), t);
+      gl.uniform1f(u(PG, "uPx"), dpr * Math.max(1, Rpx / dpr / 230));
+      for (var pass = 1; pass >= 0; pass--) {                // 1 = faint floor reflection, 0 = the globe itself
+        gl.uniform1f(u(PG, "uMirror"), pass);
+        gl.drawArrays(gl.LINES, 0, G.nLine); gl.drawArrays(gl.POINTS, G.nLine, G.nPts);
       }
-      draw(t, dt);
+      var breath = 1 + 0.07 * Math.sin(t * 1.15), fl = 1 + flashV * 1.4, i = 0;
+      function sprite(p, sizePx, a) { spr[i++] = p[0]; spr[i++] = p[1]; spr[i++] = p[2]; spr[i++] = sizePx; spr[i++] = a; }
+      sprite([0, 0, 0], Rpx * 0.20 * breath * fl, 0.95 * (0.6 + 0.4 * act)); sprite([0, 0, 0], Rpx * 0.75 * breath * fl, 0.20 + 0.5 * flashV);
+      sprite(ringPoint(0, RINGS[0].ph + t * RINGS[0].v), Rpx * 0.075, 1); sprite(ringPoint(1, RINGS[1].ph + t * RINGS[1].v), Rpx * 0.06, 0.9);
+      gl.useProgram(PS); gl.bindBuffer(gl.ARRAY_BUFFER, bufs.spr); gl.bufferData(gl.ARRAY_BUFFER, spr, gl.DYNAMIC_DRAW);
+      att(PS, "aS", 4, 20, 0); att(PS, "aA", 1, 20, 16); common(PS, sc); gl.drawArrays(gl.POINTS, 0, 4);
     }
-
-    function renderOnce() { if (W) { draw(t || 2.5, 0); canvas.dataset.quality = still ? "still" : (low ? "low" : "full"); } }
-    function start() {
-      if (dead || still || running) { if (still) renderOnce(); return; }
-      if (document.hidden) return;
-      running = true; last = 0; raf = requestAnimationFrame(frame);
+    function draw2d(m, sc) {                                  // no WebGL: one static frame of the same globe
+      var c = canvas.getContext("2d"); if (!c) return;
+      var mn = Math.min(W, H) / 2, ox = W / 2 + cur.cx * W / 2, oy = H / 2 - cur.cy * H / 2, d = G.data, rgb = Math.round(col[0] * 255) + "," + Math.round(col[1] * 255) + "," + Math.round(col[2] * 255);
+      function pr(i) { var x = d[i], y = d[i + 1], z = d[i + 2], rotd = d[i + 3] < 1.5;
+        var qx = rotd ? m[0] * x + m[3] * y + m[6] * z : x, qy = rotd ? m[1] * x + m[4] * y + m[7] * z : y, qz = rotd ? m[2] * x + m[5] * y + m[8] * z : z, p = 3.4 / (3.4 - qz);
+        return [ox + qx * p * sc * mn, oy - qy * p * sc * mn, qz]; }
+      var bg = c.createRadialGradient(ox, oy, 0, ox, oy, Math.max(W, H) * 0.8); bg.addColorStop(0, "#04112b"); bg.addColorStop(1, "#000002");
+      c.globalCompositeOperation = "source-over"; c.fillStyle = bg; c.fillRect(0, 0, W, H); c.globalCompositeOperation = "lighter"; c.lineWidth = dpr;
+      for (var i = 0; i < G.nLine * 5; i += 10) { var a = pr(i), b = pr(i + 5), f = Math.max(0, Math.min(1, (a[2] + 1) / 2));
+        c.strokeStyle = "rgba(" + rgb + "," + (0.05 + 0.32 * f * f).toFixed(3) + ")"; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+      for (i = G.nLine * 5; i < d.length; i += 5) { var q = pr(i), g = Math.max(0, Math.min(1, (q[2] + 1) / 2)); c.fillStyle = "rgba(190,235,255," + (0.1 + 0.8 * g).toFixed(3) + ")"; c.fillRect(q[0], q[1], 1.6 * dpr, 1.6 * dpr); }
+      var core = c.createRadialGradient(ox, oy, 0, ox, oy, sc * mn * 0.3); core.addColorStop(0, "rgba(225,245,255,.95)"); core.addColorStop(1, "rgba(" + rgb + ",0)");
+      c.fillStyle = core; c.fillRect(ox - sc * mn, oy - sc * mn, sc * mn * 2, sc * mn * 2);
+      c.fillStyle = "rgba(190,235,255,.35)"; c.fillRect(0, oy - dpr * 0.5, W, dpr);
     }
-    function pause() { running = false; cancelAnimationFrame(raf); }
-    function stop() { pause(); dead = true; cleanup(); }
-    const onVis = () => { if (document.hidden) { if (running) { pause(); wasRunning = true; } } else if (wasRunning) { wasRunning = false; start(); } };
-    let wasRunning = false;
-    const onMove = e => { ptr.tx = (e.clientX / window.innerWidth - 0.5) * 2; ptr.ty = (e.clientY / window.innerHeight - 0.5) * 2; };
-    const onResize = () => { resize(); layout(target, true); };
-    function cleanup() {
-      document.removeEventListener("visibilitychange", onVis);
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("resize", onResize);
-    }
-    document.addEventListener("visibilitychange", onVis);
-    if (!still) window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("resize", onResize);
-    resize();
-    return { start, pause, stop, layout, renderOnce, get running() { return running; }, get quality() { return still ? "still" : low ? "low" : "full"; } };
+    function now() { return (performance.now() - t0) / 1000 + 20; }
+    function loop() { if (!running) return; frame(now()); raf = requestAnimationFrame(loop); }
+    function renderOnce() { size(); cur = { cx: lay.cx, cy: lay.cy, r: lay.r }; frame(still ? 27.5 : now()); }
+    function start() { size(); if (still || !gl) { renderOnce(); return; } if (running || stopped) return; running = true; if (tHold) t0 += performance.now() - tHold; tHold = 0; raf = requestAnimationFrame(loop); }
+    function pause() { if (!running) return; running = false; tHold = performance.now(); cancelAnimationFrame(raf); }
+    var onVis = function () { if (document.hidden) pause(); else if (!still && !stopped) start(); };
+    var onMove = function (e) { ptr.tx = (e.clientX / window.innerWidth - 0.5) * 2; ptr.ty = (e.clientY / window.innerHeight - 0.5) * 2; };
+    var onTilt = function (e) { if (e.gamma == null) return; ptr.tx = Math.max(-1, Math.min(1, e.gamma / 30)); ptr.ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); };
+    var onResize = function () { size(); if (!running) renderOnce(); };
+    function stop() { stopped = true; pause(); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("deviceorientation", onTilt); window.removeEventListener("resize", onResize); }
+    if (gl) { try { initGL(); } catch (e) { gl = null; } }
+    size(); lay = target("center"); cur = { cx: lay.cx, cy: lay.cy, r: lay.r };
+    document.addEventListener("visibilitychange", onVis); window.addEventListener("resize", onResize);
+    if (!still && !compact) { window.addEventListener("pointermove", onMove, { passive: true }); window.addEventListener("deviceorientation", onTilt, { passive: true }); }
+    return { start: start, pause: pause, stop: stop, layout: layout, renderOnce: renderOnce,
+      flash: function () { flashV = 1; if (!running) renderOnce(); }, pulse: function () { flashV = Math.max(flashV, 0.5); if (!running) renderOnce(); },
+      setMood: function (name) { colT = (MOODS[name] || MOODS.blue).slice(); actT = name === "red" ? 0.35 : name === "amber" ? 0.75 : 1; if (!running) { col = colT.slice(); act = actT; renderOnce(); } },
+      get running() { return running; }, get quality() { return !gl ? "2d" : still ? "still" : low ? "low" : "full"; } };
   }
-
-  window.SXCore = { create };
+  window.SXCore = { create: create };
 })();
