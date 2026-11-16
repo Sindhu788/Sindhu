@@ -43,7 +43,7 @@ def daily_gate(panel):
     """{symbol: bool array per day}: close > EMA50 and EMA20 > EMA50 on that day's CLOSED candle, and BTC close >= SMA200."""
     from research.r1 import engine as E
     bj = panel.symbols.index("BTCUSDT")
-    btc_ok = panel.c[:, bj] >= E.sma(panel.c[:, bj], 200)
+    btc_ok = panel.c[:, bj] >= E.sma(panel.c[:, bj:bj + 1], 200)[:, 0]
     out = {}
     for j, s in enumerate(panel.symbols):
         c = panel.c[:, j]
