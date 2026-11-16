@@ -57,7 +57,8 @@
       const maxOpen = (w.rules || {}).max_open_positions;
       document.getElementById("homeStats").innerHTML = `
         <div class="card span-3"><div class="stat"><span class="k">${icon("wallet")}Wallet equity</span><span class="v big">${f.money(w.equity)}</span>
-          <span class="d"><span class="${S2.cls(totPct)}">${f.signedPct(totPct)}</span> since start (${f.money(w.start_balance)}) &middot; cash ${f.money(w.cash)}</span></div></div>
+          <span class="d"><span class="${S2.cls(totPct)}">${f.signedPct(totPct)}</span> since start (${f.money(w.start_balance)}) &middot; cash ${f.money(w.cash)}</span>
+          <span class="d" title="${esc((w.idle || {}).reason || "")}">${w.wallet_paused ? '<span class="down">PAUSED: owner must acknowledge</span>' : (w.idle && w.idle.idle ? `<span class="warnc">Idle: ${esc(w.idle.state)}</span>` : (w.idle && w.idle.state === "ACTIVE" ? '<span class="up">Ready: waiting for a safe signal</span>' : ""))} &middot; epoch ${esc(w.epoch ?? "--")}</span></div></div>
         <div class="card span-3"><div class="stat"><span class="k">${icon("clock")}Today (UTC day)</span><span class="v ${S2.cls(w.day_pnl)}">${f.signedMoney(w.day_pnl)}</span>
           <span class="d">${f.signedPct(dayPct)} &middot; ${w.entries_blocked_today ? '<span class="down">daily limit hit: no new entries</span>' : `limit -${esc((w.rules || {}).daily_loss_limit_pct)}%`}</span></div></div>
         <div class="card span-3"><div class="stat"><span class="k">${icon("arrow-left-right")}Open positions</span><span class="v">${esc(w.open_positions ?? "--")}<span class="t-3" style="font-size:16px"> / ${esc(maxOpen ?? "--")}</span></span>

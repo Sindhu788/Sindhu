@@ -174,6 +174,11 @@ def collect(now=None):
         "config_error": sysd.get("trading") == "disabled_config_error", "candles": sysd.get("candles"),
         "pnl_note": "P&L = aaj (PKT din) band hue MAIN_WALLET trades, fees ke baad; khule trades band hone par gine jaate hain.",
     }
+    try:                                           # Prompt 1 F7: why the wallet is idle (PAUSED / NO_ELIGIBLE_STRATEGY / REGIME_DOWN / ...)
+        from paper_trading import wallet as _w
+        d["wallet_state"] = _w.idle_state()
+    except Exception:
+        d["wallet_state"] = None
     d["issues"] = _issues(d, now)
     return d
 
@@ -211,6 +216,7 @@ def render_text(d):
         f"Signals: {_int(d.get('signals'))} | Trades: {_int(d.get('trades_opened'))} khule, {_int(d.get('trades_closed'))} band",
         f"Aaj ka paper P&L: {_money(d.get('pnl_usd'))} ({_pct(d.get('pnl_pct'))})",
         f"Mission $3: {mission}",
+    ] + ([f"Wallet halat: {d['wallet_state']['state']} — {d['wallet_state']['reason']}"] if d.get("wallet_state") and d["wallet_state"].get("state") not in (None, "UNKNOWN") else []) + [
         f"Sabse achhi strategy: {best}",
         "Dhyan do: " + ("; ".join(issues) if issues else "kuch nahi ✅"),
         LAST_LINE,

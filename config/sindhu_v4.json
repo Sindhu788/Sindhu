@@ -18,5 +18,32 @@
   "d1_funding_block": 0.0005,
   "ops_mem_alert_pct": 80.0,
   "ops_db_alert_pct": 80.0,
-  "coingecko_fail_backoff_s": 900
+  "coingecko_fail_backoff_s": 900,
+  "main_wallet_allowed_validation_classes": [
+    "ROBUST",
+    "FRAGILE"
+  ],
+  "main_wallet_allowed_timeframes": [
+    "4h",
+    "1d"
+  ],
+  "main_wallet_coin_allowlist": [
+    "BTC/USDT",
+    "ETH/USDT",
+    "SOL/USDT",
+    "ZEC/USDT",
+    "XRP/USDT",
+    "BNB/USDT",
+    "NEAR/USDT",
+    "TRX/USDT",
+    "ADA/USDT",
+    "AVAX/USDT"
+  ],
+  "p1_min_target_pct": 1.0,
+  "p1_min_target_cost_mult": 4.0,
+  "p1_min_target_atr_mult": 1.5,
+  "p1_min_net_rr": 2.0,
+  "p1_wallet_pause_min_trades": 20,
+  "p1_wallet_pause_pf_below": 0.9,
+  "p1_btc_ma_days": 200
 }

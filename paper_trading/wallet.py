@@ -121,7 +121,10 @@ def ensure():
             _set("start_balance", f"{START_BALANCE:.2f}")
             _set("cash", f"{START_BALANCE:.8f}")
             _set("paused_strategies", "{}")
+            _set("epoch", "2")                       # Prompt 1 F8: a wallet created from scratch IS epoch 2 (nothing to archive)
+            _set("epoch_started_at", _get("created_at"))
         _ready[0] = ident
+    maybe_start_epoch2()
 
 
 def _db_identity():
@@ -236,7 +239,10 @@ def summary():
             "day_pnl": round(eq - day_start, 2), "day_start_equity": round(day_start, 2), "open_positions": len(open_positions()),
             "closed_trades": len(closed), "realized_pnl": round(sum(p["pnl"] or 0 for p in closed), 2),
             "entries_blocked_today": eq <= day_start * (1 - s["daily_loss_limit_pct"] / 100),
-            "paused_strategies": paused(), "created_at": _get("created_at"), "rules": s, "paper_only": True}
+            "paused_strategies": paused(), "created_at": _get("created_at"), "rules": s, "paper_only": True,
+            "epoch": int(_get("epoch") or 1), "epoch_started_at": _get("epoch_started_at") or _get("created_at"),
+            "wallet_paused": wallet_pause_state(), "idle": idle_state(),
+            "label": "MAIN_WALLET = the only wallet. Research engine = research, not a wallet"}
 
 
 # ------------------------------------------------------------------ A10 daily loss limit
@@ -306,6 +312,225 @@ def _review_strategy(strategy_id, strategy_name):
     except Exception:
         pass
     return reason
+
+
+# ------------------------------------------------------------------ Prompt 1 (16 Nov 2026): loss-stopping gates, wallet pause, idle state, epoch
+ARCHIVE_ID_E1 = WALLET_ID + "#E1"
+_epoch_ok = [None]
+
+
+def _shadow(o, code, reason, inputs=None):
+    """F1/F4/F5: the signal is journaled with its full reason and inputs; NO wallet trade is opened."""
+    o["gates"] = dict(o["gates"], **(inputs or {}), p1_code=code)
+    _journal("shadow", reason, research=o["pos"], price=o["pos"].get("entry_price"), gates=o["gates"], sources=o["sources"])
+    return {"decision": "shadow", "reason": reason, "code": code, "research_position_id": o["pos"].get("id")}
+
+
+def _p1_reject(o, code, reason, inputs=None):
+    o["gates"] = dict(o["gates"], **(inputs or {}), p1_code=code)
+    return _reject(o, reason)
+
+
+def wallet_pause_state():
+    """None, or {"at", "why", "pf", "trades"} while the WHOLE wallet is paused (F6). Cleared only by resume_wallet() (owner)."""
+    try:
+        v = json.loads(_get("wallet_paused") or "null")
+        return v or None
+    except Exception:
+        return None
+
+
+def _window_closed():
+    """Closed trades of the current epoch since the last owner acknowledgement, oldest first."""
+    ack = _get("wallet_ack_at")
+    rows = [p for p in closed_positions() if not ack or (p.get("closed_at") or "") > ack]
+    return sorted(rows, key=lambda p: p.get("closed_at") or "")
+
+
+def _review_wallet():
+    """F6: after >= 20 closed trades in the window, wallet profit factor < 0.9 -> pause the whole wallet (alert, owner acknowledgement)."""
+    try:
+        from paper_trading import p1_gates
+        if not p1_gates.ENABLED or wallet_pause_state():
+            return None
+        pause, pf, n, why = p1_gates.wallet_pause_decision([float(p["pnl"] or 0.0) for p in _window_closed()])
+        if not pause:
+            return None
+        info = {"at": _now_iso(), "at_text": p1_gates.utc_pkt(), "why": why, "pf": round(pf, 4) if pf is not None else None, "trades": n}
+        _set("wallet_paused", json.dumps(info))
+        reason = f"WALLET_PAUSED: {why}; no new entries until the owner acknowledges (POST /api/wallet/resume)"
+        _journal("pause", reason, gates={"p1_code": "WALLET_PAUSED", **info})
+        try:
+            storage.create_paper_alert("wallet_paused", WALLET_ID, "MAIN_WALLET", reason, "critical", _now_iso())
+        except Exception:
+            pass
+        try:
+            from paper_trading import alert_hooks
+            alert_hooks.fire("MAIN_WALLET paused", f"{reason}. {info['at_text']}", "CRITICAL")
+        except Exception:
+            pass
+        return reason
+    except Exception:
+        return None
+
+
+def resume_wallet(note=""):
+    """Owner acknowledgement (F6). The profit-factor window restarts: the next review needs another 20 closed trades after this moment."""
+    ensure()
+    if not wallet_pause_state():
+        return False
+    from paper_trading import p1_gates
+    _set("wallet_ack_at", _now_iso())
+    _set("wallet_paused", "null")
+    _journal("unpause", f"wallet resumed by the owner at {p1_gates.utc_pkt()}: {str(note)[:200] or 'no note'}; profit-factor window restarts",
+             gates={"p1_code": "WALLET_RESUMED"})
+    return True
+
+
+def _p1_gate(o, s, now):
+    """Returns None (all Prompt 1 gates passed) or the decision dict of a shadow / rejection. Never opens or relaxes anything."""
+    from paper_trading import p1_gates as g
+    if not g.ENABLED:
+        return None
+    pos = o["pos"]
+    wp = wallet_pause_state()
+    if wp:
+        return _p1_reject(o, "WALLET_PAUSED", f"WALLET_PAUSED: whole wallet paused at {wp.get('at_text') or wp.get('at')}: {wp.get('why')}; "
+                                              f"owner acknowledgement needed")
+    for ok, code, reason in (g.check_validation_class(o.get("cls")), g.check_timeframe(pos.get("timeframe")), g.check_coin(pos.get("symbol"))):
+        if not ok:
+            return _shadow(o, code, reason)
+    snap_state = pos.get("market_state") or (o.get("sources") or {}).get("market_state")
+    ok, code, reason, inputs = g.check_regime(pos.get("exchange"), pos.get("symbol"), snap_state, now)
+    if not ok:
+        return _p1_reject(o, code, reason, inputs)
+    ok, code, reason, inputs = g.check_rr(pos, s["fee_pct"], s["slippage_pct"], g.atr_pct(pos, now))
+    if not ok:
+        return _p1_reject(o, code, reason, inputs)
+    o["gates"] = dict(o["gates"], p1="passed", **inputs)
+    return None
+
+
+def eligible_strategy_count():
+    """Strategies a wallet trade could come from: validation class and entry timeframe both allowed, not paused for the wallet."""
+    try:
+        import os
+        from paper_trading import p1_gates
+        with open(os.path.join(os.path.dirname(__file__), "validation_classes.json"), encoding="utf-8") as f:
+            classes = json.load(f).get("classes", {})
+        cls_ok = set(p1_gates._cfg("main_wallet_allowed_validation_classes"))
+        tf_ok = set(p1_gates._cfg("main_wallet_allowed_timeframes"))
+        pz = paused()
+        return sum(1 for sid, v in classes.items() if v.get("class") in cls_ok and v.get("entry_tf") in tf_ok and sid not in pz)
+    except Exception:
+        return 0
+
+
+def idle_state(now=None):
+    """F7: why the wallet is idle. state in PAUSED, DAILY_LOSS_LIMIT, NO_ELIGIBLE_STRATEGY, REGIME_DOWN, VOLATILE, ACTIVE (= ready to
+    trade, waiting for a signal that passes every gate). Never raises."""
+    try:
+        from paper_trading import p1_gates as g
+        ensure()
+        if not g.ENABLED:
+            return {"state": "UNKNOWN", "reason": "Prompt 1 gates switched off (tests only)", "idle": True}
+        now = time.time() if now is None else now
+        wp = wallet_pause_state()
+        if wp:
+            return {"state": "PAUSED", "reason": f"whole wallet paused: {wp.get('why')}", "since": wp.get("at_text") or wp.get("at"), "idle": True}
+        hit, eq, start = daily_limit_hit()
+        if hit:
+            return {"state": "DAILY_LOSS_LIMIT", "reason": f"equity {eq:.2f} is 5% or more below today's start {start:.2f}", "idle": True}
+        n = eligible_strategy_count()
+        if n == 0:
+            return {"state": "NO_ELIGIBLE_STRATEGY", "reason": "no strategy has an allowed validation class on an allowed timeframe", "idle": True}
+        ex = (_rows("SELECT exchange FROM wallet_positions WHERE wallet_id = ? ORDER BY opened_at DESC LIMIT 1", (WALLET_ID,)) or [{}])[0].get("exchange") or "okx"
+        b = g.btc_state(ex, now)
+        if b == "volatile":
+            return {"state": "VOLATILE", "reason": "BTC market_state is volatile: no new longs", "idle": True}
+        if b == "trending_down":
+            return {"state": "REGIME_DOWN", "reason": "BTC market_state is trending_down: no new longs", "idle": True}
+        ma = g.btc_vs_ma(ex, now)
+        if ma is not None and ma[0] < ma[1]:
+            return {"state": "REGIME_DOWN", "reason": f"BTC {ma[0]:.0f} is below its 200-day average {ma[1]:.0f}: no new longs", "idle": True}
+        return {"state": "ACTIVE", "reason": f"{n} eligible strategies; waiting for a signal that passes every gate", "idle": False}
+    except Exception as e:
+        return {"state": "UNKNOWN", "reason": f"could not be computed ({type(e).__name__})", "idle": True}
+
+
+def gate_stats(limit=5000):
+    """Counts of shadow signals and rejections by reason code (first token of the journal reason), newest `limit` events, plus entries."""
+    ensure()
+    rows = _rows("SELECT event, reason FROM wallet_journal WHERE wallet_id = ? AND event IN ('shadow','reject','entry') "
+                 "ORDER BY created_at DESC LIMIT ?", (WALLET_ID, int(limit)))
+    out = {"entries": 0, "shadow": {}, "rejected": {}}
+    for r in rows:
+        if r["event"] == "entry":
+            out["entries"] += 1
+            continue
+        head = (r["reason"] or "").split(":", 1)[0].strip()
+        code = head if head.isupper() and " " not in head else "LEGACY_RULE"
+        bucket = out["shadow" if r["event"] == "shadow" else "rejected"]
+        bucket[code] = bucket.get(code, 0) + 1
+    return out
+
+
+def epoch_info():
+    ensure()
+    return {"epoch": int(_get("epoch") or 1), "epoch_started_at": _get("epoch_started_at") or _get("created_at"),
+            "epoch2_pending": _get("epoch2_pending") == "1",
+            "archived_epoch1_trades": len(_rows("SELECT id FROM wallet_positions WHERE wallet_id = ?", (ARCHIVE_ID_E1,)))}
+
+
+def maybe_start_epoch2():
+    """F8: archive epoch 1 and restart MAIN_WALLET at $100 (epoch 2). Nothing is deleted: epoch-1 rows keep their data and get wallet_id
+    'MAIN_WALLET#E1' (+ epoch=1 where the column can be added). Waits (entries are already blocked by the gates) while an epoch-1 position is
+    still open, so no exit price is ever invented. Idempotent; never raises."""
+    try:
+        if _epoch_ok[0] == _db_identity():
+            return False
+        with _lock:
+            if _get("epoch") is not None:
+                _epoch_ok[0] = _db_identity()
+                return False
+            rows = _rows("SELECT id, status FROM wallet_positions WHERE wallet_id = ?", (WALLET_ID,))
+            if any(r["status"] == "open" for r in rows):
+                if _get("epoch2_pending") != "1":
+                    _set("epoch2_pending", "1")
+                    _journal("info", "EPOCH2_PENDING: epoch-1 positions still open; epoch 2 starts when they have closed",
+                             gates={"p1_code": "EPOCH2_PENDING"})
+                return False
+            started = _now_iso()
+            for tbl in ("wallet_positions", "wallet_journal"):                       # best effort: the epoch tag column
+                try:
+                    with storage.get_conn() as conn:
+                        conn.execute(f"ALTER TABLE {tbl} ADD COLUMN epoch INTEGER")
+                except Exception:
+                    pass
+            with storage.get_conn() as conn:
+                for tbl in ("wallet_positions", "wallet_journal"):
+                    conn.execute(f"UPDATE {tbl} SET wallet_id = ? WHERE wallet_id = ?", (ARCHIVE_ID_E1, WALLET_ID))
+                conn.execute("UPDATE wallet_state SET k = CAST(? AS TEXT) || substr(k, CAST(? AS INTEGER)) WHERE k LIKE ?",
+                             (ARCHIVE_ID_E1, len(WALLET_ID) + 1, f"{WALLET_ID}:%"))
+            for tbl in ("wallet_positions", "wallet_journal"):
+                try:
+                    with storage.get_conn() as conn:
+                        conn.execute(f"UPDATE {tbl} SET epoch = 1 WHERE wallet_id = ?", (ARCHIVE_ID_E1,))
+                except Exception:
+                    pass
+            _state_cache["on"] = False
+            _set("created_at", started)
+            _set("start_balance", f"{START_BALANCE:.2f}")
+            _set("cash", f"{START_BALANCE:.8f}")
+            _set("paused_strategies", "{}")
+            _set("epoch", "2")
+            _set("epoch_started_at", started)
+            _journal("info", f"EPOCH_2_STARTED: {len(rows)} epoch-1 trades archived as {ARCHIVE_ID_E1} (nothing deleted); wallet reset to "
+                             f"${START_BALANCE:.2f}", gates={"p1_code": "EPOCH_2_STARTED", "archived_rows": len(rows)})
+            _epoch_ok[0] = _db_identity()
+            return True
+    except Exception:
+        return False
 
 
 # ------------------------------------------------------------------ V4 X5 decay: halve, then pause (never un-paused automatically)
@@ -388,6 +613,7 @@ def refresh_marks(client, timeout_s=8.0):
     """V3 X01: before the wallet decides, refresh the mark of every offered coin from one exchange ticker batch so the drift check compares
     the signal price with a CURRENT price. Fail-soft: a timeout or error leaves the marks as they were (the check then fails open on that
     data only; every other gate is unchanged). Never raises."""
+    maybe_start_epoch2()                           # Prompt 1 F8: cheap once the epoch is known (in-memory flag)
     try:
         with _lock:
             syms = {o["pos"].get("symbol") for o in _offers}
@@ -519,6 +745,9 @@ def _decide(o, now=None):
         return _reject(o, "wallet is long-only (paper spot account; shorting is not modelled)")
     if pos.get("strategy_id") in paused():
         return _reject(o, "strategy auto-paused for the wallet")
+    blocked = _p1_gate(o, s, now)                    # Prompt 1 F1-F6 (stricter only): shadow / regime / net RR / wallet pause
+    if blocked is not None:
+        return blocked
     hit, eq, start = daily_limit_hit()
     if hit:
         return _reject(o, f"daily loss limit: equity {eq:.2f} is {s['daily_loss_limit_pct']}% or more below today's start {start:.2f}")
@@ -756,6 +985,8 @@ def on_research_close(research_pos, raw_exit_price, reason):
             except Exception:
                 pass
             _review_strategy(w["strategy_id"], w["strategy_name"])
+            _review_wallet()                       # Prompt 1 F6: wallet-level profit factor
+        maybe_start_epoch2()                       # Prompt 1 F8: the last epoch-1 position just closed -> start epoch 2
     except Exception:
         pass
 
@@ -781,3 +1012,4 @@ def _reset_for_tests():
         _offers.clear()
         _marks.clear()
         _ready[0] = False
+        _epoch_ok[0] = None
