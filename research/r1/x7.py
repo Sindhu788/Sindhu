@@ -88,7 +88,7 @@ def write_summary(rows, prereg_commit, code):
     L = ["# X7 fixed 1:2 exit summary (development window 2019-01-01..2026-07-07; lockbox NOT opened)", "",
          f"Code {code} | prereg {prereg_commit}", "",
          ("**Pre-registered bar met by %d of %d grid points (win rate >= 50 %%, avg win / avg loss >= 1.5, expectancy > 0).**" % (len(met), len(rows))
-          if met else "**The pre-registered bar (win rate >= 50 %, avg win / avg loss >= 1.5, expectancy > 0) was NOT met by any of the %d grid points.**" % len(rows)), "",
+          if met else "**The pre-registered bar (win rate >= 50 %%, avg win / avg loss >= 1.5, expectancy > 0) was NOT met by any of the %d grid points.**" % len(rows)), "",
          "No variant is ROBUST (needs the lockbox, not opened). Survivorship-biased 20-coin universe applies.", "",
          "| base k | ATR mult | trades | win % | avg win / avg loss | expectancy % per trade | entry days % | final equity x | random-entry p | bar met |",
          "|---|---|---|---|---|---|---|---|---|---|"]
