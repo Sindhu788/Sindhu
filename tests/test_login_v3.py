@@ -145,7 +145,7 @@ def test_backoff_still_slows_guessing(client, monkeypatch):
 def test_brain_motion_and_keyboard_rules_are_in_the_code():
     # login v4 (U5): the intro is gone; the brain backdrop keeps the same motion rules
     js = open(os.path.join(STATIC, "js", "v2", "login.js"), encoding="utf-8").read()
-    core = open(os.path.join(STATIC, "js", "v2", "core_sphere.js"), encoding="utf-8").read()
+    core = open(os.path.join(STATIC, "js", "v2", "core_brain.js"), encoding="utf-8").read()
     assert "prefers-reduced-motion: reduce" in js and "still: reduce" in js    # reduced motion = one still frame
     assert "visibilitychange" in core and "document.hidden" in core           # pauses in a hidden tab
     assert "core.stop()" in js                                                 # stops after sign-in
