@@ -57,6 +57,11 @@ def check_symbol(exchange, symbol, now=None):
     _done[symbol] = int(t4[-1])
     o, h, l, c, v = (df4[k].to_numpy(dtype=float) for k in ("open", "high", "low", "close", "volume"))
     found = evaluate(o, h, l, c, v)
+    try:                                              # Prompt 4: the owner switched this strategy off on the Results page -> no shadow rows either
+        from paper_trading import strategy_switch
+        found = {k: x for k, x in found.items() if not strategy_switch.is_off(k)}
+    except Exception:
+        pass
     if not found:
         return []
     d1 = get_ohlcv(exchange, symbol, interval="1d", start_ms=(now - 130 * DAY_S) * 1000, end_ms=now * 1000)

@@ -7,7 +7,7 @@ import tempfile
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "docs", "design")
+OUT = os.environ.get("SHOT_OUT") or os.path.join(ROOT, "docs", "design")
 BASE = "http://127.0.0.1:" + os.environ.get("PORT", "8431")
 user, pw = open(os.path.join(os.environ.get("SINDHU_DEV_DATA") or os.path.join(tempfile.gettempdir(), "sindhu_p3_dev"), "dev_owner.txt")).read().split()[:2]
 tag, pages = sys.argv[1], sys.argv[2:] or ["login"]

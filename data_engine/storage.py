@@ -4595,11 +4595,15 @@ def get_recent_paper_alert(alert_type, strategy_id, since_iso):
     """Most recent alert of this type/strategy at or after since_iso, or None
     -- used to avoid re-flagging the same condition on every single poll."""
     with get_conn() as conn:
-        row = conn.execute(
-            "SELECT id FROM paper_alerts WHERE alert_type=? AND strategy_id IS ? AND created_at >= ? "
-            "ORDER BY created_at DESC LIMIT 1",
-            (alert_type, strategy_id, since_iso),
-        ).fetchone()
+        # Prompt 4 B1: "IS <value>" is only valid for NULL; on Postgres "IS 'abc'" is a syntax error (hourly sweep error). Use = for a value.
+        if strategy_id is None:
+            row = conn.execute(
+                "SELECT id FROM paper_alerts WHERE alert_type=? AND strategy_id IS NULL AND created_at >= ? "
+                "ORDER BY created_at DESC LIMIT 1", (alert_type, since_iso)).fetchone()
+        else:
+            row = conn.execute(
+                "SELECT id FROM paper_alerts WHERE alert_type=? AND strategy_id = ? AND created_at >= ? "
+                "ORDER BY created_at DESC LIMIT 1", (alert_type, strategy_id, since_iso)).fetchone()
     return row is not None
 
 

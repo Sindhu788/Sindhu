@@ -26,21 +26,20 @@
   --sidebar-w: 232px; --sidebar-w-collapsed: 64px; --banner-h: 40px;
 }
 
-/* ---- dark (default): deep navy / electric blue, same language as the sign-in brain (Prompt 3) */
+/* ---- dark (default): graphite / ink */
 :root[data-theme="dark"], :root:not([data-theme]) {
   color-scheme: dark;
-  --g-50: #e9eff8; --g-100: #cbd6e6; --g-200: #a7b5cb; --g-300: #8c9bb3; --g-400: #6c7b94;
-  --g-500: #47566f; --g-600: #1e2c47; --g-700: #142037; --g-800: #0d1728; --g-900: #060b16;
-  --bg: var(--g-900); --surface: #0a1222; --surface-2: var(--g-800); --surface-3: #111d33; --hover: #17253f;
-  --line: var(--g-600); --line-soft: #152238;
-  --text: var(--g-50); --text-2: var(--g-200); --text-3: #93a2ba;
-  --accent: #3d9bff; --accent-strong: #84c2ff; --accent-soft: rgba(61, 155, 255, .14); --on-accent: #03101f;
-  --profit: #4cc38a; --profit-soft: rgba(76, 195, 138, .14);
-  --loss: #ee6a63; --loss-soft: rgba(238, 106, 99, .14); --on-loss: #1c0807; --loss-text: #f5857f;
-  --warn: #e0ab45; --warn-soft: rgba(224, 171, 69, .14);
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, .45); --shadow-2: 0 8px 24px rgba(0, 4, 14, .55);
-  --scrim: rgba(2, 5, 12, .7);
-  --glow: 0 0 0 1px rgba(61, 155, 255, .18), 0 0 24px rgba(61, 155, 255, .10);
+  --g-50: #e8ecef; --g-100: #c9d0d6; --g-200: #a5afb8; --g-300: #8a949e; --g-400: #6b757f;
+  --g-500: #4a535c; --g-600: #2a323a; --g-700: #1d2329; --g-800: #151a1f; --g-900: #0e1114;
+  --bg: var(--g-900); --surface: #12161a; --surface-2: var(--g-800); --surface-3: #1a2026; --hover: #20272e;
+  --line: var(--g-600); --line-soft: #20262d;
+  --text: var(--g-50); --text-2: var(--g-200); --text-3: #949ea8;
+  --accent: #2fb3ad; --accent-strong: #5cc9c3; --accent-soft: rgba(47, 179, 173, .14); --on-accent: #06201f;
+  --profit: #4cb782; --profit-soft: rgba(76, 183, 130, .14);
+  --loss: #e5605a; --loss-soft: rgba(229, 96, 90, .14); --on-loss: #1c0807; --loss-text: #f27c76;
+  --warn: #d9a441; --warn-soft: rgba(217, 164, 65, .14);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .40); --shadow-2: 0 8px 24px rgba(0, 0, 0, .45);
+  --scrim: rgba(5, 7, 9, .66);
 }
 
 /* ---- light: warm paper white */

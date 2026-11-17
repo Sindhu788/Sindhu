@@ -444,3 +444,10 @@ Poori detail: `docs/PRIVATE_ACCESS.md`. Ek waqt mein ek step, har step ke baad R
 - **F6 resume:** when the wallet pauses itself you get a Telegram alert (needs `OWNER_CHAT_ID` on Render: still open) and must press resume (`POST /api/wallet/resume`, login + token). Until `OWNER_CHAT_ID` is set the pause is visible only on Home/API/daily report.
 - **Backup:** full copy of wallet_state / wallet_positions / wallet_journal in Supabase schema `archive` (no public grants, no RLS/role change). Drop it with `drop schema archive cascade;` once you no longer need it.
 - Facts that differ from the prompt (62 not 61 trades, 4 not 3 paused strategies, 57/291 not 83/455 stop-loss exits that reached +1R): docs/PROMPT1_FACTS.md.
+
+## Prompt 4 (17 Nov 2026): old look back, backtest framework, Results page
+- **Look:** login page and app look are the pre-Prompt-3 ones again (files restored from commit 05de116); logic, gates, private access and guest links untouched. The Home "brain panel" stays (plain status circle, no 3D sphere).
+- **Results page:** Advanced > Results. Switch on/off asks for confirmation and is written to the change log. It can never put a FAILED strategy into MAIN_WALLET (gates run on every signal); "on" for such a strategy means shadow only.
+- **Backtest rule:** new strategies must pass `research/p4/framework.py` (docs/BACKTEST_RULES.md). Result today: ST-PB4H FAIL, ST-BR4H FAIL (lockbox 2026-08-01..2026-11-04). Both stay in shadow. A second lockbox attempt per strategy remains available (max 2) but only makes sense with a changed, pre-frozen idea, not tuning.
+- **Data:** the local 1m history ends 2026-11-04; re-download newer data (the parallel job owns D:/sindhu_data) before any new lockbox test, because a lockbox is only fresh once.
+- Still open from before: SINDHU_ENTRY_TOKEN, SINDHU_ENTRY_CODE, OWNER_CHAT_ID on Render (one at a time), GitHub PR link (compare main...codex/trading-intelligence).

@@ -1,0 +1,106 @@
+{
+ "strategy_id": "ST-PB4H",
+ "config_hash": "ccfb1b16ea4b3547",
+ "config": {
+  "strategy_id": "ST-PB4H",
+  "name": "Trend pullback 4h (net 1:2)",
+  "kind": "ST-PB4H",
+  "grid": [
+   {
+    "rsi_lo": 40,
+    "rsi_hi": 55,
+    "dist": 0.5
+   },
+   {
+    "rsi_lo": 40,
+    "rsi_hi": 55,
+    "dist": 0.75
+   },
+   {
+    "rsi_lo": 35,
+    "rsi_hi": 50,
+    "dist": 0.5
+   },
+   {
+    "rsi_lo": 35,
+    "rsi_hi": 50,
+    "dist": 0.75
+   }
+  ],
+  "coins": [
+   "AAVEUSDT",
+   "ADAUSDT",
+   "APTUSDT",
+   "ARBUSDT",
+   "ASTERUSDT",
+   "AVAXUSDT",
+   "BCHUSDT",
+   "BMTUSDT",
+   "BNBUSDT",
+   "BTCUSDT",
+   "DASHUSDT",
+   "DOGEUSDT",
+   "DOTUSDT",
+   "ENAUSDT",
+   "ERAUSDT",
+   "ETHUSDT",
+   "FETUSDT",
+   "FILUSDT",
+   "GRAMUSDT",
+   "GTCUSDT",
+   "HBARUSDT",
+   "HYPEUSDT",
+   "ICPUSDT",
+   "INJUSDT",
+   "LINKUSDT",
+   "LTCUSDT",
+   "MARSCOINUSDT",
+   "NEARUSDT",
+   "ONDOUSDT",
+   "OPUSDT",
+   "PENGUUSDT",
+   "PEPEUSDT",
+   "PUMPUSDT",
+   "QNTUSDT",
+   "SOLUSDT",
+   "STRKUSDT",
+   "SUIUSDT",
+   "TAOUSDT",
+   "TIAUSDT",
+   "TONUSDT",
+   "TRUMPUSDT",
+   "TRXUSDT",
+   "UNIUSDT",
+   "WLDUSDT",
+   "XLMUSDT",
+   "XPLUSDT",
+   "XRPUSDT",
+   "ZECUSDT",
+   "ZROUSDT"
+  ],
+  "selection_rule": "best design profit factor among grid points with >= 30 design trades; ties -> grid order; none -> grid[0]",
+  "gates": "daily bias only (close > EMA50 and EMA20 > EMA50 on the last CLOSED daily candle); NO BTC >= SMA200 filter",
+  "design": [
+   "2025-11-03",
+   "2026-08-01"
+  ],
+  "lockbox": [
+   "2026-08-01",
+   "2026-11-05"
+  ],
+  "purge_bars": 30,
+  "costs": {
+   "fee_per_side": 0.001,
+   "slippage_per_side": 0.0005
+  },
+  "random_seeds": 300,
+  "random_seed_base": 20261117,
+  "min_lockbox_trades": 50,
+  "pass_rule": "lockbox trades >= 50 AND profit factor >= 1.2 AND expectancy R > 0 AND beats random entry (>= 90th percentile of expectancy R)",
+  "btc_sma200_gate": false,
+  "variant": "B"
+ },
+ "data_version": "443112b191d05d52",
+ "frozen_at_utc": "2026-11-17 07:39:51",
+ "code_commit": "e4ab02ac95eea3552818f62a8eef7a76029fbd7f"
+}

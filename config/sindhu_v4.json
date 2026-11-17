@@ -51,5 +51,8 @@
   "p1_min_net_rr": 2.0,
   "p1_wallet_pause_min_trades": 20,
   "p1_wallet_pause_pf_below": 0.9,
-  "p1_btc_ma_days": 200
+  "p1_btc_ma_days": 200,
+  "bt_min_lockbox_trades": 50,
+  "bt_lockbox_max_attempts": 2,
+  "bt_required_before_leaving_shadow": 1
 }

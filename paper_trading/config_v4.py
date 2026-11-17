@@ -57,6 +57,10 @@ SPEC = {
     "p1_wallet_pause_min_trades": (20, int, (5, 20), "lower"),           # F6: wallet-level auto-pause after this many closed trades in the epoch
     "p1_wallet_pause_pf_below":   (0.9, float, (0.9, 3.0), "higher"),    #     if the wallet profit factor is below this
     "p1_btc_ma_days":             (200, int, (200, 400), "higher"),      # F2: BTC must be above this simple moving average of the daily close
+    # ---- Prompt 4 (17 Nov 2026): fresh-data backtest rules (research/p4/framework.py, docs/BACKTEST_RULES.md). Stricter-only like the rest.
+    "bt_min_lockbox_trades":      (50, int, (50, 100000), "higher"),     # fewer lockbox trades than this = INCONCLUSIVE, never PASS
+    "bt_lockbox_max_attempts":    (2, int, (1, 2), "lower"),             # School rule: a strategy may open its lockbox at most this many times (new config hash each)
+    "bt_required_before_leaving_shadow": (1, int, (1, 1), None),         # 1 = a strategy needs a lockbox PASS (and then the forward test) before MAIN_WALLET
 }
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -1,0 +1,29 @@
+[
+ {
+  "strategy_id": "ST-PB4H",
+  "config_hash": "1bf48afeef73d1d6",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 07:42:40",
+  "selected_params": {
+   "rsi_lo": 40,
+   "rsi_hi": 55,
+   "dist": 0.5
+  },
+  "verdict": "FAIL",
+  "lockbox_trades": 390,
+  "why": "390 trades, PF 0.91, expectancy -0.119 R, random-entry percentile 3.3"
+ },
+ {
+  "strategy_id": "ST-BR4H",
+  "config_hash": "9875d7efff20a09f",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 07:43:13",
+  "selected_params": {
+   "lookback": 20,
+   "window": 6
+  },
+  "verdict": "FAIL",
+  "lockbox_trades": 271,
+  "why": "271 trades, PF 1.049, expectancy 0.032 R, random-entry percentile 77.7"
+ }
+]
