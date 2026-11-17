@@ -20,6 +20,7 @@
     { id: "trades", label: "Trades", icon: "arrow-left-right" },
     { id: "strategies", label: "Strategies", icon: "layers" },
     { id: "results", label: "Results", icon: "list" },
+    { id: "whatif", label: "What-If", icon: "flask-conical" },
     { id: "backtests", label: "Backtests", icon: "flask-conical" },
     { id: "reports", label: "Reports", icon: "file-text" },
   ];
