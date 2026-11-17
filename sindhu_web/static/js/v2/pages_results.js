@@ -66,7 +66,7 @@
     const cols = [
       { key: "short", label: "ST", render: v => `<strong>${esc(v)}</strong>`, get: r => Number(r.short.slice(2)) },
       { key: "name", label: "Strategy", cls: "wrap", render: (v, r) => `<span>${esc(String(v).slice(0, 56))}</span><div class="t-hint mono">${esc(r.id)}</div>` },
-      { key: "status", label: "Status", render: (v, r) => `<span class="badge ${STATUS[v][0]}">${STATUS[v][1]}</span><div class="t-hint">${esc((r.reasons || [])[0] || "")}</div>`, cls: "wrap" },
+      { key: "status", label: "Status", render: (v, r) => `<span class="badge ${STATUS[v][0]}">${STATUS[v][1]}</span><div class="t-hint">${esc((r.reasons || []).slice(0, 2).join("; "))}</div>`, cls: "wrap" },
       { key: "vclass", label: "Backtest class", render: v => S2.badge(v) },
       { key: "entry_tf", label: "TF" },
       { key: "bt", label: "Lockbox", get: r => (r.backtest && r.backtest.lockbox ? r.backtest.lockbox.verdict : "--"), render: v => (v === "--" ? `<span class="t-3">--</span>` : S2.badge(VCLS[v] || "FRAGILE")) },
