@@ -1,0 +1,118 @@
+{
+ "idea": "E1",
+ "config_hash": "66b18d63537159fd",
+ "design": {
+  "idea": "E1",
+  "period": "design",
+  "fee_pct": 0.1,
+  "coins": 46,
+  "less_history_coins": [
+   "TONUSDT"
+  ],
+  "overall": {
+   "trades": 155,
+   "pf": 1.041,
+   "exp_r": 0.0227,
+   "win_pct": 43.2
+  },
+  "by_regime": {
+   "bull": {
+    "trades": 21,
+    "pf": 1.196,
+    "exp_r": 0.1039,
+    "win_pct": 42.9
+   },
+   "bear": {
+    "trades": 15,
+    "pf": 0.285,
+    "exp_r": -0.5323,
+    "win_pct": 26.7
+   },
+   "sideways": {
+    "trades": 119,
+    "pf": 1.147,
+    "exp_r": 0.0784,
+    "win_pct": 45.4
+   }
+  },
+  "buy_and_hold_equal_weight_pct": -27.4
+ },
+ "lockbox": {
+  "idea": "E1",
+  "period": "lockbox",
+  "fee_pct": 0.1,
+  "coins": 44,
+  "less_history_coins": [
+   "BMTUSDT",
+   "ENAUSDT",
+   "ERAUSDT",
+   "ONDOUSDT",
+   "PENGUUSDT",
+   "RNDRUSDT",
+   "TAOUSDT",
+   "TONUSDT",
+   "TRUMPUSDT",
+   "ZROUSDT"
+  ],
+  "overall": {
+   "trades": 151,
+   "pf": 0.77,
+   "exp_r": -0.1447,
+   "win_pct": 35.1
+  },
+  "by_regime": {
+   "bull": {
+    "trades": 57,
+    "pf": 0.741,
+    "exp_r": -0.1641,
+    "win_pct": 36.8
+   },
+   "bear": {
+    "trades": 4,
+    "pf": 0.0,
+    "exp_r": -1.0137,
+    "win_pct": 0.0
+   },
+   "sideways": {
+    "trades": 90,
+    "pf": 0.847,
+    "exp_r": -0.0939,
+    "win_pct": 35.6
+   }
+  },
+  "buy_and_hold_equal_weight_pct": 115.8,
+  "random": {
+   "mean_exp_r": -0.038,
+   "p95_exp_r": 0.1883
+  },
+  "beats_random_pct": 24.0,
+  "verdict": "FAIL",
+  "regime_verdict_note": "regime verdicts use the overall random p95 bar as an approximation; treat PASS here as a candidate only",
+  "regime_verdict": {
+   "bull": "FAIL",
+   "bear": "INCONCLUSIVE",
+   "sideways": "FAIL"
+  }
+ },
+ "lockbox_by_fee_level": {
+  "0.04": {
+   "trades": 152,
+   "pf": 0.801,
+   "exp_r": -0.126,
+   "win_pct": 34.9
+  },
+  "0.075": {
+   "trades": 152,
+   "pf": 0.778,
+   "exp_r": -0.1404,
+   "win_pct": 34.9
+  },
+  "0.1": {
+   "trades": 151,
+   "pf": 0.77,
+   "exp_r": -0.1447,
+   "win_pct": 35.1
+  }
+ },
+ "minutes": 0.6
+}

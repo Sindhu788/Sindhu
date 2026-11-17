@@ -27,6 +27,7 @@
     { id: "realmoney", label: "Asli paise meter", icon: "shield" },
     { id: "whynot", label: "Kyun nahi liya", icon: "list" },
     { id: "coins", label: "Coin report", icon: "layers" },
+    { id: "aichart", label: "AI chart opinion", icon: "trending-up" },
     { id: "backtests", label: "Backtests", icon: "flask-conical" },
     { id: "reports", label: "Reports", icon: "file-text" },
   ];
@@ -179,7 +180,35 @@
       if (token === S2._routeToken) document.getElementById("pageBody").innerHTML = S2.errorBlock(e, "pageRetry");
       const b = document.getElementById("pageRetry"); if (b) b.addEventListener("click", route);
     }
+    if (token === S2._routeToken) explainBox(id);
     if (q.focus !== "keep") main.focus({ preventScroll: true });
+  }
+  const EXPLAIN = {
+    home: "Ye aapka ghar hai: paper wallet ka haal, aaj ka signal aur report. Sab paper (nakli paise) hai, asli paisa nahi.",
+    mission: "Mission page batata hai ki system ka maqsad kya hai aur abhi kitna aage badha hai.",
+    chart: "Coin ka price chart. Yahan sirf dekhna hai, koi trade nahi lagta.",
+    edge: "Edge matlab strategy ka asli faida jo sirf kismat se na ho. Yahan uski jaanch dikhti hai.",
+    system: "System ki sehat: server, data feed aur errors yahan dikhte hain.",
+    settings: "Settings: security, links aur options. Kuch bhi badalne se pehle confirm poochha jata hai.",
+    more: "Baaki saare pages ka rasta.",
+    wallet: "Wallet mein paper paise, khule aur band trades dikhte hain.",
+    trades: "Saare paper trades ki list: kab liya, kyun, aur kitna fayda ya nuksan.",
+    strategies: "Strategies ki list aur unka verdict (PASS/FAIL/INCONCLUSIVE). Sirf pass hone wali hi MAIN tak ja sakti hai, aur wo bhi aapki manzoori se.",
+    results: "Backtest ke nateeje. Verdict aur lockbox test yahan dikhte hain. FAIL matlab bharosa nahi.",
+    whatif: "Agar ye limit ya strategy hoti to kya hota: sirf andaza, kuch change nahi hota.",
+    wallets: "Alag alag paper wallets. MAIN wallet ko koi cheez khud se nahi chhoo sakti.",
+    limits: "Risk limits: ek trade mein kitna risk aur kitne coins. Badalne ke liye confirm chahiye.",
+    backtests: "Purane data par strategy ki jaanch. Ye guarantee nahi ki aage bhi chalegi.",
+    reports: "Roz aur hafte ki reports."
+  };
+  function explainBox(id) {
+    const body = document.getElementById("pageBody");
+    if (!body || !EXPLAIN[id] || body.querySelector(".sc-explain")) return;
+    const d = document.createElement("details");
+    d.className = "sc-explain";
+    d.innerHTML = "<summary>Ye page kya hai?</summary><p class=\"t-2\"></p>";
+    d.querySelector("p").textContent = EXPLAIN[id];
+    body.insertBefore(d, body.firstChild);
   }
   S2.route = route;
   S2.go = id => { location.hash = "#/" + id; };

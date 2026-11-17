@@ -43,3 +43,4 @@ python-multipart==0.0.32
 # the only genuinely missing dependency by tracing cloud_runtime.app's real
 # import graph in a fresh subprocess and diffing against this file.
 psutil==7.2.2
+pillow==13.0.0
