@@ -1,0 +1,349 @@
+{
+ "generated_utc": "2026-11-17T14:46:53+00:00",
+ "counts": {
+  "FAIL": 38,
+  "INCONCLUSIVE": 4
+ },
+ "top": [
+  {
+   "short": "ST23",
+   "id": "d781b37694ef",
+   "name": "Ichimoku 1d Indicator-Exit [Manual Build]",
+   "tf": "1d",
+   "d_n": 255,
+   "d_pf": 1.242,
+   "n": 97,
+   "win": 27.8,
+   "pf": 1.174,
+   "exp": 0.1055,
+   "rr": 3.01,
+   "dd": 24.4,
+   "pct": 37.7,
+   "verdict": "FAIL",
+   "coins": 26,
+   "partial": true,
+   "hash": "c853589f2385",
+   "reg": {
+    "above_sma200": {
+     "trades": 73,
+     "win_pct": 27.4,
+     "profit_factor": 1.012,
+     "expectancy_r": -0.001
+    },
+    "below_sma200": {
+     "trades": 279,
+     "win_pct": 28.3,
+     "profit_factor": 1.286,
+     "expectancy_r": 0.1709
+    }
+   }
+  },
+  {
+   "short": "ST40",
+   "id": "8a048e8a2224",
+   "name": "Range Breakout Volume Confirmation [Manual Build]",
+   "tf": "15m",
+   "d_n": 1383,
+   "d_pf": 0.597,
+   "n": 275,
+   "win": 47.3,
+   "pf": 0.987,
+   "exp": -0.0436,
+   "rr": 1.02,
+   "dd": 61.1,
+   "pct": 74.4,
+   "verdict": "FAIL",
+   "coins": 26,
+   "partial": true,
+   "hash": "98115db81618",
+   "reg": {
+    "above_sma200": {
+     "trades": 425,
+     "win_pct": 40.0,
+     "profit_factor": 1.027,
+     "expectancy_r": 0.0021
+    },
+    "below_sma200": {
+     "trades": 1233,
+     "win_pct": 45.3,
+     "profit_factor": 0.515,
+     "expectancy_r": -0.2687
+    }
+   }
+  },
+  {
+   "short": "ST28",
+   "id": "6c9dddb14b67",
+   "name": "Kotegawa Bear Market Reversal Strategy [Manual Build]",
+   "tf": "15m",
+   "d_n": 2061,
+   "d_pf": 0.723,
+   "n": 340,
+   "win": 28.5,
+   "pf": 0.985,
+   "exp": -0.0113,
+   "rr": 2.47,
+   "dd": 120.5,
+   "pct": 2.7,
+   "verdict": "FAIL",
+   "coins": 26,
+   "partial": true,
+   "hash": "b12089f12835",
+   "reg": {
+    "above_sma200": {
+     "trades": 361,
+     "win_pct": 21.9,
+     "profit_factor": 0.677,
+     "expectancy_r": -0.2689
+    },
+    "below_sma200": {
+     "trades": 2040,
+     "win_pct": 22.7,
+     "profit_factor": 0.771,
+     "expectancy_r": -0.191
+    }
+   }
+  },
+  {
+   "short": "ST20",
+   "id": "45040c58cf5a",
+   "name": "HTF-LTF FVG/OB Confluence Entry [Manual Build]",
+   "tf": "15m",
+   "d_n": 7195,
+   "d_pf": 0.614,
+   "n": 792,
+   "win": 48.0,
+   "pf": 0.936,
+   "exp": 0.0887,
+   "rr": 1.29,
+   "dd": 202.3,
+   "pct": 86.9,
+   "verdict": "FAIL",
+   "coins": 27,
+   "partial": true,
+   "hash": "12c1583c6110",
+   "reg": {
+    "above_sma200": {
+     "trades": 856,
+     "win_pct": 50.1,
+     "profit_factor": 0.88,
+     "expectancy_r": 0.0656
+    },
+    "below_sma200": {
+     "trades": 7131,
+     "win_pct": 49.2,
+     "profit_factor": 0.61,
+     "expectancy_r": -0.1612
+    }
+   }
+  },
+  {
+   "short": "ST42",
+   "id": "99fbf2454f8a",
+   "name": "SMA-Alignment Strategy (Approximate - ZIP Indicator Excluded) [Manual Build]",
+   "tf": "1h",
+   "d_n": 609,
+   "d_pf": 0.845,
+   "n": 704,
+   "win": 37.2,
+   "pf": 0.89,
+   "exp": -0.0684,
+   "rr": 1.5,
+   "dd": 85.7,
+   "pct": 92.8,
+   "verdict": "FAIL",
+   "coins": 26,
+   "partial": true,
+   "hash": "eb288ff7addb",
+   "reg": {
+    "above_sma200": {
+     "trades": 600,
+     "win_pct": 37.5,
+     "profit_factor": 0.91,
+     "expectancy_r": -0.0576
+    },
+    "below_sma200": {
+     "trades": 713,
+     "win_pct": 37.0,
+     "profit_factor": 0.833,
+     "expectancy_r": -0.0995
+    }
+   }
+  }
+ ],
+ "bottom": [
+  {
+   "short": "ST27",
+   "id": "86a1e5062c20",
+   "name": "Ichimoku 5m Indicator-Exit [Manual Build]",
+   "tf": "5m",
+   "d_n": 65724,
+   "d_pf": 0.371,
+   "n": 23198,
+   "win": 16.2,
+   "pf": 0.276,
+   "exp": -0.3389,
+   "rr": 1.56,
+   "dd": 7861.4,
+   "pct": 7.6,
+   "verdict": "FAIL",
+   "coins": 26,
+   "partial": true,
+   "hash": "d0aa66f52c9f",
+   "reg": {
+    "above_sma200": {
+     "trades": 19600,
+     "win_pct": 17.1,
+     "profit_factor": 0.281,
+     "expectancy_r": -0.3367
+    },
+    "below_sma200": {
+     "trades": 69322,
+     "win_pct": 16.2,
+     "profit_factor": 0.379,
+     "expectancy_r": -0.3399
+    }
+   }
+  },
+  {
+   "short": "ST21",
+   "id": "04598eaca214",
+   "name": "Ichimoku 15m Indicator-Exit [Manual Build]",
+   "tf": "15m",
+   "d_n": 28250,
+   "d_pf": 0.523,
+   "n": 9953,
+   "win": 21.8,
+   "pf": 0.496,
+   "exp": -0.2651,
+   "rr": 1.75,
+   "dd": 2638.4,
+   "pct": 82.7,
+   "verdict": "FAIL",
+   "coins": 31,
+   "partial": true,
+   "hash": "1d09845f47e2",
+   "reg": {
+    "above_sma200": {
+     "trades": 8527,
+     "win_pct": 23.0,
+     "profit_factor": 0.628,
+     "expectancy_r": -0.2511
+    },
+    "below_sma200": {
+     "trades": 29676,
+     "win_pct": 21.0,
+     "profit_factor": 0.516,
+     "expectancy_r": -0.279
+    }
+   }
+  },
+  {
+   "short": "ST43",
+   "id": "4334392c8c67",
+   "name": "Supply/Demand Zone Strategy [Manual Build]",
+   "tf": "1h",
+   "d_n": 245,
+   "d_pf": 0.86,
+   "n": 79,
+   "win": 15.2,
+   "pf": 0.501,
+   "exp": -0.4976,
+   "rr": 2.8,
+   "dd": 41.3,
+   "pct": 15.4,
+   "verdict": "FAIL",
+   "coins": 27,
+   "partial": true,
+   "hash": "d6c10d508ec7",
+   "reg": {
+    "above_sma200": {
+     "trades": 68,
+     "win_pct": 13.2,
+     "profit_factor": 0.459,
+     "expectancy_r": -0.5499
+    },
+    "below_sma200": {
+     "trades": 256,
+     "win_pct": 26.2,
+     "profit_factor": 0.858,
+     "expectancy_r": -0.1263
+    }
+   }
+  },
+  {
+   "short": "ST16",
+   "id": "df643d86c987",
+   "name": "FVG Momentum Pullback (Structure) [Manual Build]",
+   "tf": "1h",
+   "d_n": 4107,
+   "d_pf": 0.614,
+   "n": 1330,
+   "win": 30.5,
+   "pf": 0.526,
+   "exp": -0.3867,
+   "rr": 1.22,
+   "dd": 514.3,
+   "pct": 36.0,
+   "verdict": "FAIL",
+   "coins": 26,
+   "partial": true,
+   "hash": "1e2b2abfbbb1",
+   "reg": {
+    "above_sma200": {
+     "trades": 1129,
+     "win_pct": 29.6,
+     "profit_factor": 0.551,
+     "expectancy_r": -0.3763
+    },
+    "below_sma200": {
+     "trades": 4308,
+     "win_pct": 33.9,
+     "profit_factor": 0.607,
+     "expectancy_r": -0.3184
+    }
+   }
+  },
+  {
+   "short": "ST33",
+   "id": "bddde91aee6d",
+   "name": "Liquidity Sweep Multi-Confirmation [Manual Build]",
+   "tf": "5m",
+   "d_n": 3500,
+   "d_pf": 0.743,
+   "n": 1340,
+   "win": 19.1,
+   "pf": 0.533,
+   "exp": -0.4496,
+   "rr": 2.29,
+   "dd": 645.6,
+   "pct": 0.3,
+   "verdict": "FAIL",
+   "coins": 26,
+   "partial": true,
+   "hash": "ec48d954fd96",
+   "reg": {
+    "above_sma200": {
+     "trades": 1163,
+     "win_pct": 18.2,
+     "profit_factor": 0.579,
+     "expectancy_r": -0.4258
+    },
+    "below_sma200": {
+     "trades": 3677,
+     "win_pct": 21.6,
+     "profit_factor": 0.725,
+     "expectancy_r": -0.271
+    }
+   }
+  }
+ ],
+ "learned": [
+  "42 library strategies were run over the full year on the most liquid coins first (coins finished per strategy: 25 to 49 of 49 with data; the rest hit the compute cap, so results are PARTIAL): PASS 0, FAIL 38, INCONCLUSIVE 4 (rule: >= 50 lockbox trades, PF >= 1.2, expectancy > 0, beats 90 % of random entries).",
+  "Of the 38 strategies with at least 50 lockbox trades, 1 had a lockbox profit factor of 1.0 or more after costs; the median was 0.71.",
+  "Market regime: design period BTC -42.88 % (DOWN), 0.7 % of days above the 200-day average; lockbox BTC 28.14 % (UP), 81.2 % of days above.",
+  "Does BTC below its 200-day average explain weak results? Whole year, per strategy (30+ trades on both sides): 21 of 39 strategies had a higher profit factor on trades taken while BTC was ABOVE the 200-day average than while it was below.",
+  "Every strategy took trades in the design period: the library strategies have no BTC filter, so their results are not empty because of a regime filter (the empty design result of ST-PB4H / ST-BR4H came from their own BTC >= 200-day gate).",
+  "Evidence, not proof: the same one year of data served as design and lockbox, several strategies were also examined on the older development window (to 2026-09-01) in the earlier protocol, and PASS would only make a strategy a CANDIDATE: MAIN_WALLET still needs the Prompt 1 validation and the forward test."
+ ]
+}

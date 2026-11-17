@@ -1,0 +1,269 @@
+{
+ "strategy_id": "62e44ad0fa92",
+ "name": "Previous High/Low Reversal [Manual Build]",
+ "entry_tf": "15m",
+ "config_hash": "b797061082338bf7",
+ "coins_finished": 26,
+ "partial": true,
+ "whole_year_by_btc_regime": {
+  "above_sma200": {
+   "trades": 1810,
+   "win_pct": 41.0,
+   "profit_factor": 0.785,
+   "expectancy_r": -0.1844
+  },
+  "below_sma200": {
+   "trades": 8009,
+   "win_pct": 41.3,
+   "profit_factor": 0.625,
+   "expectancy_r": -0.2242
+  }
+ },
+ "design": {
+  "period": "2025-11-01..2026-08-01",
+  "metrics": {
+   "trades": 7874,
+   "win_pct": 41.3,
+   "profit_factor": 0.626,
+   "expectancy_r": -0.2263,
+   "avg_rr_realised": 0.89,
+   "max_drawdown_r": 1865.1,
+   "net_r": -1781.5
+  },
+  "per_coin": {
+   "AAVEUSDT": {
+    "trades": 76,
+    "win_pct": 38.2,
+    "profit_factor": 0.413,
+    "net_r": -30.9
+   },
+   "ADAUSDT": {
+    "trades": 166,
+    "win_pct": 51.8,
+    "profit_factor": 0.899,
+    "net_r": -12.1
+   },
+   "AVAXUSDT": {
+    "trades": 79,
+    "win_pct": 46.8,
+    "profit_factor": 0.92,
+    "net_r": -3.7
+   },
+   "BNBUSDT": {
+    "trades": 242,
+    "win_pct": 43.8,
+    "profit_factor": 0.723,
+    "net_r": -33.2
+   },
+   "BTCUSDT": {
+    "trades": 307,
+    "win_pct": 42.7,
+    "profit_factor": 0.53,
+    "net_r": -71.8
+   },
+   "DOGEUSDT": {
+    "trades": 311,
+    "win_pct": 37.6,
+    "profit_factor": 0.53,
+    "net_r": -86.6
+   },
+   "ENAUSDT": {
+    "trades": 549,
+    "win_pct": 39.7,
+    "profit_factor": 0.645,
+    "net_r": -127.1
+   },
+   "ETHUSDT": {
+    "trades": 323,
+    "win_pct": 44.6,
+    "profit_factor": 0.605,
+    "net_r": -69.9
+   },
+   "LINKUSDT": {
+    "trades": 8,
+    "win_pct": 87.5,
+    "profit_factor": 7.555,
+    "net_r": 8.0
+   },
+   "LTCUSDT": {
+    "trades": 109,
+    "win_pct": 33.9,
+    "profit_factor": 0.56,
+    "net_r": -34.7
+   },
+   "NEARUSDT": {
+    "trades": 482,
+    "win_pct": 41.7,
+    "profit_factor": 0.636,
+    "net_r": -107.5
+   },
+   "ONDOUSDT": {
+    "trades": 235,
+    "win_pct": 33.6,
+    "profit_factor": 0.347,
+    "net_r": -101.8
+   },
+   "PEPEUSDT": {
+    "trades": 382,
+    "win_pct": 49.0,
+    "profit_factor": 0.745,
+    "net_r": -44.3
+   },
+   "PUMPUSDT": {
+    "trades": 526,
+    "win_pct": 37.5,
+    "profit_factor": 0.703,
+    "net_r": -89.5
+   },
+   "QNTUSDT": {
+    "trades": 395,
+    "win_pct": 40.5,
+    "profit_factor": 0.578,
+    "net_r": -114.3
+   },
+   "SOLUSDT": {
+    "trades": 383,
+    "win_pct": 45.4,
+    "profit_factor": 0.75,
+    "net_r": -51.0
+   },
+   "STRKUSDT": {
+    "trades": 540,
+    "win_pct": 39.8,
+    "profit_factor": 0.606,
+    "net_r": -128.7
+   },
+   "SUIUSDT": {
+    "trades": 359,
+    "win_pct": 38.4,
+    "profit_factor": 0.504,
+    "net_r": -108.4
+   },
+   "TAOUSDT": {
+    "trades": 449,
+    "win_pct": 39.4,
+    "profit_factor": 0.535,
+    "net_r": -143.3
+   },
+   "TONUSDT": {
+    "trades": 283,
+    "win_pct": 39.9,
+    "profit_factor": 0.478,
+    "net_r": -96.1
+   },
+   "TRXUSDT": {
+    "trades": 159,
+    "win_pct": 34.6,
+    "profit_factor": 0.434,
+    "net_r": -41.8
+   },
+   "UNIUSDT": {
+    "trades": 432,
+    "win_pct": 39.8,
+    "profit_factor": 0.648,
+    "net_r": -97.2
+   },
+   "WLDUSDT": {
+    "trades": 430,
+    "win_pct": 47.4,
+    "profit_factor": 0.716,
+    "net_r": -68.6
+   },
+   "XRPUSDT": {
+    "trades": 216,
+    "win_pct": 44.0,
+    "profit_factor": 0.633,
+    "net_r": -44.0
+   },
+   "ZECUSDT": {
+    "trades": 433,
+    "win_pct": 39.3,
+    "profit_factor": 0.706,
+    "net_r": -83.0
+   }
+  },
+  "per_month": {
+   "2025-11": {
+    "trades": 1336,
+    "win_pct": 41.2,
+    "profit_factor": 0.582,
+    "net_r": -344.1
+   },
+   "2025-12": {
+    "trades": 943,
+    "win_pct": 45.9,
+    "profit_factor": 0.719,
+    "net_r": -132.7
+   },
+   "2026-01": {
+    "trades": 986,
+    "win_pct": 40.4,
+    "profit_factor": 0.578,
+    "net_r": -263.2
+   },
+   "2026-02": {
+    "trades": 791,
+    "win_pct": 41.1,
+    "profit_factor": 0.766,
+    "net_r": -100.5
+   },
+   "2026-03": {
+    "trades": 830,
+    "win_pct": 40.7,
+    "profit_factor": 0.552,
+    "net_r": -234.5
+   },
+   "2026-04": {
+    "trades": 658,
+    "win_pct": 45.1,
+    "profit_factor": 0.85,
+    "net_r": -44.0
+   },
+   "2026-05": {
+    "trades": 851,
+    "win_pct": 36.2,
+    "profit_factor": 0.454,
+    "net_r": -310.9
+   },
+   "2026-06": {
+    "trades": 857,
+    "win_pct": 38.6,
+    "profit_factor": 0.517,
+    "net_r": -264.2
+   },
+   "2026-07": {
+    "trades": 622,
+    "win_pct": 43.1,
+    "profit_factor": 0.815,
+    "net_r": -87.4
+   }
+  },
+  "benchmarks": {
+   "btc_buy_and_hold": {
+    "return_pct": -42.8,
+    "max_drawdown_pct": -47.5
+   },
+   "equal_weight_buy_and_hold": {
+    "coins": 47,
+    "mean_return_pct": -52.93,
+    "median_return_pct": -58.2
+   },
+   "random_entry_same_side_hold": {
+    "runs": 1000,
+    "mean_net_return_pct_per_trade_random": -0.3897,
+    "strategy_mean_net_return_pct_per_trade": -0.4396,
+    "strategy_percentile": 10.0
+   }
+  },
+  "regime": {
+   "btc_return_pct": -42.88,
+   "label": "DOWN",
+   "btc_max_drawdown_pct": -46.97,
+   "days": 273,
+   "days_above_sma200_pct": 0.7,
+   "btc_first": 110098.1,
+   "btc_last": 62887.88,
+   "btc_vs_sma200_at_end": "below"
+  }
+ }
+}

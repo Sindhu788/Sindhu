@@ -47,7 +47,7 @@ def learned_lines(rows, res):
     zero_design = sum(1 for x in rows if x["d_n"] == 0)
     first = res[next(iter(res))]
     dm, lm = first["design"]["regime"], first["lockbox"]["regime"]
-    out = [f"{len(rows)} library strategies were run on {rows[0]['coins'] if rows else 0} coins each (most liquid first) over the full year: PASS {cnt.get('PASS', 0)}, "
+    out = [f"{len(rows)} library strategies were run over the full year on the most liquid coins first (coins finished per strategy: {min(x['coins'] for x in rows)} to {max(x['coins'] for x in rows)} of 49 with data; the rest hit the compute cap, so results are PARTIAL): PASS {cnt.get('PASS', 0)}, "
            f"FAIL {cnt.get('FAIL', 0)}, INCONCLUSIVE {cnt.get('INCONCLUSIVE', 0)} (rule: >= 50 lockbox trades, PF >= 1.2, expectancy > 0, beats 90 % of random entries)."]
     if sized:
         out.append(f"Of the {len(sized)} strategies with at least 50 lockbox trades, {sum(1 for p in lock_pf if p >= 1.0)} had a lockbox profit factor of 1.0 or more after costs; the median was {lock_pf[len(lock_pf) // 2]:.2f}.")
@@ -90,6 +90,12 @@ def main():
     for t, lst in (("best", top), ("worst", bottom)):
         for x in lst:
             L.append(f"| {x['short']} ({t}) | {x['name'][:48]} | {_fmt(x['pf'])} | {x['n']} | {x['verdict']} |")
+    L += ["", "## What was NOT run (and why)", "",
+          "- 79 library strategies are archived variants of the 42 above (same idea, other parameters): not run, would only add overfitting risk.",
+          "- 33 non-archived library strategies are outside the Prompt 4 validation protocol and heavy for this engine (Python per-bar loop): NOT RUN, listed in docs/GRAND_PREFLIGHT.md.",
+          "- ST-PB4H / ST-BR4H (ST1, ST2): already tested with their own frozen protocol, see the Results page and docs/PHASE2_REPORT.md.",
+          "- V3 ST01-ST10, V4 R1 and M2 chart concepts: earlier results are reused as they are, their lockbox was NOT opened again here.",
+          "- Every number above comes from a PARTIAL run (see Coverage); a full-coin run needs about 3 more hours of compute and was cut by the 90-minute cap."]
     L += ["", "## What we learned", ""] + [f"- {t}" for t in learned]
     open(os.path.join(ROOT, "docs", "BACKTEST_ALL_RESULTS.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("wrote docs/BACKTEST_ALL_RESULTS.md", cnt)
