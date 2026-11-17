@@ -32,3 +32,15 @@ def test_tick_never_raises(monkeypatch):
     monkeypatch.setattr(S, "check_symbol", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("boom")))
     S.tick(exchange="okx", now=1_800_000_000)
     assert S.last["error"] == "boom"
+
+
+def test_no_download_when_the_last_closed_candle_was_already_evaluated(monkeypatch):
+    import data_engine.resample as rs
+    calls = []
+    monkeypatch.setattr(rs, "get_ohlcv", lambda *a, **k: calls.append(1) or None)
+    now = 1_800_000_000
+    S._done.clear()
+    assert S.check_symbol("okx", "BTC/USDT", now) == [] and len(calls) == 1          # first look: one read (no data -> nothing)
+    S._done["BTC/USDT"] = (now // S.H4_S) * S.H4_S - S.H4_S
+    assert S.check_symbol("okx", "BTC/USDT", now + 60) == [] and len(calls) == 1     # same candle: no second read
+    S._done.clear()
