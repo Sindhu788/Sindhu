@@ -221,6 +221,17 @@
       shell.classList.toggle("collapsed");
       try { localStorage.setItem("sindhu_rail", shell.classList.contains("collapsed") ? "1" : "0"); } catch (e) { /* ignore */ }
     });
+    // GRAND2 M2: every table gets data-label on its cells so the phone CSS can show each row as a stacked card.
+    (function labelTables() {
+      let t = 0;
+      const run = () => { t = 0; document.querySelectorAll("#main table").forEach(tb => {
+        const heads = [...tb.querySelectorAll("thead th, tr:first-child th")].map(x => x.textContent.trim());
+        if (!heads.length) return;
+        tb.querySelectorAll("tr").forEach(tr => [...tr.children].forEach((td, i) => { if (td.tagName === "TD" && td.getAttribute("data-label") == null) td.setAttribute("data-label", heads[i] || ""); }));
+      }); };
+      const m = document.getElementById("main");
+      if (m && window.MutationObserver) new MutationObserver(() => { if (!t) t = setTimeout(run, 120); }).observe(m, { childList: true, subtree: true });
+    })();
     window.addEventListener("hashchange", route);
     window.addEventListener("offline", () => S2.toast("Internet chala gaya. Data purana ho sakta hai.", "warn"));
     window.addEventListener("online", () => { S2.toast("Internet wapas aa gaya"); refreshStatus(); });

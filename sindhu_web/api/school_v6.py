@@ -5,6 +5,8 @@ GET /api/school/chart    candles + annotations for one coin/timeframe (annotatio
                          params: coin, tf, limit (<= 3000), end (ms, older history), classes (comma list), since (ms: only annotations confirmed later)
 """
 import json
+import os
+import threading
 import time
 from collections import OrderedDict
 
@@ -25,6 +27,25 @@ def _cfg():
     from school import concepts as K
     cfg = K.load_config()
     return cfg, K.config_hash(cfg)
+
+
+_warm = [False]
+
+
+def _prewarm_once(cfg, chash):
+    """GRAND2 M3: the first time the owner opens School, warm the candle + annotation caches for the usual first views (4 requests, one thread)."""
+    if _warm[0] or os.environ.get("PYTEST_CURRENT_TEST"):
+        return
+    _warm[0] = True
+
+    def go():
+        from school import data
+        for coin, tf in (("BTCUSDT", "1h"), ("ETHUSDT", "1h"), ("BTCUSDT", "4h"), ("ETHUSDT", "4h")):
+            try:
+                _compute(data.fetch(coin, tf, 1500), cfg, chash)
+            except Exception:
+                pass
+    threading.Thread(target=go, daemon=True, name="school-prewarm").start()
 
 
 def _compute(res, cfg, chash):
@@ -74,6 +95,7 @@ def meta(request: Request):
     owner_only(request)
     from school import concepts as K, data, explain
     cfg, h = _cfg()
+    _prewarm_once(cfg, h)
     return {"coins": data.coins(), "timeframes": list(data.TF_MS), "classes": [{"id": c, "explain": explain.TERMS.get(c) or explain.TERMS.get("pattern")} for c in K.CLASS_ORDER],
             "config_hash": h, "config_version": cfg["version"], "max_candles": data.MAX_CANDLES, "paper_only": True,
             "explain": {"pages": explain.PAGES, "terms": explain.TERMS, "lessons": explain.LESSONS},

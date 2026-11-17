@@ -60,6 +60,22 @@
       </div>`;
     document.getElementById("scTabs").innerHTML = window.S2.schoolTabs ? window.S2.schoolTabs("school_chart") : "";
     const $ = id => document.getElementById(id);
+    // GRAND2 M3: on a phone the Layers/Selected column is a bottom sheet (drawer) opened by a floating button; desktop is unchanged.
+    (function sheet() {
+      const side = el.querySelector(".sc-side"), main = el.querySelector(".sc-main");
+      if (!side || !main) return;
+      const fab = document.createElement("button");
+      fab.type = "button"; fab.className = "btn primary sc-fab"; fab.textContent = "Layers / Details";
+      fab.setAttribute("aria-expanded", "false");
+      const close = document.createElement("button");
+      close.type = "button"; close.className = "btn sc-sheet-close"; close.textContent = "Band karo";
+      side.insertBefore(close, side.firstChild);
+      const set = on => { side.classList.toggle("open", on); fab.setAttribute("aria-expanded", on ? "true" : "false"); fab.hidden = on; };
+      fab.addEventListener("click", () => set(true)); close.addEventListener("click", () => set(false));
+      main.appendChild(fab);
+      const info = $("scInfo");
+      if (info && window.MutationObserver) new MutationObserver(() => { if (window.matchMedia("(max-width: 900px)").matches && info.querySelector(":not(.t-hint)")) set(true); }).observe(info, { childList: true });
+    })();
     let chart = null, series = null, vol = null, ma50 = null, ma200 = null, ro = null, raf = 0, playT = null;
 
     function tshift(ms) { return Math.floor(ms / 1000) + (P.tz === "PKT" ? PKT : 0); }
