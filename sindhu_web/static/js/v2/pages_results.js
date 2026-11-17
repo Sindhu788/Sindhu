@@ -63,6 +63,10 @@
     el.innerHTML = `
       <div class="notice" style="margin-bottom:12px">${icon("info")}<div><strong>Paper trading only.</strong> Naam ST1, ST2, ... har strategy ka chhota naam hai (S1 = tiered scan, usse alag). Switch sirf rukne ya shadow mein jaane ke liye hai: koi FAILED strategy
         wallet mein nahi ja sakti, kyunki wallet ke saare gates har signal par chalte hain.${d.market_gate && d.market_gate.state ? ` Abhi wallet ki halat: <strong>${esc(d.market_gate.state)}</strong>.` : ""}</div></div>
+      ${d.main_cash ? `<div class="card" style="margin-bottom:12px"><div class="card-h"><h3>MAIN cash mein kyun hai?</h3></div><div class="card-b">
+        <p><strong>MAIN ke liye eligible strategies: ${d.main_cash.eligible_strategies}</strong> &middot; PASS ${(d.main_cash.verdicts || {}).PASS || 0} &middot; FAIL ${(d.main_cash.verdicts || {}).FAIL || 0} &middot; INCONCLUSIVE ${(d.main_cash.verdicts || {}).INCONCLUSIVE || 0}</p>
+        ${(d.main_cash.why || []).map(x => `<p class="t-2">${esc(x)}</p>`).join("")}
+        ${(d.not_testable || []).map(x => `<p class="t-hint">NOT TESTABLE: ${esc(x.coin)} &mdash; ${esc(x.reason)}</p>`).join("")}</div></div>` : ""}
       <div class="ds-grid">
         <div class="card span-3"><div class="stat"><span class="k">Active</span><span class="v">${cnt.active || 0}</span><span class="d">wallet-eligible</span></div></div>
         <div class="card span-3"><div class="stat"><span class="k">Shadow</span><span class="v">${cnt.shadow || 0}</span><span class="d">sirf journal</span></div></div>
@@ -91,7 +95,7 @@
       { key: "sw", label: "Switch", render: (v, r) => `<button class="btn sm" type="button" data-sw="${esc(r.id)}" data-to="${r.status === "inactive" ? "on" : "off"}">${r.status === "inactive" ? "Switch on" : "Switch off"}</button>` },
     ];
     S2.table(document.getElementById("rsTable"), { columns: cols, rows, csv: "results", sortKey: "short", sortDir: "asc",
-      filters: [{ key: "status", label: "Status" }, { key: "vclass", label: "Backtest class" }], searchPlaceholder: "ST naam, strategy ya id", emptyTitle: "Koi strategy nahi", expand: detail });
+      filters: [{ key: "status", label: "Status" }, { key: "vclass", label: "Backtest class" }, { key: "entry_tf", label: "Timeframe" }, { key: "bt", label: "Lockbox verdict" }], searchPlaceholder: "ST naam, strategy ya id", emptyTitle: "Koi strategy nahi", expand: detail });
     document.getElementById("rsTable").addEventListener("click", async e => {
       const b = e.target.closest("[data-sw]"); if (!b) return;
       e.stopPropagation();

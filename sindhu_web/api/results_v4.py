@@ -129,7 +129,26 @@ def build():
         idle = wallet.idle_state()
     except Exception:
         idle = {}
-    return {"strategies": rows, "lockbox_register": reg, "change_log": S.change_log(30), "market_gate": {"state": idle.get("state"), "reason": idle.get("reason")},
+    try:
+        elig = int(wallet.eligible_strategy_count())
+    except Exception:
+        elig = 0
+    n_active = sum(1 for r in rows if r["status"] == "active")
+    verdicts = {}
+    for r in rows:
+        v = (r.get("backtest") or {}).get("verdict") or "NOT RUN"
+        verdicts[v] = verdicts.get(v, 0) + 1
+    why = []
+    if elig == 0:
+        why.append("Koi strategy MAIN wallet ke liye eligible nahi: har ek ya to FAILED/INCONCLUSIVE hai ya research-only timeframe par hai. Isliye MAIN cash mein rehta hai (jaan boojh kar).")
+    if not verdicts.get("PASS"):
+        why.append("Lockbox par abhi tak koi strategy PASS nahi hui; PASS ke baad bhi MAIN ke liye forward-test proof chahiye.")
+    if (idle.get("state") or "") not in ("", "ACTIVE", None):
+        why.append(f"Wallet ki abhi ki halat: {idle.get('state')} ({idle.get('reason') or ''}).")
+    main_cash = {"eligible_strategies": elig, "active": n_active, "verdicts": verdicts, "why": why, "idle_state": idle.get("state")}
+    not_testable = [{"coin": "RNDRUSDT", "jobs": 42,
+                     "reason": "RNDRUSDT has no candle data in the local store (the token was renamed RENDER on the exchange); those jobs are NOT TESTABLE, not failures."}]
+    return {"main_cash": main_cash, "not_testable": not_testable, "strategies": rows, "lockbox_register": reg, "change_log": S.change_log(30), "market_gate": {"state": idle.get("state"), "reason": idle.get("reason")},
             "min_lockbox_trades": 50, "paper_only": True, "summary": _summary(rows)}
 
 
