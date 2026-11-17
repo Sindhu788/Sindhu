@@ -451,3 +451,9 @@ Poori detail: `docs/PRIVATE_ACCESS.md`. Ek waqt mein ek step, har step ke baad R
 - **Backtest rule:** new strategies must pass `research/p4/framework.py` (docs/BACKTEST_RULES.md). Result today: ST-PB4H FAIL, ST-BR4H FAIL (lockbox 2026-08-01..2026-11-04). Both stay in shadow. A second lockbox attempt per strategy remains available (max 2) but only makes sense with a changed, pre-frozen idea, not tuning.
 - **Data:** the local 1m history ends 2026-11-04; re-download newer data (the parallel job owns D:/sindhu_data) before any new lockbox test, because a lockbox is only fresh once.
 - Still open from before: SINDHU_ENTRY_TOKEN, SINDHU_ENTRY_CODE, OWNER_CHAT_ID on Render (one at a time), GitHub PR link (compare main...codex/trading-intelligence).
+
+## GRAND + SCHOOL (17 Nov 2026): what only you can do
+1. Log in to the Cloud site and click, read-only: Advanced > Results, What-If, Wallets, Limits, School (Chart, Exams, Teacher, Report cards, Mistakes), and the Home wallet cards. I could not log in, so these are NOT VERIFIED live.
+2. Nothing passed any exam (42 library strategies: 0 pass; 14 School concepts: 0 pass). Keep it paper; a LAB wallet is only an experiment.
+3. Monthly: python -m school.reexam once 30+ new days of candles exist (docs/SCHOOL_REEXAM.md).
+4. The deploy branch is codex/trading-intelligence; opening a PR to main is your decision.

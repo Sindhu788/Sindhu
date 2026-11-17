@@ -1,0 +1,3101 @@
+{
+ "id": "ob_4h_dd5d916de358_design",
+ "unit": "ob@4h",
+ "concept": "ob",
+ "tf": "4h",
+ "stage": "design",
+ "attempt": 1,
+ "unit_hash": "dd5d916de3586e18",
+ "period": "2025-11-01 .. 2026-07-31 UTC",
+ "partial": false,
+ "benchmarks": {
+  "buy_and_hold_avg_pct": -52.93,
+  "buy_and_hold_median_pct": -58.2,
+  "coins": 47,
+  "btc_regime": {
+   "btc_return_pct": -42.88,
+   "label": "DOWN",
+   "btc_max_drawdown_pct": -46.97,
+   "days": 273,
+   "days_above_sma200_pct": 0.7,
+   "btc_first": 110098.1,
+   "btc_last": 62887.88,
+   "btc_vs_sma200_at_end": "below"
+  }
+ },
+ "created_at": "2026-11-17 18:28:32",
+ "metrics": {
+  "trades": 2303,
+  "win_pct": 32.4,
+  "profit_factor": 0.812,
+  "expectancy_r": -0.1208,
+  "avg_rr_realised": 1.7,
+  "max_drawdown_r": 322.6,
+  "net_r": -278.2
+ },
+ "random": {
+  "runs": 400,
+  "percentile": 0.5,
+  "random_mean_r_p50": -0.0583,
+  "random_mean_r_p95": -0.0159
+ },
+ "conditions": {
+  "uptrend": {
+   "trades": 557,
+   "win_pct": 28.5,
+   "profit_factor": 0.681,
+   "expectancy_r": -0.2177,
+   "avg_rr_realised": 1.7,
+   "max_drawdown_r": 130.4,
+   "net_r": -121.3,
+   "random_percentile": 1.0,
+   "verdict": "FAIL",
+   "why": "557 trades, PF 0.681, expectancy -0.2177 R, better than 1.0 % of random entries (need 95 %)",
+   "waits": 257,
+   "waits_correct_pct": 74.7
+  },
+  "downtrend": {
+   "trades": 816,
+   "win_pct": 34.1,
+   "profit_factor": 0.884,
+   "expectancy_r": -0.0724,
+   "avg_rr_realised": 1.71,
+   "max_drawdown_r": 117.6,
+   "net_r": -59.1,
+   "random_percentile": 11.8,
+   "verdict": "FAIL",
+   "why": "816 trades, PF 0.884, expectancy -0.0724 R, better than 11.8 % of random entries (need 95 %)",
+   "waits": 311,
+   "waits_correct_pct": 72.3
+  },
+  "sideways": {
+   "trades": 930,
+   "win_pct": 33.2,
+   "profit_factor": 0.836,
+   "expectancy_r": -0.1052,
+   "avg_rr_realised": 1.68,
+   "max_drawdown_r": 104.9,
+   "net_r": -97.8,
+   "random_percentile": 14.8,
+   "verdict": "FAIL",
+   "why": "930 trades, PF 0.836, expectancy -0.1052 R, better than 14.8 % of random entries (need 95 %)",
+   "waits": 409,
+   "waits_correct_pct": 75.3
+  }
+ },
+ "waits": {
+  "n": 977,
+  "correct_pct": 74.2
+ },
+ "answers": {
+  "total": 3280,
+  "correct": 1471,
+  "accuracy_pct": 44.8
+ },
+ "verdict": "FAIL",
+ "why": "2303 trades, PF 0.812, expectancy -0.1208 R, better than 0.5 % of random entries (need 95 %)",
+ "licence": {},
+ "items": [
+  {
+   "coin": "XPLUSDT",
+   "t": "2025-11-03 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.196,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "STRKUSDT",
+   "t": "2025-11-05 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "PEPEUSDT",
+   "t": "2025-11-05 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "TIAUSDT",
+   "t": "2025-11-07 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.411,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "XRPUSDT",
+   "t": "2025-11-10 12:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.523 < 2.0"
+  },
+  {
+   "coin": "SOLUSDT",
+   "t": "2025-11-11 20:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.131 < 2.0"
+  },
+  {
+   "coin": "ETHUSDT",
+   "t": "2025-11-12 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.181,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "WLDUSDT",
+   "t": "2025-11-13 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.273,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "SUIUSDT",
+   "t": "2025-11-14 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.176,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "DOGEUSDT",
+   "t": "2025-11-14 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.117,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "ERAUSDT",
+   "t": "2025-11-16 08:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.388 < 2.0"
+  },
+  {
+   "coin": "ICPUSDT",
+   "t": "2025-11-17 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "LTCUSDT",
+   "t": "2025-11-18 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.173,
+   "cond": "uptrend",
+   "why": "target"
+  },
+  {
+   "coin": "FILUSDT",
+   "t": "2025-11-19 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.361,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "TRUMPUSDT",
+   "t": "2025-11-20 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.172,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "APTUSDT",
+   "t": "2025-11-20 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PUMPUSDT",
+   "t": "2025-11-21 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.198,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "STRKUSDT",
+   "t": "2025-11-22 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.03,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "AAVEUSDT",
+   "t": "2025-11-23 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.257,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "WLDUSDT",
+   "t": "2025-11-25 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -0.298,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "SOLUSDT",
+   "t": "2025-11-26 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.561,
+   "cond": "uptrend",
+   "why": "net RR 1.561 < 2.0"
+  },
+  {
+   "coin": "TRXUSDT",
+   "t": "2025-11-27 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.66 < 2.0"
+  },
+  {
+   "coin": "STRKUSDT",
+   "t": "2025-11-28 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.292,
+   "cond": "uptrend",
+   "why": "target"
+  },
+  {
+   "coin": "TRUMPUSDT",
+   "t": "2025-11-29 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.097,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "TAOUSDT",
+   "t": "2025-11-30 00:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.86,
+   "cond": "downtrend",
+   "why": "net RR 1.86 < 2.0"
+  },
+  {
+   "coin": "ASTERUSDT",
+   "t": "2025-11-30 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.236,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "XRPUSDT",
+   "t": "2025-12-01 04:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.46 < 2.0"
+  },
+  {
+   "coin": "XLMUSDT",
+   "t": "2025-12-02 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "BCHUSDT",
+   "t": "2025-12-02 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.978 < 2.0"
+  },
+  {
+   "coin": "UNIUSDT",
+   "t": "2025-12-03 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.13,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "APTUSDT",
+   "t": "2025-12-03 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "XPLUSDT",
+   "t": "2025-12-04 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.285,
+   "cond": "uptrend",
+   "why": "target"
+  },
+  {
+   "coin": "QNTUSDT",
+   "t": "2025-12-05 04:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.985,
+   "cond": "sideways",
+   "why": "net RR 1.985 < 2.0"
+  },
+  {
+   "coin": "FILUSDT",
+   "t": "2025-12-05 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "AAVEUSDT",
+   "t": "2025-12-06 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "AAVEUSDT",
+   "t": "2025-12-08 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.203,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "ENAUSDT",
+   "t": "2025-12-08 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "FILUSDT",
+   "t": "2025-12-08 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "DASHUSDT",
+   "t": "2025-12-09 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.21,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "UNIUSDT",
+   "t": "2025-12-09 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.23,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "LTCUSDT",
+   "t": "2025-12-10 12:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.996 < 2.0"
+  },
+  {
+   "coin": "OPUSDT",
+   "t": "2025-12-11 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "DOTUSDT",
+   "t": "2025-12-11 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "XRPUSDT",
+   "t": "2025-12-11 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.863 < 2.0"
+  },
+  {
+   "coin": "APTUSDT",
+   "t": "2025-12-13 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.247,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "LTCUSDT",
+   "t": "2025-12-15 08:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.953,
+   "cond": "sideways",
+   "why": "net RR 1.953 < 2.0"
+  },
+  {
+   "coin": "SOLUSDT",
+   "t": "2025-12-15 20:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.946,
+   "cond": "downtrend",
+   "why": "net RR 1.946 < 2.0"
+  },
+  {
+   "coin": "TONUSDT",
+   "t": "2025-12-16 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.014,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "FETUSDT",
+   "t": "2025-12-17 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.449,
+   "cond": "downtrend",
+   "why": "time"
+  },
+  {
+   "coin": "HBARUSDT",
+   "t": "2025-12-18 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -0.616,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "INJUSDT",
+   "t": "2025-12-19 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ONDOUSDT",
+   "t": "2025-12-19 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -0.136,
+   "cond": "downtrend",
+   "why": "time"
+  },
+  {
+   "coin": "XPLUSDT",
+   "t": "2025-12-19 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.067 < 2.0"
+  },
+  {
+   "coin": "XPLUSDT",
+   "t": "2025-12-21 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "AVAXUSDT",
+   "t": "2025-12-22 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ETHUSDT",
+   "t": "2025-12-22 20:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.863 < 2.0"
+  },
+  {
+   "coin": "ETHUSDT",
+   "t": "2025-12-23 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.822 < 2.0"
+  },
+  {
+   "coin": "HBARUSDT",
+   "t": "2025-12-24 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "TONUSDT",
+   "t": "2025-12-25 16:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.918,
+   "cond": "uptrend",
+   "why": "net RR 1.918 < 2.0"
+  },
+  {
+   "coin": "DOTUSDT",
+   "t": "2025-12-26 04:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 0.422 < 2.0"
+  },
+  {
+   "coin": "APTUSDT",
+   "t": "2025-12-26 16:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.564 < 2.0"
+  },
+  {
+   "coin": "GTCUSDT",
+   "t": "2025-12-28 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "SUIUSDT",
+   "t": "2025-12-28 16:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.529 < 2.0"
+  },
+  {
+   "coin": "INJUSDT",
+   "t": "2025-12-29 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ONDOUSDT",
+   "t": "2025-12-29 16:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.919 < 2.0"
+  },
+  {
+   "coin": "XPLUSDT",
+   "t": "2025-12-30 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.203,
+   "cond": "uptrend",
+   "why": "target"
+  },
+  {
+   "coin": "BNBUSDT",
+   "t": "2025-12-31 16:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.485 < 2.0"
+  },
+  {
+   "coin": "ZROUSDT",
+   "t": "2026-01-01 08:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.895 < 2.0"
+  },
+  {
+   "coin": "XRPUSDT",
+   "t": "2026-01-01 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.797 < 2.0"
+  },
+  {
+   "coin": "XRPUSDT",
+   "t": "2026-01-02 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.139,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "PUMPUSDT",
+   "t": "2026-01-03 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "XRPUSDT",
+   "t": "2026-01-04 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.277,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "BMTUSDT",
+   "t": "2026-01-05 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.135,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "LINKUSDT",
+   "t": "2026-01-06 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ARBUSDT",
+   "t": "2026-01-06 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PEPEUSDT",
+   "t": "2026-01-07 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "WLDUSDT",
+   "t": "2026-01-07 16:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.97 < 2.0"
+  },
+  {
+   "coin": "STRKUSDT",
+   "t": "2026-01-08 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ZROUSDT",
+   "t": "2026-01-08 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 0.862,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "DOTUSDT",
+   "t": "2026-01-09 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.801 < 2.0"
+  },
+  {
+   "coin": "ERAUSDT",
+   "t": "2026-01-12 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ADAUSDT",
+   "t": "2026-01-12 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "QNTUSDT",
+   "t": "2026-01-12 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "TIAUSDT",
+   "t": "2026-01-13 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "LINKUSDT",
+   "t": "2026-01-13 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "STRKUSDT",
+   "t": "2026-01-14 04:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.705,
+   "cond": "sideways",
+   "why": "net RR 1.705 < 2.0"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-01-15 04:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.951 < 2.0"
+  },
+  {
+   "coin": "XPLUSDT",
+   "t": "2026-01-15 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "GTCUSDT",
+   "t": "2026-01-16 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.996 < 2.0"
+  },
+  {
+   "coin": "HBARUSDT",
+   "t": "2026-01-17 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PENGUUSDT",
+   "t": "2026-01-19 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ARBUSDT",
+   "t": "2026-01-19 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "NEARUSDT",
+   "t": "2026-01-19 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -0.521,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "PENGUUSDT",
+   "t": "2026-01-21 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ASTERUSDT",
+   "t": "2026-01-23 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "PUMPUSDT",
+   "t": "2026-01-25 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "DOGEUSDT",
+   "t": "2026-01-26 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "SUIUSDT",
+   "t": "2026-01-26 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.234,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "BNBUSDT",
+   "t": "2026-01-27 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 0.869 < 2.0"
+  },
+  {
+   "coin": "ZROUSDT",
+   "t": "2026-01-28 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "BCHUSDT",
+   "t": "2026-01-29 04:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.927 < 2.0"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-01-30 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.541,
+   "cond": "sideways",
+   "why": "net RR 1.541 < 2.0"
+  },
+  {
+   "coin": "TRXUSDT",
+   "t": "2026-02-02 12:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.804 < 2.0"
+  },
+  {
+   "coin": "DOGEUSDT",
+   "t": "2026-02-03 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "XRPUSDT",
+   "t": "2026-02-05 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.377,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "INJUSDT",
+   "t": "2026-02-05 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.377,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "HBARUSDT",
+   "t": "2026-02-06 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "UNIUSDT",
+   "t": "2026-02-09 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "PENGUUSDT",
+   "t": "2026-02-09 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.066,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "FETUSDT",
+   "t": "2026-02-09 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.894,
+   "cond": "downtrend",
+   "why": "net RR 1.894 < 2.0"
+  },
+  {
+   "coin": "FILUSDT",
+   "t": "2026-02-11 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "LINKUSDT",
+   "t": "2026-02-11 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "DASHUSDT",
+   "t": "2026-02-12 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "GTCUSDT",
+   "t": "2026-02-12 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 0.662,
+   "cond": "downtrend",
+   "why": "time"
+  },
+  {
+   "coin": "OPUSDT",
+   "t": "2026-02-14 08:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.834,
+   "cond": "sideways",
+   "why": "net RR 1.834 < 2.0"
+  },
+  {
+   "coin": "ICPUSDT",
+   "t": "2026-02-15 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 1.917,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "ETHUSDT",
+   "t": "2026-02-15 20:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.765,
+   "cond": "downtrend",
+   "why": "net RR 1.765 < 2.0"
+  },
+  {
+   "coin": "QNTUSDT",
+   "t": "2026-02-17 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "XRPUSDT",
+   "t": "2026-02-19 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "QNTUSDT",
+   "t": "2026-02-19 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ADAUSDT",
+   "t": "2026-02-19 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "SUIUSDT",
+   "t": "2026-02-20 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "HBARUSDT",
+   "t": "2026-02-20 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.979,
+   "cond": "sideways",
+   "why": "net RR 1.979 < 2.0"
+  },
+  {
+   "coin": "XRPUSDT",
+   "t": "2026-02-21 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.167,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "FILUSDT",
+   "t": "2026-02-22 04:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.982 < 2.0"
+  },
+  {
+   "coin": "ONDOUSDT",
+   "t": "2026-02-23 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "LTCUSDT",
+   "t": "2026-02-23 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ONDOUSDT",
+   "t": "2026-02-23 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-02-24 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-02-25 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.44 < 2.0"
+  },
+  {
+   "coin": "TAOUSDT",
+   "t": "2026-02-26 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.113,
+   "cond": "downtrend",
+   "why": "time"
+  },
+  {
+   "coin": "ARBUSDT",
+   "t": "2026-02-26 12:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.485 < 2.0"
+  },
+  {
+   "coin": "ETHUSDT",
+   "t": "2026-02-27 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ENAUSDT",
+   "t": "2026-02-28 08:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.357 < 2.0"
+  },
+  {
+   "coin": "BNBUSDT",
+   "t": "2026-02-28 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.286 < 2.0"
+  },
+  {
+   "coin": "DOTUSDT",
+   "t": "2026-03-02 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -0.109,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-03-03 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.196,
+   "cond": "uptrend",
+   "why": "target"
+  },
+  {
+   "coin": "STRKUSDT",
+   "t": "2026-03-05 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "XPLUSDT",
+   "t": "2026-03-06 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "NEARUSDT",
+   "t": "2026-03-06 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 0.63,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "DOGEUSDT",
+   "t": "2026-03-08 00:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.796 < 2.0"
+  },
+  {
+   "coin": "ICPUSDT",
+   "t": "2026-03-08 12:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.878 < 2.0"
+  },
+  {
+   "coin": "BNBUSDT",
+   "t": "2026-03-09 04:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.957 < 2.0"
+  },
+  {
+   "coin": "UNIUSDT",
+   "t": "2026-03-09 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "GTCUSDT",
+   "t": "2026-03-10 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "FETUSDT",
+   "t": "2026-03-10 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "SUIUSDT",
+   "t": "2026-03-10 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.176,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "ZROUSDT",
+   "t": "2026-03-11 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "WLDUSDT",
+   "t": "2026-03-12 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "DASHUSDT",
+   "t": "2026-03-13 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PEPEUSDT",
+   "t": "2026-03-14 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.229,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "INJUSDT",
+   "t": "2026-03-14 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.079,
+   "cond": "uptrend",
+   "why": "target"
+  },
+  {
+   "coin": "WLDUSDT",
+   "t": "2026-03-16 08:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.995 < 2.0"
+  },
+  {
+   "coin": "ADAUSDT",
+   "t": "2026-03-17 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "BCHUSDT",
+   "t": "2026-03-18 12:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.179 < 2.0"
+  },
+  {
+   "coin": "ENAUSDT",
+   "t": "2026-03-18 16:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.277,
+   "cond": "sideways",
+   "why": "net RR 1.277 < 2.0"
+  },
+  {
+   "coin": "WLDUSDT",
+   "t": "2026-03-19 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 1.204,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "TIAUSDT",
+   "t": "2026-03-19 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "GTCUSDT",
+   "t": "2026-03-20 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.029,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "XLMUSDT",
+   "t": "2026-03-22 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "BNBUSDT",
+   "t": "2026-03-22 12:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.965 < 2.0"
+  },
+  {
+   "coin": "SUIUSDT",
+   "t": "2026-03-23 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PEPEUSDT",
+   "t": "2026-03-23 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PUMPUSDT",
+   "t": "2026-03-23 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "BCHUSDT",
+   "t": "2026-03-24 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PUMPUSDT",
+   "t": "2026-03-25 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ZROUSDT",
+   "t": "2026-03-26 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "XRPUSDT",
+   "t": "2026-03-26 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "LTCUSDT",
+   "t": "2026-03-27 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.649,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "FILUSDT",
+   "t": "2026-03-28 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "TRUMPUSDT",
+   "t": "2026-03-29 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -0.331,
+   "cond": "downtrend",
+   "why": "time"
+  },
+  {
+   "coin": "INJUSDT",
+   "t": "2026-03-30 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ONDOUSDT",
+   "t": "2026-03-30 04:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.84 < 2.0"
+  },
+  {
+   "coin": "ASTERUSDT",
+   "t": "2026-03-30 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.692 < 2.0"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-03-31 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.177,
+   "cond": "uptrend",
+   "why": "time"
+  },
+  {
+   "coin": "STRKUSDT",
+   "t": "2026-04-01 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ZECUSDT",
+   "t": "2026-04-02 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 0.861,
+   "cond": "uptrend",
+   "why": "time"
+  },
+  {
+   "coin": "INJUSDT",
+   "t": "2026-04-02 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.773 < 2.0"
+  },
+  {
+   "coin": "TIAUSDT",
+   "t": "2026-04-03 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.615,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "TRXUSDT",
+   "t": "2026-04-05 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -0.241,
+   "cond": "sideways",
+   "why": "net RR 1.657 < 2.0"
+  },
+  {
+   "coin": "OPUSDT",
+   "t": "2026-04-06 00:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.782 < 2.0"
+  },
+  {
+   "coin": "SOLUSDT",
+   "t": "2026-04-06 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "AAVEUSDT",
+   "t": "2026-04-07 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "TRXUSDT",
+   "t": "2026-04-07 12:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.264,
+   "cond": "sideways",
+   "why": "net RR 1.264 < 2.0"
+  },
+  {
+   "coin": "AVAXUSDT",
+   "t": "2026-04-08 00:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.781 < 2.0"
+  },
+  {
+   "coin": "UNIUSDT",
+   "t": "2026-04-08 12:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.649 < 2.0"
+  },
+  {
+   "coin": "ZECUSDT",
+   "t": "2026-04-10 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ASTERUSDT",
+   "t": "2026-04-12 00:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.897 < 2.0"
+  },
+  {
+   "coin": "ETHUSDT",
+   "t": "2026-04-12 12:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.896,
+   "cond": "uptrend",
+   "why": "net RR 1.896 < 2.0"
+  },
+  {
+   "coin": "ERAUSDT",
+   "t": "2026-04-13 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ZROUSDT",
+   "t": "2026-04-14 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "WLDUSDT",
+   "t": "2026-04-14 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "STRKUSDT",
+   "t": "2026-04-15 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "GTCUSDT",
+   "t": "2026-04-16 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.361,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "DOGEUSDT",
+   "t": "2026-04-18 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PUMPUSDT",
+   "t": "2026-04-19 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ERAUSDT",
+   "t": "2026-04-20 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ETHUSDT",
+   "t": "2026-04-20 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ZECUSDT",
+   "t": "2026-04-21 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "FETUSDT",
+   "t": "2026-04-22 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.334,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "SUIUSDT",
+   "t": "2026-04-23 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "NEARUSDT",
+   "t": "2026-04-23 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 0.586,
+   "cond": "uptrend",
+   "why": "time"
+  },
+  {
+   "coin": "OPUSDT",
+   "t": "2026-04-24 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "LINKUSDT",
+   "t": "2026-04-25 20:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.6,
+   "cond": "uptrend",
+   "why": "net RR 1.6 < 2.0"
+  },
+  {
+   "coin": "PEPEUSDT",
+   "t": "2026-04-27 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "TRXUSDT",
+   "t": "2026-04-27 16:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.432 < 2.0"
+  },
+  {
+   "coin": "FILUSDT",
+   "t": "2026-04-29 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "OPUSDT",
+   "t": "2026-04-29 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.263,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "BMTUSDT",
+   "t": "2026-04-29 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.036,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "ERAUSDT",
+   "t": "2026-04-30 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ZECUSDT",
+   "t": "2026-05-01 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.105,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "TRXUSDT",
+   "t": "2026-05-02 08:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.008 < 2.0"
+  },
+  {
+   "coin": "APTUSDT",
+   "t": "2026-05-03 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "TAOUSDT",
+   "t": "2026-05-04 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-05-04 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -0.052,
+   "cond": "uptrend",
+   "why": "time"
+  },
+  {
+   "coin": "STRKUSDT",
+   "t": "2026-05-06 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ARBUSDT",
+   "t": "2026-05-06 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ZROUSDT",
+   "t": "2026-05-07 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 0.867,
+   "cond": "uptrend",
+   "why": "time"
+  },
+  {
+   "coin": "TAOUSDT",
+   "t": "2026-05-08 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 0.843,
+   "cond": "uptrend",
+   "why": "time"
+  },
+  {
+   "coin": "LINKUSDT",
+   "t": "2026-05-09 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-05-11 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "SOLUSDT",
+   "t": "2026-05-11 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "INJUSDT",
+   "t": "2026-05-11 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.288,
+   "cond": "uptrend",
+   "why": "target"
+  },
+  {
+   "coin": "FETUSDT",
+   "t": "2026-05-12 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "QNTUSDT",
+   "t": "2026-05-12 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.891 < 2.0"
+  },
+  {
+   "coin": "ADAUSDT",
+   "t": "2026-05-13 16:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.635,
+   "cond": "downtrend",
+   "why": "net RR 1.635 < 2.0"
+  },
+  {
+   "coin": "SOLUSDT",
+   "t": "2026-05-14 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "FETUSDT",
+   "t": "2026-05-14 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ETHUSDT",
+   "t": "2026-05-14 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.808,
+   "cond": "downtrend",
+   "why": "net RR 1.808 < 2.0"
+  },
+  {
+   "coin": "NEARUSDT",
+   "t": "2026-05-15 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "TRUMPUSDT",
+   "t": "2026-05-16 04:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.669,
+   "cond": "downtrend",
+   "why": "net RR 1.669 < 2.0"
+  },
+  {
+   "coin": "NEARUSDT",
+   "t": "2026-05-17 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "LINKUSDT",
+   "t": "2026-05-18 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 0.538,
+   "cond": "downtrend",
+   "why": "time"
+  },
+  {
+   "coin": "UNIUSDT",
+   "t": "2026-05-18 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.173,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "PENGUUSDT",
+   "t": "2026-05-19 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PENGUUSDT",
+   "t": "2026-05-20 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.1,
+   "cond": "uptrend",
+   "why": "target"
+  },
+  {
+   "coin": "XPLUSDT",
+   "t": "2026-05-21 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-05-21 08:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.65 < 2.0"
+  },
+  {
+   "coin": "XPLUSDT",
+   "t": "2026-05-22 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "HBARUSDT",
+   "t": "2026-05-22 16:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.358 < 2.0"
+  },
+  {
+   "coin": "FETUSDT",
+   "t": "2026-05-23 00:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "FILUSDT",
+   "t": "2026-05-23 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PEPEUSDT",
+   "t": "2026-05-23 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.963 < 2.0"
+  },
+  {
+   "coin": "ZROUSDT",
+   "t": "2026-05-24 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.261,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "UNIUSDT",
+   "t": "2026-05-26 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.019,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "FILUSDT",
+   "t": "2026-05-27 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "NEARUSDT",
+   "t": "2026-05-28 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ASTERUSDT",
+   "t": "2026-05-28 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 0.797 < 2.0"
+  },
+  {
+   "coin": "HBARUSDT",
+   "t": "2026-05-29 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PUMPUSDT",
+   "t": "2026-05-29 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "HBARUSDT",
+   "t": "2026-05-30 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "AVAXUSDT",
+   "t": "2026-05-31 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.224,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "ONDOUSDT",
+   "t": "2026-06-01 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ARBUSDT",
+   "t": "2026-06-01 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.847,
+   "cond": "downtrend",
+   "why": "net RR 1.847 < 2.0"
+  },
+  {
+   "coin": "ZECUSDT",
+   "t": "2026-06-02 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "XLMUSDT",
+   "t": "2026-06-03 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.403,
+   "cond": "downtrend",
+   "why": "time"
+  },
+  {
+   "coin": "XLMUSDT",
+   "t": "2026-06-04 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.511,
+   "cond": "downtrend",
+   "why": "time"
+  },
+  {
+   "coin": "TRXUSDT",
+   "t": "2026-06-04 20:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.85,
+   "cond": "downtrend",
+   "why": "net RR 1.85 < 2.0"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-06-05 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "STRKUSDT",
+   "t": "2026-06-06 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "LINKUSDT",
+   "t": "2026-06-08 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.027,
+   "cond": "downtrend",
+   "why": "time"
+  },
+  {
+   "coin": "ADAUSDT",
+   "t": "2026-06-09 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "TONUSDT",
+   "t": "2026-06-10 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "TIAUSDT",
+   "t": "2026-06-11 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "DOTUSDT",
+   "t": "2026-06-11 04:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.959 < 2.0"
+  },
+  {
+   "coin": "TRUMPUSDT",
+   "t": "2026-06-12 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "LTCUSDT",
+   "t": "2026-06-12 16:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.978,
+   "cond": "downtrend",
+   "why": "net RR 1.978 < 2.0"
+  },
+  {
+   "coin": "TRUMPUSDT",
+   "t": "2026-06-14 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ONDOUSDT",
+   "t": "2026-06-15 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "XRPUSDT",
+   "t": "2026-06-15 12:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.915 < 2.0"
+  },
+  {
+   "coin": "XPLUSDT",
+   "t": "2026-06-16 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "DOGEUSDT",
+   "t": "2026-06-17 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": false,
+   "r": 1.768,
+   "cond": "uptrend",
+   "why": "net RR 1.768 < 2.0"
+  },
+  {
+   "coin": "TONUSDT",
+   "t": "2026-06-18 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.104,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "TRUMPUSDT",
+   "t": "2026-06-18 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "FILUSDT",
+   "t": "2026-06-19 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 0.226,
+   "cond": "uptrend",
+   "why": "time"
+  },
+  {
+   "coin": "WLDUSDT",
+   "t": "2026-06-20 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "TAOUSDT",
+   "t": "2026-06-21 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ICPUSDT",
+   "t": "2026-06-22 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "TRXUSDT",
+   "t": "2026-06-22 12:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.013 < 2.0"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-06-23 00:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "net RR 1.832 < 2.0"
+  },
+  {
+   "coin": "ETHUSDT",
+   "t": "2026-06-23 12:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "NEARUSDT",
+   "t": "2026-06-24 12:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.033,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "APTUSDT",
+   "t": "2026-06-25 00:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.197,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "LINKUSDT",
+   "t": "2026-06-25 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": true,
+   "r": 2.11,
+   "cond": "downtrend",
+   "why": "target"
+  },
+  {
+   "coin": "DOTUSDT",
+   "t": "2026-06-26 08:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.878 < 2.0"
+  },
+  {
+   "coin": "PENGUUSDT",
+   "t": "2026-06-26 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "PENGUUSDT",
+   "t": "2026-06-27 20:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "net RR 1.586 < 2.0"
+  },
+  {
+   "coin": "TIAUSDT",
+   "t": "2026-06-29 08:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "FETUSDT",
+   "t": "2026-06-30 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 1.241,
+   "cond": "sideways",
+   "why": "time"
+  },
+  {
+   "coin": "ADAUSDT",
+   "t": "2026-07-01 08:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "AAVEUSDT",
+   "t": "2026-07-02 04:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "downtrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ZROUSDT",
+   "t": "2026-07-02 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "GTCUSDT",
+   "t": "2026-07-02 20:00",
+   "side": "long",
+   "answer": "long",
+   "correct": true,
+   "r": 2.288,
+   "cond": "sideways",
+   "why": "target"
+  },
+  {
+   "coin": "BTCUSDT",
+   "t": "2026-07-03 16:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "TIAUSDT",
+   "t": "2026-07-04 04:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "ZROUSDT",
+   "t": "2026-07-04 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "stop"
+  },
+  {
+   "coin": "TRUMPUSDT",
+   "t": "2026-07-05 08:00",
+   "side": "long",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.362 < 2.0"
+  },
+  {
+   "coin": "TRXUSDT",
+   "t": "2026-07-05 16:00",
+   "side": "short",
+   "answer": "wait",
+   "correct": true,
+   "r": -1.0,
+   "cond": "uptrend",
+   "why": "net RR 1.087 < 2.0"
+  },
+  {
+   "coin": "HBARUSDT",
+   "t": "2026-07-06 16:00",
+   "side": "long",
+   "answer": "long",
+   "correct": false,
+   "r": -1.0,
+   "cond": "sideways",
+   "why": "stop"
+  },
+  {
+   "coin": "ZECUSDT",
+   "t": "2026-07-07 20:00",
+   "side": "short",
+   "answer": "short",
+   "correct": false,
+   "r": -0.777,
+   "cond": "sideways",
+   "why": "time"
+  }
+ ],
+ "coins_with_signals": 47
+}

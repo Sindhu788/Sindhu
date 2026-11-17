@@ -1,0 +1,171 @@
+{
+ "unit": "regime@4h",
+ "week": "2026-W46",
+ "period": "design only",
+ "baseline": {
+  "trades": 1120,
+  "win_pct": 33.0,
+  "profit_factor": 0.811,
+  "expectancy_r": -0.1196,
+  "avg_rr_realised": 1.64,
+  "max_drawdown_r": 187.8,
+  "net_r": -134.0
+ },
+ "losers": 750,
+ "top3": [
+  {
+   "tag": "stop_too_tight",
+   "label": "Stop 1 ATR se chhota",
+   "losing_trades": 134,
+   "share_of_losers_pct": 17.9,
+   "share_of_all_pct": 17.1,
+   "suggested_rule": "Skip: Stop 1 ATR se chhota",
+   "what_if_design": {
+    "trades": 929,
+    "win_pct": 33.7,
+    "profit_factor": 0.804,
+    "expectancy_r": -0.1217,
+    "avg_rr_realised": 1.58,
+    "max_drawdown_r": 167.9,
+    "net_r": -113.1
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "btc_against",
+   "label": "BTC 200-din average ke khilaf (long jab BTC neeche)",
+   "losing_trades": 126,
+   "share_of_losers_pct": 16.8,
+   "share_of_all_pct": 14.6,
+   "suggested_rule": "Skip: BTC 200-din average ke khilaf (long jab BTC neeche)",
+   "what_if_design": {
+    "trades": 956,
+    "win_pct": 34.7,
+    "profit_factor": 0.878,
+    "expectancy_r": -0.0747,
+    "avg_rr_realised": 1.65,
+    "max_drawdown_r": 158.8,
+    "net_r": -71.5
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "low_liquidity_hour",
+   "label": "Raat ke kam-liquidity ghante (22:00 to 04:00 UTC)",
+   "losing_trades": 124,
+   "share_of_losers_pct": 16.5,
+   "share_of_all_pct": 17.1,
+   "suggested_rule": "Skip: Raat ke kam-liquidity ghante (22:00 to 04:00 UTC)",
+   "what_if_design": {
+    "trades": 928,
+    "win_pct": 32.5,
+    "profit_factor": 0.779,
+    "expectancy_r": -0.1418,
+    "avg_rr_realised": 1.61,
+    "max_drawdown_r": 187.2,
+    "net_r": -131.6
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  }
+ ],
+ "all": [
+  {
+   "tag": "stop_too_tight",
+   "label": "Stop 1 ATR se chhota",
+   "losing_trades": 134,
+   "share_of_losers_pct": 17.9,
+   "share_of_all_pct": 17.1,
+   "suggested_rule": "Skip: Stop 1 ATR se chhota",
+   "what_if_design": {
+    "trades": 929,
+    "win_pct": 33.7,
+    "profit_factor": 0.804,
+    "expectancy_r": -0.1217,
+    "avg_rr_realised": 1.58,
+    "max_drawdown_r": 167.9,
+    "net_r": -113.1
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "btc_against",
+   "label": "BTC 200-din average ke khilaf (long jab BTC neeche)",
+   "losing_trades": 126,
+   "share_of_losers_pct": 16.8,
+   "share_of_all_pct": 14.6,
+   "suggested_rule": "Skip: BTC 200-din average ke khilaf (long jab BTC neeche)",
+   "what_if_design": {
+    "trades": 956,
+    "win_pct": 34.7,
+    "profit_factor": 0.878,
+    "expectancy_r": -0.0747,
+    "avg_rr_realised": 1.65,
+    "max_drawdown_r": 158.8,
+    "net_r": -71.5
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "low_liquidity_hour",
+   "label": "Raat ke kam-liquidity ghante (22:00 to 04:00 UTC)",
+   "losing_trades": 124,
+   "share_of_losers_pct": 16.5,
+   "share_of_all_pct": 17.1,
+   "suggested_rule": "Skip: Raat ke kam-liquidity ghante (22:00 to 04:00 UTC)",
+   "what_if_design": {
+    "trades": 928,
+    "win_pct": 32.5,
+    "profit_factor": 0.779,
+    "expectancy_r": -0.1418,
+    "avg_rr_realised": 1.61,
+    "max_drawdown_r": 187.2,
+    "net_r": -131.6
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "chased_candle",
+   "label": "Bahut bade signal candle ke baad entry (range > 2 ATR)",
+   "losing_trades": 74,
+   "share_of_losers_pct": 9.9,
+   "share_of_all_pct": 11.0,
+   "suggested_rule": "Skip: Bahut bade signal candle ke baad entry (range > 2 ATR)",
+   "what_if_design": {
+    "trades": 997,
+    "win_pct": 32.2,
+    "profit_factor": 0.826,
+    "expectancy_r": -0.1126,
+    "avg_rr_realised": 1.74,
+    "max_drawdown_r": 158.9,
+    "net_r": -112.3
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "high_volatility",
+   "label": "Bahut high volatility mein entry",
+   "losing_trades": 62,
+   "share_of_losers_pct": 8.3,
+   "share_of_all_pct": 8.3,
+   "suggested_rule": "Skip: Bahut high volatility mein entry",
+   "what_if_design": {
+    "trades": 1027,
+    "win_pct": 33.0,
+    "profit_factor": 0.823,
+    "expectancy_r": -0.1116,
+    "avg_rr_realised": 1.67,
+    "max_drawdown_r": 169.6,
+    "net_r": -114.6
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  }
+ ]
+}

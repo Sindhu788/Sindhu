@@ -1,0 +1,209 @@
+{
+ "unit": "candle@1h",
+ "week": "2026-W46",
+ "period": "design only",
+ "baseline": {
+  "trades": 21618,
+  "win_pct": 34.7,
+  "profit_factor": 0.844,
+  "expectancy_r": -0.0955,
+  "avg_rr_realised": 1.59,
+  "max_drawdown_r": 2112.0,
+  "net_r": -2065.0
+ },
+ "losers": 14120,
+ "top3": [
+  {
+   "tag": "no_regime_support",
+   "label": "Sideways market mein trade, trend ka support nahi",
+   "losing_trades": 5650,
+   "share_of_losers_pct": 40.0,
+   "share_of_all_pct": 39.5,
+   "suggested_rule": "Skip: Sideways market mein trade, trend ka support nahi",
+   "what_if_design": {
+    "trades": 13078,
+    "win_pct": 35.2,
+    "profit_factor": 0.861,
+    "expectancy_r": -0.0846,
+    "avg_rr_realised": 1.58,
+    "max_drawdown_r": 1185.6,
+    "net_r": -1106.1
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "counter_trend",
+   "label": "Trade trend ke khilaf (long in downtrend / short in uptrend)",
+   "losing_trades": 4511,
+   "share_of_losers_pct": 31.9,
+   "share_of_all_pct": 31.8,
+   "suggested_rule": "Skip: Trade trend ke khilaf (long in downtrend / short in uptrend)",
+   "what_if_design": {
+    "trades": 14745,
+    "win_pct": 34.8,
+    "profit_factor": 0.865,
+    "expectancy_r": -0.082,
+    "avg_rr_realised": 1.62,
+    "max_drawdown_r": 1242.7,
+    "net_r": -1209.8
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "stop_too_tight",
+   "label": "Stop 1 ATR se chhota",
+   "losing_trades": 3446,
+   "share_of_losers_pct": 24.4,
+   "share_of_all_pct": 23.3,
+   "suggested_rule": "Skip: Stop 1 ATR se chhota",
+   "what_if_design": {
+    "trades": 16586,
+    "win_pct": 35.6,
+    "profit_factor": 0.822,
+    "expectancy_r": -0.1052,
+    "avg_rr_realised": 1.48,
+    "max_drawdown_r": 1797.3,
+    "net_r": -1744.8
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  }
+ ],
+ "all": [
+  {
+   "tag": "no_regime_support",
+   "label": "Sideways market mein trade, trend ka support nahi",
+   "losing_trades": 5650,
+   "share_of_losers_pct": 40.0,
+   "share_of_all_pct": 39.5,
+   "suggested_rule": "Skip: Sideways market mein trade, trend ka support nahi",
+   "what_if_design": {
+    "trades": 13078,
+    "win_pct": 35.2,
+    "profit_factor": 0.861,
+    "expectancy_r": -0.0846,
+    "avg_rr_realised": 1.58,
+    "max_drawdown_r": 1185.6,
+    "net_r": -1106.1
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "counter_trend",
+   "label": "Trade trend ke khilaf (long in downtrend / short in uptrend)",
+   "losing_trades": 4511,
+   "share_of_losers_pct": 31.9,
+   "share_of_all_pct": 31.8,
+   "suggested_rule": "Skip: Trade trend ke khilaf (long in downtrend / short in uptrend)",
+   "what_if_design": {
+    "trades": 14745,
+    "win_pct": 34.8,
+    "profit_factor": 0.865,
+    "expectancy_r": -0.082,
+    "avg_rr_realised": 1.62,
+    "max_drawdown_r": 1242.7,
+    "net_r": -1209.8
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "stop_too_tight",
+   "label": "Stop 1 ATR se chhota",
+   "losing_trades": 3446,
+   "share_of_losers_pct": 24.4,
+   "share_of_all_pct": 23.3,
+   "suggested_rule": "Skip: Stop 1 ATR se chhota",
+   "what_if_design": {
+    "trades": 16586,
+    "win_pct": 35.6,
+    "profit_factor": 0.822,
+    "expectancy_r": -0.1052,
+    "avg_rr_realised": 1.48,
+    "max_drawdown_r": 1797.3,
+    "net_r": -1744.8
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "low_liquidity_hour",
+   "label": "Raat ke kam-liquidity ghante (22:00 to 04:00 UTC)",
+   "losing_trades": 3341,
+   "share_of_losers_pct": 23.7,
+   "share_of_all_pct": 24.6,
+   "suggested_rule": "Skip: Raat ke kam-liquidity ghante (22:00 to 04:00 UTC)",
+   "what_if_design": {
+    "trades": 16301,
+    "win_pct": 33.9,
+    "profit_factor": 0.811,
+    "expectancy_r": -0.1172,
+    "avg_rr_realised": 1.58,
+    "max_drawdown_r": 1917.4,
+    "net_r": -1910.6
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "high_volatility",
+   "label": "Bahut high volatility mein entry",
+   "losing_trades": 2588,
+   "share_of_losers_pct": 18.3,
+   "share_of_all_pct": 18.8,
+   "suggested_rule": "Skip: Bahut high volatility mein entry",
+   "what_if_design": {
+    "trades": 17554,
+    "win_pct": 34.3,
+    "profit_factor": 0.833,
+    "expectancy_r": -0.1027,
+    "avg_rr_realised": 1.6,
+    "max_drawdown_r": 1851.5,
+    "net_r": -1803.3
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "chased_candle",
+   "label": "Bahut bade signal candle ke baad entry (range > 2 ATR)",
+   "losing_trades": 2546,
+   "share_of_losers_pct": 18.0,
+   "share_of_all_pct": 18.9,
+   "suggested_rule": "Skip: Bahut bade signal candle ke baad entry (range > 2 ATR)",
+   "what_if_design": {
+    "trades": 17534,
+    "win_pct": 34.0,
+    "profit_factor": 0.861,
+    "expectancy_r": -0.0879,
+    "avg_rr_realised": 1.67,
+    "max_drawdown_r": 1578.9,
+    "net_r": -1540.4
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  },
+  {
+   "tag": "btc_against",
+   "label": "BTC 200-din average ke khilaf (long jab BTC neeche)",
+   "losing_trades": 2031,
+   "share_of_losers_pct": 14.4,
+   "share_of_all_pct": 13.0,
+   "suggested_rule": "Skip: BTC 200-din average ke khilaf (long jab BTC neeche)",
+   "what_if_design": {
+    "trades": 18813,
+    "win_pct": 35.7,
+    "profit_factor": 0.885,
+    "expectancy_r": -0.0694,
+    "avg_rr_realised": 1.59,
+    "max_drawdown_r": 1352.1,
+    "net_r": -1304.7
+   },
+   "applied": false,
+   "note": "Suggestion only. Test it on the What-If page; applying needs the owner's approval, nothing is applied automatically."
+  }
+ ]
+}
