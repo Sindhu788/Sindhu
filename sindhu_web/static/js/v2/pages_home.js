@@ -32,6 +32,7 @@
     o.actions.innerHTML = `<button class="btn sm" id="homeRefresh" type="button">${icon("refresh-cw")}Refresh</button>`;
     el.innerHTML = `
       <div class="ds-grid" id="homeStats">${[1, 2, 3, 4].map(() => `<div class="card span-3"><div class="stat"><span class="sk w-40"></span><span class="sk h-32"></span><span class="sk w-60"></span></div></div>`).join("")}</div>
+      <div id="homeWallets"></div>
       <div class="ds-grid" style="margin-top:16px">
         <div class="card span-8"><div class="card-h"><h3>Equity</h3><span class="t-hint" id="eqHint">MAIN_WALLET, $ after fees</span></div>
           <div class="card-b"><div class="chart" id="eqChart"></div></div>
@@ -44,6 +45,14 @@
         <div class="card span-6"><div class="card-h"><h3>Scanner</h3><span class="t-hint" id="scanHint"></span></div><div class="card-b" id="homeScan">${S2.skeleton(3)}</div></div>
         <div class="card span-6"><div class="card-h"><h3>Data freshness</h3><a class="t-hint" href="#/system">System</a></div><div class="card-b" id="homeFresh">${S2.skeleton(3)}</div></div>
       </div>`;
+
+    S2.api("/api/v5/wallets", { timeout: 20000 }).then(w => {           // Grand Phase 3: one summary card per wallet (owner only; a failure just hides the row)
+      const host = document.getElementById("homeWallets");
+      if (!host || o.stale() || !w || !w.count) return;
+      const c = x => `<a class="card span-3" href="#/wallets" style="text-decoration:none;color:inherit"><div class="stat"><span class="k">${esc(x.name)} <span class="badge ${x.type === "LAB" ? "chip-warn" : "live"}">${esc(x.type)}</span></span>
+        <span class="v">$${Number(x.equity).toFixed(2)}</span><span class="d">${esc(x.open_positions)} khule &middot; ${esc(x.closed_trades)} band &middot; <span class="${x.pnl >= 0 ? "good" : "bad"}">${x.pnl >= 0 ? "+" : ""}${Number(x.pnl).toFixed(2)}</span>${x.type === "LAB" ? " &middot; experiment, not trusted" : ""}</span></div></a>`;
+      host.innerHTML = `<div class="ds-grid" style="margin-top:16px">${(w.main || []).concat(w.lab || []).map(c).join("")}</div>`;
+    }).catch(() => {});
 
     async function load(force) {
       let s;

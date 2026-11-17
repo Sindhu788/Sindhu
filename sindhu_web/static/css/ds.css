@@ -356,3 +356,13 @@
 .wi-key { display: inline-block; width: 18px; height: 3px; margin: 0 4px 2px 10px; vertical-align: middle; }
 .wi-key.before { background: var(--text-3, #889); } .wi-key.after { background: var(--accent, #2563eb); }
 td.good { color: var(--good, #15803d); font-weight: 600; } td.bad { color: var(--bad, #b91c1c); font-weight: 600; }
+
+/* Grand Phase 3: Wallets and Limits pages (owner only) */
+.wl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3, 12px); margin: 12px 0; }
+.wl-card { text-align: left; cursor: pointer; font: inherit; color: inherit; width: 100%; padding: 0; }
+.wl-card.sel { outline: 2px solid var(--accent); }
+.wl-card.lab { border-style: dashed; }
+.wl-eq { font-size: 22px; font-weight: 600; }
+.wl-strats { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow: auto; margin: 8px 0; }
+.wl-s { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.wl-s input { flex: none; }

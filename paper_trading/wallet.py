@@ -124,6 +124,11 @@ def ensure():
             _set("epoch", "2")                       # Prompt 1 F8: a wallet created from scratch IS epoch 2 (nothing to archive)
             _set("epoch_started_at", _get("created_at"))
         _ready[0] = ident
+    try:                                           # Grand Phase 3: re-apply the owner's saved (stricter-only) gate limits after a restart
+        from paper_trading import limits_v5
+        limits_v5.apply_saved()
+    except Exception:
+        pass
     maybe_start_epoch2()
 
 
@@ -590,6 +595,11 @@ def note_decay(strategy_id, res, alert=None):
 # ------------------------------------------------------------------ offers and decisions
 def offer(research_pos, candidate=None, snapshot=None):
     """Called right after a research position was opened (all gates passed). Decided in settle(). Never raises."""
+    try:                                           # Grand Phase 3: LAB wallets decide on their own money and limits; never touches MAIN
+        from paper_trading import multi_wallet
+        multi_wallet.on_offer(research_pos, snapshot)
+    except Exception:
+        pass
     try:
         from paper_trading import telegram_bot
         cls = telegram_bot.validation_class(research_pos.get("strategy_id"))
@@ -957,6 +967,11 @@ def _decide(o, now=None):
 
 def on_research_close(research_pos, raw_exit_price, reason):
     """The research position closed: close the wallet's mirror position (if any) at the same market price. Never raises."""
+    try:                                           # Grand Phase 3: mirror the close in LAB wallets (separate tables, never MAIN cash)
+        from paper_trading import multi_wallet
+        multi_wallet.on_research_close(research_pos, raw_exit_price, reason)
+    except Exception:
+        pass
     try:
         ensure()
         s = settings()
