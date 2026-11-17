@@ -1,0 +1,52 @@
+{
+ "config_hash": "66b18d63537159fd",
+ "frozen_at_utc": "2026-11-17 21:09:34",
+ "config": {
+  "version": 1,
+  "fee_pct": 0.1,
+  "slip_pct": 0.05,
+  "funding_pct_per_8h_short": 0.01,
+  "min_net_rr": 2.0,
+  "target_r": 2.5,
+  "stop_atr": 1.5,
+  "max_hold_bars_4h": 24,
+  "random_k": 100,
+  "random_seed": 20261118,
+  "min_trades": 50,
+  "min_pf": 1.2,
+  "pct_bar": 95,
+  "ideas": {
+   "E1": {
+    "tf": "4h",
+    "side": "short",
+    "rule": "ema50<ema200 & close<ema50 & high>=ema21 & close<ema21, entry next open"
+   },
+   "E2": {
+    "tf": "4h",
+    "side": "both",
+    "rule": "uptrend (ema50>ema200 & close>ema50): low<=ema21 & close>ema21 long; downtrend: E1 short; else flat"
+   },
+   "E3": {
+    "tf": "1d",
+    "side": "long",
+    "rule": "close>prev 55d high & close>sma100; exit close<prev 20d low or 3*ATR14 initial stop; no time stop"
+   }
+  },
+  "regime": "BTC 1d: bull = 90d return > +15% and close > sma200; bear = 90d return < -15% and close < sma200; else sideways (at entry date)",
+  "periods": {
+   "design": [
+    "2025-11-01",
+    "2026-11-04"
+   ],
+   "lockbox": [
+    "2023-11-01",
+    "2025-10-31"
+   ]
+  },
+  "fee_levels_pct": [
+   0.04,
+   0.075,
+   0.1
+  ]
+ }
+}
