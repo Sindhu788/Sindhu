@@ -254,3 +254,10 @@ def test_notices_for_open_expiry_and_five_minutes(client, pa):
 
 def test_notice_text_has_utc_and_pkt(pa):
     assert re.search(r"\d{2}:\d{2} UTC \(\d{2}:\d{2} PKT\)", pa.utc_pkt())
+
+
+def test_guest_pages_are_a_neutral_404_for_a_stranger(client):
+    base = client.get("/nothing-here")
+    for path in ("/guest", "/guest.js"):
+        r = client.get(path)
+        assert r.status_code == 404 and r.text == base.text, path
