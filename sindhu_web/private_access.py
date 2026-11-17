@@ -552,6 +552,24 @@ async def middleware(request, call_next):
         log_event("entry link ok", request)
         return r
 
+    # ---- GRAND2 M1: QA link /qa/<token> -> read-only owner view for a short time (cookie, DB re-checked on every request)
+    if path.startswith("/qa/"):
+        from sindhu_web import qa_access as qa
+        try:
+            qrow = await run_in_threadpool(qa.find_by_token, path[4:])
+        except Exception:
+            qrow = None
+        if qrow is None or qa.state(qrow) != "active":
+            await run_in_threadpool(_dummy_work)
+            return neutral_404()
+        await run_in_threadpool(qa.open_link, qrow)
+        val, left = qa.cookie_for(qrow, make_cookie)
+        r = RedirectResponse("/", status_code=303)
+        set_cookie(r, qa.QA_COOKIE, val, request, left)
+        r.headers["Referrer-Policy"] = "no-referrer"
+        log_event("qa link opened", request, f"id={qrow['id'][:8]}")
+        return r
+
     if path == "/access":
         if not token_mode() or not entry_code() or read_cookie("stage", request.cookies.get(STAGE_COOKIE, "")) is None:
             return neutral_404()
@@ -616,6 +634,23 @@ async def middleware(request, call_next):
     grow = await run_in_threadpool(guest_from_request, request) if request.cookies.get(GUEST_COOKIE) else None
     sess = request.cookies.get(auth.SESSION_COOKIE)
     owner_session = bool(sess) and await run_in_threadpool(auth.is_valid_session, sess)
+    if not owner_session and grow is None and request.cookies.get("sx_qa"):
+        from sindhu_web import qa_access as qa
+        qrow = await run_in_threadpool(qa.from_request, request, read_cookie)
+        if qrow is not None:
+            if qa.denied(method, path):
+                await run_in_threadpool(qa.log_use, qrow["id"], method, path, 403)
+                return JSONResponse({"detail": "forbidden (QA link is read-only)"}, status_code=403, headers={"Cache-Control": "no-store"})
+            request.scope["sx_guest_ok"] = qrow["id"]
+            request.scope["sx_qa"] = qrow["id"]
+            resp = await call_next(request)
+            await run_in_threadpool(qa.log_use, qrow["id"], method, path, resp.status_code)
+            if "application/json" in resp.headers.get("content-type", ""):
+                from starlette.responses import Response
+                body = b"".join([c async for c in resp.body_iterator])
+                hdrs = {k: v for k, v in resp.headers.items() if k.lower() not in ("content-length", "content-encoding")}
+                return Response(qa.mask_body(body), status_code=resp.status_code, headers=hdrs, media_type="application/json")
+            return resp
     if grow is not None and not owner_session:
         if guest_allowed(method, path):
             request.scope["sx_guest_ok"] = grow["id"]

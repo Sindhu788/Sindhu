@@ -42,3 +42,4 @@ sindhu_data_copy_*/
 sindhu_backup*/
 cloud_export_*/
 *.parquet
+.qa_link.local
