@@ -179,6 +179,14 @@ def _register_challenge_commands():
 _register_challenge_commands()
 
 
+def _register_g2_commands():
+    from paper_trading import telegram_g2_commands
+    telegram_g2_commands.register(_COMMANDS, _pause_reply, _resume_reply, _help_reply)
+
+
+_register_g2_commands()
+
+
 def _answer_callback_query(callback_query_id, text=None):
     if not _bot_token():
         return
@@ -245,6 +253,7 @@ def handle_update(update):
     handler = _COMMANDS.get(command)
     if not handler:
         return None
+    default_log(f"[telegram-commands] owner command {command}")
     reply = handler(args)
     _reply(chat_id, reply)
     return reply

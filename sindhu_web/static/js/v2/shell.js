@@ -24,6 +24,9 @@
     { id: "wallets", label: "Wallets", icon: "wallet" },
     { id: "limits", label: "Limits", icon: "shield" },
     { id: "school", label: "School", icon: "trending-up" },
+    { id: "realmoney", label: "Asli paise meter", icon: "shield" },
+    { id: "whynot", label: "Kyun nahi liya", icon: "list" },
+    { id: "coins", label: "Coin report", icon: "layers" },
     { id: "backtests", label: "Backtests", icon: "flask-conical" },
     { id: "reports", label: "Reports", icon: "file-text" },
   ];
@@ -33,7 +36,7 @@
                 configuration_panel: "settings", control_center: "system", project_status: "system" };
   S2.NAV = NAV;
   S2.ADVANCED = ADVANCED;
-  const ADV_IDS = new Set(ADVANCED.map(a => a.id).concat(["more", "ui-kit", "school_chart", "school_exams", "school_teacher", "school_cards", "school_mistakes"]));
+  const ADV_IDS = new Set(ADVANCED.map(a => a.id).concat(["more", "ui-kit", "school_chart", "school_exams", "school_teacher", "school_cards", "school_mistakes", "replay"]));
   // every page id of the old dashboard (app.js PAGES), so old bookmarks keep working; anything else is a real 404
   const LEGACY_IDS = new Set(["ai_center", "backtest_history", "backtesting", "ceo", "challenge_mode", "clarification_center", "compare", "configuration_panel", "control_center", "data", "evolution", "evolution_history", "external_signals", "home", "incidents", "knowledge", "knowledge_compiler", "live_logs", "market", "memory_core", "paper_trading", "pipeline_history", "practice_mode", "project_status", "reports", "risk_department", "self_learning", "settings", "signal_tracker", "sindhu_strategy", "strategies", "strategy_lab", "strategy_lifecycle", "strategy_overview", "strategy_wizard", "telegram_dashboard", "wallet", "web_sourced_strategies"]);
 

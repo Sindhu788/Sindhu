@@ -384,6 +384,14 @@
                } } : {}),
              { stroke: axisStroke, grid, ticks: { stroke: grid.stroke }, size: 64, font: `11px ${cssVar("--font-mono") || "monospace"}`,
                values: (u, v) => v.map(x => (o.yFmt ? o.yFmt(x) : x)) }],
+      // GRAND2 H: optional change marks (o.marks = [{t: unix seconds, kind, text}]): dashed vertical lines with a small label
+      hooks: o.marks && o.marks.length ? { draw: [u => {
+        const ctx = u.ctx, colors = { limit: "#d9a400", toggle: "#2f80ed", epoch: "#9b51e0", deploy: "#6b7280" };
+        ctx.save(); ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.font = "10px sans-serif";
+        o.marks.forEach(m => { const x = u.valToPos(m.t, "x", true); if (!(x >= u.bbox.left && x <= u.bbox.left + u.bbox.width)) return;
+          ctx.strokeStyle = ctx.fillStyle = colors[m.kind] || "#888"; ctx.beginPath(); ctx.moveTo(x, u.bbox.top); ctx.lineTo(x, u.bbox.top + u.bbox.height); ctx.stroke();
+          ctx.fillText(m.kind, x + 3, u.bbox.top + 10); });
+        ctx.restore(); }] } : undefined,
       series: [o.time !== false ? { value: (u, v) => (v === null || v === undefined ? "--" : S2.tz.dateTime(v)) } : {}].concat(o.series.map(s => {
         const c = cssVar("--" + (s.color || "accent"));
         return { label: s.label, stroke: c, width: 1.5, fill: s.fill ? c + "22" : undefined, points: { show: false },

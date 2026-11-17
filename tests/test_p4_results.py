@@ -78,13 +78,15 @@ def test_failed_strategy_switched_on_is_shadow_only_never_wallet(client):
     assert "FAILED" not in set(p1_gates._cfg("main_wallet_allowed_validation_classes"))      # the gate itself is unchanged
 
 
-def test_switch_on_does_not_clear_an_automatic_pause(client):
+def test_switch_on_does_not_clear_an_automatic_pause(client, monkeypatch):
     h = _owner(client)
     from paper_trading import wallet
     wallet.ensure()
     S = _ids()
-    ids = S._all_ids()
-    sid = next(k for k, v in ids.items() if v["class"] in ("ROBUST", "FRAGILE") and v["entry_tf"] in ("4h", "1d"))
+    sid = "d781b37694ef"        # GRAND2 S2: no strategy is MAIN-eligible any more, so the test pretends this one is FRAGILE on 1d
+    base = dict(S._all_ids())
+    base[sid] = dict(base[sid], **{"class": "FRAGILE", "entry_tf": "1d"})
+    monkeypatch.setattr(S, "_all_ids", lambda: base)
     p = wallet.paused()
     p[sid] = {"at": "2026-11-01T00:00:00Z", "why": "profit factor 0.5 < 0.9", "trades": 20}
     wallet._set("paused_strategies", json.dumps(p))

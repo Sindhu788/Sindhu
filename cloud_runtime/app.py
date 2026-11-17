@@ -77,7 +77,7 @@ from sindhu_web.api import timeline_compare as timeline_compare_api
 from sindhu_web.api import report_builder as report_builder_api
 from sindhu_web.api import activity as activity_api
 from sindhu_web.api import ops_checks as ops_checks_api
-from sindhu_web.api import wallet as wallet_api, private_access_api, brain_v4 as brain_v4_api, results_v4 as results_v4_api, whatif_v5 as whatif_v5_api, wallets_v5 as wallets_v5_api, school_v6 as school_v6_api, school_cards_v6 as school_cards_v6_api
+from sindhu_web.api import wallet as wallet_api, private_access_api, brain_v4 as brain_v4_api, results_v4 as results_v4_api, whatif_v5 as whatif_v5_api, wallets_v5 as wallets_v5_api, school_v6 as school_v6_api, school_cards_v6 as school_cards_v6_api, g2_v7 as g2_v7_api
 from sindhu_web.api import summary as summary_api
 from sindhu_web.api import v2_pages as v2_pages_api
 # 2026-09-16 audit: the CEO Control Room (this deployment's default landing
@@ -402,7 +402,7 @@ def create_app():
     for router in (paper_trading_api.router, ws.router, auth_api.router, system_api.router, strategy_lifecycle_api.router,
                    risk_department_api.router, memory_core_api.router, dashboard_scores_api.router,
                    project_meta_api.router, timeline_compare_api.router, report_builder_api.router,
-                   activity_api.router, settings_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router, private_access_api.router, brain_v4_api.router, results_v4_api.router, whatif_v5_api.router, wallets_v5_api.router, school_v6_api.router, school_cards_v6_api.router):
+                   activity_api.router, settings_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router, private_access_api.router, brain_v4_api.router, results_v4_api.router, whatif_v5_api.router, wallets_v5_api.router, school_v6_api.router, school_cards_v6_api.router, g2_v7_api.router):
         app.include_router(router)
     from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18: owner-only export (behind login)
     app.include_router(_backup_v3.router)
