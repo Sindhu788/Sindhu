@@ -162,7 +162,7 @@
 
     function draw() {
       if (!chart || !st.cs.length) return;
-      const c = $("scOv"), ctx = c.getContext("2d"), r = window.devicePixelRatio || 1, W = c.width / r, H = c.height / r, t0 = performance.now();
+      const c = $("scOv"); if (!c) return; const ctx = c.getContext("2d"), r = window.devicePixelRatio || 1, W = c.width / r, H = c.height / r, t0 = performance.now();
       ctx.setTransform(r, 0, 0, r, 0, 0); ctx.clearRect(0, 0, W, H);
       st.hits = [];
       const vr = chart.timeScale().getVisibleRange();
