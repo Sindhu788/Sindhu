@@ -46,6 +46,8 @@ def check_symbol(exchange, symbol, now=None):
     from paper_trading import p1_gates, wallet
     from research.p3 import rules as R
     now = int(time.time() if now is None else now)
+    if _done.get(symbol) == (now // H4_S) * H4_S - H4_S:      # the last closed 4h candle was already evaluated: no download at all
+        return []
     df4 = get_ohlcv(exchange, symbol, interval="4h", start_ms=(now - 60 * DAY_S) * 1000, end_ms=now * 1000)
     if df4 is None or len(df4) < 60:
         return []
