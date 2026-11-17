@@ -1,0 +1,554 @@
+{
+ "ST-PB4H": {
+  "strategy": "ST-PB4H",
+  "headline_index": 0,
+  "grid": [
+   {
+    "register_id": "v4:ST-PB4H:0",
+    "params": {
+     "rsi_lo": 40,
+     "rsi_hi": 55,
+     "dist": 0.5
+    },
+    "label": "TOO EARLY",
+    "evidence_missing": [],
+    "checks": {
+     "OOS net return > 0": false,
+     "not overfit (IS vs OOS PF)": true,
+     "beats BTC buy-and-hold (higher return AND smaller drawdown)": true,
+     "beats random entry (> 95th pct PF and return)": false,
+     "FDR pass": false,
+     ">= 100 OOS trades": false,
+     "lockbox passed": false
+    },
+    "in_sample": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "oos": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "full_dev_window": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "overfit": false,
+    "random_entry_oos": null,
+    "monte_carlo": {
+     "available": false,
+     "reason": "only 0 trades (need >= 10)",
+     "n": 10000
+    },
+    "goal_win_rate_45_met_oos": false,
+    "trades_per_coin": {
+     "BTCUSDT": 0,
+     "ETHUSDT": 0,
+     "SOLUSDT": 0,
+     "ZECUSDT": 0,
+     "XRPUSDT": 0,
+     "BNBUSDT": 0,
+     "NEARUSDT": 0,
+     "TRXUSDT": 0,
+     "ADAUSDT": 0,
+     "AVAXUSDT": 0
+    }
+   },
+   {
+    "register_id": "v4:ST-PB4H:1",
+    "params": {
+     "rsi_lo": 40,
+     "rsi_hi": 55,
+     "dist": 0.75
+    },
+    "label": "TOO EARLY",
+    "evidence_missing": [],
+    "checks": {
+     "OOS net return > 0": false,
+     "not overfit (IS vs OOS PF)": true,
+     "beats BTC buy-and-hold (higher return AND smaller drawdown)": true,
+     "beats random entry (> 95th pct PF and return)": false,
+     "FDR pass": false,
+     ">= 100 OOS trades": false,
+     "lockbox passed": false
+    },
+    "in_sample": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "oos": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "full_dev_window": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "overfit": false,
+    "random_entry_oos": null,
+    "monte_carlo": {
+     "available": false,
+     "reason": "only 0 trades (need >= 10)",
+     "n": 10000
+    },
+    "goal_win_rate_45_met_oos": false,
+    "trades_per_coin": {
+     "BTCUSDT": 0,
+     "ETHUSDT": 0,
+     "SOLUSDT": 0,
+     "ZECUSDT": 0,
+     "XRPUSDT": 0,
+     "BNBUSDT": 0,
+     "NEARUSDT": 0,
+     "TRXUSDT": 0,
+     "ADAUSDT": 0,
+     "AVAXUSDT": 0
+    }
+   },
+   {
+    "register_id": "v4:ST-PB4H:2",
+    "params": {
+     "rsi_lo": 35,
+     "rsi_hi": 50,
+     "dist": 0.5
+    },
+    "label": "TOO EARLY",
+    "evidence_missing": [],
+    "checks": {
+     "OOS net return > 0": false,
+     "not overfit (IS vs OOS PF)": true,
+     "beats BTC buy-and-hold (higher return AND smaller drawdown)": true,
+     "beats random entry (> 95th pct PF and return)": false,
+     "FDR pass": false,
+     ">= 100 OOS trades": false,
+     "lockbox passed": false
+    },
+    "in_sample": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "oos": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "full_dev_window": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "overfit": false,
+    "random_entry_oos": null,
+    "monte_carlo": {
+     "available": false,
+     "reason": "only 0 trades (need >= 10)",
+     "n": 10000
+    },
+    "goal_win_rate_45_met_oos": false,
+    "trades_per_coin": {
+     "BTCUSDT": 0,
+     "ETHUSDT": 0,
+     "SOLUSDT": 0,
+     "ZECUSDT": 0,
+     "XRPUSDT": 0,
+     "BNBUSDT": 0,
+     "NEARUSDT": 0,
+     "TRXUSDT": 0,
+     "ADAUSDT": 0,
+     "AVAXUSDT": 0
+    }
+   },
+   {
+    "register_id": "v4:ST-PB4H:3",
+    "params": {
+     "rsi_lo": 35,
+     "rsi_hi": 50,
+     "dist": 0.75
+    },
+    "label": "TOO EARLY",
+    "evidence_missing": [],
+    "checks": {
+     "OOS net return > 0": false,
+     "not overfit (IS vs OOS PF)": true,
+     "beats BTC buy-and-hold (higher return AND smaller drawdown)": true,
+     "beats random entry (> 95th pct PF and return)": false,
+     "FDR pass": false,
+     ">= 100 OOS trades": false,
+     "lockbox passed": false
+    },
+    "in_sample": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "oos": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "full_dev_window": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "overfit": false,
+    "random_entry_oos": null,
+    "monte_carlo": {
+     "available": false,
+     "reason": "only 0 trades (need >= 10)",
+     "n": 10000
+    },
+    "goal_win_rate_45_met_oos": false,
+    "trades_per_coin": {
+     "BTCUSDT": 0,
+     "ETHUSDT": 0,
+     "SOLUSDT": 0,
+     "ZECUSDT": 0,
+     "XRPUSDT": 0,
+     "BNBUSDT": 0,
+     "NEARUSDT": 0,
+     "TRXUSDT": 0,
+     "ADAUSDT": 0,
+     "AVAXUSDT": 0
+    }
+   }
+  ],
+  "btc_buy_and_hold_oos": {
+   "total_return_pct": -17.77,
+   "max_drawdown_pct": -29.25
+  },
+  "walk_forward": {
+   "is_pf_mean": null,
+   "oos_pf": null,
+   "oos_n": 0,
+   "overfit": false,
+   "verdict_line": "walk-forward: 2 windows, OOS trades 0, IS PF None, OOS PF None"
+  },
+  "oos_period": "2026-03-06..2026-07-01",
+  "repro": {
+   "code_commit": "6d9ecb8d66b39760179fa60794b74c2347d145cf",
+   "prereg_commit": "d8434ae",
+   "run_at_utc": "2026-11-16 16:23",
+   "config_hash": "604ee1e2b38c505c"
+  },
+  "lockbox": "not opened",
+  "mode": "SHADOW ONLY"
+ },
+ "ST-BR4H": {
+  "strategy": "ST-BR4H",
+  "headline_index": 0,
+  "grid": [
+   {
+    "register_id": "v4:ST-BR4H:0",
+    "params": {
+     "lookback": 20,
+     "window": 6
+    },
+    "label": "TOO EARLY",
+    "evidence_missing": [],
+    "checks": {
+     "OOS net return > 0": false,
+     "not overfit (IS vs OOS PF)": true,
+     "beats BTC buy-and-hold (higher return AND smaller drawdown)": true,
+     "beats random entry (> 95th pct PF and return)": false,
+     "FDR pass": false,
+     ">= 100 OOS trades": false,
+     "lockbox passed": false
+    },
+    "in_sample": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "oos": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "full_dev_window": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "overfit": false,
+    "random_entry_oos": null,
+    "monte_carlo": {
+     "available": false,
+     "reason": "only 0 trades (need >= 10)",
+     "n": 10000
+    },
+    "goal_win_rate_45_met_oos": false,
+    "trades_per_coin": {
+     "BTCUSDT": 0,
+     "ETHUSDT": 0,
+     "SOLUSDT": 0,
+     "ZECUSDT": 0,
+     "XRPUSDT": 0,
+     "BNBUSDT": 0,
+     "NEARUSDT": 0,
+     "TRXUSDT": 0,
+     "ADAUSDT": 0,
+     "AVAXUSDT": 0
+    }
+   },
+   {
+    "register_id": "v4:ST-BR4H:1",
+    "params": {
+     "lookback": 20,
+     "window": 10
+    },
+    "label": "TOO EARLY",
+    "evidence_missing": [],
+    "checks": {
+     "OOS net return > 0": false,
+     "not overfit (IS vs OOS PF)": true,
+     "beats BTC buy-and-hold (higher return AND smaller drawdown)": true,
+     "beats random entry (> 95th pct PF and return)": false,
+     "FDR pass": false,
+     ">= 100 OOS trades": false,
+     "lockbox passed": false
+    },
+    "in_sample": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "oos": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "full_dev_window": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "overfit": false,
+    "random_entry_oos": null,
+    "monte_carlo": {
+     "available": false,
+     "reason": "only 0 trades (need >= 10)",
+     "n": 10000
+    },
+    "goal_win_rate_45_met_oos": false,
+    "trades_per_coin": {
+     "BTCUSDT": 0,
+     "ETHUSDT": 0,
+     "SOLUSDT": 0,
+     "ZECUSDT": 0,
+     "XRPUSDT": 0,
+     "BNBUSDT": 0,
+     "NEARUSDT": 0,
+     "TRXUSDT": 0,
+     "ADAUSDT": 0,
+     "AVAXUSDT": 0
+    }
+   },
+   {
+    "register_id": "v4:ST-BR4H:2",
+    "params": {
+     "lookback": 30,
+     "window": 6
+    },
+    "label": "TOO EARLY",
+    "evidence_missing": [],
+    "checks": {
+     "OOS net return > 0": false,
+     "not overfit (IS vs OOS PF)": true,
+     "beats BTC buy-and-hold (higher return AND smaller drawdown)": true,
+     "beats random entry (> 95th pct PF and return)": false,
+     "FDR pass": false,
+     ">= 100 OOS trades": false,
+     "lockbox passed": false
+    },
+    "in_sample": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "oos": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "full_dev_window": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "overfit": false,
+    "random_entry_oos": null,
+    "monte_carlo": {
+     "available": false,
+     "reason": "only 0 trades (need >= 10)",
+     "n": 10000
+    },
+    "goal_win_rate_45_met_oos": false,
+    "trades_per_coin": {
+     "BTCUSDT": 0,
+     "ETHUSDT": 0,
+     "SOLUSDT": 0,
+     "ZECUSDT": 0,
+     "XRPUSDT": 0,
+     "BNBUSDT": 0,
+     "NEARUSDT": 0,
+     "TRXUSDT": 0,
+     "ADAUSDT": 0,
+     "AVAXUSDT": 0
+    }
+   },
+   {
+    "register_id": "v4:ST-BR4H:3",
+    "params": {
+     "lookback": 30,
+     "window": 10
+    },
+    "label": "TOO EARLY",
+    "evidence_missing": [],
+    "checks": {
+     "OOS net return > 0": false,
+     "not overfit (IS vs OOS PF)": true,
+     "beats BTC buy-and-hold (higher return AND smaller drawdown)": true,
+     "beats random entry (> 95th pct PF and return)": false,
+     "FDR pass": false,
+     ">= 100 OOS trades": false,
+     "lockbox passed": false
+    },
+    "in_sample": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "oos": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "full_dev_window": {
+     "trades": 0,
+     "profit_factor": null,
+     "net_return_pct": 0.0,
+     "max_drawdown_pct": 0.0,
+     "win_rate_pct": null,
+     "avg_r": null
+    },
+    "overfit": false,
+    "random_entry_oos": null,
+    "monte_carlo": {
+     "available": false,
+     "reason": "only 0 trades (need >= 10)",
+     "n": 10000
+    },
+    "goal_win_rate_45_met_oos": false,
+    "trades_per_coin": {
+     "BTCUSDT": 0,
+     "ETHUSDT": 0,
+     "SOLUSDT": 0,
+     "ZECUSDT": 0,
+     "XRPUSDT": 0,
+     "BNBUSDT": 0,
+     "NEARUSDT": 0,
+     "TRXUSDT": 0,
+     "ADAUSDT": 0,
+     "AVAXUSDT": 0
+    }
+   }
+  ],
+  "btc_buy_and_hold_oos": {
+   "total_return_pct": -17.77,
+   "max_drawdown_pct": -29.25
+  },
+  "walk_forward": {
+   "is_pf_mean": null,
+   "oos_pf": null,
+   "oos_n": 0,
+   "overfit": false,
+   "verdict_line": "walk-forward: 2 windows, OOS trades 0, IS PF None, OOS PF None"
+  },
+  "oos_period": "2026-03-06..2026-07-01",
+  "repro": {
+   "code_commit": "6d9ecb8d66b39760179fa60794b74c2347d145cf",
+   "prereg_commit": "d8434ae",
+   "run_at_utc": "2026-11-16 16:23",
+   "config_hash": "ede5f5138c86cd8c"
+  },
+  "lockbox": "not opened",
+  "mode": "SHADOW ONLY"
+ }
+}

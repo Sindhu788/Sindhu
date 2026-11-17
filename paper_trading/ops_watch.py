@@ -226,6 +226,11 @@ def _loop(engine_obj_getter, every):
             private_access.tick()
         except Exception:
             pass
+        try:                                     # Prompt 3: ST-PB4H / ST-BR4H shadow signals, one coin per loop (journal only, never a trade)
+            from paper_trading import shadow_st4h
+            shadow_st4h.tick()
+        except Exception:
+            pass
         time.sleep(every)
 
 

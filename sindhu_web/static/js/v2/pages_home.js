@@ -151,6 +151,10 @@
 
   async function renderToday(el, o) {
     o.actions.innerHTML = `<button class="btn sm" id="ahRefresh" type="button">${icon("refresh-cw")}Refresh</button>`;
+    const root = el;                                           // Prompt 3: the brain panel stays mounted; only #ahBody is re-rendered
+    root.innerHTML = `<div id="sbHost"></div><div id="ahBody"></div>`;
+    el = root.querySelector("#ahBody");
+    const stopBrain = S2.brainPanel ? S2.brainPanel(root.querySelector("#sbHost"), o) : null;
     async function load(force) {
       let d, m = null;
       const mp = S2.api("/api/v4/mission", { timeout: 25000 }).catch(() => null);
@@ -163,6 +167,7 @@
       const issues = d.issues || [];
       const pnlCls = S2.cls(d.pnl_usd);
       el.innerHTML = `
+        <h2 class="sb-h2">Aaj ke number</h2>
         <div class="paper-tag" role="note">${icon("info")}<strong>PAPER TRADING &mdash; asli paisa nahi</strong></div>
         ${issues.length ? `<div class="notice err" role="alert" style="margin-top:12px">${icon("triangle-alert")}<div><strong>Dhyan do:</strong> ${issues.map(esc).join("; ")}</div></div>` : ""}
         <div class="card" style="margin-top:12px"><div class="card-b">
@@ -185,7 +190,7 @@
     document.getElementById("ahRefresh").addEventListener("click", () => load(true));
     await load(false);
     const iv = setInterval(() => { if (o.stale()) clearInterval(iv); else if (!document.hidden) load(false); }, 60000);
-    S2._cleanup = () => clearInterval(iv);
+    S2._cleanup = () => { clearInterval(iv); if (stopBrain) stopBrain(); };
   }
 
   S2.pages.home = { title: "Aaj ka haal", crumb: "Simple view · paper trading only", render: renderToday };

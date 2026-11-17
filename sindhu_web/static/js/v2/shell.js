@@ -147,6 +147,45 @@
     return { id: raw || "home", q };
   }
 
+  const HELP = {
+    home: "Sindhu abhi kya kar raha hai aur kyun: ek nazar mein. Sab paper trading hai.",
+    mission: "Roz ka chhota target aur aaj tak ka hisaab. Ek din ka nateeja kuch sabit nahi karta.",
+    chart: "Coin ka live chart. Sirf dekhne ke liye, yahan se koi trade nahi lagta.",
+    edge: "Sachche number: kaunsi strategy waqai kaam karti hai aur kaunsi nahi.",
+    system: "Engine, scans aur data ki sehat. Laal cheez ho to pehle yahan dekhein.",
+    settings: "Wallet ke rules, alerts aur login ki settings. Har badlav ka record rehta hai.",
+    wallet: "Paper wallet ki poori detail: equity, khule trades aur har faisle ki wajah.",
+    trades: "Khule aur band trades, aur jo signal chhor diye gaye unki wajah.",
+    strategies: "Saari strategies, unka test nateeja aur wallet mein unka darja (active, shadow ya paused).",
+    backtests: "Purane data par test ke nateeje. Achha backtest aage ke munafe ka waada nahi hai.",
+    more: "Baaki saare pages yahan hain.",
+    reports: "Roz ki Hinglish report, nayi sabse upar.",
+  };
+  // Prompt 3: on a phone a wide table becomes a stack of cards. Each cell gets its column name (data-label) once; CSS does the rest.
+  S2.cardTables = function (root) {
+    root.querySelectorAll("table:not([data-rt])").forEach(t => {
+      const heads = [...t.querySelectorAll("thead th")];
+      const hs = heads.length ? heads : [...(t.rows[0] ? t.rows[0].querySelectorAll("th") : [])];
+      if (hs.length < 3) return;
+      t.setAttribute("data-rt", "1");
+      if (!heads.length && t.rows[0]) t.rows[0].classList.add("rt-head");
+      const names = hs.map(h => h.textContent.trim());
+      [...t.rows].forEach(r => [...r.cells].forEach((c, i) => { if (c.tagName === "TD" && c.colSpan === 1 && names[i]) c.setAttribute("data-label", names[i]); }));
+    });
+    root.querySelectorAll("table[data-rt]").forEach(t => [...t.rows].forEach(r => [...r.cells].forEach((c, i) => {
+      if (c.tagName === "TD" && c.colSpan === 1 && !c.hasAttribute("data-label")) {
+        const h = t.querySelectorAll("thead th, tr.rt-head th")[i]; if (h) c.setAttribute("data-label", h.textContent.trim());
+      }
+    })));
+  };
+  let tableObs = null, tableTimer = 0;
+  function watchTables(main) {
+    if (tableObs) tableObs.disconnect();
+    if (!window.MutationObserver) return;
+    tableObs = new MutationObserver(() => { clearTimeout(tableTimer); tableTimer = setTimeout(() => { tableObs.disconnect(); S2.cardTables(main); tableObs.observe(main, { childList: true, subtree: true }); }, 120); });
+    tableObs.observe(main, { childList: true, subtree: true });
+  }
+
   async function route() {
     const { id: rawId, q } = parseHash();
     let id = rawId;
@@ -161,8 +200,10 @@
     const page = S2.pages[id];
     const main = document.getElementById("main");
     document.title = (page.title ? page.title + " - " : "") + "SINDHU";
+    const help = page.help || HELP[id];                       // Prompt 3: one short Hinglish helper line under every page title
     main.innerHTML = `<div class="page-h"><div><div class="crumb">${esc(page.crumb || "SINDHU")}</div><h1>${esc(page.title)}</h1></div>
-      <div class="actions" id="pageActions"></div></div><div id="pageBody">${S2.skeleton(4, "h-24")}</div>`;
+      <div class="actions" id="pageActions"></div></div>${help ? `<p class="page-help">${esc(help)}</p>` : ""}<div id="pageBody" class="page-in">${S2.skeleton(4, "h-24")}</div>`;
+    watchTables(main);
     if (S2._cleanup) { try { S2._cleanup(); } catch (e) { /* ignore */ } S2._cleanup = null; }
     const token = (S2._routeToken = (S2._routeToken || 0) + 1);
     try {

@@ -1,6 +1,6 @@
 # Test register (master plan V3 V3)
 
-267 tests registered, 247 with a p-value. Benjamini-Hochberg q = 0.05 over ALL of them: 153 would look significant without correction, 142 remain after it.
+275 tests registered, 247 with a p-value. Benjamini-Hochberg q = 0.05 over ALL of them: 153 would look significant without correction, 142 remain after it.
 
 | # | id | strategy | params | universe | window | source | raw p | passes FDR |
 |---|---|---|---|---|---|---|---|---|
@@ -271,3 +271,11 @@
 | 265 | v4:X7-TSMF-RR2:15 | X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14) | {"base_k": 5, "lookback": 90, "target_vol": 1.0, "exit": "fi | universe_v2 (20 coins, daily) | dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01) | research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md) | 0.9021 | no |
 | 266 | v4:X7-TSMF-RR2:16 | X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14) | {"base_k": 5, "lookback": 90, "target_vol": 1.0, "exit": "fi | universe_v2 (20 coins, daily) | dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01) | research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md) | 0.6454 | no |
 | 267 | v4:X7-TSMF-RR2:17 | X7-TSMF-RR2 TSMOM 1d + BTC 200d filter + fixed 1:2 stop/target (k x ATR14) | {"base_k": 5, "lookback": 90, "target_vol": 1.0, "exit": "fi | universe_v2 (20 coins, daily) | dev 2019-01-01..2026-07-07 (warm-up from 2018-01-01) | research.r1.x7 prereg fc0d356 (docs/strategies_v4/X7_PREREG.md) | 0.3127 | no |
+| 268 | v4:ST-PB4H:0 | ST-PB4H net 1:2 (4h, daily bias, BTC 200d) | {"rsi_lo": 40, "rsi_hi": 55, "dist": 0.5} | MAIN_WALLET allowlist (10 coins) | dev 2025-11-01..2026-07-08 | research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md) |  | - |
+| 269 | v4:ST-PB4H:1 | ST-PB4H net 1:2 (4h, daily bias, BTC 200d) | {"rsi_lo": 40, "rsi_hi": 55, "dist": 0.75} | MAIN_WALLET allowlist (10 coins) | dev 2025-11-01..2026-07-08 | research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md) |  | - |
+| 270 | v4:ST-PB4H:2 | ST-PB4H net 1:2 (4h, daily bias, BTC 200d) | {"rsi_lo": 35, "rsi_hi": 50, "dist": 0.5} | MAIN_WALLET allowlist (10 coins) | dev 2025-11-01..2026-07-08 | research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md) |  | - |
+| 271 | v4:ST-PB4H:3 | ST-PB4H net 1:2 (4h, daily bias, BTC 200d) | {"rsi_lo": 35, "rsi_hi": 50, "dist": 0.75} | MAIN_WALLET allowlist (10 coins) | dev 2025-11-01..2026-07-08 | research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md) |  | - |
+| 272 | v4:ST-BR4H:0 | ST-BR4H net 1:2 (4h, daily bias, BTC 200d) | {"lookback": 20, "window": 6} | MAIN_WALLET allowlist (10 coins) | dev 2025-11-01..2026-07-08 | research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md) |  | - |
+| 273 | v4:ST-BR4H:1 | ST-BR4H net 1:2 (4h, daily bias, BTC 200d) | {"lookback": 20, "window": 10} | MAIN_WALLET allowlist (10 coins) | dev 2025-11-01..2026-07-08 | research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md) |  | - |
+| 274 | v4:ST-BR4H:2 | ST-BR4H net 1:2 (4h, daily bias, BTC 200d) | {"lookback": 30, "window": 6} | MAIN_WALLET allowlist (10 coins) | dev 2025-11-01..2026-07-08 | research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md) |  | - |
+| 275 | v4:ST-BR4H:3 | ST-BR4H net 1:2 (4h, daily bias, BTC 200d) | {"lookback": 30, "window": 10} | MAIN_WALLET allowlist (10 coins) | dev 2025-11-01..2026-07-08 | research.p3 prereg d8434ae (docs/STRATEGY_PREREG_ST_PB4H_ST_BR4H.md) |  | - |

@@ -83,9 +83,11 @@
       let d = {};
       try { d = await r.json(); } catch (x) { /* not json */ }
       const status = r.ok && d.ok === false ? d.status : r.status;   // a failed sign-in comes back as 200 + ok:false (no console noise)
-      if (r.ok && d.ok !== false) {
-        if (core) core.stop();
-        location.replace("/");
+      if (r.ok && d.ok !== false) {                                    // success: the brain brightens once, then the app opens (<= 600 ms)
+        if (core && core.flash && !reduce) {
+          core.flash(); document.documentElement.setAttribute("data-leave", "1");
+          setTimeout(() => { if (core) core.stop(); location.replace("/"); }, 360);
+        } else { if (core) core.stop(); location.replace("/"); }
         return;
       }
       const detail = String(d.detail || "");
