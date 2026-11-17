@@ -21,6 +21,8 @@ Python: tests `D:/sindhu_venv_stable/Scripts/python.exe`; research `D:/sindhu_ve
 | Deploy | M+S+F merged to deploy branch 820ac33 and pushed (Render build pending when written) | PUSHED | 820ac33 | verify live (401 on /api/g2/*, no ERROR logs, MAIN unchanged) |
 | AI | Provider layer (ai_g2.py, env key only), chart image page, daily report, scoreboard; 10 tests | DONE locally | ab0e55d | deploy after full suite (/d/sindhu_suites/fullG2.log) |
 | D4 | Edge: E1 FAIL, E2 FAIL, E3 candidate (bull only) -> no proven edge; docs/EDGE_RESEARCH_REPORT.md | DONE | ab0e55d | - |
-| FINAL | Live QA, docs, report | TODO | | |
+| Deploy2 | AI + edge + Part I merged, pushed 1dc426d; live, 401 anon, 0 ERROR logs, MAIN 0 positions | DONE VERIFIED | 1dc426d | - |
+| S5 | Phase 1 finished 2100/2100; lockbox NOT re-opened (guard), attempt-1 verdicts kept: FAIL 38, INCONCLUSIVE 4 | DONE | - | - |
+| FINAL | docs/GRAND2_FINAL_REPORT.md, OWNER_TODO, README, HANDOVER written; live QA NOT VERIFIED (no .qa_link.local) | DONE | see git log | stop serve.py 8432 |
 
 Owner actions so far: generate QA link in Settings and paste into `.qa_link.local` (git-ignored); set OWNER_CHAT_ID; set AI key later.
