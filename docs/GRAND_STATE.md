@@ -12,3 +12,6 @@ Own data copy: D:\sindhu_g1_run\dataroot (copy of D:\sindhu_data, parallel job's
 | Phase 1 analysis / DB / results page | CODE DONE (freeze done; summarize.py, backtest_store, results page, tests/test_g1_backtest.py 5 pass). After run cap ~14:36 UTC: analyze design, analyze lockbox, research.g1.summarize, backtest_store.import_files | |
 | Phase 2 | DONE on branch grand/phase2 (wired, 21 tests pass, docs/PHASE2_REPORT.md); deploy together after Phase 1 results are merged in | |
 | Phase 3 | code + 16 tests DONE on grand/phase3 (worktree D:/sindhu_g2; commit b2a1b18). Supabase backup DONE: archive.{wallet_state,wallet_positions,wallet_journal,config_change_log}_20261117_pre_grand (72/66/1123/0 rows). MAIN before deploy (13:55 UTC): cash 84.40019113, open 1, closed 65, closed pnl -10.5267, journal 1123. TODO: full suite, merge phase1 results, deploy, live verify + screenshots, PHASE3_REPORT | |
+
+
+## 2026-11-17 FINAL: GRAND RUN DONE and DEPLOYED (Render 90f2672 from codex/trading-intelligence). Full suite 3,419 passed. MAIN open 0 / closed 66 / journal 1147 after deploy. See docs/GRAND_FINAL_REPORT.md. Logged-in click-through NOT VERIFIED.

@@ -15,4 +15,4 @@ Data (read-only): D:\sindhu_g1_run\dataroot. Run folder D:\sindhu_school_run (it
 | S7 School home + explain | DONE (nav: Advanced > School) | |
 | S8 tests + perf | DONE: 44 School tests + 50 UI/private-access tests pass; full suite re-run at S9 | |
 | S9 integration + live verify | WAITING: deploy grand/phase3 first, then merge school/main, full suite, deploy, live check | |
-| S10 local engine check | PENDING | |
+| S10 local engine check | DONE: nothing running against production | |

@@ -14,3 +14,6 @@ strategies FRAGILE). Finding that out honestly is the point of the project.
 - Rollback: docs/ROLLBACK.md
 
 **Paper trading only. Not financial advice. Past results do not predict future results.**
+
+- Grand 5-6-7 reports: docs/GRAND_FINAL_REPORT.md, PHASE1_REPORT.md, PHASE2_REPORT.md, PHASE3_REPORT.md
+- School: docs/SCHOOL_FINAL_REPORT.md, SCHOOL_CONCEPTS.md, SCHOOL_PERF.md, SCHOOL_REEXAM.md

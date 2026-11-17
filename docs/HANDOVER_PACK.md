@@ -68,3 +68,6 @@ Cloud database: Supabase (free, session pooler, 39 tables, 500 MB). It moved fro
 
 ## 9. First hour checklist for a new assistant
 1. Read the files named at the top. 2. `git status`, `git log --oneline -10`. 3. Run the four security tests and the gate tests. 4. `GET /health`. 5. Read OWNER_TODO for pending owner steps. 6. Pick a TODO row; write evidence into the state file when done.
+
+## Grand + School (Nov 2026)
+Grand phases 1-3 are deployed (90f2672). School is on branch school/main; see docs/SCHOOL_FINAL_REPORT.md. All paper trading; every new flag is OFF; guests get 403.
