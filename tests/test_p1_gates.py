@@ -353,9 +353,9 @@ def test_f7_is_in_the_summary(w):
     assert s["idle"]["state"] in {"NO_ELIGIBLE_STRATEGY", "ACTIVE", "REGIME_DOWN", "VOLATILE"} and s["epoch"] == 2
 
 
-def test_f7_real_validation_file_has_one_eligible_strategy(w):
-    # validation_classes.json (5 Nov): the only strategy that is ROBUST/FRAGILE on 4h/1d is the FRAGILE 1d Ichimoku
-    assert w.eligible_strategy_count() == 1
+def test_f7_real_validation_file_has_no_eligible_strategy(w):
+    # GRAND2 S2: the 1d Ichimoku was FRAGILE on 5 Nov but its Phase 1 lockbox verdict is FAIL (PF 1.17), so it is FAILED now: nothing is eligible
+    assert w.eligible_strategy_count() == 0
 
 
 # ------------------------------------------------------------------ F8 epoch restart

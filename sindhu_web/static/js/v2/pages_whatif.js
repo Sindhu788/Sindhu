@@ -23,7 +23,7 @@
       ${row("strict_ordering")}
     </div></div>
     <div class="card"><div class="card-h"><h3>2. Scope</h3></div><div class="card-b wi-scope">
-      <label>Strategy <select class="inp" id="wiStrat">${OPT.strategies.map(s => `<option>${esc(s)}</option>`).join("")}</select></label>
+      <label>Strategy <select class="inp" id="wiStrat">${OPT.strategies.map(s => `<option value="${esc(s)}">${esc(({ "ST-PB4H": "ST1 · ST-PB4H", "ST-BR4H": "ST2 · ST-BR4H" })[s] || s)}</option>`).join("")}</select></label>
       <label>Period <select class="inp" id="wiPeriod"><option value="design">design (2025-11 .. 2026-07)</option><option value="lockbox">lockbox (2026-08 .. 2026-11), sirf dekhne ke liye</option><option value="all">all</option></select></label>
       <label>Coins (khali = sab) <select class="inp" id="wiCoins" multiple size="5">${OPT.coins.map(c => `<option>${esc(c)}</option>`).join("")}</select></label>
       <label>Naam <input class="inp" id="wiName" maxlength="60" placeholder="what-if"></label>
@@ -86,7 +86,7 @@
     const loadRuns = async () => {
       const d = await S2.api("/api/v5/whatif/runs", { timeout: 20000 }).catch(() => ({ runs: [] }));
       document.getElementById("wiRuns").innerHTML = d.runs.length ? `<table class="tbl"><thead><tr><th>Kab (UTC)</th><th>Naam</th><th>Scope</th><th>PF pehle</th><th>PF baad</th><th>E(R) baad</th><th></th></tr></thead><tbody>${d.runs.map(x =>
-        `<tr><td class="mono">${esc(x.created_at)}</td><td>${esc(x.name)}</td><td>${esc(x.scope.strategy)} / ${esc(x.scope.period)}</td><td class="mono">${num(x.before.profit_factor, 3)}</td><td class="mono">${num(x.after.profit_factor, 3)}</td><td class="mono">${num(x.after.expectancy_r, 3)}</td><td><button class="btn sm" data-open="${esc(x.id)}" type="button">Kholein</button></td></tr>`).join("")}</tbody></table>`
+        `<tr><td class="mono">${esc(x.created_at)}</td><td>${esc(x.name)}</td><td>${esc(({ "ST-PB4H": "ST1", "ST-BR4H": "ST2" })[x.scope.strategy] || x.scope.strategy)} / ${esc(x.scope.period)}</td><td class="mono">${num(x.before.profit_factor, 3)}</td><td class="mono">${num(x.after.profit_factor, 3)}</td><td class="mono">${num(x.after.expectancy_r, 3)}</td><td><button class="btn sm" data-open="${esc(x.id)}" type="button">Kholein</button></td></tr>`).join("")}</tbody></table>`
         : `<p class="t-hint">Abhi koi saved run nahi.</p>`;
     };
     await loadRuns();

@@ -171,7 +171,9 @@
    "name": "Ichimoku 1h Indicator-Exit [Manual Build]"
   },
   "d781b37694ef": {
-   "class": "FRAGILE",
+   "class": "FAILED",
+   "previous_class": "FRAGILE",
+   "class_reason": "GRAND2 S2: Phase 1 lockbox verdict FAIL (PF 1.17 < 1.2); only validation-passed + forward-proven strategies may reach MAIN_WALLET",
    "entry_tf": "1d",
    "name": "Ichimoku 1d Indicator-Exit [Manual Build]"
   },

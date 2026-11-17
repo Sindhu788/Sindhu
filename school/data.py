@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TF_MS = {"15m": 900_000, "1h": 3_600_000, "4h": 14_400_000, "1d": 86_400_000}
 MAX_CANDLES = 3000
 _TTL_S = 45
+_TTL_CLOSED_S = 600     # GRAND2 M3: a closed candle never changes; the cache key already moves when a new candle closes, so 10 min is safe
 _cache, _lock, _good = {}, threading.Lock(), {"id": None}
 
 
@@ -68,7 +69,7 @@ def fetch(coin, tf, limit=1500, end_ms=None):
     key = (coin, tf, limit, until // step)
     with _lock:
         hit = _cache.get(key)
-        if hit and time.time() - hit[0] < _TTL_S:
+        if hit and time.time() - hit[0] < _TTL_CLOSED_S:
             return hit[1]
     errors = []
     for ex in _candidates():
@@ -83,7 +84,8 @@ def fetch(coin, tf, limit=1500, end_ms=None):
                    "range": {"first": rows[-limit:][0][0], "last": rows[-1][0], "n": len(rows[-limit:])}}
             with _lock:
                 if len(_cache) > 80:
-                    _cache.clear()
+                    for k in sorted(_cache, key=lambda x: _cache[x][0])[:20]:
+                        _cache.pop(k, None)
                 _cache[key] = (time.time(), res)
             return res
     raise RuntimeError("no exchange returned candles (" + "; ".join(errors[:4]) + ")")

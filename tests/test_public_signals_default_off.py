@@ -41,7 +41,7 @@ def test_validation_class_lookup():
     counts = {}
     for v in classes.values():
         counts[v["class"]] = counts.get(v["class"], 0) + 1
-    assert counts == {"FAILED": 36, "FRAGILE": 1, "INSUFFICIENT_DATA": 5}     # docs/BACKTEST_RESULTS.md: 0 ROBUST, 1 FRAGILE, 36, 5
+    assert counts == {"FAILED": 37, "INSUFFICIENT_DATA": 5}   # GRAND2 S2: ST23 FRAGILE -> FAILED after its Phase 1 lockbox FAIL     # docs/BACKTEST_RESULTS.md: 0 ROBUST, 1 FRAGILE, 36, 5
     some_failed = next(k for k, v in classes.items() if v["class"] == "FAILED")
     assert telegram_bot.validation_class(some_failed) == "FAILED"
     assert telegram_bot.validation_class("not-a-strategy") == "NOT VALIDATED"

@@ -125,7 +125,8 @@
         document.getElementById("ddChart").innerHTML = `<div class="chart-empty" style="min-height:140px">${note}</div>`;
         return;
       }
-      await S2.chart(document.getElementById("eqChart"), { x, series: [{ label: "Equity", values: eq, color: "accent", fill: true }], yFmt: v => "$" + Number(v).toFixed(2), emptyText: note });
+      let marks = []; try { marks = ((await S2.api("/api/g2/marks")).marks || []).map(m => ({ t: Math.round(Date.parse(m.t) / 1000), kind: m.kind, text: m.text })).filter(m => !isNaN(m.t)); } catch (e) { /* marks are optional */ }
+      await S2.chart(document.getElementById("eqChart"), { x, marks, series: [{ label: "Equity", values: eq, color: "accent", fill: true }], yFmt: v => "$" + Number(v).toFixed(2), emptyText: note });
       await S2.chart(document.getElementById("ddChart"), { x, height: 140, series: [{ label: "Drawdown", values: dd, color: "loss", fill: true }], yFmt: v => Number(v).toFixed(1) + "%", emptyText: note });
     }
 

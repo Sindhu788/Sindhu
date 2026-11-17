@@ -192,6 +192,47 @@
     });
   }
 
+  // GRAND2 M1: QA link (owner only). Read-only, 30/60/120 minutes, shown once, hashed in the database.
+  async function renderQaLinks(body) {
+    const box = S2.h("div", { class: "stack", id: "qaBox" });
+    body.appendChild(box);
+    let d;
+    try { d = await S2.api("/api/qa-links"); }
+    catch (e) { box.innerHTML = `<p class="error">QA link load nahi hua: ${esc(e.message)}</p>`; return; }
+    const SL = { active: "chal raha", expired: "khatam (time)", revoked: "band kiya" };
+    const mins = s => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m` : `${Math.floor(s / 60)}m`;
+    box.innerHTML = `<h3>QA link (check karne ke liye, sirf dekhna)</h3>
+      <p class="t-2">Ye kya hai? Ek chhota temporary link jisse <strong>Claude ya koi tester</strong> saare pages dekh sakta hai (Home, Results, School...), lekin
+        <strong>kuch badal nahi sakta</strong> (har save/delete/button band) aur koi key, token, password ya Telegram ID nahi dikhta. 30/60/120 minute baad apne aap band.
+        Link sirf ek baar dikhta hai; use <code>.qa_link.local</code> file mein paste karo (git mein nahi jati).</p>
+      <form id="qaForm" class="row" style="gap:8px;flex-wrap:wrap;align-items:end">
+        <label>Kitni der<select id="qaMin">${(d.options || [30, 60, 120]).map(m => `<option value="${m}"${m === 60 ? " selected" : ""}>${m} minute</option>`).join("")}</select></label>
+        <button class="btn primary" type="submit">QA link banao</button></form>
+      <div id="qaNew" style="min-width:0;max-width:100%;overflow-wrap:anywhere"></div>
+      <div id="qaList"></div>`;
+    const paint = d => {
+      box.querySelector("#qaList").innerHTML = d.links.length ? `<div style="overflow-x:auto"><table class="table"><tr><th>Halat</th><th>Bacha</th><th>Use</th><th>Pehli baar</th><th></th></tr>${d.links.slice(0, 8).map(l =>
+        `<tr><td>${esc(SL[l.status] || l.status)}</td><td>${l.status === "active" ? mins(l.seconds_left) : "-"}</td><td>${l.uses}</td><td>${esc(String(l.first_used_at || "-").slice(0, 16).replace("T", " "))}</td>
+         <td>${l.status === "active" ? `<button class="btn" data-qr="${esc(l.id)}">Band karo</button>` : ""}</td></tr>`).join("")}</table></div>` : `<p class="t-2">Abhi koi QA link nahi.</p>`;
+      box.querySelectorAll("[data-qr]").forEach(b => b.addEventListener("click", async () => {
+        try { await S2.api(`/api/qa-links/${b.dataset.qr}/revoke`, { method: "POST" }); S2.toast("QA link band ✓"); paint(await S2.api("/api/qa-links")); }
+        catch (e) { S2.toast(e.message); }
+      }));
+    };
+    paint(d);
+    box.querySelector("#qaForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      try {
+        const r = await S2.api("/api/qa-links", { method: "POST", body: { minutes: Number(box.querySelector("#qaMin").value) } });
+        box.querySelector("#qaNew").innerHTML = `<div class="notice"><div><strong>Abhi copy karo: ye dobara nahi dikhega.</strong><br>
+          Link: <span class="mono" id="qaUrl" style="overflow-wrap:anywhere">${esc(r.url)}</span> <button class="btn" type="button" id="qaCp">Copy</button><br>
+          ${r.minutes} minute mein khatam. Sirf dekhna, koi badlav nahi.</div></div>`;
+        box.querySelector("#qaCp").addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText(document.getElementById("qaUrl").textContent); S2.toast("Copied ✓"); });
+        try { paint(await S2.api("/api/qa-links")); } catch (x) { /* refreshes next visit */ }
+      } catch (err) { S2.toast(err.message); }
+    });
+  }
+
   async function renderSecurity(body, o) {
     let info;
     try { info = await S2.api("/api/settings/account"); }
@@ -272,6 +313,7 @@
     });
     if (S2.renderTotp) S2.renderTotp(document.getElementById("totpBox"));
     await renderGuestLinks(body);
+    await renderQaLinks(body);
   }
 
   async function render(el, o) {

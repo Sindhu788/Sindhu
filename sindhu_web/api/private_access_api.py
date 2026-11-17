@@ -118,3 +118,45 @@ def revoke_one(link_id: str, request: Request):
     if not pa.revoke(link_id):
         raise HTTPException(404, "not found")
     return {"revoked": 1}
+
+
+# ------------------------------------------------------------------ GRAND2 M1: QA link (owner makes it; QA sessions can never reach these)
+class NewQa(BaseModel):
+    minutes: int = 60
+
+
+def _owner_only_strict(request: Request):
+    _owner_only(request)
+    if request.scope.get("sx_qa"):
+        raise HTTPException(403, "forbidden")
+
+
+@router.get("/api/qa-links")
+def qa_list(request: Request):
+    from sindhu_web import qa_access as qa
+    _owner_only_strict(request)
+    return {"links": qa.list_links(), "uses": qa.recent_uses(30), "options": list(qa.TTL_MINUTES)}
+
+
+@router.post("/api/qa-links")
+def qa_create(body: NewQa, request: Request):
+    from sindhu_web import qa_access as qa
+    _owner_only_strict(request)
+    try:
+        row, token = qa.create(body.minutes)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    base = str(request.base_url).rstrip("/")
+    if request.headers.get("x-forwarded-proto") == "https":
+        base = base.replace("http://", "https://", 1)
+    return {"id": row["id"], "url": f"{base}/qa/{token}", "expires_at": row["expires_at"], "minutes": row["minutes"],
+            "note": "Copy now: shown once. Read-only, expires automatically. Revoke it when finished."}
+
+
+@router.post("/api/qa-links/{link_id}/revoke")
+def qa_revoke(link_id: str, request: Request):
+    from sindhu_web import qa_access as qa
+    _owner_only_strict(request)
+    if not qa.revoke(link_id):
+        raise HTTPException(404, "not found")
+    return {"revoked": 1}
