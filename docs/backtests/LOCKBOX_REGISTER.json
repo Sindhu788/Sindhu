@@ -370,5 +370,131 @@
   "opened_at_utc": "2026-11-17 14:46:31",
   "verdict": "INCONCLUSIVE",
   "trades": 28
+ },
+ {
+  "strategy_id": "school:regime@1h",
+  "config_hash": "f524e269b5ae0451",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:33:10",
+  "verdict": "FAIL",
+  "trades": 843,
+  "profit_factor": 0.939
+ },
+ {
+  "strategy_id": "school:regime@4h",
+  "config_hash": "eadadae4e266f1b8",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:33:12",
+  "verdict": "FAIL",
+  "trades": 392,
+  "profit_factor": 0.462
+ },
+ {
+  "strategy_id": "school:sr@1h",
+  "config_hash": "14e9393e85a4a07a",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:33:52",
+  "verdict": "FAIL",
+  "trades": 12843,
+  "profit_factor": 0.838
+ },
+ {
+  "strategy_id": "school:sr@4h",
+  "config_hash": "d0f607d061095eb7",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:34:07",
+  "verdict": "FAIL",
+  "trades": 5585,
+  "profit_factor": 0.926
+ },
+ {
+  "strategy_id": "school:sweep@1h",
+  "config_hash": "ccebc08eed7515b7",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:34:11",
+  "verdict": "FAIL",
+  "trades": 1357,
+  "profit_factor": 0.698
+ },
+ {
+  "strategy_id": "school:sweep@4h",
+  "config_hash": "6bd80569545e93a8",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:34:13",
+  "verdict": "FAIL",
+  "trades": 915,
+  "profit_factor": 0.749
+ },
+ {
+  "strategy_id": "school:ob@1h",
+  "config_hash": "4415dd7ce4bab29e",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:34:16",
+  "verdict": "FAIL",
+  "trades": 1523,
+  "profit_factor": 0.791
+ },
+ {
+  "strategy_id": "school:ob@4h",
+  "config_hash": "dd5d916de3586e18",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:34:18",
+  "verdict": "FAIL",
+  "trades": 789,
+  "profit_factor": 0.782
+ },
+ {
+  "strategy_id": "school:fvg@1h",
+  "config_hash": "f2296ea62160439f",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:34:23",
+  "verdict": "FAIL",
+  "trades": 1834,
+  "profit_factor": 0.918
+ },
+ {
+  "strategy_id": "school:fvg@4h",
+  "config_hash": "60ddd4cacb70dbe6",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:34:26",
+  "verdict": "FAIL",
+  "trades": 1018,
+  "profit_factor": 0.812
+ },
+ {
+  "strategy_id": "school:candle@1h",
+  "config_hash": "27ad714474583500",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:34:46",
+  "verdict": "FAIL",
+  "trades": 8913,
+  "profit_factor": 0.836
+ },
+ {
+  "strategy_id": "school:candle@4h",
+  "config_hash": "3f87d1fe6f1afbbd",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:35:00",
+  "verdict": "FAIL",
+  "trades": 6352,
+  "profit_factor": 0.784
+ },
+ {
+  "strategy_id": "school:combo@1h",
+  "config_hash": "75494ef6941684db",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:35:35",
+  "verdict": "FAIL",
+  "trades": 11024,
+  "profit_factor": 0.872
+ },
+ {
+  "strategy_id": "school:combo@4h",
+  "config_hash": "bd6e246c1683b598",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 18:35:53",
+  "verdict": "FAIL",
+  "trades": 6262,
+  "profit_factor": 0.823
  }
 ]
