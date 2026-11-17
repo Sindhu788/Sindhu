@@ -71,3 +71,6 @@ Cloud database: Supabase (free, session pooler, 39 tables, 500 MB). It moved fro
 
 ## Grand + School (Nov 2026)
 Grand phases 1-3 are deployed (90f2672). School is on branch school/main; see docs/SCHOOL_FINAL_REPORT.md. All paper trading; every new flag is OFF; guests get 403.
+
+## Grand 9-10-11 (Nov 2026)
+Deployed as 1dc426d on codex/trading-intelligence: phone overhaul, owner-made read-only QA link, strategy audit, Telegram /wallets /aaj, real-money meter, why-not-taken, trade replay, coin cards, AI chart opinion (needs an env key), edge research. See docs/GRAND2_FINAL_REPORT.md. MAIN stays in cash; nothing auto-promoted.

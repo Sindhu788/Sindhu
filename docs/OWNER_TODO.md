@@ -457,3 +457,10 @@ Poori detail: `docs/PRIVATE_ACCESS.md`. Ek waqt mein ek step, har step ke baad R
 2. Nothing passed any exam (42 library strategies: 0 pass; 14 School concepts: 0 pass). Keep it paper; a LAB wallet is only an experiment.
 3. Monthly: python -m school.reexam once 30+ new days of candles exist (docs/SCHOOL_REEXAM.md).
 4. The deploy branch is codex/trading-intelligence; opening a PR to main is your decision.
+
+## GRAND2 9-10-11 (18 Nov 2026): what only you can do
+1. Settings > QA link: generate it, paste it into `.qa_link.local` (git-ignored) so I can click through live read-only; revoke it afterwards.
+2. Render env vars (one at a time): `OWNER_CHAT_ID`; `GEMINI_API_KEY` or `GROQ_API_KEY` (AI page stays "key not set" until then).
+3. Phase 1 library lockbox was opened once while the run was partly done (26-27 of 49 coins). The guard blocks a re-open of the same config. A second attempt only makes sense for a changed, pre-frozen idea.
+4. E3 (daily 55-day breakout long) is a LAB forward-test candidate only. MAIN stays in cash (0 strategies eligible).
+5. Review the PR `main...codex/trading-intelligence`; do not merge to main without reading it.
