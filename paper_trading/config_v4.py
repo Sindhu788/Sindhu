@@ -139,19 +139,33 @@ def validate(data):
     return values, problems
 
 
+_overlay = {"data": {}, "ver": 0}
+
+
+def set_overlay(data):
+    """Grand Phase 3: owner-saved limits (Settings page) are merged on top of the file and go through the SAME validate(): a looser-than-default value is
+    rejected exactly like in the file. Never raises; an empty / invalid overlay changes nothing."""
+    d = dict(data) if isinstance(data, dict) else {}
+    with _lock:
+        if _overlay["data"] != d:
+            _overlay["data"] = d
+            _overlay["ver"] += 1
+
+
 def load():
-    """All values (cached by file path + mtime). Never raises."""
+    """All values (cached by file path + mtime + overlay version). Never raises."""
     p = path()
     try:
         st = os.stat(p)
-        k = (p, st.st_mtime_ns, st.st_size)
+        k = (p, st.st_mtime_ns, st.st_size, _overlay["ver"])
     except OSError:
-        k = (p, None, None)
+        k = (p, None, None, _overlay["ver"])
     with _lock:
         if _cache["key"] == k and _cache["values"] is not None:
             return _cache["values"]
+        ov = dict(_overlay["data"])
     if k[1] is None:
-        values, problems = defaults(), []
+        values, problems = validate(ov) if ov else (defaults(), [])
     else:
         try:
             with open(p, "r", encoding="utf-8") as f:
@@ -159,8 +173,10 @@ def load():
         except Exception as exc:
             data, problems = None, [f"could not read {os.path.basename(p)} ({type(exc).__name__}): all defaults used"]
             values = defaults()
+            if ov:
+                values, _pr = validate(ov)
         else:
-            values, problems = validate(data)
+            values, problems = validate({**data, **ov} if isinstance(data, dict) else (ov or data))
     with _lock:
         _cache.update(key=k, values=values, problems=problems)
     return values
@@ -182,4 +198,5 @@ def status():
 def _reset_for_tests():
     with _lock:
         _cache.update(key=None, values=None, problems=[])
+        _overlay.update(data={}, ver=_overlay['ver'] + 1)
     _logged.clear()

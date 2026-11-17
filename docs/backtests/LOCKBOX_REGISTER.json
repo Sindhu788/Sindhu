@@ -25,5 +25,350 @@
   "verdict": "FAIL",
   "lockbox_trades": 271,
   "why": "271 trades, PF 1.049, expectancy 0.032 R, random-entry percentile 77.7"
+ },
+ {
+  "strategy_id": "g2exit:e4b12b7f0a9df5f4",
+  "config_hash": "e4b12b7f0a9df5f4",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 13:20:45",
+  "verdict": "NOT_BETTER",
+  "lockbox_trades": 667,
+  "best": "f_cooldown_6_bars"
+ },
+ {
+  "strategy_id": "g1:0113516effdb",
+  "config_hash": "7213914a6ddcabde",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:03",
+  "verdict": "FAIL",
+  "trades": 1517
+ },
+ {
+  "strategy_id": "g1:04598eaca214",
+  "config_hash": "1d09845f47e248c4",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:18",
+  "verdict": "FAIL",
+  "trades": 9953
+ },
+ {
+  "strategy_id": "g1:0897eb126593",
+  "config_hash": "f93482f7414d702b",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:21",
+  "verdict": "FAIL",
+  "trades": 1998
+ },
+ {
+  "strategy_id": "g1:1be394d92302",
+  "config_hash": "f7bb786cbb293e5a",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:25",
+  "verdict": "FAIL",
+  "trades": 2283
+ },
+ {
+  "strategy_id": "g1:1e0a42397286",
+  "config_hash": "cfd0a02f86887b07",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:28",
+  "verdict": "FAIL",
+  "trades": 2280
+ },
+ {
+  "strategy_id": "g1:1f43468bb6af",
+  "config_hash": "273d77696161d4be",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:32",
+  "verdict": "FAIL",
+  "trades": 2227
+ },
+ {
+  "strategy_id": "g1:2d7299c7a197",
+  "config_hash": "729abc6de1825b9e",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:33",
+  "verdict": "FAIL",
+  "trades": 311
+ },
+ {
+  "strategy_id": "g1:2f6ff7755c8f",
+  "config_hash": "55ca5144ef8a4615",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:37",
+  "verdict": "FAIL",
+  "trades": 3076
+ },
+ {
+  "strategy_id": "g1:4334392c8c67",
+  "config_hash": "d6c10d508ec7fc93",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:38",
+  "verdict": "FAIL",
+  "trades": 79
+ },
+ {
+  "strategy_id": "g1:433942cfbbe0",
+  "config_hash": "6fa07ef835f50e39",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:43",
+  "verdict": "FAIL",
+  "trades": 3294
+ },
+ {
+  "strategy_id": "g1:45040c58cf5a",
+  "config_hash": "12c1583c611021f1",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:46",
+  "verdict": "FAIL",
+  "trades": 792
+ },
+ {
+  "strategy_id": "g1:480cc42075a4",
+  "config_hash": "489f10580c774f08",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:47",
+  "verdict": "FAIL",
+  "trades": 459
+ },
+ {
+  "strategy_id": "g1:52c6ab43fd4a",
+  "config_hash": "a1e041edd6fe4e0a",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:48",
+  "verdict": "FAIL",
+  "trades": 657
+ },
+ {
+  "strategy_id": "g1:594c16205e7f",
+  "config_hash": "8f4eb57b108522ce",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:52",
+  "verdict": "FAIL",
+  "trades": 3028
+ },
+ {
+  "strategy_id": "g1:59978271c6ce",
+  "config_hash": "80b6d02396d8d6a3",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:44:58",
+  "verdict": "FAIL",
+  "trades": 3024
+ },
+ {
+  "strategy_id": "g1:62e44ad0fa92",
+  "config_hash": "b797061082338bf7",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:02",
+  "verdict": "FAIL",
+  "trades": 1945
+ },
+ {
+  "strategy_id": "g1:6c9dddb14b67",
+  "config_hash": "b12089f12835d6f6",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:03",
+  "verdict": "FAIL",
+  "trades": 340
+ },
+ {
+  "strategy_id": "g1:74c3a80238d4",
+  "config_hash": "52964dacd61f3fbc",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:07",
+  "verdict": "FAIL",
+  "trades": 2271
+ },
+ {
+  "strategy_id": "g1:770d68250de1",
+  "config_hash": "6f718f771df75e28",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:07",
+  "verdict": "INCONCLUSIVE",
+  "trades": 18
+ },
+ {
+  "strategy_id": "g1:7775cebf0fd3",
+  "config_hash": "b6c5eb66fc7a620c",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:09",
+  "verdict": "FAIL",
+  "trades": 1410
+ },
+ {
+  "strategy_id": "g1:7c8a8f40ce2a",
+  "config_hash": "05045a9d780c3c5a",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:14",
+  "verdict": "FAIL",
+  "trades": 2874
+ },
+ {
+  "strategy_id": "g1:86a1e5062c20",
+  "config_hash": "d0aa66f52c9fdd29",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:48",
+  "verdict": "FAIL",
+  "trades": 23198
+ },
+ {
+  "strategy_id": "g1:86ceac60820b",
+  "config_hash": "31d1d0eafed22af4",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:49",
+  "verdict": "FAIL",
+  "trades": 284
+ },
+ {
+  "strategy_id": "g1:872544b77a57",
+  "config_hash": "9c74b01bd0a7858d",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:51",
+  "verdict": "FAIL",
+  "trades": 1517
+ },
+ {
+  "strategy_id": "g1:87c0c79ac0cb",
+  "config_hash": "33705d54808e8bf4",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:54",
+  "verdict": "FAIL",
+  "trades": 1691
+ },
+ {
+  "strategy_id": "g1:8a048e8a2224",
+  "config_hash": "98115db816188ae9",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:54",
+  "verdict": "FAIL",
+  "trades": 275
+ },
+ {
+  "strategy_id": "g1:8d94d5ee403f",
+  "config_hash": "1686b8fdf02c95b0",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:45:54",
+  "verdict": "INCONCLUSIVE",
+  "trades": 20
+ },
+ {
+  "strategy_id": "g1:96f7cb9100f0",
+  "config_hash": "290e280a30041196",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:02",
+  "verdict": "FAIL",
+  "trades": 4765
+ },
+ {
+  "strategy_id": "g1:99fbf2454f8a",
+  "config_hash": "eb288ff7addb0770",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:02",
+  "verdict": "FAIL",
+  "trades": 704
+ },
+ {
+  "strategy_id": "g1:b36687e8401a",
+  "config_hash": "c4eafdeedea74a3d",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:11",
+  "verdict": "FAIL",
+  "trades": 6384
+ },
+ {
+  "strategy_id": "g1:bddde91aee6d",
+  "config_hash": "ec48d954fd9609df",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:13",
+  "verdict": "FAIL",
+  "trades": 1340
+ },
+ {
+  "strategy_id": "g1:beab3636067e",
+  "config_hash": "37c85345a15e5c98",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:13",
+  "verdict": "INCONCLUSIVE",
+  "trades": 44
+ },
+ {
+  "strategy_id": "g1:c502890cdef2",
+  "config_hash": "6e630799c8db63e8",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:14",
+  "verdict": "FAIL",
+  "trades": 285
+ },
+ {
+  "strategy_id": "g1:ca0777badd9f",
+  "config_hash": "cd909b8d769b3f0b",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:17",
+  "verdict": "FAIL",
+  "trades": 2029
+ },
+ {
+  "strategy_id": "g1:d781b37694ef",
+  "config_hash": "c853589f2385cfab",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:17",
+  "verdict": "FAIL",
+  "trades": 97
+ },
+ {
+  "strategy_id": "g1:df643d86c987",
+  "config_hash": "1e2b2abfbbb152b7",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:19",
+  "verdict": "FAIL",
+  "trades": 1330
+ },
+ {
+  "strategy_id": "g1:e25028146948",
+  "config_hash": "da979f6da9bf3680",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:20",
+  "verdict": "FAIL",
+  "trades": 232
+ },
+ {
+  "strategy_id": "g1:e2d090ed4ff4",
+  "config_hash": "c9d42bd3c3e97edf",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:24",
+  "verdict": "FAIL",
+  "trades": 2721
+ },
+ {
+  "strategy_id": "g1:e636f066f17e",
+  "config_hash": "e75de5fc5503dbb9",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:26",
+  "verdict": "FAIL",
+  "trades": 993
+ },
+ {
+  "strategy_id": "g1:eba4cc77ee31",
+  "config_hash": "940287270266a22c",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:26",
+  "verdict": "FAIL",
+  "trades": 461
+ },
+ {
+  "strategy_id": "g1:edb442d731aa",
+  "config_hash": "8b1b890f20e03a94",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:31",
+  "verdict": "FAIL",
+  "trades": 2890
+ },
+ {
+  "strategy_id": "g1:f4bfea4e22e0",
+  "config_hash": "c79cbc4077aafde7",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 14:46:31",
+  "verdict": "INCONCLUSIVE",
+  "trades": 28
  }
 ]

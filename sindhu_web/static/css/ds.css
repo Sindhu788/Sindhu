@@ -336,3 +336,33 @@
 .rs-bar .fill { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
 .rs-bar .fill.good { background: var(--profit); } .rs-bar .fill.bad { background: var(--loss); }
 .chip-warn { background: var(--warn-soft); color: var(--warn); } .chip-bad { background: var(--loss-soft); color: var(--loss-text, var(--loss)); }
+
+/* Grand Phase 2: What-If page and the explain tooltip (works on hover, keyboard focus and tap) */
+.tip { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 4px; border-radius: 50%; font-size: 11px; line-height: 1;
+  background: var(--bg-soft, #e8edf3); color: var(--text-2, #556); cursor: help; position: relative; vertical-align: middle; outline: none; }
+.tip:hover::after, .tip:focus::after { content: attr(data-tip); position: absolute; z-index: 30; left: 50%; bottom: 125%; transform: translateX(-50%); width: max-content; max-width: 240px;
+  padding: 8px 10px; border-radius: 8px; background: var(--text, #112); color: var(--bg, #fff); font-size: 12px; font-weight: 400; line-height: 1.35; text-align: left; white-space: normal; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.wi-rules { display: flex; flex-direction: column; gap: 10px; }
+.wi-rule { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wi-rule .t-hint { flex-basis: 100%; margin-left: 24px; }
+.wi-n { width: 70px; }
+.wi-scope { display: flex; flex-direction: column; gap: 10px; }
+.wi-scope label { display: flex; flex-direction: column; gap: 4px; }
+.wi-chart { width: 100%; height: auto; }
+.wi-chart .before { fill: none; stroke: var(--text-3, #889); stroke-width: 2; }
+.wi-chart .after { fill: none; stroke: var(--accent, #2563eb); stroke-width: 2; }
+.wi-chart .zero { stroke: var(--line, #ccd); stroke-dasharray: 3 3; }
+.wi-chart .lbl { font-size: 10px; fill: var(--text-3, #889); }
+.wi-key { display: inline-block; width: 18px; height: 3px; margin: 0 4px 2px 10px; vertical-align: middle; }
+.wi-key.before { background: var(--text-3, #889); } .wi-key.after { background: var(--accent, #2563eb); }
+td.good { color: var(--good, #15803d); font-weight: 600; } td.bad { color: var(--bad, #b91c1c); font-weight: 600; }
+
+/* Grand Phase 3: Wallets and Limits pages (owner only) */
+.wl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3, 12px); margin: 12px 0; }
+.wl-card { text-align: left; cursor: pointer; font: inherit; color: inherit; width: 100%; padding: 0; }
+.wl-card.sel { outline: 2px solid var(--accent); }
+.wl-card.lab { border-style: dashed; }
+.wl-eq { font-size: 22px; font-weight: 600; }
+.wl-strats { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow: auto; margin: 8px 0; }
+.wl-s { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.wl-s input { flex: none; }
