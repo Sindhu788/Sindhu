@@ -19,7 +19,8 @@ Python: tests `D:/sindhu_venv_stable/Scripts/python.exe`; research `D:/sindhu_ve
 | D2 | Frozen EDGE_PREREGISTRATION.json (hash 66b18d63537159fd), E1 4h downtrend short, E2 regime-switch both ways, E3 daily trend long | DONE | 83eb47a | - |
 | D3 | `python -m research.g2.edge_older --run` (lockbox opened ONCE per idea, logged in docs/research/EDGE_LOCKBOX_REGISTER.json; log `D:\sindhu_g1_run\edge_run.log`) | RUNNING | - | when edge_summary.json exists: add regime column to Results, answer D4 |
 | Deploy | M+S+F merged to deploy branch 820ac33 and pushed (Render build pending when written) | PUSHED | 820ac33 | verify live (401 on /api/g2/*, no ERROR logs, MAIN unchanged) |
-| AI | Provider layer, chart image, daily report | TODO | | |
+| AI | Provider layer (ai_g2.py, env key only), chart image page, daily report, scoreboard; 10 tests | DONE locally | ab0e55d | deploy after full suite (/d/sindhu_suites/fullG2.log) |
+| D4 | Edge: E1 FAIL, E2 FAIL, E3 candidate (bull only) -> no proven edge; docs/EDGE_RESEARCH_REPORT.md | DONE | ab0e55d | - |
 | FINAL | Live QA, docs, report | TODO | | |
 
 Owner actions so far: generate QA link in Settings and paste into `.qa_link.local` (git-ignored); set OWNER_CHAT_ID; set AI key later.
