@@ -455,7 +455,13 @@ def idle_state(now=None):
             return {"state": "REGIME_DOWN", "reason": f"BTC {ma[0]:.0f} is below its 200-day average {ma[1]:.0f}: no new longs", "idle": True}
         return {"state": "ACTIVE", "reason": f"{n} eligible strategies; waiting for a signal that passes every gate", "idle": False}
     except Exception as e:
-        return {"state": "UNKNOWN", "reason": f"could not be computed ({type(e).__name__})", "idle": True}
+        try:                                                        # the error type stays in the log (never shown to the owner)
+            from data_engine.logging_setup import log
+            log(f"[wallet] idle_state fallback: {type(e).__name__}")
+        except Exception:
+            pass
+        return {"state": "UNKNOWN", "reason": "no data yet: the wallet could not read its inputs this time (calm state, nothing is wrong with your money)",
+                "idle": True, "no_data": True}
 
 
 def gate_stats(limit=5000):

@@ -25,5 +25,14 @@
   "verdict": "FAIL",
   "lockbox_trades": 271,
   "why": "271 trades, PF 1.049, expectancy 0.032 R, random-entry percentile 77.7"
+ },
+ {
+  "strategy_id": "g2exit:e4b12b7f0a9df5f4",
+  "config_hash": "e4b12b7f0a9df5f4",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-17 13:20:45",
+  "verdict": "NOT_BETTER",
+  "lockbox_trades": 667,
+  "best": "f_cooldown_6_bars"
  }
 ]

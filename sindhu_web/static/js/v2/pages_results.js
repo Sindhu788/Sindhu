@@ -23,19 +23,32 @@
     }).join("");
   }
 
+  function summaryBlock(sm) {
+    if (!sm || !(sm.sized || Object.keys(sm.counts || {}).length)) return "";
+    const li = a => a.map(x => `<tr><td><strong>${esc(x.short)}</strong></td><td>${esc(String(x.name).slice(0, 44))}</td><td class="mono">${num(x.pf)}</td><td class="mono">${x.trades}</td><td>${S2.badge(VCLS[x.verdict] || "FRAGILE")}</td></tr>`).join("");
+    const tbl = (t, a) => `<div class="card span-6"><div class="card-h"><h3>${t}</h3></div><div class="card-b"><table class="tbl"><thead><tr><th>ST</th><th>Strategy</th><th>PF</th><th>Trades</th><th>Verdict</th></tr></thead><tbody>${li(a)}</tbody></table></div></div>`;
+    const c = sm.counts || {};
+    return `<h2 class="rs-h">Top / Bottom (lockbox profit factor, 50+ trades)</h2>
+      <p class="t-hint">PASS ${c.PASS || 0} &middot; FAIL ${c.FAIL || 0} &middot; INCONCLUSIVE ${c.INCONCLUSIVE || 0} &middot; NOT RUN/NOT TESTABLE ${(c["NOT RUN"] || 0) + (c["NOT TESTABLE"] || 0)}. PASS = candidate only: MAIN_WALLET still needs validation + forward test.</p>
+      <div class="ds-grid">${tbl("Best 5", sm.top || [])}${tbl("Worst 5", sm.bottom || [])}</div>
+      ${(sm.learned || []).length ? `<div class="card"><div class="card-h"><h3>Humne kya seekha</h3></div><div class="card-b">${sm.learned.map(x => `<p>${esc(x)}</p>`).join("")}</div></div>` : ""}`;
+  }
+
   function detail(r) {
     const b = r.backtest;
     if (!b) return `<p class="t-2">Is strategy ka fresh-data backtest nahi hua. Status wallet gates se aata hai.</p>${(r.reasons || []).length ? `<p>${r.reasons.map(esc).join("<br>")}</p>` : ""}`;
     const lk = b.lockbox, d = b.design.metrics, bm = lk ? lk.benchmarks : null, rg = lk ? lk.regime : null;
-    const rnd = bm && bm.random_entry_same_stop_target, btc = bm && bm.btc_buy_and_hold, ew = bm && bm.equal_weight_buy_and_hold;
+    const rnd = bm && bm.random_entry_same_stop_target, rnd2 = bm && bm.random_entry_same_side_hold, btc = bm && bm.btc_buy_and_hold, ew = bm && bm.equal_weight_buy_and_hold;
     return `<dl class="kv" style="max-width:760px">
       <dt>Verdict</dt><dd><strong>${esc(b.verdict)}</strong> &mdash; ${esc(b.why || "")}</dd>
-      <dt>Design (9 months)</dt><dd>${d.trades} trades, PF ${num(d.profit_factor)}, win ${num(d.win_pct, 1)} %, expectancy ${num(d.expectancy_r, 3)} R, max DD ${num(d.max_drawdown_pct, 1)} %${d.trades === 0 ? " &mdash; no trades (regime filter closed all period)" : ""}</dd>
-      ${lk ? `<dt>Lockbox ${esc(lk.period)}</dt><dd>${lk.metrics.trades} trades, PF ${num(lk.metrics.profit_factor)}, win ${num(lk.metrics.win_pct, 1)} %, expectancy ${num(lk.metrics.expectancy_r, 3)} R, avg RR ${num(lk.metrics.avg_rr_realised)}, max DD ${num(lk.metrics.max_drawdown_pct, 1)} %, net ${num(lk.metrics.net_return_pct, 1)} %</dd>
-      <dt>Random entry (same stop/target)</dt><dd>${rnd ? `mean ${num(rnd.mean_expectancy_r, 3)} R; this strategy beats ${num(rnd.strategy_percentile_expectancy_r, 1)} % of random runs` : "--"}</dd>
+      <dt>Design (9 months)</dt><dd>${d.trades} trades, PF ${num(d.profit_factor)}, win ${num(d.win_pct, 1)} %, expectancy ${num(d.expectancy_r, 3)} R, max DD ${d.max_drawdown_r !== undefined ? num(d.max_drawdown_r, 1) + " R" : num(d.max_drawdown_pct, 1) + " %"}${d.trades === 0 ? " &mdash; no trades (regime filter closed all period)" : ""}</dd>
+      ${lk ? `<dt>Lockbox ${esc(lk.period)}</dt><dd>${lk.metrics.trades} trades, PF ${num(lk.metrics.profit_factor)}, win ${num(lk.metrics.win_pct, 1)} %, expectancy ${num(lk.metrics.expectancy_r, 3)} R, avg RR ${num(lk.metrics.avg_rr_realised)}, max DD ${lk.metrics.max_drawdown_r !== undefined ? num(lk.metrics.max_drawdown_r, 1) + " R" : num(lk.metrics.max_drawdown_pct, 1) + " %"}, net ${lk.metrics.net_r !== undefined ? num(lk.metrics.net_r, 1) + " R" : num(lk.metrics.net_return_pct, 1) + " %"}</dd>
+      <dt>Random entry</dt><dd>${rnd ? `same stop/target: mean ${num(rnd.mean_expectancy_r, 3)} R; this strategy beats ${num(rnd.strategy_percentile_expectancy_r, 1)} % of random runs` : rnd2 ? `same coin, side and holding time: random mean ${num(rnd2.mean_net_return_pct_per_trade_random, 3)} % per trade vs strategy ${num(rnd2.strategy_mean_net_return_pct_per_trade, 3)} %; beats ${num(rnd2.strategy_percentile, 1)} % of ${rnd2.runs} random runs` : "--"}</dd>
       <dt>BTC buy and hold</dt><dd>${btc ? num(btc.return_pct, 1) + " % (max DD " + num(btc.max_drawdown_pct, 1) + " %)" : "--"}</dd>
       <dt>Equal-weight buy and hold</dt><dd>${ew ? num(ew.mean_return_pct, 1) + " % mean of " + ew.coins + " coins" : "--"}</dd>
       <dt>Market in lockbox</dt><dd>${rg ? `BTC ${esc(rg.label)} (${num(rg.btc_return_pct, 1)} %), ${num(rg.days_above_sma200_pct, 0)} % of days above 200d average` : "--"}</dd>` : ""}
+      ${b.by_btc_regime ? `<dt>Whole year by BTC vs 200d</dt><dd>above: ${b.by_btc_regime.above_sma200.trades} trades, PF ${num(b.by_btc_regime.above_sma200.profit_factor)} &middot; below: ${b.by_btc_regime.below_sma200.trades} trades, PF ${num(b.by_btc_regime.below_sma200.profit_factor)}</dd>` : ""}
+      ${b.partial ? `<dt>Coverage</dt><dd>PARTIAL: ${b.coins_finished} coins finished (time cap)</dd>` : ""}
       <dt>Frozen config</dt><dd class="mono">${esc(b.config_hash)} &middot; frozen ${esc(b.frozen_at_utc || "")} UTC</dd>
       <dt>Why this status</dt><dd>${(r.reasons || []).map(esc).join("<br>") || "--"}</dd></dl>`;
   }
@@ -56,7 +69,8 @@
         <div class="card span-3"><div class="stat"><span class="k">Inactive</span><span class="v">${cnt.inactive || 0}</span><span class="d">wajah neeche</span></div></div>
         <div class="card span-3"><div class="stat"><span class="k">Lockbox khule</span><span class="v">${(d.lockbox_register || []).length}</span><span class="d">har config ek baar</span></div></div>
       </div>
-      <h2 class="rs-h">Nayi 4h strategies: fresh-data backtest</h2>
+      ${summaryBlock(d.summary)}
+      <h2 class="rs-h">Fresh-data backtest: lockbox bars</h2>
       <div class="ds-grid" id="rsBars">${bars(rows)}</div>
       <h2 class="rs-h">Saari strategies</h2>
       <div id="rsTable"></div>
@@ -66,7 +80,7 @@
     const cols = [
       { key: "short", label: "ST", render: v => `<strong>${esc(v)}</strong>`, get: r => Number(r.short.slice(2)) },
       { key: "name", label: "Strategy", cls: "wrap", render: (v, r) => `<span>${esc(String(v).slice(0, 56))}</span><div class="t-hint mono">${esc(r.id)}</div>` },
-      { key: "status", label: "Status", render: (v, r) => `<span class="badge ${STATUS[v][0]}">${STATUS[v][1]}</span><div class="t-hint">${esc((r.reasons || []).slice(0, 2).join("; "))}</div>`, cls: "wrap" },
+      { key: "status", label: "Status", render: (v, r) => `<span class="badge ${STATUS[v][0]}">${STATUS[v][1]}</span>${r.candidate ? ` <span class="badge live">candidate</span>` : ""}<div class="t-hint">${esc((r.reasons || []).slice(0, 2).join("; "))}</div>`, cls: "wrap" },
       { key: "vclass", label: "Backtest class", render: v => S2.badge(v) },
       { key: "entry_tf", label: "TF" },
       { key: "bt", label: "Lockbox", get: r => (r.backtest && r.backtest.lockbox ? r.backtest.lockbox.verdict : "--"), render: v => (v === "--" ? `<span class="t-3">--</span>` : S2.badge(VCLS[v] || "FRAGILE")) },
