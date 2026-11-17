@@ -103,29 +103,3 @@ body.sx-err-page { overflow: auto; display: flex; align-items: center; justify-c
 .sx-eyebrow { margin: 0 0 6px; font: 500 11px/1 var(--sx-font); letter-spacing: .22em; text-transform: uppercase; color: var(--sx-cyan); }
 .sx-msg { margin: -8px 0 22px; color: var(--sx-text-2); }
 .sx-link { display: flex; align-items: center; justify-content: center; text-decoration: none; }
-
-/* ---------- Prompt 3: core sphere login. Small bold brand with a short blue underline (top-left), slim "SIGN IN" tab on the right
-   edge, tiny wide-spaced labels in the bottom corners, quick leave transition after a successful sign-in. */
-.sx-brand { position: relative; font: 800 14px/1 var(--sx-font); letter-spacing: .42em; padding-bottom: 10px; text-shadow: none; }
-.sx-brand::after { content: ""; position: absolute; left: 0; bottom: 0; width: 26px; height: 2px; border-radius: 2px; background: #3d9bff; }
-.sx-top { padding-top: max(26px, env(safe-area-inset-top)); padding-left: 32px; }
-.sx-open { position: fixed; right: 0; top: 50%; transform: translateY(-50%); min-height: 136px; min-width: 44px; padding: 0 13px;
-  writing-mode: vertical-rl; text-orientation: mixed; text-transform: uppercase; border-radius: 12px 0 0 12px; border-right: 0;
-  border-color: rgba(61, 155, 255, .45); letter-spacing: .34em; font-size: 11px; font-weight: 700;
-  background: rgba(4, 18, 46, .6); box-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.sx-open:hover { background: rgba(10, 40, 96, .7); box-shadow: 0 0 18px rgba(61, 155, 255, .22); }
-.sx-open:focus-visible { outline: 2px solid #9fe4ff; outline-offset: 2px; }
-.sx-tags { position: fixed; z-index: 2; left: 32px; right: 32px; bottom: max(24px, env(safe-area-inset-bottom)); display: flex;
-  justify-content: space-between; align-items: center; pointer-events: none; font: 600 10px/1 var(--sx-font); letter-spacing: .38em;
-  color: rgba(170, 200, 235, .62); transition: opacity .3s; }
-.sx-on { display: inline-flex; align-items: center; gap: 9px; }
-.sx-on i { width: 6px; height: 6px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 8px rgba(61, 220, 132, .7); }
-[data-panel="open"] .sx-tags { opacity: .35; }
-[data-leave] .sx-canvas { filter: brightness(1.25); transition: filter .25s ease-out; }
-[data-leave] .sx-panel, [data-leave] .sx-top, [data-leave] .sx-tags { opacity: 0; transition: opacity .3s ease-out; }
-[data-leave] body { opacity: 0; transition: opacity .2s ease-in .3s; }
-@media (max-width: 599px) {
-  .sx-brand { font-size: 13px; }
-  .sx-top { padding-left: 20px; }
-  .sx-tags { left: 20px; right: 20px; font-size: 9px; letter-spacing: .3em; }
-}

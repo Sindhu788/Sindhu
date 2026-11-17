@@ -1,5 +1,5 @@
 /* "Sindhu Brain" panel on Home (Prompt 3 Part E). Read-only: polls GET /api/v4/brain every 20 s (never while the tab is hidden).
-   E1 compact live brain (blue = trading allowed, amber = idle, dim red = paused; one pulse per completed scan), E2 one Hinglish status line,
+   E1 status orb (blue = trading allowed, amber = idle, red = paused; Prompt 4: plain CSS, no canvas), E2 one Hinglish status line,
    E3 "Sindhu kya soch raha hai" feed, E4 market light, E5 vitals strip, E6 wallet + strategy cards. No write calls. */
 (function () {
   "use strict";
@@ -11,7 +11,7 @@
   function shell() {
     return `<section class="sb" aria-label="Sindhu Brain">
       <div class="sb-hero card">
-        <div class="sb-canvas-wrap"><canvas class="sb-canvas" id="sbCanvas" aria-hidden="true"></canvas></div>
+        <div class="sb-orb" id="sbOrb" aria-hidden="true"></div>
         <div class="sb-say">
           <p class="sb-sentence" id="sbSentence" aria-live="polite"><span class="sk w-60"></span></p>
           <div class="sb-light" id="sbLight"><span class="sk w-40"></span></div>
@@ -52,9 +52,7 @@
 
   S2.brainPanel = function (host, o) {
     host.innerHTML = shell();
-    let brain = null, lastScan = null, stopped = false;
-    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    try { if (window.SXCore) { brain = window.SXCore.create(document.getElementById("sbCanvas"), { compact: true, still: reduce }); brain.start(); } } catch (e) { brain = null; }
+    let stopped = false;
     async function load() {
       if (stopped || document.hidden) return;
       let d;
@@ -62,16 +60,11 @@
       catch (e) { const n = document.getElementById("sbSentence"); if (n && !o.stale()) n.textContent = "Sindhu ki halat abhi load nahi ho saki. Thori der mein dobara koshish hogi."; return; }
       if (o.stale() || stopped || !document.getElementById("sbSentence")) return;
       paint(d);
-      if (brain) {
-        brain.setMood(d.mood);
-        const raw = (d.vitals || {}).last_scan_raw;
-        if (raw && lastScan && raw !== lastScan) brain.pulse();          // one pulse per newly completed scan
-        lastScan = raw || lastScan;
-      }
+      const hero = document.querySelector(".sb-hero"); if (hero) hero.setAttribute("data-mood", d.mood || "amber");
     }
     load();
     const iv = setInterval(() => { if (o.stale()) stop(); else load(); }, 20000);
-    function stop() { stopped = true; clearInterval(iv); if (brain) { brain.stop(); brain = null; } }
+    function stop() { stopped = true; clearInterval(iv); }
     return stop;
   };
 })();
