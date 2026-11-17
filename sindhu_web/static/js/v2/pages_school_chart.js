@@ -153,7 +153,7 @@
 
     // ------------------------------------------------ overlay canvas
     function sizeOv() {
-      const w = $("scWrap"), c = $("scOv"), r = window.devicePixelRatio || 1, W = w.clientWidth, H = w.clientHeight;
+      const w = $("scWrap"), c = $("scOv"); if (!w || !c) return; const r = window.devicePixelRatio || 1, W = w.clientWidth, H = w.clientHeight;
       if (c.width !== Math.round(W * r) || c.height !== Math.round(H * r)) { c.width = Math.round(W * r); c.height = Math.round(H * r); c.style.width = W + "px"; c.style.height = H + "px"; }
     }
     function schedule() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }

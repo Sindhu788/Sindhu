@@ -106,3 +106,70 @@ def replay(position_id: str, request: Request):
                                                   "opened_at", "closed_at", "exit_price", "pnl", "status", "exit_reason")},
             "journal": [{"event": r.get("event"), "at": r.get("created_at"), "reason": str(r.get("reason") or "")[:240]} for r in j[:12]],
             "coin": str(pos.get("symbol") or "").replace("/", ""), "paper_only": True}
+
+
+# ------------------------------------------------------------------ AI (opinion only; no key -> calm state)
+def _daily_ai_loop():
+    import os, threading, time
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return
+
+    def run():
+        from datetime import datetime, timezone
+        while True:
+            try:
+                n = datetime.now(timezone.utc)
+                if n.hour * 60 + n.minute >= 18 * 60 + 35:            # 23:35 PKT, once a day
+                    from paper_trading import ai_g2
+                    ai_g2.send_daily_once()
+            except Exception:
+                pass
+            time.sleep(1800)
+    threading.Thread(target=run, daemon=True, name="g2-ai-daily").start()
+
+
+_daily_ai_loop()
+
+
+@router.get("/api/g2/ai/status")
+def ai_status(request: Request):
+    _guard(request)
+    from paper_trading import ai_g2
+    return ai_g2.status()
+
+
+@router.post("/api/g2/ai/analyze")
+async def ai_analyze(request: Request):
+    _guard(request)
+    import base64
+    from paper_trading import ai_g2
+    from school import data
+    b = await request.json()
+    coin, tf = str(b.get("coin", "")).upper(), str(b.get("tf", ""))
+    if coin not in data.coins() or tf not in data.TF_MS:
+        raise HTTPException(400, "coin ya timeframe galat")
+    raw = str(b.get("image_b64") or "")
+    if len(raw) > 6_000_000:
+        raise HTTPException(413, "file bahut badi hai")
+    try:
+        img = base64.b64decode(raw, validate=False)
+        return ai_g2.analyze(coin, tf, img)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except RuntimeError as e:
+        raise HTTPException(502, "AI abhi jawab nahi de paya: " + str(e)[:80])
+
+
+@router.get("/api/g2/ai/scoreboard")
+def ai_scoreboard(request: Request):
+    _guard(request)
+    from paper_trading import ai_g2
+    return ai_g2.scoreboard()
+
+
+@router.get("/api/g2/ai/report")
+def ai_report(request: Request, refresh: int = 0):
+    _guard(request)
+    from paper_trading import ai_g2
+    qa = bool(request.scope.get("sx_qa"))
+    return ai_g2.daily_report(refresh=bool(refresh) and not qa, allow_ai=not qa)

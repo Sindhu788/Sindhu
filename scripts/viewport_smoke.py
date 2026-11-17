@@ -9,7 +9,7 @@ import sys
 
 PAGES = ["home", "mission", "chart", "edge", "system", "settings", "more", "wallet", "trades", "strategies", "results", "whatif",
          "wallets", "limits", "school", "school_chart", "school_exams", "school_teacher", "school_cards", "school_mistakes",
-         "backtests", "reports", "realmoney", "whynot", "coins"]
+         "backtests", "reports", "realmoney", "whynot", "coins", "aichart"]
 
 
 def run(base, session_token, width=360, height=740, shots=None, pages=PAGES, wait_ms=1500):

@@ -162,7 +162,8 @@
   async function renderToday(el, o) {
     o.actions.innerHTML = `<button class="btn sm" id="ahRefresh" type="button">${icon("refresh-cw")}Refresh</button>`;
     const root = el;                                           // Prompt 3: the brain panel stays mounted; only #ahBody is re-rendered
-    root.innerHTML = `<div id="sbHost"></div><div id="ahBody"></div>`;
+    root.innerHTML = `<div id="sbHost"></div><div id="ahBody"></div><div class="card" id="aiRepHost" style="margin-top:12px"></div>`;
+    if (S2.homeAiReport) S2.homeAiReport(root.querySelector("#aiRepHost"));
     el = root.querySelector("#ahBody");
     const stopBrain = S2.brainPanel ? S2.brainPanel(root.querySelector("#sbHost"), o) : null;
     async function load(force) {

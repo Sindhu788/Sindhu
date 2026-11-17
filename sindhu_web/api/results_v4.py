@@ -111,6 +111,21 @@ def _slim(r):
     return out
 
 
+def _edge():
+    """GRAND2 D: older-data edge research (docs/research). Candidates for a LAB forward test only; never MAIN."""
+    out = {}
+    for i in ("E1", "E2", "E3"):
+        try:
+            r = json.load(open(os.path.join(ROOT, "docs", "research", f"edge_{i}.json"), encoding="utf-8"))
+        except Exception:
+            continue
+        lk, ds = r["lockbox"], r["design"]
+        out[i] = {"verdict": lk["verdict"], "overall": lk["overall"], "by_regime": lk["by_regime"], "regime_verdict": lk.get("regime_verdict"), "random": lk.get("random"),
+                  "beats_random_pct": lk.get("beats_random_pct"), "buy_and_hold_pct": lk["buy_and_hold_equal_weight_pct"], "design": ds["overall"], "design_by_regime": ds["by_regime"],
+                  "by_fee_level": r.get("lockbox_by_fee_level"), "config_hash": r.get("config_hash"), "less_history_coins": len(lk.get("less_history_coins") or [])}
+    return out
+
+
 def build():
     from paper_trading import strategy_switch as S, wallet
     names, ids, sw, pz = S.build_names(), S._all_ids(), S._kv(), wallet.paused()
@@ -148,7 +163,7 @@ def build():
     main_cash = {"eligible_strategies": elig, "active": n_active, "verdicts": verdicts, "why": why, "idle_state": idle.get("state")}
     not_testable = [{"coin": "RNDRUSDT", "jobs": 42,
                      "reason": "RNDRUSDT has no candle data in the local store (the token was renamed RENDER on the exchange); those jobs are NOT TESTABLE, not failures."}]
-    return {"main_cash": main_cash, "not_testable": not_testable, "strategies": rows, "lockbox_register": reg, "change_log": S.change_log(30), "market_gate": {"state": idle.get("state"), "reason": idle.get("reason")},
+    return {"edge": _edge(), "main_cash": main_cash, "not_testable": not_testable, "strategies": rows, "lockbox_register": reg, "change_log": S.change_log(30), "market_gate": {"state": idle.get("state"), "reason": idle.get("reason")},
             "min_lockbox_trades": 50, "paper_only": True, "summary": _summary(rows)}
 
 

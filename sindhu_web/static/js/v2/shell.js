@@ -27,6 +27,7 @@
     { id: "realmoney", label: "Asli paise meter", icon: "shield" },
     { id: "whynot", label: "Kyun nahi liya", icon: "list" },
     { id: "coins", label: "Coin report", icon: "layers" },
+    { id: "aichart", label: "AI chart opinion", icon: "trending-up" },
     { id: "backtests", label: "Backtests", icon: "flask-conical" },
     { id: "reports", label: "Reports", icon: "file-text" },
   ];
