@@ -5,7 +5,7 @@ Prereg sha256 (LF-normalised) 88fc175dbb15b85bf58f8209e0a8ee35370d7bb5cd33a171df
 |---|---|---|
 | B Prereg | DONE | docs/P13_PREREG.md frozen |
 | C Data | DONE (237 files ok, 0 checksum fail, 82 pre-listing 404; report pending) |
-| A Tracker/page | CODE DONE (tests 5 pass), wallets -> OWNER_TODO steps, deploy pending |
-| D Tests | PENDING | |
-| E/F | PENDING | |
-Next action: d1 lockbox (python research/p13/run13.py d1), then rest, verdict, report
+| A Tracker/page | DONE (wallets -> OWNER_TODO) |
+| D Tests | DONE, verdict ROBUST (docs/P13_RESULTS.md) |
+| E/F | docs DONE; deploy + verify next |
+Next action: full tests, merge to deploy branch, verify

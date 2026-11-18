@@ -568,5 +568,21 @@
   "opened_at_utc": "2026-11-18 04:46:00",
   "kind": "p12",
   "verdict": "OPENED"
+ },
+ {
+  "strategy_id": "P13-SAVT-2018",
+  "config_hash": "65191c4b6e95fc9d",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-18 05:31:46",
+  "kind": "p13",
+  "verdict": "OPENED"
+ },
+ {
+  "strategy_id": "P13-SA-2018",
+  "config_hash": "f7362fddb4ded77b",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-18 05:31:47",
+  "kind": "p13",
+  "verdict": "OPENED"
  }
 ]

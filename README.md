@@ -20,3 +20,5 @@ strategies FRAGILE). Finding that out honestly is the point of the project.
 - School: docs/SCHOOL_FINAL_REPORT.md, SCHOOL_CONCEPTS.md, SCHOOL_PERF.md, SCHOOL_REEXAM.md
 
 P12: low-turnover portfolio research, see docs/P12_FINAL_REPORT.md and docs/P12_RESULTS.md.
+
+P13: S-A-vt deep validation + shadow tracker, see docs/P13_FINAL_REPORT.md, docs/P13_RESULTS.md, docs/S_A_VT_SPEC.md.
