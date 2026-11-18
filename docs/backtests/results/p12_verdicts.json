@@ -1,0 +1,11 @@
+{
+ "P12-SA": "FAIL",
+ "P12-SA-vt": "PASS",
+ "P12-SB": "FAIL",
+ "P12-SB-iv": "FAIL",
+ "P12-SC": "FAIL",
+ "P12-SC-nf": "FAIL",
+ "P12-SD": "PASS",
+ "P12-SD-top3": "PASS",
+ "P12-SE": "FAIL"
+}

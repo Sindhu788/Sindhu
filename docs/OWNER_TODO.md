@@ -464,3 +464,6 @@ Poori detail: `docs/PRIVATE_ACCESS.md`. Ek waqt mein ek step, har step ke baad R
 3. Phase 1 library lockbox was opened once while the run was partly done (26-27 of 49 coins). The guard blocks a re-open of the same config. A second attempt only makes sense for a changed, pre-frozen idea.
 4. E3 (daily 55-day breakout long) is a LAB forward-test candidate only. MAIN stays in cash (0 strategies eligible).
 5. Review the PR `main...codex/trading-intelligence`; do not merge to main without reading it.
+
+## P12 (low-turnover research)
+- Read docs/P12_RESULTS.md. Optional: approve building the Portfolio Lab page + shadow tracker for S-A-vt (record-only, never wallet orders). Forward testing must come before any trust.
