@@ -45,6 +45,7 @@ $env:Path = "$dev\flutter\bin;$sdk\platform-tools;$sdk\cmdline-tools\latest\bin;
 # 4. SDK packages + licenses (Android SDK licenses are accepted for this local developer install, as the owner asked)
 $pk = @("platform-tools", "platforms;android-36", "build-tools;36.0.0", "emulator", "system-images;android-36;google_apis;x86_64")
 $yes = ("y`n" * 40)
+$ErrorActionPreference = "Continue"     # native tools print warnings on stderr; they must not stop the script
 $yes | & "$sdk\cmdline-tools\latest\bin\sdkmanager.bat" --sdk_root=$sdk --licenses *>> "$dev\setup.log"
 foreach ($p in $pk) { Log "sdkmanager $p"; $yes | & "$sdk\cmdline-tools\latest\bin\sdkmanager.bat" --sdk_root=$sdk $p *>> "$dev\setup.log" }
 

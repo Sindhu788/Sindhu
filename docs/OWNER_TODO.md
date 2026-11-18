@@ -472,3 +472,10 @@ Poori detail: `docs/PRIVATE_ACCESS.md`. Ek waqt mein ek step, har step ke baad R
 - LAB wallets (2 minutes, only you can do it: wallet creation needs your login): open Wallets page -> New LAB wallet -> name LAB-ALL, balance 100, tick all strategies -> Create. Again: name LAB-BEST, balance 100, tick only strategies that passed a lockbox (E3 if listed). Never touch MAIN.
 - Portfolio Lab page (Advanced menu): the shadow tracker records daily from 2026-11-19. Decision date 2027-02-15 (90 days): judge S-A-vt vs BTC buy-and-hold; no tuning meanwhile.
 - Kill switch if ever needed: set env SINDHU_P13_SHADOW_OFF=1 on Render (tracker only records, it cannot trade).
+
+## MOBILE P1 (18 Nov 2026): what only you can do (simplest first)
+1. **Keystore backup (very important):** copy the folder `D:\sindhu_keys` (sindhu-upload.jks + key.properties, which holds its password) to TWO safe places (e.g. a USB stick and your password manager / private Google Drive). Losing it = you can never update the Play app. Never put it in git or chat.
+2. **OWNER_CHAT_ID** on Render (if not set yet): your private Telegram chat id, so alerts reach only you.
+3. **Keep-awake cron (5 min):** follow `docs/CRON_SETUP.md` (make secret SINDHU_CRON_SECRET on Render, enable pg_cron + pg_net in Supabase, paste the two SQL lines). Until then the server can sleep and miss the 00:02 UTC tracker day (it is backfilled later, but awake is better).
+4. **Backup storage (optional, recommended):** Supabase > Storage > new PRIVATE bucket `sindhu-backups`; then Render env `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Until then backups stay in the same database + your laptop.
+5. **Play Console:** create the developer account yourself (one-time fee) when you want to publish; then follow `docs/PLAY_STORE_PLAN.md` (closed test, 12 testers, 14 days). Nothing was submitted.
