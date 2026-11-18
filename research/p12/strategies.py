@@ -25,14 +25,16 @@ def _changed(T):
     return (T.fillna(0).diff().abs().sum(axis=1) > 1e-12)
 
 
-def s_a(P, lookback=100, vt=False):
-    c = P["close"][CORE]
+def s_a(P, lookback=100, vt=False, vt_target=0.40, assets=None, mask=None):
+    c = P["close"][list(assets) if assets else CORE]
     sig = ((c / c.shift(lookback) - 1 > 0) & (c > sma(c, 200))).astype(float)
-    w = sig * 0.5
+    if mask is not None:
+        sig = sig * mask.reindex(index=sig.index, columns=sig.columns).fillna(False).astype(float)
+    w = sig * (1.0 / len(c.columns) if assets else 0.5)
     if vt:
         pr = (w.shift(1) * c.pct_change()).sum(axis=1)  # past realised portfolio return with prior weights
         vol = pr.rolling(30).std() * np.sqrt(365)
-        scale = (0.40 / vol).clip(upper=1.0).fillna(1.0)
+        scale = (vt_target / vol).clip(upper=1.0).fillna(1.0)
         wk = pd.Series(c.index.dayofweek == 6, index=c.index)  # Sunday close -> Monday open
         sc = scale.where(wk).ffill().fillna(1.0)
         w = w.mul(sc, axis=0)

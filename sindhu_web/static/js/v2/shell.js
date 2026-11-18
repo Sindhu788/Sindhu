@@ -28,6 +28,7 @@
     { id: "whynot", label: "Kyun nahi liya", icon: "list" },
     { id: "coins", label: "Coin report", icon: "layers" },
     { id: "aichart", label: "AI chart opinion", icon: "trending-up" },
+    { id: "lab", label: "Portfolio Lab", icon: "flask-conical" },
     { id: "backtests", label: "Backtests", icon: "flask-conical" },
     { id: "reports", label: "Reports", icon: "file-text" },
   ];
@@ -191,6 +192,7 @@
     system: "System ki sehat: server, data feed aur errors yahan dikhte hain.",
     settings: "Settings: security, links aur options. Kuch bhi badalne se pehle confirm poochha jata hai.",
     more: "Baaki saare pages ka rasta.",
+    lab: "Portfolio Lab: S-A-vt strategy ka nakli-paise (paper) tracker. Sirf record hota hai, koi order ya wallet nahi chhoota. Verdict table purane tests ka nateeja hai.",
     wallet: "Wallet mein paper paise, khule aur band trades dikhte hain.",
     trades: "Saare paper trades ki list: kab liya, kyun, aur kitna fayda ya nuksan.",
     strategies: "Strategies ki list aur unka verdict (PASS/FAIL/INCONCLUSIVE). Sirf pass hone wali hi MAIN tak ja sakti hai, aur wo bhi aapki manzoori se.",

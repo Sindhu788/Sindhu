@@ -467,3 +467,8 @@ Poori detail: `docs/PRIVATE_ACCESS.md`. Ek waqt mein ek step, har step ke baad R
 
 ## P12 (low-turnover research)
 - Read docs/P12_RESULTS.md. Optional: approve building the Portfolio Lab page + shadow tracker for S-A-vt (record-only, never wallet orders). Forward testing must come before any trust.
+
+## P13 (S-A-vt tracker)
+- LAB wallets (2 minutes, only you can do it: wallet creation needs your login): open Wallets page -> New LAB wallet -> name LAB-ALL, balance 100, tick all strategies -> Create. Again: name LAB-BEST, balance 100, tick only strategies that passed a lockbox (E3 if listed). Never touch MAIN.
+- Portfolio Lab page (Advanced menu): the shadow tracker records daily from 2026-11-19. Decision date 2027-02-15 (90 days): judge S-A-vt vs BTC buy-and-hold; no tuning meanwhile.
+- Kill switch if ever needed: set env SINDHU_P13_SHADOW_OFF=1 on Render (tracker only records, it cannot trade).

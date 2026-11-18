@@ -1,0 +1,32 @@
+{
+ "verdict": "ROBUST",
+ "criteria": [
+  {
+   "name": "1. 2018 lockbox",
+   "pass": true,
+   "detail": "S-A-vt CAGR 13.7% DD -19.4% Sharpe 0.68 vs BTC CAGR -22.3% DD -70.0% Sharpe -0.02"
+  },
+  {
+   "name": "2. Rolling windows",
+   "pass": true,
+   "detail": "lower-DD share 12m 90% / 24m 100%; median excess Sharpe 0.50 / 0.46"
+  },
+  {
+   "name": "3. Plateau",
+   "pass": true,
+   "detail": "neighbours failing: none"
+  },
+  {
+   "name": "4. 2x costs and 1-day delay",
+   "pass": true,
+   "detail": "2x CAGR full 35.4% lock 12.8%; delay full 32.8% lock 7.4%"
+  },
+  {
+   "name": "5. Beats controls (median Calmar)",
+   "pass": true,
+   "detail": "12m: SAVT 1.89, vt-only 0.91, SMA200 1.67 | 24m: SAVT 1.69, vt-only 0.77, SMA200 1.30"
+  }
+ ],
+ "note": "Naye 2018 data par S-A-vt: CAGR 13.7%, max DD -19.4% (BTC: -22.3%, -70.0%). Ye risk kam karti hai, BTC se zyada return nahi deti. 90 din ka forward test 2027-02-15 tak.",
+ "mission_text": "$3 roz ke liye lagbhag $3,441 chahiye (full-sample 37% saalana par) ya $8,533 (conservative 14% par). $100 par ye mumkin nahi. Paper edge ko pehle forward test se guzarna hoga."
+}
