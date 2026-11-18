@@ -7,15 +7,15 @@ BASE_COST = 0.0015       # 0.10% fee + 0.05% slippage per side
 COSTS = {"base": 0.0015, "bnb": 0.00105, "x2": 0.0030}   # sensitivity (a) 0.075%+0.03%, (b) 2x
 
 
-def simulate(opens, targets, rebal, start, end, cost_side=BASE_COST):
+def simulate(opens, targets, rebal, start, end, cost_side=BASE_COST, band=0.0, delay=0):
     """opens: DataFrame(date x coin); targets: DataFrame of target weights decided at close of each date (NaN=0);
     rebal: bool Series (date) - trade towards targets at next open only when True.
     Returns DataFrame(equity, ret, cost, turnover, exposure) indexed by execution day (open) in [start, end]."""
     cols = list(targets.columns)
     op = opens[cols].astype(float)
     idx = op.index
-    T = targets.reindex(idx).fillna(0.0).to_numpy()
-    R = rebal.reindex(idx).fillna(False).to_numpy()
+    T = targets.reindex(idx).fillna(0.0).shift(delay).fillna(0.0).to_numpy()
+    R = rebal.reindex(idx).fillna(False).shift(delay).fillna(False).to_numpy()
     O = op.to_numpy()
     s_i = idx.searchsorted(pd.Timestamp(start)); e_i = idx.searchsorted(pd.Timestamp(end), side="right") - 1
     n = len(cols)
@@ -26,6 +26,8 @@ def simulate(opens, targets, rebal, start, end, cost_side=BASE_COST):
         if i > s_i or True:
             if i - 1 >= 0 and R[i - 1]:
                 tgt = np.nan_to_num(T[i - 1])
+                if band > 0:
+                    tgt = np.where((tgt > 0) & (w > 0) & (np.abs(tgt - w) < band), w, tgt)
                 tov = float(np.abs(tgt - w).sum())
                 cost = tov * cost_side
                 w = tgt

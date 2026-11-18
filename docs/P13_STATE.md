@@ -4,8 +4,8 @@ Prereg sha256 (LF-normalised) 88fc175dbb15b85bf58f8209e0a8ee35370d7bb5cd33a171df
 | Part | Status | Notes |
 |---|---|---|
 | B Prereg | DONE | docs/P13_PREREG.md frozen |
-| C Data | PENDING | research/p13/download.py (resumable) |
-| A Tracker/page/wallets | PENDING | |
+| C Data | DONE (237 files ok, 0 checksum fail, 82 pre-listing 404; report pending) |
+| A Tracker/page | CODE DONE (tests 5 pass), wallets -> OWNER_TODO steps, deploy pending |
 | D Tests | PENDING | |
 | E/F | PENDING | |
-Next action: start download in background, then Part A.
+Next action: d1 lockbox (python research/p13/run13.py d1), then rest, verdict, report
