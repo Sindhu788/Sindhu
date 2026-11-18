@@ -70,3 +70,11 @@ def test_run_daily_idempotent_and_record_only(tmp_path, monkeypatch):
     h = sh.history()
     assert len(h) == 6 and all(len(v) == 1 for v in h.values())
     assert sh.run_daily(datetime(2026, 11, 19, 0, 1, tzinfo=timezone.utc), fetch)["status"] in ("done", "too_early")
+
+
+def test_lab_route_registered_in_cloud_app_and_blocked_for_anonymous():
+    from fastapi.testclient import TestClient
+    from cloud_runtime.app import app
+    c = TestClient(app)
+    assert c.get("/api/p13/lab").status_code in (401, 403)
+    assert c.get("/api/p13/zzz").status_code == 404
