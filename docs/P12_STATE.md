@@ -8,4 +8,4 @@ Worktree D:\sindhu_p12 branch p12/main (from 2d3d09f). Data folder D:\sindhu_p12
 | 3 Engine | PENDING | |
 | 4 Runs | PENDING | |
 | 5-7 | PENDING | |
-Next action: start download in background.
+Next action: wait for download DONE (progress.log), then research/p12/run.py design -> freeze -> lockbox -> report.py

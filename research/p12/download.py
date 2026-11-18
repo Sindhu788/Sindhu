@@ -70,7 +70,7 @@ if __name__ == "__main__":
     jobs = [("kl", c + "USDT", m) for c in COINS for m in months()] + [("fr", c + "USDT", m) for c in FUND for m in months()]
     log = open(f"{OUT}/progress.log", "a")
     st = {}
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for i, (job, s) in enumerate(ex.map(one, jobs)):
             st[s] = st.get(s, 0) + 1
             if s == "CHECKSUM_FAIL":
