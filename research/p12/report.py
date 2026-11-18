@@ -57,11 +57,16 @@ def main():
             f"Best lockbox CAGR among tested strategies: {best[0]} {f(bc)} per year (BTC buy-and-hold {f(btc['cagr'])}), i.e. about {f(bd, 3)} per day compounded.", "",
             "| account | $ per day at best CAGR | $ per day needed for $3 | daily % needed for $3 | gap |", "|---|---|---|---|---|"]
     for cap in (100, 1000, 10000):
-        out.append(f"| ${cap:,} | ${cap*bd:.2f} | $3.00 | {3/cap*100:.2f}% | {('about %.0fx too low' % (3/(cap*bd))) if bd > 0 else 'strategy lost money'} |")
+        out.append(f"| ${cap:,} | ${cap*bd:.2f} | $3.00 | {3/cap*100:.2f}% | {('about %.1fx too low' % (3/(cap*bd)) if 3/(cap*bd) > 1.05 else 'target reached on paper (hypothetical)') if bd > 0 else 'strategy lost money'} |")
     out += ["", "Capital size matters: $3/day is 3% per day on $100 (impossible to sustain), 0.3% on $1,000, 0.03% on $10,000 (about 11% per year). A paper edge must first survive forward testing before any real-money thought.", "",
             "## What this does not prove", "- Survivorship: the candidate list was written with hindsight (direction: flatters results); delisted pairs only if the archive had them (see `P12_DATA_REPORT.md`).",
             "- Only 2020-2023 (one bear, one bull, one chop) plus 2023-2026 design data; few independent regimes.", "- Paper fills at next open with fixed costs, no liquidity or market impact, no taxes.",
             "- S-D carry ignores margin/liquidation and basis P&L; it is a LAB concept (MAIN is long-only spot).", "- Block-bootstrap CIs assume stationary dependence inside 20-day blocks."]
+    out += ["", "## Interpretation (read with the caveats above)",
+            "- Primary directional strategies: S-A FAIL (drawdown -49.7% vs the -46% limit, a narrow miss), S-B FAIL, S-C FAIL, S-E FAIL. The only directional PASS is the descriptive variant S-A-vt (vol-targeted), chosen by the pre-registered table, not after looking; per the pre-registration it is a variant, not the primary verdict, and with 9 openings it may be luck. Its CAGR is below BTC buy-and-hold (49.6% vs 50.4%) but with about half the drawdown (-35.8% vs -76.6%) and a roughly flat 2022 bear (-1.8% vs BTC -64.2%).",
+            "- S-D carry shows PASS, but the Sharpe of 9.6 is an artefact of a model with NO margin, liquidation, exchange-risk or basis P&L; real carry is lower and riskier. CAGR 8.1% on total capital. LAB concept only (MAIN is long-only spot).",
+            "- Cross-sectional momentum (S-B) and Donchian (S-C) lost to BTC after costs; S-C without the BTC filter earned more but with a -75.8% drawdown.",
+            "- The trend filter (BTC > SMA200) is what protects in 2022; a filter that is right in one bear market is one observation, not proof.", ""]
     open("docs/P12_RESULTS.md", "w", encoding="utf-8").write("\n".join(out))
     json.dump({k: v[0] for k, v in verd.items()}, open(f"{RES}/p12_verdicts.json", "w"), indent=1)
     print({k: v[0] for k, v in verd.items()})

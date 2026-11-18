@@ -43,11 +43,11 @@ def run_cfg(P, F, fam, val, kw, win, cost=E.BASE_COST):
 def baselines(P, win):
     op = P["open"]; idx = op.index
     out = {}
-    bt = pd.DataFrame({"BTC": 1.0}, index=idx); rb = pd.Series(False, index=idx); rb.iloc[0] = True
+    bt = pd.DataFrame({"BTC": 1.0}, index=idx); rb = pd.Series(False, index=idx); rb.loc[pd.Timestamp(win[0]) - pd.Timedelta(days=1)] = True
     out["BTC_buy_hold"] = E.simulate(op, bt, rb, win[0], win[1])
     m = S.universe_mask(P).astype(float); ew = m.div(m.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
     mo = pd.Series(idx.is_month_start, index=idx).shift(-1).fillna(False)  # decide on the last day of the month, trade the 1st
-    out["EW_top20_monthly"] = E.simulate(op, ew, mo | (idx == idx[0]), win[0], win[1])
+    out["EW_top20_monthly"] = E.simulate(op, ew, mo | (idx == pd.Timestamp(win[0]) - pd.Timedelta(days=1)), win[0], win[1])
     return out
 
 

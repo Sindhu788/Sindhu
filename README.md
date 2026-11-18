@@ -18,3 +18,5 @@ strategies FRAGILE). Finding that out honestly is the point of the project.
 - Grand 9-10-11 report: docs/GRAND2_FINAL_REPORT.md (edge: docs/EDGE_RESEARCH_REPORT.md)
 - Grand 5-6-7 reports: docs/GRAND_FINAL_REPORT.md, PHASE1_REPORT.md, PHASE2_REPORT.md, PHASE3_REPORT.md
 - School: docs/SCHOOL_FINAL_REPORT.md, SCHOOL_CONCEPTS.md, SCHOOL_PERF.md, SCHOOL_REEXAM.md
+
+P12: low-turnover portfolio research, see docs/P12_FINAL_REPORT.md and docs/P12_RESULTS.md.

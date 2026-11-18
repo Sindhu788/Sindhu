@@ -496,5 +496,77 @@
   "verdict": "FAIL",
   "trades": 6262,
   "profit_factor": 0.823
+ },
+ {
+  "strategy_id": "P12-SA",
+  "config_hash": "4b3b7bbfa5c0bc79",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-18 04:32:33",
+  "kind": "p12",
+  "verdict": "OPENED"
+ },
+ {
+  "strategy_id": "P12-SA-vt",
+  "config_hash": "f32140099158c1b3",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-18 04:32:38",
+  "kind": "p12",
+  "verdict": "OPENED"
+ },
+ {
+  "strategy_id": "P12-SB",
+  "config_hash": "a0642ed4c3c24eb7",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-18 04:32:56",
+  "kind": "p12",
+  "verdict": "OPENED"
+ },
+ {
+  "strategy_id": "P12-SB-iv",
+  "config_hash": "86fa214a6d9080cb",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-18 04:33:28",
+  "kind": "p12",
+  "verdict": "OPENED"
+ },
+ {
+  "strategy_id": "P12-SC",
+  "config_hash": "e397993e2551baec",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-18 04:35:49",
+  "kind": "p12",
+  "verdict": "OPENED"
+ },
+ {
+  "strategy_id": "P12-SC-nf",
+  "config_hash": "1a914867e13b19ec",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-18 04:40:44",
+  "kind": "p12",
+  "verdict": "OPENED"
+ },
+ {
+  "strategy_id": "P12-SD",
+  "config_hash": "7111a0c16f9ca803",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-18 04:41:14",
+  "kind": "p12",
+  "verdict": "OPENED"
+ },
+ {
+  "strategy_id": "P12-SD-top3",
+  "config_hash": "1c8072c0b7624e43",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-18 04:44:00",
+  "kind": "p12",
+  "verdict": "OPENED"
+ },
+ {
+  "strategy_id": "P12-SE",
+  "config_hash": "4c42a9c7ae139b9c",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-18 04:46:00",
+  "kind": "p12",
+  "verdict": "OPENED"
  }
 ]
