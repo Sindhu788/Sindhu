@@ -529,6 +529,14 @@ async def middleware(request, call_next):
     path, method = request.url.path, request.method
     if path in ("/health", "/robots.txt"):
         return await call_next(request)
+    # Mobile P1: the phone app (bearer token, checked by the mobile router itself), the cron endpoints (own secret header, neutral
+    # 404 otherwise) and the public privacy page skip the browser layers. Unknown paths under them still get the neutral 404.
+    if path.startswith("/api/mobile/v1/") or path.startswith("/internal/") or path == "/privacy":
+        from sindhu_web import security as _sec
+        if not _sec._matches_any_route(request):
+            return neutral_404()
+        request.scope["sx_mobile"] = True
+        return await call_next(request)
 
     async def form(field):
         try:

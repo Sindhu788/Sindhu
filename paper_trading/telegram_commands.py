@@ -187,6 +187,30 @@ def _register_g2_commands():
 _register_g2_commands()
 
 
+def _devices_reply(args=""):
+    """Mobile P1 E: paired phones (owner chat only, like every command). Never a token or hash."""
+    from sindhu_web import mobile_auth
+    devs = mobile_auth.list_devices()
+    if not devs:
+        return "No mobile device is paired."
+    lines = ["Paired mobile devices:"]
+    for d in devs[:20]:
+        lines.append(f"{d['id']}  {d['name']}  {'REVOKED' if d['revoked'] else 'active'}  scope={','.join(d['scopes'])}  last seen {d['last_seen'] or '-'}")
+    lines.append("Revoke: /revoke <id>")
+    return "\n".join(lines)
+
+
+def _revoke_reply(args=""):
+    from sindhu_web import mobile_auth
+    did = (args or "").strip().split()[0] if (args or "").strip() else ""
+    if not did:
+        return "Usage: /revoke <device id>  (see /devices)"
+    return f"Device {did} revoked." if mobile_auth.revoke(did, reason="owner (Telegram)") else f"No active device with id {did}."
+
+
+_COMMANDS.update({"/devices": _devices_reply, "/revoke": _revoke_reply})
+
+
 def _answer_callback_query(callback_query_id, text=None):
     if not _bot_token():
         return

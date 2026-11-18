@@ -170,6 +170,11 @@ def history(limit=800):
 def _loop():
     time.sleep(90)
     while True:
+        try:            # Mobile P1 A4 (scheduling only): fill missed days first, oldest first, with this same run_daily()
+            from paper_trading import m1_watch
+            m1_watch.backfill_missing()
+        except Exception:
+            pass
         try:
             run_daily()
         except Exception:

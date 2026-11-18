@@ -36,6 +36,8 @@ class _CountingStream:
     def write(self, s):
         try:
             _note(s.count("\n"))
+            if "ERROR" in s or "Traceback" in s:
+                note_error_text(s)
         except Exception:
             pass
         return self._inner.write(s)
@@ -93,6 +95,26 @@ def install():
             logging.getLogger("uvicorn.error").addFilter(_WebsocketNoiseFilter())
     except Exception:
         pass
+
+
+# Mobile P1 A2: the last ERROR / Traceback lines this process printed (memory only, short, for the heartbeat check). Never stored.
+import collections as _collections
+_errors = _collections.deque(maxlen=100)
+_err_seq = [0]
+
+
+def note_error_text(s):
+    for line in str(s).splitlines():
+        if "ERROR" in line or "Traceback" in line:
+            with _lock:
+                _err_seq[0] += 1
+                _errors.append((_err_seq[0], time.time(), line.strip()[:200]))
+
+
+def errors_since(seq=0):
+    """[(seq, epoch, line)] newer than seq (lines are cut to 200 characters)."""
+    with _lock:
+        return [e for e in _errors if e[0] > seq]
 
 
 def stats(now=None):

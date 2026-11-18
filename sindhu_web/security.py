@@ -198,6 +198,9 @@ async def token_guard_middleware(request: Request, call_next):
     if not _is_lan_client(client_host):
         return JSONResponse({"detail": "access restricted to the local network"}, status_code=403)
 
+    if request.scope.get("sx_mobile"):           # Mobile P1: set only by private_access for /api/mobile/v1/*, /internal/*, /privacy
+        return await call_next(request)          # (each of those routes checks its own bearer token / cron secret / is public)
+
     # Master Task 2, Part 5: the login gate. Unlike the token check below
     # (which only ever guarded state-changing requests), this applies to
     # EVERY method including GET -- no dashboard page and no API response
