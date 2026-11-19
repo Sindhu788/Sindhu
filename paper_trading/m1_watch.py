@@ -104,6 +104,8 @@ def _exec(sql, params=()):
 def heartbeat(source="internal", now=None):
     now = now or now_utc()
     kv_set("last_heartbeat", {"at": now.isoformat(), "source": str(source)[:20]})
+    if source == "cron":                       # Mobile P2: shows whether the owner's pg_cron / cron-job.org ping is reaching us
+        kv_set("last_cron", {"at": now.isoformat()})
     return now.isoformat()
 
 
@@ -196,9 +198,23 @@ def check_deploy(now):
     return True, f"running {running}" + ("" if want else " (no expected commit set)")
 
 
+def check_security(now):
+    """Mobile P2: every public table keeps Row Level Security on (Supabase Data API lock-down, docs/SECURITY_RLS.md)."""
+    from data_engine import db_backend
+    if not db_backend.IS_POSTGRES:
+        return True, "local database: not applicable"
+    with _conn() as c:
+        r = c.execute("SELECT count(*) FROM pg_tables WHERE schemaname = 'public' AND NOT rowsecurity").fetchone()
+    off = int(r[0] if r else 0)
+    if off:
+        return False, f"{off} public table(s) without RLS: run sql/rls_v2_lockdown.sql (Data API rights are still revoked)"
+    return True, "RLS on for every public table"
+
+
 CHECKS = [("tracker", "Shadow tracker record missing", check_tracker), ("main", "MAIN wallet / engine problem", check_main_wallet),
           ("errors", "New ERROR logs", check_errors), ("data", "Market data not fresh", check_market_data),
-          ("deploy", "Unexpected deploy commit", check_deploy)]
+          ("deploy", "Unexpected deploy commit", check_deploy),
+          ("security", "Database table without RLS", check_security)]
 
 
 def run_checks(now=None, only=None):
@@ -431,7 +447,16 @@ def health(now=None):
             "last_backup": ({"at": lb["created_at"], "text": pkt_text(lb["created_at"]), "ok": lb.get("ok"), "kind": lb.get("kind")} if lb else None),
             "open_alerts": open_alerts(), "last_check": {"at": chk.get("at"), "results": chk.get("results") or []},
             "deploy_commit": (os.environ.get("RENDER_GIT_COMMIT") or "")[:7] or "local", "owner_chat_note": owner_chat_note(),
+            "cron": _cron_status(now),
             "paper_only": True}
+
+
+def _cron_status(now):
+    last = (kv_get("last_cron") or {}).get("at")
+    if not last:
+        return {"configured": False, "last": None, "text": "not set up yet (docs/CRON_SETUP.md)"}
+    age = (now - datetime.fromisoformat(last)).total_seconds() / 60
+    return {"configured": True, "last": last, "last_text": pkt_text(last), "ok": age < 30, "text": f"last ping {age:.0f} min ago"}
 
 
 # ------------------------------------------------------------------ thread

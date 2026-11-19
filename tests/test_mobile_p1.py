@@ -22,6 +22,7 @@ def db(test_db, monkeypatch):
     from sindhu_web.api import mobile_v1
     mobile_v1.clear_snapshots()
     yield test_db
+    mobile_v1.wait_background()
     MA._reset_for_tests()
 
 

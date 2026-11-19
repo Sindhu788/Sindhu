@@ -95,6 +95,7 @@ def internal_heartbeat(request: Request):
         return _nf()
     from paper_trading import m1_watch
     res = m1_watch.tick()
+    m1_watch.heartbeat("cron")                    # marks that the external scheduler reached us (System Health "cron")
     return {"ok": True, "problems": sum(1 for r in res if not r["ok"])}
 
 

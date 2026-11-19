@@ -66,7 +66,7 @@ def envelope(request, data, status=200, error=None):
     return Response(raw, status_code=status, media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
-TTL_BY_KIND = {"school": 1800, "results": 300, "lab": 300}     # slow, slowly changing builders (School takes ~2 min cold)
+TTL_BY_KIND = {"school": 1800, "results": 300, "lab": 300, "candles": 300}     # slow, slowly changing builders (School takes ~2 min cold)
 
 
 _building = set()          # slow kinds being rebuilt right now (single flight)
@@ -90,8 +90,20 @@ def _build_slow(kind):
             _building.discard(kind)
 
 
+_bg_threads = []
+
+
 def _build_slow_bg(kind):
-    threading.Thread(target=_build_slow, args=(kind,), daemon=True, name=f"mobile-warm-{kind}").start()
+    th = threading.Thread(target=_build_slow, args=(kind,), daemon=True, name=f"mobile-warm-{kind}")
+    _bg_threads.append(th)
+    del _bg_threads[:-20]
+    th.start()
+
+
+def wait_background(timeout=10.0):
+    """Tests: wait for background snapshot builds so none of them outlives its test database."""
+    for th in list(_bg_threads):
+        th.join(timeout)
 
 
 def warm(kinds=("school", "results")):
@@ -256,10 +268,27 @@ def b_positions(status, page):
     return _page(rows, page)
 
 
-def b_journal(page):
+JOURNAL_MAX = 500
+
+
+def _journal_rows():
     from paper_trading import wallet
-    rows = wallet.journal(min(500, page * PAGE_SIZE))
-    return _page(rows, page)
+    return wallet.journal(JOURNAL_MAX)          # newest first; one cached read serves every page and filter
+
+
+def b_journal(page, wallet_id="", event="", day=""):
+    """Latest JOURNAL_MAX journal rows (newest first), filtered by wallet id, event (e.g. shadow / rejected / open / close)
+    and UTC day (YYYY-MM-DD), then paged. Mobile P2 fix: has_more used to be always false."""
+    rows = snapshot(("journal_rows",), _journal_rows)
+    if wallet_id:
+        rows = [r for r in rows if str(r.get("wallet_id") or "") == wallet_id]
+    if event:
+        rows = [r for r in rows if str(r.get("event") or "") == event]
+    if day:
+        rows = [r for r in rows if str(r.get("created_at") or "").startswith(day)]
+    out = _page(rows, page)
+    out["filters"] = {"wallet": wallet_id or None, "event": event or None, "day": day or None, "window": f"latest {JOURNAL_MAX}"}
+    return out
 
 
 def _page(rows, page):
@@ -299,7 +328,46 @@ def b_lab():
         return {"days": [r["day"] for r in rows], "equity": eq, "drawdown_pct": dd, "in_market_pct": inmkt}
     return {"strategy": "S-A-vt", "frozen": d.get("frozen"), "decision_date": DECISION_DATE, "benchmark": "BTC buy-and-hold",
             "accounts": {k: series(k) for k in sorted(tr)}, "days_recorded": max([len(v) for v in tr.values()] or [0]),
+            "backfilled_days": _backfilled_days(),
             "p12_verdicts": d.get("p12_verdicts"), "p13": d.get("p13"), "constraints": d.get("constraints"), "paper_only": True}
+
+
+def _backfilled_days():
+    try:
+        from paper_trading import m1_watch
+        return m1_watch.backfilled_days()
+    except Exception:
+        return []
+
+
+def b_alerts():
+    """Open alerts first, then the last 30 resolved ones (read-only; same rows the Telegram alerts come from)."""
+    from paper_trading import m1_watch
+    rows = m1_watch._rows("SELECT code, title, detail, opened_at, last_sent_at, sends, resolved_at FROM m1_alerts "
+                          "ORDER BY opened_at DESC LIMIT 60")
+    items = [{"code": r["code"], "title": r["title"], "detail": m1_watch.redact(r.get("detail") or ""),
+              "severity": "warn" if not r.get("resolved_at") else "ok", "open": not r.get("resolved_at"),
+              "opened_at": r["opened_at"], "opened_text": m1_watch.pkt_text(r["opened_at"]),
+              "resolved_at": r.get("resolved_at"), "resolved_text": m1_watch.pkt_text(r["resolved_at"]) if r.get("resolved_at") else None,
+              "reminders": max(0, int(r.get("sends") or 1) - 1)} for r in rows]
+    items.sort(key=lambda x: (not x["open"], x["opened_at"]), reverse=False)
+    open_items = [i for i in items if i["open"]]
+    closed = sorted([i for i in items if not i["open"]], key=lambda x: x["opened_at"], reverse=True)[:30]
+    return {"open": len(open_items), "items": open_items + closed, "paper_only": True}
+
+
+CANDLE_SYMBOLS = ("BTCUSDT", "ETHUSDT")
+CANDLE_TFS = ("4h", "1d")
+
+
+def b_candles(symbol, tf, limit):
+    """CLOSED public spot candles (Binance public data host) for the app's candlestick view. Market data only."""
+    from data_engine import binance_public
+    now_ms = int(time.time() * 1000)
+    rows = binance_public.get_klines(symbol, tf, limit=limit + 1) or []
+    rows = [r for r in rows if int(r[6]) < now_ms][-limit:]
+    return {"symbol": symbol, "tf": tf, "source": "Binance spot (data-api.binance.vision), closed candles, UTC",
+            "candles": [{"t": int(r[0]), "o": float(r[1]), "h": float(r[2]), "l": float(r[3]), "c": float(r[4]), "v": float(r[5])} for r in rows]}
 
 
 def b_school():
@@ -348,6 +416,11 @@ def _demo(kind, **kw):
         return {**base, "overview": {"units": []}, "cards": []}
     if kind == "health":
         return {**base, "service_up": True, "open_alerts": []}
+    if kind == "alerts":
+        return {**base, "open": 0, "items": []}
+    if kind == "candles":
+        return {**base, "symbol": "DEMO", "tf": "1d", "candles": [{"t": 1794960000000 + i * 86400000, "o": 100 + i, "h": 103 + i, "l": 98 + i, "c": 101 + i, "v": 10}
+                                                                  for i in range(30)]}
     return base
 
 
@@ -399,8 +472,25 @@ def positions(request: Request, status: str = "open", page: int = 1):
 
 
 @router.get(BASE + "/journal")
-def journal(request: Request, page: int = 1):
-    return _serve(request, "journal", "journal", b_journal, max(1, min(int(page), 25)))
+def journal(request: Request, page: int = 1, wallet: str = "", event: str = "", day: str = ""):
+    wallet = "".join(ch for ch in wallet if ch.isalnum() or ch in "_-")[:40]
+    event = "".join(ch for ch in event if ch.isalnum() or ch in "_-")[:20]
+    day = day[:10] if len(day) >= 10 and day[:4].isdigit() else ""
+    return _serve(request, "journal", "journal", b_journal, max(1, min(int(page), 25)), wallet, event, day)
+
+
+@router.get(BASE + "/alerts")
+def alerts(request: Request):
+    return _serve(request, "alerts", "alerts", b_alerts)
+
+
+@router.get(BASE + "/candles")
+def candles(request: Request, symbol: str = "BTCUSDT", tf: str = "1d", limit: int = 120):
+    symbol = symbol.upper()
+    if symbol not in CANDLE_SYMBOLS or tf not in CANDLE_TFS:
+        dev, err = authed(request, "candles")
+        return err if err is not None else envelope(request, None, 400, "bad_symbol_or_tf")
+    return _serve(request, "candles", "candles", b_candles, symbol, tf, max(20, min(int(limit), 300)))
 
 
 @router.get(BASE + "/results")
