@@ -21,7 +21,7 @@ from sindhu_web import mobile_auth as MA
 router = APIRouter()
 BASE = "/api/mobile/v1"
 APP_MIN_VERSION = "0.1.0"
-APP_LATEST_VERSION = "0.1.0"
+APP_LATEST_VERSION = "1.0.0"
 DECISION_DATE = "2027-02-15"
 PAGE_SIZE = 20
 SNAP_TTL_S = 60
@@ -643,8 +643,8 @@ async def control_action(request: Request):
 
 
 # ------------------------------------------------------------------ Mobile P3 Part E: update check (public-safe, like /meta)
-RELEASE = {"latest_version": "0.2.0", "min_supported_version": APP_MIN_VERSION, "published_at": "2026-11-19",
-           "release_notes": "Read-only SINDHU app: Home, wallets, results, lab, school, health, alerts, journal."}
+RELEASE = {"latest_version": "1.0.0", "min_supported_version": APP_MIN_VERSION, "published_at": "2026-11-20",
+           "release_notes": "5 LAB research wallets, owner controls (fresh PIN), app lock (PIN + fingerprint), update check."}
 
 
 @router.get(BASE + "/app_version")
