@@ -53,7 +53,7 @@ void main() {
     await settle(t);
     // lazy list: scroll to each item in order (items are disposed once scrolled away)
     expect(find.text('1'), findsWidgets); // one open alert in the fixture (app bar badge)
-    await t.scrollUntilVisible(find.textContaining('NO ELIGIBLE STRATEGY'), 200);
+    await t.scrollUntilVisible(find.textContaining('NO ELIGIBLE STRATEGY').first, 200);
     expect(find.textContaining('NO ELIGIBLE STRATEGY'), findsWidgets);
     await t.scrollUntilVisible(find.text('Paper only: no real money, no orders.'), 300);
     expect(find.text('Paper only: no real money, no orders.'), findsOneWidget);
