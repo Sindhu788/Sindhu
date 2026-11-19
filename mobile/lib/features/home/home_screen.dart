@@ -43,7 +43,7 @@ class HomeScreen extends ConsumerWidget {
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(Icons.circle, size: 10, color: h.engineRunning == true ? Tok.goodOf(context) : Tok.badOf(context)),
                 const SizedBox(width: 6),
-                Text(h.engineRunning == true ? l.engineRunning : l.engineStopped, style: TextStyle(color: Tok.mutedOf(context))),
+                Flexible(child: Text(h.engineRunning == true ? l.engineRunning : l.engineStopped, style: TextStyle(color: Tok.mutedOf(context)))),
               ]),
             ]),
           ),

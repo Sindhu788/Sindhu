@@ -46,16 +46,18 @@ void main() {
   testWidgets('home: data, paper-only text and alert badge', (t) async {
     await pumpScreen(t, const HomeScreen(), await testOverrides(FakeAdapter()));
     await settle(t);
+    await t.scrollUntilVisible(find.text('Paper only: no real money, no orders.'), 300);
     expect(find.text('Paper only: no real money, no orders.'), findsOneWidget);
     expect(find.textContaining('NO ELIGIBLE STRATEGY'), findsWidgets);
     expect(find.text('1'), findsWidgets); // one open alert in the fixture
   });
 
   testWidgets('loading state shows a skeleton', (t) async {
-    await pumpScreen(t, const WalletsScreen(), await testOverrides(FakeAdapter()));
-    await t.pump(const Duration(milliseconds: 1));
+    await pumpScreen(t, const WalletsScreen(), await testOverrides(FakeAdapter(delay: const Duration(seconds: 2))));
+    await t.pump(const Duration(milliseconds: 50));
     expect(find.bySemanticsLabel('Loading'), findsOneWidget);
-    await settle(t);
+    await settle(t, frames: 30);
+    expect(find.text('MAIN_WALLET'), findsOneWidget);
   });
 
   testWidgets('error state with retry when offline and nothing cached', (t) async {
@@ -74,7 +76,7 @@ void main() {
   testWidgets('offline state: cached data stays visible with the offline banner', (t) async {
     final cache = MemoryApiCache();
     final online = FakeAdapter();
-    await fakeApi(online, cache: cache).get('/wallets');
+    await t.runAsync(() => fakeApi(online, cache: cache).get('/wallets'));
     await pumpScreen(t, const WalletsScreen(), await testOverrides(FakeAdapter(network: false), cache: cache));
     await settle(t);
     expect(find.text('MAIN_WALLET'), findsOneWidget);
