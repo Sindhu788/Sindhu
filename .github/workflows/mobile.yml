@@ -1,0 +1,91 @@
+# SINDHU mobile pipeline (docs/MOBILE_RELEASE.md). Laptop Smart App Control blocks Flutter's native tools, so tests and
+# builds run here. Never touches main; never publishes anywhere: files are only kept as workflow artifacts.
+#  - push to codex/trading-intelligence touching mobile/**  -> analyze + tests + debug APK + golden images (no secrets)
+#  - push of a tag mobile-v*                                -> the same checks, then SIGNED release AAB (Play) + APK (phone)
+# Secrets (names only): SINDHU_UPLOAD_KEYSTORE_B64, SINDHU_KEYSTORE_PASSWORD, SINDHU_KEY_PASSWORD, SINDHU_KEY_ALIAS.
+name: mobile
+on:
+  push:
+    branches: [codex/trading-intelligence]
+    paths: ["mobile/**", ".github/workflows/mobile.yml"]
+    tags: ["mobile-v*"]
+permissions:
+  contents: read
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with: { distribution: temurin, java-version: "17", cache: gradle, cache-dependency-path: "mobile/android/**/*.gradle*" }
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        with: { channel: stable, flutter-version: 3.50.0, cache: true }
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test --exclude-tags golden --reporter expanded
+      - name: Golden images (generated on this Linux runner, kept as an artifact)
+        run: flutter test --tags golden --update-goldens
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: goldens-and-screenshots
+          retention-days: 30
+          path: |
+            mobile/test/goldens/
+            mobile/test/screenshots/
+      - run: flutter build apk --debug
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: sindhu-debug-apk, path: mobile/build/app/outputs/flutter-apk/app-debug.apk, retention-days: 7 }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/mobile-v')
+    needs: check
+    runs-on: ubuntu-24.04
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with: { distribution: temurin, java-version: "17", cache: gradle, cache-dependency-path: "mobile/android/**/*.gradle*" }
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        with: { channel: stable, flutter-version: 3.50.0, cache: true }
+      - name: "Signing config from secrets (fails closed, no secrets = no release)"
+        env:
+          KS_B64: ${{ secrets.SINDHU_UPLOAD_KEYSTORE_B64 }}
+          KS_PW: ${{ secrets.SINDHU_KEYSTORE_PASSWORD }}
+          KEY_PW: ${{ secrets.SINDHU_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SINDHU_KEY_ALIAS }}
+        run: |
+          set +x
+          if [ -z "$KS_B64" ] || [ -z "$KS_PW" ] || [ -z "$KEY_PW" ] || [ -z "$KEY_ALIAS" ]; then echo "signing secrets missing"; exit 1; fi
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=%s\n' "$KS_PW" "$KEY_PW" "$KEY_ALIAS" "$RUNNER_TEMP/upload.jks" > android/key.properties
+      - run: flutter pub get
+      - run: flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+      - run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
+      - name: Remove signing material
+        if: always()
+        run: rm -f android/key.properties "$RUNNER_TEMP/upload.jks"
+      - name: Verify signature, scan for secrets, checksums
+        run: |
+          mkdir -p ../dist
+          cp build/app/outputs/bundle/release/app-release.aab ../dist/sindhu-${GITHUB_REF_NAME}.aab
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/sindhu-${GITHUB_REF_NAME}.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs ../dist/sindhu-${GITHUB_REF_NAME}.apk | grep -E "Signer #1 certificate (DN|SHA-256)" | tee ../dist/signature.txt
+          keytool -printcert -jarfile ../dist/sindhu-${GITHUB_REF_NAME}.aab | grep -E "Owner|SHA256:" | tee -a ../dist/signature.txt
+          for f in ../dist/*.apk ../dist/*.aab; do unzip -p "$f" | strings | grep -iE "BEGIN (RSA )?PRIVATE KEY|storePassword|SINDHU_CRON_SECRET|sk_live|postgres(ql)?://" && { echo "SECRET-LIKE STRING FOUND in $f"; exit 1; } || true; done
+          echo "secret scan: clean" | tee -a ../dist/signature.txt
+          (cd ../dist && sha256sum sindhu-* > SHA256SUMS.txt && cat SHA256SUMS.txt && ls -l)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sindhu-release-${{ github.ref_name }}
+          path: dist/
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: debug-symbols-${{ github.ref_name }}
+          path: mobile/build/symbols/
+          retention-days: 90
