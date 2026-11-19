@@ -29,3 +29,9 @@
 | 21 | Release only on tag `mobile-v*`; workflow_dispatch not used | dispatch needs the workflow on main, which we never touch | MOBILE_RELEASE.md |
 | 22 | Slow screens (School, results, lab) never compute inside a request; "warming" answer + stale-while-refresh | School takes ~3 min cold on the free server | `sindhu_web/api/mobile_v1.py` |
 | 23 | `material.dart` kept although Flutter 3.50 marks it deprecated (info only) | third-party widgets (charts) still depend on it | migrate to material_ui later |
+| 24 | Home badge test injects its own alert | the live fixture has 0 open alerts; the badge path still needs a test | `mobile/test/screens_test.dart` |
+| 25 | Splash screenshot captured while "waking" | splash navigates with the app router; the golden test has none. Also fixed a real bug: splash no longer uses `ref` after it is closed | `splash_screen.dart` |
+| 26 | CI frees runner disk first (dotnet, ghc, CodeQL removed on the runner only) | Flutter + Android SDK + cache filled the 14 GB runner disk | `mobile.yml` |
+| 27 | Keystore secret decoded with only base64 characters kept | the secret set from Windows PowerShell did not decode; same secret value, no rotation | `mobile.yml` |
+| 28 | Tag `mobile-v0.2.0` moved once (6e61453 -> 6df091f) | first tag run failed at signing and produced nothing; no release ever existed on the old commit | MOBILE_RELEASE.md |
+| 29 | Known small bug left for 0.2.1: Home "Market gate" row shows the system state | /home has no separate regime field yet; harmless text duplication | next prompt |

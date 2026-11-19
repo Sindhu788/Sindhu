@@ -13,3 +13,4 @@
 | 2026-11-19 | Full phone app (read-only) | Home with the animated SINDHU brain, Wallets, Results, Portfolio Lab, School, Health, Alerts, Journal, Settings, About; English + Hinglish; dark + light; works offline with saved data. Why: see everything from the phone. |
 | 2026-11-19 | Charts | Equity, tracker vs BTC, drawdown, verdict bars and price candles with touch, zoom and 7D/1M/3M/ALL. |
 | 2026-11-19 | Cloud build pipeline | Tests and signed releases run on GitHub Actions because the laptop's Smart App Control blocks Flutter's tools. |
+| 2026-11-20 | App screenshots | 17 screens in English and Hinglish (34 images) in docs/book_assets/mobile/, made by the cloud test run with the live data samples. |
