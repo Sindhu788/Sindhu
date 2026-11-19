@@ -57,13 +57,36 @@ def envelope(request, data, status=200, error=None):
     raw = json.dumps(body, default=str, separators=(",", ":"))
     if error is None:
         etag = '"' + hashlib.sha256(json.dumps(body["data"], default=str, sort_keys=True).encode()).hexdigest()[:32] + '"'
-        if request is not None and request.headers.get("if-none-match") == etag:
+        # The host's proxy gzips answers and turns the ETag into a weak W/"..." one: compare without the W/ prefix.
+        sent = [t.strip()[2:] if t.strip().startswith("W/") else t.strip() for t in (request.headers.get("if-none-match") or "").split(",")] \
+            if request is not None else []
+        if etag in sent:
             return Response(status_code=304, headers={"ETag": etag, "Cache-Control": "private, no-cache"})
         return Response(raw, status_code=status, media_type="application/json", headers={"ETag": etag, "Cache-Control": "private, no-cache"})
     return Response(raw, status_code=status, media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
-def snapshot(key, fn, ttl=SNAP_TTL_S):
+TTL_BY_KIND = {"school": 1800, "results": 300, "lab": 300}     # slow, slowly changing builders (School takes ~2 min cold)
+
+
+def warm(kinds=("school", "results")):
+    """Called by the 10-minute watcher tick: rebuilds slow snapshots in the background so a phone never waits for them."""
+    fns = {"school": b_school, "results": b_results, "lab": b_lab}
+    for k in kinds:
+        with _snap_lock:
+            hit = _snap.get((k,))
+        if hit and time.time() - hit[0] < TTL_BY_KIND.get(k, SNAP_TTL_S) - 700:     # still fresh past the next 10-min tick
+            continue
+        try:
+            val = fns[k]()
+            with _snap_lock:
+                _snap[(k,)] = (time.time(), val)
+        except Exception:
+            pass
+
+
+def snapshot(key, fn, ttl=None):
+    ttl = TTL_BY_KIND.get(key[0], SNAP_TTL_S) if ttl is None else ttl
     now = time.time()
     with _snap_lock:
         hit = _snap.get(key)

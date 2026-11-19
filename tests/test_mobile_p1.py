@@ -452,3 +452,22 @@ def test_first_backup_made_at_once_then_weekly(db, monkeypatch):
     m1_watch._maybe_backup(datetime(2026, 11, 22, 2, 0, tzinfo=UTC))                    # Sunday, 3 days later: nothing
     m1_watch._maybe_backup(datetime(2026, 11, 29, 2, 0, tzinfo=UTC))                    # next Sunday: weekly
     assert made == ["initial", "weekly"]
+
+
+def test_weak_etag_from_proxy_still_gives_304(client):
+    b = _paired(client)
+    h = {"Authorization": "Bearer " + b["access_token"]}
+    e = client.get("/api/mobile/v1/wallets", headers=h).headers["etag"]
+    assert client.get("/api/mobile/v1/wallets", headers={**h, "If-None-Match": "W/" + e}).status_code == 304
+    assert client.get("/api/mobile/v1/wallets", headers={**h, "If-None-Match": 'W/"other", ' + e}).status_code == 304
+
+
+def test_warm_skips_fresh_snapshots(monkeypatch):
+    from sindhu_web.api import mobile_v1
+    mobile_v1.clear_snapshots()
+    calls = []
+    monkeypatch.setattr(mobile_v1, "b_school", lambda: calls.append(1) or {"x": 1})
+    monkeypatch.setattr(mobile_v1, "b_results", lambda: {"r": 1})
+    mobile_v1.warm(); mobile_v1.warm()
+    assert calls == [1]                                          # second tick: snapshot still fresh, no rebuild
+    assert mobile_v1.snapshot(("school",), lambda: {"never": 1}) == {"x": 1}
