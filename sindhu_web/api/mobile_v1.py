@@ -69,20 +69,52 @@ def envelope(request, data, status=200, error=None):
 TTL_BY_KIND = {"school": 1800, "results": 300, "lab": 300}     # slow, slowly changing builders (School takes ~2 min cold)
 
 
-def warm(kinds=("school", "results")):
-    """Called by the 10-minute watcher tick: rebuilds slow snapshots in the background so a phone never waits for them."""
+_building = set()          # slow kinds being rebuilt right now (single flight)
+
+
+def _build_slow(kind):
+    """Rebuild one slow snapshot; only one build per kind at a time. Never raises."""
     fns = {"school": b_school, "results": b_results, "lab": b_lab}
+    with _snap_lock:
+        if kind in _building:
+            return
+        _building.add(kind)
+    try:
+        val = fns[kind]()
+        with _snap_lock:
+            _snap[(kind,)] = (time.time(), val)
+    except Exception:
+        pass
+    finally:
+        with _snap_lock:
+            _building.discard(kind)
+
+
+def _build_slow_bg(kind):
+    threading.Thread(target=_build_slow, args=(kind,), daemon=True, name=f"mobile-warm-{kind}").start()
+
+
+def warm(kinds=("school", "results")):
+    """Called by the 10-minute watcher tick: rebuilds slow snapshots before they go stale so a phone never waits for them."""
     for k in kinds:
         with _snap_lock:
             hit = _snap.get((k,))
         if hit and time.time() - hit[0] < TTL_BY_KIND.get(k, SNAP_TTL_S) - 700:     # still fresh past the next 10-min tick
             continue
-        try:
-            val = fns[k]()
-            with _snap_lock:
-                _snap[(k,)] = (time.time(), val)
-        except Exception:
-            pass
+        _build_slow(k)
+
+
+def slow_snapshot(kind):
+    """Slow screens never compute inside a request: fresh copy -> serve; stale copy -> serve it and refresh in the background;
+    no copy yet -> start a background build and answer {"warming": true} at once (the app retries)."""
+    with _snap_lock:
+        hit = _snap.get((kind,))
+    if hit is None:
+        _build_slow_bg(kind)
+        return {"warming": True, "retry_after_s": 30, "paper_only": True}
+    if time.time() - hit[0] >= TTL_BY_KIND.get(kind, SNAP_TTL_S):
+        _build_slow_bg(kind)
+    return hit[1]
 
 
 def snapshot(key, fn, ttl=None):
@@ -327,7 +359,7 @@ def _serve(request, endpoint, kind, fn, *args):
     if is_demo(dev):
         return envelope(request, _demo(kind))
     try:
-        data = snapshot((kind,) + args, lambda: fn(*args))
+        data = slow_snapshot(kind) if (kind in TTL_BY_KIND and not args) else snapshot((kind,) + args, lambda: fn(*args))
     except KeyError:
         return envelope(request, None, 404, "not_found")
     except Exception as e:
