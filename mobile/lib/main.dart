@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/providers.dart';
@@ -12,8 +12,7 @@ import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Hive.initFlutter();
-  final cache = HiveApiCache(await Hive.openBox<String>('api_cache_v1'));
+  final cache = await HiveApiCache.open((await getApplicationSupportDirectory()).path);
   final prefs = await SharedPreferences.getInstance();
   runApp(ProviderScope(
     overrides: [cacheProvider.overrideWithValue(cache), prefsProvider.overrideWithValue(prefs)],
