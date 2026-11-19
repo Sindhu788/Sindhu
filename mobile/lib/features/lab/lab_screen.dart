@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme.dart';
@@ -25,6 +26,19 @@ class LabScreen extends ConsumerWidget {
           final primary = Theme.of(context).colorScheme.primary;
           final inMkt = (savt?.inMarket.isNotEmpty ?? false) ? savt!.inMarket.last : null;
           return [
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.science),
+                title: Text(l.labwEntry, style: const TextStyle(fontWeight: FontWeight.w600)),
+                subtitle: Text(l.labwEntrySub),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  tapHaptic();
+                  context.go('/lab/wallets');
+                },
+              ),
+            ),
+            gap(),
             Text(l.labSub, style: TextStyle(color: Tok.mutedOf(context))),
             gap(),
             TileGrid(children: [

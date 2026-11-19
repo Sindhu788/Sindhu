@@ -5,6 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/api.dart';
 import '../core/cache.dart';
+import '../core/control.dart';
+import '../core/update_check.dart';
 import '../data/models.dart';
 import '../data/repository.dart';
 
@@ -74,3 +76,25 @@ final healthProvider = FutureProvider.autoDispose<Loaded<HealthData>>((ref) => r
 final alertsProvider = FutureProvider.autoDispose<Loaded<List<AlertItem>>>((ref) => ref.watch(repoProvider).alerts());
 final candlesProvider =
     FutureProvider.autoDispose.family<Loaded<List<Candle>>, (String, String)>((ref, k) => ref.watch(repoProvider).candles(k.$1, k.$2));
+
+// ------------------------------------------------------------------ Mobile P3: LAB wallets, owner controls, update check
+final labWalletsProvider = FutureProvider.autoDispose<Loaded<LabOverview>>((ref) => ref.watch(repoProvider).labWallets());
+final labWalletProvider = FutureProvider.autoDispose.family<Loaded<LabWalletDetail>, String>((ref, id) => ref.watch(repoProvider).labWallet(id));
+final labEquityProvider = FutureProvider.autoDispose.family<Loaded<LabEquity>, String>((ref, id) => ref.watch(repoProvider).labEquity(id));
+final controlProvider = Provider<ControlClient>((ref) => ControlClient(ref.watch(apiProvider)));
+final updateCheckProvider = Provider<UpdateCheck>((ref) => UpdateCheck(ref.watch(apiProvider), ref.watch(prefsProvider)));
+
+/// Latest known update info: the cached answer at once, then (at most every 6 h) a fresh one from /app_version.
+class UpdateNotifier extends StateNotifier<AppVersionInfo?> {
+  UpdateNotifier(this.check) : super(check.cached()) {
+    refresh();
+  }
+  final UpdateCheck check;
+  Future<AppVersionInfo?> refresh({bool force = false}) async {
+    final i = await check.check(force: force);
+    if (mounted) state = i;
+    return i;
+  }
+}
+
+final updateProvider = StateNotifierProvider<UpdateNotifier, AppVersionInfo?>((ref) => UpdateNotifier(ref.watch(updateCheckProvider)));

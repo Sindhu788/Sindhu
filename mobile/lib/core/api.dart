@@ -211,6 +211,22 @@ class Api {
 
   Future<Map<String, dynamic>> meta() async => (await get('/meta', auth: false)).data;
 
+  /// POST (owner controls). Never cached, never retried automatically (an Idempotency-Key protects a manual retry).
+  Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body, {Map<String, String>? headers}) async {
+    var r = await _send('POST', path, body: body, headers: headers);
+    if (r.statusCode == 401 && await _refreshOnce()) r = await _send('POST', path, body: body, headers: headers);
+    final text = (r.data as String?) ?? '';
+    Map<String, dynamic>? j;
+    try {
+      j = text.isEmpty ? null : _decode(text);
+    } catch (_) {
+      j = null;
+    }
+    if (r.statusCode == 200 && j != null && j['ok'] == true) return (j['data'] as Map<String, dynamic>?) ?? <String, dynamic>{};
+    if (r.statusCode == 401) onUnpaired?.call();
+    throw AppError.fromStatus(r.statusCode ?? 0, j?['error'] as String?);
+  }
+
   Future<void> pair(String code, String deviceName) async {
     final r = await _send('POST', '/pair', body: {'code': code, 'device_name': deviceName}, auth: false);
     final raw = r.data;

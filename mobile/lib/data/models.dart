@@ -345,3 +345,78 @@ class Candle {
   factory Candle.fromJson(Map<String, dynamic> j) =>
       Candle(DateTime.fromMillisecondsSinceEpoch(_i(j['t']), isUtc: true), _d(j['o']) ?? 0, _d(j['h']) ?? 0, _d(j['l']) ?? 0, _d(j['c']) ?? 0);
 }
+
+// ------------------------------------------------------------------ Mobile P3: five backtest-bucket LAB wallets (research only)
+class LabWalletCard {
+  LabWalletCard({required this.id, required this.name, required this.rule, required this.members, required this.equity,
+      required this.pnl, required this.pnlPct, required this.status, required this.statusText, required this.open, required this.closed});
+  final String id, name, rule, status, statusText;
+  final int members, open, closed;
+  final double? equity, pnl, pnlPct;
+  bool get empty => status == 'empty';
+  bool get paused => status == 'paused';
+  factory LabWalletCard.fromJson(Map<String, dynamic> j) => LabWalletCard(
+      id: _s(j['id']), name: _s(j['name']), rule: _s(j['rule']), members: _i(j['members']), equity: _d(j['equity']), pnl: _d(j['pnl']),
+      pnlPct: _d(j['pnl_pct']), status: _s(j['status'], 'empty'), statusText: _s(j['status_text']), open: _i(j['open_positions']),
+      closed: _i(j['closed_trades']));
+}
+
+class LabOverview {
+  LabOverview(this.disclaimer, this.snapshotId, this.computedAt, this.wallets, this.overlap, this.ineligible, this.demo);
+  final String disclaimer, snapshotId, computedAt;
+  final List<LabWalletCard> wallets;
+  final List<String> overlap;
+  final int ineligible;
+  final bool demo;
+  factory LabOverview.fromJson(Map<String, dynamic> j) {
+    final s = _m(j['snapshot']);
+    return LabOverview(_s(j['disclaimer']), _s(s['snapshot_id']), _s(s['computed_at']),
+        _l(j['wallets']).map((e) => LabWalletCard.fromJson(_m(e))).toList(),
+        _l(j['in_more_than_one']).map((e) => _s(_m(e)['strategy_id'])).toList(), _l(j['ineligible']).length, j['demo'] == true);
+  }
+}
+
+class LabMember {
+  LabMember(this.id, this.name, this.winPct, this.trades, this.netR, this.verdict, this.signal, this.equity, this.paperTrades, this.paperPnl);
+  final String id, name, verdict, signal;
+  final double? winPct, netR, equity, paperPnl;
+  final int trades, paperTrades;
+  factory LabMember.fromJson(Map<String, dynamic> j) => LabMember(_s(j['strategy_id']), _s(j['name'], _s(j['strategy_id'])),
+      _d(j['backtest_win_pct']), _i(j['backtest_trades']), _d(j['backtest_net_r']), _s(j['verdict']), _s(j['signal_status']),
+      _d(j['equity']), _i(j['paper_trades']), _d(j['paper_pnl']));
+}
+
+class LabWalletDetail {
+  LabWalletDetail(this.card, this.disclaimer, this.members, this.open);
+  final LabWalletCard card;
+  final String disclaimer;
+  final List<LabMember> members;
+  final List<Position> open;
+  factory LabWalletDetail.fromJson(Map<String, dynamic> j) => LabWalletDetail(LabWalletCard.fromJson(j), _s(j['disclaimer']),
+      _l(j['members_list']).map((e) => LabMember.fromJson(_m(e))).toList(), _l(j['open']).map((e) => Position(_m(e))).toList());
+}
+
+class LabEquity {
+  LabEquity(this.points, this.startCash);
+  final List<Point> points;
+  final double startCash;
+  factory LabEquity.fromJson(Map<String, dynamic> j) {
+    final pts = <Point>[];
+    for (final e in _l(j['points'])) {
+      final m = _m(e), t = DateTime.tryParse(_s(m['at'])), v = _d(m['equity']);
+      if (t != null && v != null) pts.add(Point(t.toUtc(), v));
+    }
+    return LabEquity(pts, _d(j['start_cash']) ?? 0);
+  }
+}
+
+// ------------------------------------------------------------------ Mobile P3 Part E: update check
+class AppVersionInfo {
+  AppVersionInfo(this.latest, this.minSupported, this.notes, this.publishedAt);
+  final String latest, minSupported, notes, publishedAt;
+  factory AppVersionInfo.fromJson(Map<String, dynamic> j) => AppVersionInfo(_s(j['latest_version'], '0.0.0'),
+      _s(j['min_supported_version'], '0.0.0'), _s(j['release_notes']), _s(j['published_at']));
+  Map<String, dynamic> toJson() => {'latest_version': latest, 'min_supported_version': minSupported, 'release_notes': notes, 'published_at': publishedAt};
+  bool updateAvailable(String current) => versionLess(current, latest);
+  bool mustUpdate(String current) => versionLess(current, minSupported);
+}

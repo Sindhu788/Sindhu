@@ -1068,6 +1068,462 @@ abstract class L {
   /// In en, this message translates to:
   /// **'DEMO DATA (synthetic)'**
   String get demo;
+
+  /// No description provided for @errForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allowed. Nothing was changed.'**
+  String get errForbidden;
+
+  /// No description provided for @labwEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'5 LAB research wallets'**
+  String get labwEntry;
+
+  /// No description provided for @labwEntrySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategies grouped by past backtest results (paper, research only)'**
+  String get labwEntrySub;
+
+  /// No description provided for @labwTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'LAB wallets'**
+  String get labwTitle;
+
+  /// No description provided for @labwDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Research only. These groups describe past backtests; they are not evidence of future edge. Most tested strategies failed robustness checks.'**
+  String get labwDisclaimer;
+
+  /// No description provided for @labwActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get labwActive;
+
+  /// No description provided for @labwPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get labwPaused;
+
+  /// No description provided for @labwEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get labwEmpty;
+
+  /// No description provided for @labwNoEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'No eligible strategy'**
+  String get labwNoEligible;
+
+  /// No description provided for @labwMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} strategies'**
+  String labwMembers(int n);
+
+  /// No description provided for @labwEquity.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper equity'**
+  String get labwEquity;
+
+  /// No description provided for @labwPnl.
+  ///
+  /// In en, this message translates to:
+  /// **'P&L'**
+  String get labwPnl;
+
+  /// No description provided for @labwOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open positions'**
+  String get labwOpen;
+
+  /// No description provided for @labwOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategies in more than one wallet'**
+  String get labwOverlap;
+
+  /// No description provided for @labwIneligible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not eligible (under 50 backtest trades)'**
+  String get labwIneligible;
+
+  /// No description provided for @labwSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Frozen snapshot'**
+  String get labwSnapshot;
+
+  /// No description provided for @labwMembersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get labwMembersTitle;
+
+  /// No description provided for @labwEquityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper equity curve'**
+  String get labwEquityTitle;
+
+  /// No description provided for @labwEquityWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The curve starts after the first hourly points are recorded.'**
+  String get labwEquityWaiting;
+
+  /// No description provided for @labwWin.
+  ///
+  /// In en, this message translates to:
+  /// **'Backtest win {v}'**
+  String labwWin(String v);
+
+  /// No description provided for @labwTrades.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} backtest trades'**
+  String labwTrades(int n);
+
+  /// No description provided for @labwNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net {v} R'**
+  String labwNet(String v);
+
+  /// No description provided for @labwPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper: {n} trades, {pnl}'**
+  String labwPaper(int n, String pnl);
+
+  /// No description provided for @labwSignalLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live signal from the research engine'**
+  String get labwSignalLive;
+
+  /// No description provided for @labwSignalPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused in the research engine (no new signals now)'**
+  String get labwSignalPaused;
+
+  /// No description provided for @labwSignalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backtest only: no live signal source'**
+  String get labwSignalNone;
+
+  /// No description provided for @labwPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause new entries'**
+  String get labwPause;
+
+  /// No description provided for @labwResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get labwResume;
+
+  /// No description provided for @labwPauseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause {id}?'**
+  String labwPauseTitle(String id);
+
+  /// No description provided for @labwResumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume {id}?'**
+  String labwResumeTitle(String id);
+
+  /// No description provided for @labwPauseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This wallet will not open new paper positions. Open positions still close normally. MAIN and its forward test are not touched.'**
+  String get labwPauseBody;
+
+  /// No description provided for @labwResumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This wallet will mirror new research signals again. Paper only.'**
+  String get labwResumeBody;
+
+  /// No description provided for @labwPausedOk.
+  ///
+  /// In en, this message translates to:
+  /// **'{id} paused.'**
+  String labwPausedOk(String id);
+
+  /// No description provided for @labwResumedOk.
+  ///
+  /// In en, this message translates to:
+  /// **'{id} running again.'**
+  String labwResumedOk(String id);
+
+  /// No description provided for @labwTradesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed paper trades'**
+  String get labwTradesTitle;
+
+  /// No description provided for @labwNoTrades.
+  ///
+  /// In en, this message translates to:
+  /// **'No closed paper trades yet.'**
+  String get labwNoTrades;
+
+  /// No description provided for @labwLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get labwLoadMore;
+
+  /// No description provided for @controlFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done: {why}'**
+  String controlFailed(String why);
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN'**
+  String get lockTitle;
+
+  /// No description provided for @lockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SINDHU is locked'**
+  String get lockSubtitle;
+
+  /// No description provided for @lockDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} digits entered'**
+  String lockDigits(int n, int total);
+
+  /// No description provided for @lockBackspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete last digit'**
+  String get lockBackspace;
+
+  /// No description provided for @lockLockedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong PINs. Try again in {time}.'**
+  String lockLockedOut(String time);
+
+  /// No description provided for @lockUseBiometric.
+  ///
+  /// In en, this message translates to:
+  /// **'Use fingerprint'**
+  String get lockUseBiometric;
+
+  /// No description provided for @lockBiometricReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock SINDHU'**
+  String get lockBiometricReason;
+
+  /// No description provided for @lockWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN. {left} tries left before a pause.'**
+  String lockWrong(int left);
+
+  /// No description provided for @lockSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a 6-digit PIN'**
+  String get lockSetTitle;
+
+  /// No description provided for @lockConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the PIN again'**
+  String get lockConfirmTitle;
+
+  /// No description provided for @lockSetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN stays on this phone only (stored as a hash). Do not use your bank PIN.'**
+  String get lockSetHelp;
+
+  /// No description provided for @lockMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two PINs were different. Start again.'**
+  String get lockMismatch;
+
+  /// No description provided for @lockNeedPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an app PIN first (Settings).'**
+  String get lockNeedPin;
+
+  /// No description provided for @lockConfirmOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it is you'**
+  String get lockConfirmOwner;
+
+  /// No description provided for @lockConfirmOwnerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner actions always need a fresh PIN or fingerprint.'**
+  String get lockConfirmOwnerHelp;
+
+  /// No description provided for @lockPinChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN changed.'**
+  String get lockPinChanged;
+
+  /// No description provided for @lockSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get lockSettingsTitle;
+
+  /// No description provided for @lockSettingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Locks when the app starts and after 60 seconds in the background. Works offline.'**
+  String get lockSettingsHelp;
+
+  /// No description provided for @lockChangePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get lockChangePin;
+
+  /// No description provided for @lockBiometric.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint unlock'**
+  String get lockBiometric;
+
+  /// No description provided for @lockBiometricHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. The PIN always works too.'**
+  String get lockBiometricHelp;
+
+  /// No description provided for @lockBiometricMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No fingerprint is set up on this phone.'**
+  String get lockBiometricMissing;
+
+  /// No description provided for @lockNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock now'**
+  String get lockNow;
+
+  /// No description provided for @lockAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-lock'**
+  String get lockAuto;
+
+  /// No description provided for @lockAutoValue.
+  ///
+  /// In en, this message translates to:
+  /// **'after {s} s in background'**
+  String lockAutoValue(int s);
+
+  /// No description provided for @updateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates'**
+  String get updateTitle;
+
+  /// No description provided for @updateThis.
+  ///
+  /// In en, this message translates to:
+  /// **'This app'**
+  String get updateThis;
+
+  /// No description provided for @updateLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get updateLatest;
+
+  /// No description provided for @updateChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last checked'**
+  String get updateChecked;
+
+  /// No description provided for @updateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the latest version.'**
+  String get updateNone;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available: {latest} (you have {current}). See INSTALL_ON_PHONE.'**
+  String updateAvailable(String latest, String current);
+
+  /// No description provided for @updateDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get updateDismiss;
+
+  /// No description provided for @updateCheckNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get updateCheckNow;
+
+  /// No description provided for @updateNeededTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update needed'**
+  String get updateNeededTitle;
+
+  /// No description provided for @updateNeededBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This app ({current}) is older than the oldest supported version ({min}). Install version {latest} from the release folder.'**
+  String updateNeededBody(String current, String min, String latest);
+
+  /// No description provided for @pushTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get pushTitle;
+
+  /// No description provided for @pushOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Needs the owner Firebase setup first (OWNER_TODO). Telegram alerts keep working.'**
+  String get pushOff;
+
+  /// No description provided for @pushOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On: health alerts and the daily 08:00 PKT All OK.'**
+  String get pushOn;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -8,6 +8,7 @@ import 'app/providers.dart';
 import 'app/router.dart';
 import 'core/cache.dart';
 import 'core/theme.dart';
+import 'features/lock/lock_screen.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
@@ -48,7 +49,8 @@ class _SindhuAppState extends ConsumerState<SindhuApp> {
       // Large system fonts are respected up to 1.3x (beyond that layouts would overflow on 360 dp phones).
       builder: (context, child) {
         final mq = MediaQuery.of(context);
-        return MediaQuery(data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.3)), child: child!);
+        // App lock (Part C) covers the whole router: locked = nothing underneath is visible, touchable or read by TalkBack.
+        return MediaQuery(data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.3)), child: LockGate(child: child!));
       },
       routerConfig: ref.watch(routerProvider),
     );

@@ -19,8 +19,8 @@ Flutter tests/builds only on GitHub Actions (Smart App Control). Local: only the
 | part | status | evidence |
 |---|---|---|
 | 0 gate + baseline | DONE | above |
-| A LAB wallets | pending | |
-| B owner controls | pending | |
+| A LAB wallets | DONE, live verified | commit 463ce5a (deploy 3841656 live 21:43 UTC); migration mobile_p3_lab_wallets_and_control applied (RLS 86/86, anon 0); snapshot LABSNAP-20261119214549-e012be: LAB-1 2, LAB-2 9, LAB-3 14, LAB-4 13, LAB-5 3; SQL cross-check 41/41 rows, 0 missing, 0 extra; 4 ineligible (<50 trades); local tests 29/29 + related 95/95 |
+| B owner controls | DONE (server), live verified | live: no control token 403, no reauth 403, MAIN 403 main_forbidden, non-allow-listed 403, pause/resume LAB-4 200 (state back to resumed), replay 200 replayed, 6th action 429; audit rows for all; control token stored as SHA-256 only; MAIN unchanged. App side: Part F |
 | C app lock | pending | |
 | D push | pending | |
 | E update check | pending | |

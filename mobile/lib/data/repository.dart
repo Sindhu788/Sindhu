@@ -28,6 +28,13 @@ class Repo {
   Future<Loaded<HealthData>> health() => _get('/system/health', HealthData.fromJson);
   Future<Loaded<List<AlertItem>>> alerts() =>
       _get('/alerts', (j) => ((j['items'] as List?) ?? const []).map((e) => AlertItem.fromJson(e as Map<String, dynamic>)).toList());
+  // Mobile P3: five backtest-bucket LAB wallets (research only)
+  Future<Loaded<LabOverview>> labWallets() => _get('/lab/wallets', LabOverview.fromJson);
+  Future<Loaded<LabWalletDetail>> labWallet(String id) => _get('/lab/wallets/${Uri.encodeComponent(id)}', LabWalletDetail.fromJson);
+  Future<Loaded<Page<Position>>> labTrades(String id, int page) =>
+      _get('/lab/wallets/${Uri.encodeComponent(id)}/trades?page=$page', (j) => Page.fromJson(j, Position.new));
+  Future<Loaded<LabEquity>> labEquity(String id) => _get('/lab/wallets/${Uri.encodeComponent(id)}/equity', LabEquity.fromJson);
+
   Future<Loaded<List<Candle>>> candles(String symbol, String tf) => _get('/candles?symbol=$symbol&tf=$tf&limit=120',
       (j) => ((j['candles'] as List?) ?? const []).map((e) => Candle.fromJson(e as Map<String, dynamic>)).toList());
 }
