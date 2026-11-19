@@ -10,7 +10,7 @@ Long jobs: Terminal-panel tabs. Push helper (github.com is flaky here): `scripts
 ## Parts
 | part | status | note |
 |---|---|---|
-| A release pipeline | **BLOCKED (gh login)** | gh 2.105.0 installed (checksum ok). Device login failed 3x: GitHub's token endpoint timed out on this network. Workflow + one-command release script ready (`scripts/m2_release.ps1`). |
+| A release pipeline | DONE | gh logged in; 4 secrets set (names only); tag mobile-v0.2.0 -> signed AAB + APK in D:sindhu_releases| A release pipeline | **BLOCKED (gh login)** | gh 2.105.0 installed (checksum ok). Device login failed 3x: GitHub's token endpoint timed out on this network. Workflow + one-command release script ready (`scripts/m2_release.ps1`). |.2.0, checksums + signature verified locally |
 | B RLS lock-down | **DONE, live verified** | 78/78 RLS on, 0 anon grants, advisor ERROR gone, app writes fine, rollback SQL ready |
 | C architecture | DONE | Riverpod, go_router (5-tab shell), dio + Auth/Retry interceptors, ETag + Hive offline cache, error model, ARB EN/Hinglish, isolates for big JSON |
 | D screens | DONE (code) | 17 screens, all states; NOT run on a device in P2 (see G/H) |
@@ -18,13 +18,13 @@ Long jobs: Terminal-panel tabs. Push helper (github.com is flaky here): `scripts
 | F polish/a11y | DONE (code) | tokens, haptics, skeletons, 1.3x font clamp, 360 dp layout tests |
 | G app security | DONE (code) | secure storage, refresh + re-pair, HTTPS only, no pinning (decision 18), FLAG_SECURE toggle, release R8 + obfuscate; APK secret scan runs in CI |
 | H performance | NOT VERIFIED | needs a built app; local builds blocked by Smart App Control |
-| I tests | PARTIAL | local (owner rule: only changed tests): mobile P1+P2 41/41, related 112/112; FULL server suite runs on GitHub Actions (tests.yml) on every push, result needs gh login. Flutter tests written (unit, API, every screen, goldens, screenshots) but run only in CI (results need gh login) |
+| I tests | DONE (CI) | local only changed tests (owner rule): mobile P1+P2 41/41, related 112/112; full server suite green on GitHub Actions (tests.yml) every push; Flutter unit/API/screens/golden/screenshots green in CI. Integration test on a device: NOT VERIFIED (local builds blocked) |
 | J server + live verify | DONE | deploys a14ab93 + 1a3a76f live; all mobile endpoints 401/200 verified; test devices revoked |
-| K docs/screenshots | PARTIAL | docs done; screenshots are produced by CI (artifact) and need gh to download |
+| K docs/screenshots | DONE | 34 screenshots in docs/book_assets/mobile/ from CI run 44608714386 |
 
 ## Blockers found (not changeable by me)
 1. Windows Smart App Control (now fully ON) blocks Flutter's `gen_snapshot`, `font-subset` and `impellerc`: no local flutter test/build. Decision: CI.
-2. github.com token endpoint times out from this network: gh login fails; pushes eventually succeed with retries.
+2. github.com is flaky from this network; gh login done 2026-11-19 (owner approved the device code); pushes use retries.
 
 ## Live verification (2026-11-19, UTC)
 | check | result | status |
@@ -40,6 +40,6 @@ Long jobs: Terminal-panel tabs. Push helper (github.com is flaky here): `scripts
 | MAIN_WALLET | cash 100.00, epoch 2, 0 open, 66 closed (same as preflight) | VERIFIED |
 | test devices revoked | Emulator-test, curl-test, p2-contract all revoked | VERIFIED |
 | deploys | a14ab93, 1a3a76f, 1819d01 live | VERIFIED |
-| CI run of the Flutter tests / goldens / screenshots | pushed; result needs gh login to read | NOT VERIFIED |
-| signed release AAB/APK, signature match | blocked by gh login (secrets + tag) | NOT VERIFIED |
+| CI run of the Flutter tests / goldens / screenshots | run 44608714386 (6e61453): analyze, 60/60 tests, 34 goldens + 34 screenshots, debug APK: success | VERIFIED |
+| signed release AAB/APK, signature match | run 44613639055, tag mobile-v0.2.0 (6df091f): AAB 54,979,047 B, APK 55,928,998 B; SHA256SUMS OK locally; apksigner v2 verifies; cert SHA-256 92:2C:42:...:40:DD = upload key; secret scan clean | VERIFIED |
 | app on emulator / phone (P2 build), performance | local builds blocked by Smart App Control | NOT VERIFIED |
