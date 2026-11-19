@@ -26,12 +26,12 @@ Flutter tests/builds only on GitHub Actions (Smart App Control). Local: only the
 | E update check | DONE | live /app_version 200; app check every 6 h, banner + force screen (tests); App Distribution BLOCKED (needs Firebase); PLAY_STORE_PLAN updated, nothing submitted |
 | F LAB screens | DONE (CI), NOT VERIFIED on a phone | overview + detail + pause/resume; screenshots 18/19 in 4 variants (run 44625594485) |
 | G security audit | DONE | docs/MOBILE_SECURITY.md table: all server checks PASS with live evidence; anon key 86/86 tables 401; logs 0 secret hits; APK checks run in the release workflow (Part H) |
-| H release v1.0.0 | pending | |
+| H release v1.0.0 | DONE | tag mobile-v1.0.0 -> c798d25, run 44629022189 green (1st try); D:\sindhu_releases.0.0: APK 56,832,288 B sha fb7282235c4b..., AAB 56,010,042 B sha c78688a03644...; sha256sum -c OK; apksigner Verifies v2 (laptop); cert = upload key 92:2C:...:40:DD; secret scan clean; no cleartext; RELEASE_NOTES.md + 88 screenshots |
 | I docs | DONE | LAB_WALLETS (new), MOBILE_API, MOBILE_SECURITY, MOBILE_DECISIONS 30-45, MOBILE_SCREENS, MOBILE_DESIGN_SYSTEM (restyle), INSTALL_ON_PHONE (Hinglish), OWNER_TODO, PLAY_STORE_PLAN, BOOK_UPDATES, CHANGELOG |
 | J deploy + live verify | pending | |
 | K D: organisation | pending | |
 | L folder report | pending | |
-| M UI review kit | pending | |
+| M UI review kit | DONE | 88 screenshots (22 screens x dark/light x EN/Hinglish) in D:\sindhu_releases.0.0\screenshots; docs/UI_REVIEW.md; restyle guide in MOBILE_DESIGN_SYSTEM.md |
 | N final report | pending | |
 
 ## Extra fixes found tonight
