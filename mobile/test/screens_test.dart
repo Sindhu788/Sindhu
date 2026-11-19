@@ -46,9 +46,10 @@ void main() {
   testWidgets('home: data, paper-only text and alert badge', (t) async {
     await pumpScreen(t, const HomeScreen(), await testOverrides(FakeAdapter()));
     await settle(t);
-    // top of the lazy list first (it is disposed once scrolled away), then scroll to the footer
-    expect(find.textContaining('NO ELIGIBLE STRATEGY'), findsWidgets);
+    // lazy list: scroll to each item in order (items are disposed once scrolled away)
     expect(find.text('1'), findsWidgets); // one open alert in the fixture (app bar badge)
+    await t.scrollUntilVisible(find.textContaining('NO ELIGIBLE STRATEGY'), 200);
+    expect(find.textContaining('NO ELIGIBLE STRATEGY'), findsWidgets);
     await t.scrollUntilVisible(find.text('Paper only: no real money, no orders.'), 300);
     expect(find.text('Paper only: no real money, no orders.'), findsOneWidget);
   });
