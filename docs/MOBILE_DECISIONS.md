@@ -35,3 +35,19 @@
 | 27 | Keystore secret decoded with only base64 characters kept | the secret set from Windows PowerShell did not decode; same secret value, no rotation | `mobile.yml` |
 | 28 | Tag `mobile-v0.2.0` moved once (6e61453 -> 6df091f) | first tag run failed at signing and produced nothing; no release ever existed on the old commit | MOBILE_RELEASE.md |
 | 29 | Known small bug left for 0.2.1: Home "Market gate" row shows the system state | /home has no separate regime field yet; harmless text duplication | next prompt |
+| 30 | LAB data source = `backtest_runs` stage 'lockbox', newest per strategy; eligibility >= 50 lockbox trades | the lockbox row is the run that carries the recorded verdict of the frozen config; design rows are in-sample | `paper_trading/lab_buckets.py`, docs/LAB_WALLETS.md |
+| 31 | New LAB tables are `lab_wallet_positions` / `lab_trades` etc., NOT `lab_positions` | `lab_positions` / `lab_journal` already belong to the older multi-wallet LAB system; reusing them would mix two systems | docs/LAB_WALLETS.md |
+| 32 | LAB-5 uses the stored `net_r` (engine costs >= 0.14 %/side), not a re-run at exactly 0.10 % + 0.05 % | per-trade data is not stored with the result; re-running backtests is out of scope and would touch research configs | docs/LAB_WALLETS.md |
+| 33 | LAB signals only mirror research positions (existing `multi_wallet.on_offer` / `on_research_close` hooks); both long and short mirrored | prompt rule: reuse existing signal paths, no new strategy logic; a mirror keeps the strategy's own side, stop and target | `lab_buckets.on_signal` |
+| 34 | Member risk = its frozen `risk_pct` (1 % for all 42) of the member's sub-allocation | "same risk logic as each strategy's own frozen rules, scaled to its sub-allocation" | `lab_buckets._risk_pct` |
+| 35 | Owner role = a non-demo device paired with the owner's one-time code | only the owner can create pairing codes (web login / Telegram); no new role table needed | `mobile_control.is_owner` |
+| 36 | The server trusts the app's fresh PIN/biometric re-check for /control/session | the PIN never leaves the phone (by design); the device token + 2-minute freshness + allow-list limit the damage | docs/MOBILE_SECURITY.md |
+| 37 | Control actions in one endpoint with an allow-list (`/control/action`) | one place to audit, rate-limit and reject (MAIN -> 403) | `sindhu_web/mobile_control.py` |
+| 38 | App lock overlay above the router (own Overlay), not a route | back navigation and deep links cannot reveal or skip it; the app's navigation state is kept while locked | `lock_screen.dart` |
+| 39 | PIN hash = 20 000 rounds of HMAC-SHA256 with a random salt (package `crypto`) | no plain PIN anywhere; slows guessing even if storage leaks; no native crypto plugin needed | `core/app_lock.dart` |
+| 40 | MainActivity -> FlutterFragmentActivity | required by `local_auth` (fingerprint) | `MainActivity.kt` |
+| 41 | Push (Part D) BLOCKED: flag only, no Firebase packages in the build | no Firebase project / config exists; adding firebase packages without `google-services.json` would break the build | OWNER_TODO |
+| 42 | Update check: `/app_version` max once per 6 h; never downloads; force screen only below min_supported_version | owner installs APKs by hand (no Play yet) | `core/update_check.dart` |
+| 43 | Home "Market gate" now shows the BTC daily-average reading from the MAIN gate's own cache (fixes 29) | read-only peek, no new download or logic; "--" until the gate has read it | `mobile_v1._regime_text` |
+| 44 | Screenshots in dark + light x English + Hinglish, named NN_screen_theme_lang | UI review kit (Part M) | `test/screenshots_test.dart` |
+| 45 | Lifecycle fix found by test: keep the first background time (Android passes "hidden" again on the way back) | otherwise the 60 s lock never fired | `LockController.onBackground` |

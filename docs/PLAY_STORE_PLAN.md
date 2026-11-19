@@ -40,3 +40,13 @@ Checked 2026-11-18 against official pages:
 - On this laptop the **debug APK builds**, but the **release AAB is blocked by Windows Application Control (Smart App Control)**: it refuses Flutter's unsigned release tools `gen_snapshot.exe` and `font-subset.exe`. I did not change that security setting.
 - Option A (recommended, no laptop change): GitHub Actions workflow `.github/workflows/mobile-release.yml`, MANUAL only. Add repository secrets `UPLOAD_KEYSTORE_B64` (base64 of `D:\sindhu_keys\sindhu-upload.jks`) and `UPLOAD_KEYSTORE_PASSWORD`, then Actions > "mobile release" > Run workflow. The AAB appears as a 7-day artifact. Nothing is published.
 - Option B: you decide whether to allow those two Flutter tools in Windows Security (your choice; I will not do it).
+
+## Mobile P3 update (20 Nov 2026) - still NOT submitted
+- Version 1.0.0 (build 3), same app id `com.sindhuintelligent.sindhu`, same upload key.
+- New permission: `USE_BIOMETRIC` (from local_auth, for the optional fingerprint unlock). Declare it as "app functionality / security".
+- Data safety form: unchanged. The PIN and fingerprint never leave the phone; no new data is collected or shared. Owner controls send
+  only the action name and target (e.g. "lab_pause LAB-4") to the owner's own server.
+- Owner actions exist (pause/resume a LAB research wallet, revoke a device, health check). For review, the demo mode still shows
+  only synthetic data and cannot open a control session (demo devices are not owners).
+- Push notifications are off (no Firebase), so no notification permission prompt yet.
+- Nothing was uploaded to Play. Submission stays an owner decision.

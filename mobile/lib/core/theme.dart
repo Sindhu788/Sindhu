@@ -30,7 +30,7 @@ class Tok {
   static Color badOf(BuildContext c) => isDark(c) ? bad : badLight;
   static Color mutedOf(BuildContext c) => isDark(c) ? mutedDark : mutedLight;
   static Color surfaceHighOf(BuildContext c) => isDark(c) ? surfaceHighDark : surfaceHighLight;
-  static Color signOf(BuildContext c, num? v) => v == null || v == 0 ? mutedOf(c) : (v > 0 ? goodOf(c) : badOf(c));
+  static Color signOf(BuildContext c, num? v) => v == null || v.abs() < 0.005 ? mutedOf(c) : (v > 0 ? goodOf(c) : badOf(c));
 }
 
 ThemeData buildTheme(Brightness b) {

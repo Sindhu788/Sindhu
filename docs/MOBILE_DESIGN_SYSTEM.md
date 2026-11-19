@@ -21,7 +21,27 @@ Contrast: text on background and surface is above 7:1 in both themes; muted text
 Font **Inter** (SIL Open Font License), bundled in `mobile/assets/fonts/` (no network fetch). Sizes 12/14/16/20/28; line height 1.4. Spacing scale 4/8/12/16/24. Corner radius 14. Minimum tap target 48 dp. Cards on surface colour, no heavy shadows.
 
 ## Language
-English and Hinglish with an in-app toggle (Settings, remembered on the phone). Every string lives in `mobile/lib/l10n/strings.dart` (`en` and `hi` maps); no hard-coded text in widgets. Numbers use paper-only wording ("nakli paise / paper").
+English and Hinglish with an in-app toggle (Settings, remembered on the phone). Every string lives in the ARB files `mobile/lib/l10n/app_en.arb` (English) and `app_en_IN.arb` (Hinglish); `flutter gen-l10n` (run in CI) builds `app_localizations*.dart`. No hard-coded text in widgets. Numbers use paper-only wording ("nakli paise / paper").
 
 ## Rules
 Paper-only banner text on money screens. No trading imagery. Dark theme default, follows the system when the owner picks "Auto".
+
+## How to restyle quickly (Mobile P3)
+Most visual changes are one-file edits. CI makes new screenshots of every screen, so each change can be checked against
+the images listed in `docs/UI_REVIEW.md`.
+
+| want to change | edit this one place | notes |
+|---|---|---|
+| colours (both themes) | `mobile/lib/core/theme.dart` -> `class Tok` (violet, pink, bg*, surface*, text*, muted*, good/warn/bad + *Light) | `buildTheme()` maps them into Material's ColorScheme; widgets read `Tok.*Of(context)` |
+| font family | `mobile/pubspec.yaml` (`fonts:`) + `fontFamily` in `buildTheme()` | put the .ttf files in `mobile/assets/fonts/` (bundled, no network) |
+| font sizes / weights | `buildTheme()` text theme in `theme.dart` | max text scale 1.3x is set in `lib/main.dart` |
+| spacing | `Tok.s4 .. Tok.s24` in `theme.dart` | used everywhere through `gap()` and paddings |
+| corner radius | `Tok.radius` in `theme.dart` (cards, tiles, buttons) | |
+| cards, tiles, chips | `mobile/lib/widgets/common.dart` (`SectionCard`, `StatTile`, `KV`, `VerdictChip`) and `lab_wallets_screen.dart` (`LabStatusChip`) | change once, every screen follows |
+| charts | `mobile/lib/widgets/charts.dart` (`TimeChart`, `CountBars`, `CandleView`) | line width, fill, grid, tooltip |
+| icons | the `Icons.*` names inside each screen; app icon + splash: `mobile/tool/make_brand.py` -> `mobile/assets/brand/` | |
+| words (EN / Hinglish) | `mobile/lib/l10n/app_en.arb`, `app_en_IN.arb` | keys are shared; Hinglish falls back to English when a key is missing |
+| bottom tabs | `_Shell` in `mobile/lib/app/router.dart` | |
+| lock screen look | `mobile/lib/features/lock/lock_screen.dart` (`PinPad`) | |
+
+Rule of thumb: never put a colour hex or a raw string inside a screen; add a token or an ARB key instead.

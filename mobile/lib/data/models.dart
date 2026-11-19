@@ -49,8 +49,8 @@ class HomeData {
   HomeData({required this.mood, required this.state, required this.sentence, required this.lightColor, required this.idleReason,
       required this.equity, required this.cash, required this.openPositions, required this.dayPnl, required this.epoch,
       required this.lastScan, required this.engineRunning, required this.build, required this.active, required this.shadow,
-      required this.paused, required this.feed, required this.asOf, required this.demo});
-  final String mood, state, sentence, lightColor, idleReason, lastScan, build, asOf;
+      required this.paused, required this.feed, required this.asOf, required this.demo, this.regime = ''});
+  final String mood, state, sentence, lightColor, idleReason, lastScan, build, asOf, regime;
   final double? equity, cash, dayPnl;
   final int openPositions, epoch, active, shadow, paused;
   final bool? engineRunning;
@@ -63,7 +63,8 @@ class HomeData {
       idleReason: _s(j['idle_reason']), equity: _d(w['equity']), cash: _d(w['cash']), openPositions: _i(w['open_positions']),
       dayPnl: _d(w['day_pnl']), epoch: _i(w['epoch']), lastScan: _s(v['last_scan']), engineRunning: v['engine_running'] as bool?,
       build: _s(v['build']), active: _i(s['active']), shadow: _i(s['shadow']), paused: _i(s['paused']),
-      feed: _l(j['feed']).map((e) => FeedItem.fromJson(_m(e))).toList(), asOf: _s(j['as_of']), demo: j['demo'] == true);
+      feed: _l(j['feed']).map((e) => FeedItem.fromJson(_m(e))).toList(), asOf: _s(j['as_of']), demo: j['demo'] == true,
+      regime: j['market_regime'] == j['state'] ? '' : _s(j['market_regime']));
   }
 }
 

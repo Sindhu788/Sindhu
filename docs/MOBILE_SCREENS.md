@@ -1,4 +1,4 @@
-# SINDHU app screens (Mobile P2, read-only)
+# SINDHU app screens (Mobile P2 + P3)
 
 Every screen has: loading skeleton, empty state, error state with "Try again", offline state (saved data + "Offline" banner +
 "Last updated"), pull-to-refresh, English + Hinglish strings (ARB), dark + light theme, TalkBack labels (charts have a text summary).
@@ -23,3 +23,10 @@ Data comes only from `/api/mobile/v1` (same builders as the web dashboard) and i
 | Journal | infinite scroll (latest 500), filters: event, MAIN wallet, UTC day; detail sheet with gates in simple words | `/journal` | |
 | Settings | language, theme, block screenshots (FLAG_SECURE, default off), phone name, paired since, versions, privacy link, copy diagnostics (no secrets), unpair | `/me` | |
 | About | name, publisher, version, open-source licenses | - | |
+| **P3** LAB wallets | the five backtest-bucket research wallets: rule, members, paper equity, P&L, status chip (Active / Paused / Empty), overlap, ineligible count, snapshot id, research disclaimer | `/lab/wallets` | entry card at the top of the Lab tab |
+| **P3** LAB wallet detail | members (backtest win %, trades, net R, signal status, paper trades), equity curve (zoom, tooltip), paged closed trades, pause / resume (owner control), disclaimer | `/lab/wallets/{id}`, `/equity`, `/trades` | empty wallet: "No eligible strategy", no pause button |
+| **P3** App lock | 6-digit PIN pad, fingerprint button, lockout countdown; covers the whole app | phone only | cold start + 60 s background |
+| **P3** Set PIN | choose + confirm a 6-digit PIN (first run, or Settings > Change PIN) | phone only | |
+| **P3** Owner confirm sheet | fresh PIN / fingerprint before any owner action | phone only | then `/control/session` + `/control/action` |
+| **P3** Update banner / Update needed | banner when a newer version exists; full screen only below `min_supported_version` | `/app_version` | max once per 6 h; never auto-installs |
+| **P3** Settings additions | App lock (change PIN, fingerprint, lock now), Updates (this / latest / check now), Push (off until Firebase) | phone + `/app_version` | |

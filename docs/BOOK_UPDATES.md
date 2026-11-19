@@ -14,3 +14,8 @@
 | 2026-11-19 | Charts | Equity, tracker vs BTC, drawdown, verdict bars and price candles with touch, zoom and 7D/1M/3M/ALL. |
 | 2026-11-19 | Cloud build pipeline | Tests and signed releases run on GitHub Actions because the laptop's Smart App Control blocks Flutter's tools. |
 | 2026-11-20 | App screenshots | 17 screens in English and Hinglish (34 images) in docs/book_assets/mobile/, made by the cloud test run with the live data samples. |
+| 2026-11-20 | Five LAB research wallets | 42 existing strategies sorted by their stored out-of-sample backtest into five paper groups (high / mid / low-mid / low win rate, and "backtest profitable"), each with 100 USD paper money. They copy the research engine's own trades. Why: watch whether past backtest groups mean anything on new data - with the honest note that most strategies failed robustness checks. |
+| 2026-11-20 | Owner controls from the phone | Only three safe actions: pause/resume a LAB wallet, revoke a phone, run a health check. MAIN can never be touched from the phone; every action needs a fresh PIN, is rate-limited, logged and reported on Telegram. |
+| 2026-11-20 | App lock | 6-digit PIN (stored only as a hash) + optional fingerprint; locks on start and after one minute in the background. |
+| 2026-11-20 | Update check | The app tells the owner when a newer version exists (no auto-install). |
+| 2026-11-20 | Market gate text fixed | Home now shows the real BTC daily-average reading instead of repeating the system state. |

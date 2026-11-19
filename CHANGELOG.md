@@ -3,6 +3,14 @@
 All times are commit author times from `git log --format='%h %ad %s'`, shown as `HH:MM UTC (HH:MM PKT)` (PKT = UTC+5). "Deployed" means the commit went live on the Cloud service (Render, `sindhu-cloud-1.onrender.com`, branch `codex/trading-intelligence`); deploy times come from docs/ROLLBACK.md. Paper trading only in every version. No version demonstrated a trading edge.
 The build id is shown in the dashboard footer (`build <commit>-<hash>`, since V2) and in `/health/details` after login.
 
+## Mobile P3 (20 Nov 2026) - app 1.0.0, five LAB research wallets, owner controls, app lock
+- `463ce5a` - five backtest-bucket LAB wallets (own tables, frozen snapshot, mirrors existing research positions), owner controls
+  (allow-list, 10-min control token, idempotency, 5 per 10 min, MAIN rejected), `/app_version`, push flag (off). Deployed (`3841656`).
+- `9932288` - app: PIN + fingerprint lock, LAB overview/detail with pause/resume, update banner, Settings sections, v1.0.0+3.
+- `4ca2672` (deploy) - app lock lifecycle fix found by the new widget test.
+- Home "Market gate" shows the real BTC daily-average reading (P2 decision 29 fixed).
+Paper only. MAIN, gates, epoch 2 and the S-A-vt forward test unchanged (verified by SQL).
+
 ## V4 - in progress (started 8 Nov 2026, 17:50 UTC (22:50 PKT)) - V4 features NOT deployed yet (H3 carried only V3 work)
 Plan: docs/MASTER_PLAN_V4.md; live status: docs/MASTER_PLAN_V4_STATE.md. Commits so far on `masterplan/partA` (not merged to the deploy branch):
 - `9aba467` 17:51 UTC (22:51 PKT) 8 Nov - fix outdated L2 lesson test; add MASTER_PLAN_V4.md. `e36fb60` 17:56 UTC (22:56 PKT) - V4 state file.
