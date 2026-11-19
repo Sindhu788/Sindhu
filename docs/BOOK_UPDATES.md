@@ -1,0 +1,9 @@
+# Book updates (append every user-visible change: date, feature, one line what/why)
+
+| date (UTC) | feature | what / why |
+|---|---|---|
+| 2026-11-18 | Heartbeat + alerts | The server now checks itself every 10 minutes (tracker record, MAIN wallet, new errors, fresh data, deploy) and tells the owner on Telegram once, with a reminder every 6 hours and a "fixed" message. Why: a sleeping or broken server must never silently lose forward-test days. |
+| 2026-11-18 | Missed-day backfill | If a shadow-tracker day is missed it is filled from closed candles with the unchanged live code and marked backfilled. Why: keep the 90-day evidence complete and honest. |
+| 2026-11-18 | Sealed fresh data | From 2026-11-05 the server stores new closed candles that research code cannot read until the owner unseals them with a registered pre-registration. Why: a future lockbox that nobody has peeked at. |
+| 2026-11-18 | Backups | Weekly and on-demand backup with checksums and a dry-run restore check. Why: free hosting has no safety net. |
+| 2026-11-18 | Mobile API v1 + pairing | Read-only API for the owner's Android app; a phone is paired with a 5-minute one-time code and can be revoked from the web or Telegram. Why: look at SINDHU from the phone without opening the dashboard. |

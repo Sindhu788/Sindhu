@@ -5,7 +5,7 @@
   "use strict";
   const S2 = window.S2, esc = S2.esc, icon = S2.icon;
 
-  const GROUPS = [["wallet", "Wallet & Risk"], ["signals", "Signals"], ["data", "Data"], ["notify", "Notifications"], ["security", "Security"], ["look", "Appearance"]];
+  const GROUPS = [["wallet", "Wallet & Risk"], ["signals", "Signals"], ["data", "Data"], ["notify", "Notifications"], ["security", "Security"], ["mobile", "Mobile app"], ["look", "Appearance"]];
   const PAPER_GROUP = {
     wallet: ["risk_pct_default", "max_open_trades", "max_open_positions_per_coin", "max_portfolio_risk_pct_per_coin", "cooldown_minutes",
              "cooling_off_loss_streak", "cooling_off_hours", "daily_goal_pct"],
@@ -233,6 +233,35 @@
     });
   }
 
+  // Mobile P1 E: pair the owner's phone (6-digit code, 5 minutes, single use), list and revoke devices. Paper only, read scope.
+  async function renderMobile(body, o) {
+    let d;
+    try { d = await S2.api("/api/mobile/admin/devices"); }
+    catch (e) { body.innerHTML = `<p class="error">Devices load nahi hue: ${esc(e.message)}</p>`; return; }
+    if (o.stale()) return;
+    const rows = (d.devices || []).map(x => `<tr><td>${esc(x.name)}</td><td class="mono">${esc(x.id)}</td><td>${x.revoked ? '<span class="badge">revoked</span>' : '<span class="badge live">active</span>'}</td>
+      <td class="t-hint">${esc((x.last_seen || "").replace("T", " ").slice(0, 16))} UTC</td><td>${x.revoked ? "" : `<button class="btn sm" data-revoke="${esc(x.id)}">Revoke</button>`}</td></tr>`).join("");
+    body.innerHTML = `<div class="stack">
+      <div class="notice">${icon("lock")}<div><strong>Mobile app jodo / Pair mobile app.</strong> Button dabao, 6 number ka code milega (5 minute, sirf ek baar).
+        Phone par SINDHU app kholo aur code likho. App sirf <strong>dekh</strong> sakti hai (read only), kuch badal nahi sakti. Paper only.</div></div>
+      <div><button class="btn primary" id="mPair">Pair mobile app</button> <span id="mCode" class="mono" style="font-size:22px;margin-left:12px"></span></div>
+      <div class="scroll-x"><table class="tbl dense"><thead><tr><th>Device</th><th>Id</th><th>Status</th><th>Last seen</th><th></th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="5" class="t-hint">Abhi koi phone paired nahi.</td></tr>'}</tbody></table></div>
+      <p class="t-hint">Telegram se bhi: /devices aur /revoke &lt;id&gt;. Demo mode (Play review): ${d.demo_mode ? '<span class="badge live">ON</span>' : '<span class="badge">OFF</span>'}</p></div>`;
+    document.getElementById("mPair").addEventListener("click", async () => {
+      try {
+        const r = await S2.api("/api/mobile/admin/pair-code", { method: "POST", body: {} });
+        document.getElementById("mCode").textContent = r.code + "  (valid till " + r.expires_text + ")";
+      } catch (e) { S2.toast(e.message, "err"); }
+    });
+    body.querySelectorAll("[data-revoke]").forEach(b => b.addEventListener("click", async () => {
+      const ok = await S2.confirm("Device hatana hai?", "Ye phone ab kuch nahi dekh payega. Dobara jodne ke liye naya code chahiye.", "Revoke", true);
+      if (!ok) return;
+      try { await S2.api("/api/mobile/admin/devices/" + encodeURIComponent(b.dataset.revoke) + "/revoke", { method: "POST", body: {} }); S2.toast("Revoked."); S2.route(); }
+      catch (e) { S2.toast(e.message, "err"); }
+    }));
+  }
+
   async function renderSecurity(body, o) {
     let info;
     try { info = await S2.api("/api/settings/account"); }
@@ -366,6 +395,8 @@
       if ("send_close_followups" in tg) body.appendChild(toggleField("tg_follow", "Close follow-ups", "send a message when a signalled trade closes", tg.send_close_followups, v => saveTg("send_close_followups", v)));
     } else if (current === "security") {
       await renderSecurity(body, o);
+    } else if (current === "mobile") {
+      await renderMobile(body, o);
     } else if (current === "look") {
       const seg = S2.h("div", { class: "segmented", role: "group", "aria-label": "Theme" });
       ["dark", "light"].forEach(t => {

@@ -43,3 +43,10 @@ sindhu_backup*/
 cloud_export_*/
 *.parquet
 .qa_link.local
+
+# Mobile P1: local backups, keystores, signing config
+backups/
+*.jks
+*.keystore
+key.properties
+mobile/android/key.properties
