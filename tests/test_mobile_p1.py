@@ -415,3 +415,27 @@ def test_routes_registered_in_cloud_app():
     paths = set(app.openapi()["paths"])
     for p in ("/api/mobile/v1/me", "/api/mobile/v1/pair", "/api/system/health", "/api/mobile/admin/pair-code", "/internal/heartbeat", "/privacy"):
         assert p in paths, p
+
+
+def test_binance_public_falls_back_and_skips_blocked_host(monkeypatch):
+    """Render runs in the US: api.binance.com answers 451 there. The public data host is tried first; a 451 moves on, no retries."""
+    from data_engine import binance_public as BP
+    calls = []
+
+    class R:
+        def __init__(self, code, body=None):
+            self.status_code, self._b = code, body
+
+        def json(self):
+            return self._b
+    answers = {"https://blocked.example": R(451), "https://ok.example": R(200, [[1, "1", "2", "0", "1.5", "9", 2]])}
+    monkeypatch.setattr(BP._session, "get", lambda url, params=None, timeout=None: calls.append(url) or answers[url.split("/api")[0]])
+    assert BP.get_klines("BTCUSDT", "1d", hosts=("https://blocked.example", "https://ok.example"))[0][4] == "1.5"
+    assert len(calls) == 2
+    assert BP.HOSTS[0] == "https://data-api.binance.vision"
+
+
+def test_tracker_and_watchers_use_the_us_safe_host():
+    for f in ("paper_trading/p13_shadow.py", "paper_trading/m1_watch.py", "paper_trading/m1_fresh.py"):
+        src = open(os.path.join(ROOT, f), encoding="utf-8").read()
+        assert "binance_public as binance_client" in src and "import binance_client\n" not in src, f

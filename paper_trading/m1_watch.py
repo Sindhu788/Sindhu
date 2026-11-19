@@ -176,7 +176,7 @@ def check_market_data(now, klines=None):
     if now.hour == 0 and now.minute < 10:
         return True, "before 00:10 UTC, not judged yet"
     if klines is None:
-        from data_engine import binance_client
+        from data_engine import binance_public as binance_client   # US-safe host (Render Oregon)
         klines = binance_client.get_klines("BTCUSDT", "1d", limit=3)
     now_ms = int(now.timestamp() * 1000)
     closed = [r for r in klines or [] if int(r[6]) < now_ms]
@@ -307,7 +307,7 @@ def backfill_missing(now=None, klines_by_asset=None, max_days=30, send=None):
     if not days:
         return []
     if klines_by_asset is None:
-        from data_engine import binance_client
+        from data_engine import binance_public as binance_client   # US-safe host (Render Oregon)
         klines_by_asset = {a: binance_client.get_klines(a + "USDT", "1d", limit=500) for a in ("BTC", "ETH")}
     done = []
     for day in days:

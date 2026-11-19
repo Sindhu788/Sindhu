@@ -80,7 +80,7 @@ def collect(now=None, get_klines=None, coins=None):
     now = now or datetime.now(timezone.utc)
     now_ms = int(now.timestamp() * 1000)
     if get_klines is None:
-        from data_engine import binance_client
+        from data_engine import binance_public as binance_client   # US-safe host (Render Oregon)
         get_klines = binance_client.get_klines
     added = conflicts = 0
     unavailable = []

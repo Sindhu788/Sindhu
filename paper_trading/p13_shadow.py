@@ -94,7 +94,7 @@ def execute(state, prices, target):
 def fetch_closes():
     """-> (closes DataFrame of CLOSED UTC days for BTC,ETH, today_open dict, today str) or None when data is unavailable."""
     import pandas as pd
-    from data_engine import binance_client
+    from data_engine import binance_public as binance_client   # US-safe Binance spot host (Render is in Oregon; api.binance.com answers 451)
     now = _now(); now_ms = int(now.timestamp() * 1000)
     cl, opens = {}, {}
     for a in ("BTC", "ETH"):
