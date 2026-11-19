@@ -243,11 +243,29 @@ async def token_refresh(request: Request):
 
 
 # ------------------------------------------------------------------ data builders (same functions as the web dashboard)
+def _regime_text():
+    """Mobile P3 (fixes P2 decision 29): the BTC 200-day regime as the MAIN gate last read it. Only peeks at the gate's own cache: no
+    download, no new logic. None when the gate has not read it yet."""
+    try:
+        from paper_trading import p1_gates as g
+        best, days = None, None
+        for k, v in list(g._cache.items()):
+            if isinstance(k, tuple) and len(k) == 3 and k[0] == "ma" and isinstance(v, tuple) and len(v) == 2 and v[1]:
+                if best is None or v[0] > best[0]:
+                    best, days = v, k[2]
+        if not best:
+            return None
+        close, ma = best[1]
+        return f"BTC {'above' if close >= ma else 'below'} its {days}-day average ({close:,.0f} vs {ma:,.0f})"
+    except Exception:
+        return None
+
+
 def b_home():
     from sindhu_web.api import brain_v4
     b = brain_v4.build()
     return {"mood": b.get("mood"), "state": b.get("state"), "sentence": b.get("sentence"), "light": b.get("light"),
-            "idle_reason": (b.get("light") or {}).get("reason"), "market_regime": b.get("state"), "wallet": b.get("wallet"),
+            "idle_reason": (b.get("light") or {}).get("reason"), "market_regime": _regime_text(), "wallet": b.get("wallet"),
             "vitals": {k: (b.get("vitals") or {}).get(k) for k in ("last_scan", "engine_running", "build", "coins_scanned", "scan_errors")},
             "strategies": b.get("strategies"), "feed": (b.get("feed") or [])[:10], "as_of": b.get("as_of"), "paper_only": True}
 

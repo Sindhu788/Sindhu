@@ -1,5 +1,20 @@
 # OWNER / MANAGER TODO (only what truly needs a person) - updated 4 Nov 2026
 
+## MOBILE P3 (20 Nov 2026) - subah ye karo, ek waqt mein ek kaam (sab se zaroori pehle)
+1. **Naya app lagao (10 min):** `docs/INSTALL_ON_PHONE.md` dekho. APK `D:\sindhu_releases\1.0.0\` mein hai (na ho to 0.2.0 wala). Install -> 6-digit PIN rakho -> Telegram `/pair` se code lo -> pair karo.
+2. **LAB wallets dekho (5 min):** app > Lab > "5 LAB research wallets". Yaad rahe: sirf research, purane backtest; zyada tar strategies robustness mein fail hui thin.
+3. **Design feedback (15 min, jab chahein):** `docs/UI_REVIEW.md` kholo, screenshots dekho (`D:\sindhu_releases\1.0.0\screenshots\`), neeche wali table bhar do. Main agla design isi se karunga.
+4. **Keystore ka offline backup (5 min):** `D:\sindhu_keys` ko ek USB par copy karke kahin mehfooz rakho. Ye kho gaya to app kabhi update nahi ho payegi.
+5. **Push notifications (sirf agar chahein, 20 min) - Part D BLOCKED isi ki wajah se:**
+   1. https://console.firebase.google.com par apne Google account se "Add project" (naam: sindhu). Free (Spark) plan; billing mat lagao.
+   2. "Add app" > Android > package name bilkul ye: `com.sindhuintelligent.sindhu` > `google-services.json` download karo. Ye file git mein KABHI mat daalna.
+   3. GitHub > repo Settings > Secrets and variables > Actions > New secret: naam `SINDHU_FIREBASE_GOOGLE_SERVICES_B64`, value = us file ka base64 (PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\path\google-services.json"))`).
+   4. Firebase > Project settings > Service accounts > "Generate new private key". Ye JSON abhi kahin mat lagao; agle prompt mein main batunga Render par kis naam se (`SINDHU_FCM_SERVICE_ACCOUNT_JSON`, `SINDHU_FCM_PROJECT_ID`) rakhna hai.
+   5. Mujhe likho "Firebase ready". Tab main sender code + app ka push hissa jodunga (Firebase App Distribution bhi isi ke baad).
+   Push band hone se kuch nahi rukta: Telegram alerts aur roz ka 08:00 PKT message chalte rehte hain.
+- Google Play: abhi kuch nahi. Jab chahein `docs/PLAY_STORE_PLAN.md` (account aap khud banayenge; main kabhi submit nahi karta).
+
+
 **Live state:** Cloud (Render `Sindhu-cloud--1`) runs the legacy engine on 10 liquid coins (OKX feed), Telegram delivery READY, and has already sent live signals (first: 3 Nov 21:33 UTC). Local is safe-mode only and can never send. Rollback: docs/RUNBOOK.md section 7.
 
 ## DAY 3 ORDER (4 Nov 2026) - do these first, each takes minutes

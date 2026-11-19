@@ -9,8 +9,17 @@ import '../core/theme.dart';
 import '../l10n/app_localizations.dart';
 
 // ------------------------------------------------------------------ formatting
-String money(num? v, {int digits = 2}) => v == null ? '--' : NumberFormat.currency(symbol: '\$', decimalDigits: digits).format(v);
-String pct(num? v, {int digits = 1}) => v == null ? '--' : '${v.toStringAsFixed(digits)} %';
+/// Values that round to zero print as "$0.00" (never "-$0.00" from float noise).
+String money(num? v, {int digits = 2}) =>
+    v == null ? '--' : NumberFormat.currency(symbol: '\$', decimalDigits: digits).format(_zeroIfTiny(v, digits));
+String pct(num? v, {int digits = 1}) => v == null ? '--' : '${_zeroIfTiny(v, digits).toStringAsFixed(digits)} %';
+num _zeroIfTiny(num v, int digits) {
+  var lim = 0.5;
+  for (var i = 0; i < digits; i++) {
+    lim /= 10;
+  }
+  return v.abs() < lim ? 0 : v;
+}
 String num2(num? v, {int digits = 2}) => v == null ? '--' : v.toStringAsFixed(digits);
 String price(num? v) => v == null ? '--' : (v.abs() >= 100 ? v.toStringAsFixed(2) : v.toStringAsPrecision(5));
 

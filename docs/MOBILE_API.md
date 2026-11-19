@@ -31,3 +31,30 @@ POST /api/mobile/v1/pair  {"code":"123456","device_name":"Pixel 8"}
 GET /api/mobile/v1/wallets  (Bearer ...)
 -> {"ok":true,"data":{"count":1,"main":[{"id":"MAIN_WALLET","equity":100.0,"cash":100.0}],"lab":[],"paper_only":true},"error":null,"ts":"..."}
 ```
+
+## Mobile P3 additions (20 Nov 2026)
+
+| method + path | purpose |
+|---|---|
+| GET /lab/wallets | the five backtest-bucket LAB wallets: rule, members, paper equity, P&L, status (active / paused / empty), overlap, ineligible list, snapshot id, disclaimer |
+| GET /lab/wallets/{LAB-n} | members (backtest win %, trades, net R, verdict, signal status, paper equity / trades / P&L), open mirror positions |
+| GET /lab/wallets/{LAB-n}/trades?page= | closed paper trades, 20 per page, `has_more` |
+| GET /lab/wallets/{LAB-n}/equity | hourly paper equity points |
+| POST /control/session `{"reauth": {"method": "pin" or "biometric", "ok": true, "at": "<UTC iso, max 2 min old>"}}` | owner device only -> `{control_token, expires_in: 600, allowed_actions}`; `Cache-Control: no-store` |
+| POST /control/action `{"action", "target"}` + headers `X-Control-Token`, `Idempotency-Key` (8-100 chars) | `lab_pause` / `lab_resume` (LAB-1..LAB-5 only), `device_revoke` (device id), `health_check` |
+| GET /app_version | `latest_version, min_supported_version, release_notes, published_at` (no token, rate limited like /meta) |
+| POST /push/register | 503 `push_disabled` while push is off (needs the owner's Firebase project) |
+
+Any id other than LAB-1..LAB-5 on /lab/wallets -> 404. Control errors: 403 `control_token_invalid`, `reauth_required`, `not_owner`,
+`action_not_allowed`, `main_forbidden`, `bad_target`; 400 `idempotency_key_required`; 429 `rate_limited` (5 actions / 10 min / device).
+A repeated Idempotency-Key returns the first answer with `"replayed": true` and runs nothing again.
+
+Example (fake values):
+
+```
+POST /api/mobile/v1/control/session  {"reauth":{"method":"pin","ok":true,"at":"2026-11-20T03:00:00+00:00"}}
+-> {"ok":true,"data":{"control_token":"<256-bit>","expires_in":600,"expires_at":"...","allowed_actions":["lab_pause","lab_resume","device_revoke","health_check"]}}
+POST /api/mobile/v1/control/action  X-Control-Token: <...>  Idempotency-Key: app-1794000000000-1a2b3c4d5e6f  {"action":"lab_pause","target":"LAB-4"}
+-> {"ok":true,"data":{"done":"lab_pause","wallet_id":"LAB-4","paused":true}}
+POST same with {"action":"lab_pause","target":"MAIN_WALLET"} -> 403 {"ok":false,"error":"main_forbidden"}
+```

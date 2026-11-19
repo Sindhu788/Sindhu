@@ -349,3 +349,34 @@ def test_p3_sql_migration_has_rls_and_rollback():
     assert "FORCE ROW LEVEL SECURITY" not in up and "GRANT" not in up.replace("REVOKE", "")
     for t in ("lab_positions", "lab_journal", "wallet_state", "wallet_positions"):
         assert f"public.{t} " not in down and f"public.{t};" not in down
+
+
+def test_home_market_regime_is_the_btc_gate_reading_not_the_state(monkeypatch):
+    from paper_trading import p1_gates as g
+    from sindhu_web.api import mobile_v1
+    monkeypatch.setattr(g, "_cache", {("ma", "binance", 200): (1.0, (91000.0, 98000.0))})
+    assert mobile_v1._regime_text() == "BTC below its 200-day average (91,000 vs 98,000)"
+    monkeypatch.setattr(g, "_cache", {})
+    assert mobile_v1._regime_text() is None
+
+
+def test_telegram_pair_command_gives_a_working_one_time_code(test_db):
+    from paper_trading import telegram_commands as tc
+    MA._reset_for_tests()
+    text = tc._COMMANDS["/pair"]("")
+    code = re.search(r"code: (\d{6})", text).group(1)
+    assert "5 min" in text
+    bundle = MA.redeem_pairing_code(code, "phone")
+    assert bundle["scopes"] == ["read"]
+    with pytest.raises(PermissionError):
+        MA.redeem_pairing_code(code, "again")                       # one use
+
+
+def test_sub_allocations_add_up_to_exactly_100(test_db):
+    LB._ready[0] = None
+    _store([("a", 100, 35.0, -1.0), ("b", 100, 36.0, -1.0), ("c", 100, 37.0, -1.0)])
+    LB.create_snapshot()
+    ms = LB.members("LAB-3")
+    assert len(ms) == 3 and sum(float(m["sub_alloc"]) for m in ms) == 100.0
+    n = LB.wallet_numbers("LAB-3", {})
+    assert n["equity"] == 100.0 and n["pnl"] == 0.0

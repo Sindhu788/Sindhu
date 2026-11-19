@@ -10,6 +10,7 @@ import 'package:sindhu/data/models.dart';
 import 'package:sindhu/features/lab/lab_wallets_screen.dart';
 import 'package:sindhu/features/lock/lock_screen.dart';
 import 'package:sindhu/features/more/more_screens.dart';
+import 'package:sindhu/widgets/common.dart';
 import 'package:sindhu/widgets/update_banner.dart';
 
 import 'support.dart';
@@ -261,6 +262,12 @@ void main() {
     expect(d.members, isNotEmpty);
     expect(d.members.first.winPct, isNotNull);
     expect(LabEquity.fromJson(fixtureData('lab_equity.json')).startCash, 100.0);
+  });
+
+  test('float noise never prints as -\$0.00', () {
+    expect(money(-0.0001), r'$0.00');
+    expect(money(-0.01), r'-$0.01');
+    expect(pct(-0.00001, digits: 2), '0.00 %');
   });
 
   // ------------------------------------------------------------------ Part B: control client

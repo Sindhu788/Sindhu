@@ -208,7 +208,17 @@ def _revoke_reply(args=""):
     return f"Device {did} revoked." if mobile_auth.revoke(did, reason="owner (Telegram)") else f"No active device with id {did}."
 
 
-_COMMANDS.update({"/devices": _devices_reply, "/revoke": _revoke_reply})
+def _pair_reply(args=""):
+    """Mobile P3: a one-time 6-digit pairing code for the phone app (owner private chat only, like every command). 5 minutes,
+    one use, any older unused code is cancelled. The code is only useful together with the app; it is not a password."""
+    from paper_trading import m1_watch
+    from sindhu_web import mobile_auth
+    code, exp = mobile_auth.new_pairing_code()
+    return (f"SINDHU app pairing code: {code}\nValid until {m1_watch.pkt_text(exp)} (5 min, one use). "
+            "Type it in the app. If you did not ask for this, ignore it: an unused code expires by itself.")
+
+
+_COMMANDS.update({"/devices": _devices_reply, "/revoke": _revoke_reply, "/pair": _pair_reply})
 
 
 def _answer_callback_query(callback_query_id, text=None):

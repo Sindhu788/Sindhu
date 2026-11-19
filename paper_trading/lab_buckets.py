@@ -46,17 +46,17 @@ WALLETS = (
 WALLET_IDS = tuple(w[0] for w in WALLETS)
 TABLES = ("lab_wallets", "lab_wallet_members", "lab_wallet_positions", "lab_trades", "lab_equity_snapshots", "lab_control_state")
 _DDL = [
-    "CREATE TABLE IF NOT EXISTS lab_wallets (id TEXT PRIMARY KEY, name TEXT, rule TEXT, start_cash REAL, snapshot_id TEXT, created_at TEXT)",
-    "CREATE TABLE IF NOT EXISTS lab_wallet_members (wallet_id TEXT, strategy_id TEXT, strategy_name TEXT, config_hash TEXT, win_pct REAL, "
-    "trades INTEGER, net_r REAL, expectancy_r REAL, profit_factor REAL, verdict TEXT, risk_pct REAL, sub_alloc REAL, cash REAL, "
+    "CREATE TABLE IF NOT EXISTS lab_wallets (id TEXT PRIMARY KEY, name TEXT, rule TEXT, start_cash DOUBLE PRECISION, snapshot_id TEXT, created_at TEXT)",
+    "CREATE TABLE IF NOT EXISTS lab_wallet_members (wallet_id TEXT, strategy_id TEXT, strategy_name TEXT, config_hash TEXT, win_pct DOUBLE PRECISION, "
+    "trades INTEGER, net_r DOUBLE PRECISION, expectancy_r DOUBLE PRECISION, profit_factor DOUBLE PRECISION, verdict TEXT, risk_pct DOUBLE PRECISION, sub_alloc DOUBLE PRECISION, cash DOUBLE PRECISION, "
     "snapshot_id TEXT, PRIMARY KEY (wallet_id, strategy_id))",
     "CREATE TABLE IF NOT EXISTS lab_wallet_positions (id TEXT PRIMARY KEY, wallet_id TEXT, strategy_id TEXT, research_position_id TEXT, "
-    "symbol TEXT, timeframe TEXT, side TEXT, entry_price REAL, qty REAL, notional REAL, fee_entry REAL, stop_loss REAL, take_profit REAL, "
-    "risk_usd REAL, opened_at TEXT)",
+    "symbol TEXT, timeframe TEXT, side TEXT, entry_price DOUBLE PRECISION, qty DOUBLE PRECISION, notional DOUBLE PRECISION, fee_entry DOUBLE PRECISION, stop_loss DOUBLE PRECISION, take_profit DOUBLE PRECISION, "
+    "risk_usd DOUBLE PRECISION, opened_at TEXT)",
     "CREATE TABLE IF NOT EXISTS lab_trades (id TEXT PRIMARY KEY, wallet_id TEXT, strategy_id TEXT, research_position_id TEXT, symbol TEXT, "
-    "timeframe TEXT, side TEXT, entry_price REAL, exit_price REAL, qty REAL, notional REAL, fee_entry REAL, fee_exit REAL, pnl REAL, "
+    "timeframe TEXT, side TEXT, entry_price DOUBLE PRECISION, exit_price DOUBLE PRECISION, qty DOUBLE PRECISION, notional DOUBLE PRECISION, fee_entry DOUBLE PRECISION, fee_exit DOUBLE PRECISION, pnl DOUBLE PRECISION, "
     "opened_at TEXT, closed_at TEXT, close_reason TEXT)",
-    "CREATE TABLE IF NOT EXISTS lab_equity_snapshots (wallet_id TEXT, at TEXT, equity REAL, cash REAL, open_positions INTEGER, "
+    "CREATE TABLE IF NOT EXISTS lab_equity_snapshots (wallet_id TEXT, at TEXT, equity DOUBLE PRECISION, cash DOUBLE PRECISION, open_positions INTEGER, "
     "PRIMARY KEY (wallet_id, at))",
     "CREATE TABLE IF NOT EXISTS lab_control_state (k TEXT PRIMARY KEY, v TEXT, updated_at TEXT)",
 ]
@@ -215,8 +215,9 @@ def create_snapshot(now=None):
             _exec("INSERT INTO lab_wallets (id, name, rule, start_cash, snapshot_id, created_at) VALUES (?,?,?,?,?,?)",
                   (wid, name, rule, START_CASH, sid, now_iso(now)))
             n = len(members[wid])
-            for r in members[wid]:
-                alloc = round(START_CASH / n, 8)
+            for i, r in enumerate(members[wid]):
+                # equal split; the last member takes the remainder so the wallet is exactly 100.00 (no float drift)
+                alloc = START_CASH / n if i < n - 1 else START_CASH - (START_CASH / n) * (n - 1)
                 _exec("INSERT INTO lab_wallet_members (wallet_id, strategy_id, strategy_name, config_hash, win_pct, trades, net_r, expectancy_r, "
                       "profit_factor, verdict, risk_pct, sub_alloc, cash, snapshot_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                       (wid, r["strategy_id"], r["strategy_name"], r["config_hash"], r["win_pct"], r["trades"], r["net_r"], r["expectancy_r"],

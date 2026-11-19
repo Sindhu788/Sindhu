@@ -52,7 +52,7 @@ class HomeScreen extends ConsumerWidget {
             title: l.homeState,
             child: Column(children: [
               KV(l.homeState, h.state.replaceAll('_', ' ')),
-              KV(l.homeRegime, h.state.replaceAll('_', ' ')),
+              KV(l.homeRegime, h.regime.isEmpty ? '--' : h.regime),
               KV(l.homeIdle, h.idleReason.isEmpty ? '--' : h.idleReason),
               KV(l.homeLastScan, h.lastScan),
             ]),
