@@ -471,3 +471,21 @@ def test_warm_skips_fresh_snapshots(monkeypatch):
     mobile_v1.warm(); mobile_v1.warm()
     assert calls == [1]                                          # second tick: snapshot still fresh, no rebuild
     assert mobile_v1.snapshot(("school",), lambda: {"never": 1}) == {"x": 1}
+
+
+def test_slow_screen_never_computes_inside_the_request(client, monkeypatch):
+    import threading
+    from sindhu_web.api import mobile_v1
+    mobile_v1.clear_snapshots()
+    gate = threading.Event()
+    monkeypatch.setattr(mobile_v1, "b_school", lambda: gate.wait(5) and {"overview": {"units": [1]}})
+    b = _paired(client)
+    h = {"Authorization": "Bearer " + b["access_token"]}
+    d = client.get("/api/mobile/v1/school", headers=h).json()["data"]
+    assert d["warming"] is True and d["retry_after_s"] == 30            # answered at once while the build runs
+    gate.set()
+    for _ in range(50):
+        if ("school",) in mobile_v1._snap:
+            break
+        threading.Event().wait(0.05)
+    assert client.get("/api/mobile/v1/school", headers=h).json()["data"]["overview"] == {"units": [1]}
