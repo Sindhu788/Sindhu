@@ -35,3 +35,8 @@ Checked 2026-11-18 against official pages:
 ## Build
 - Release build: `flutter build appbundle --release` (R8 minify + resource shrink on, no debug logging). versionCode/versionName from `pubspec.yaml` (`0.1.0+1`).
 - Signing: `mobile/android/key.properties` (git-ignored) points to the upload keystore OUTSIDE the repo. Play App Signing keeps the real app key.
+
+## Release build: where it can run (found 2026-11-19)
+- On this laptop the **debug APK builds**, but the **release AAB is blocked by Windows Application Control (Smart App Control)**: it refuses Flutter's unsigned release tools `gen_snapshot.exe` and `font-subset.exe`. I did not change that security setting.
+- Option A (recommended, no laptop change): GitHub Actions workflow `.github/workflows/mobile-release.yml`, MANUAL only. Add repository secrets `UPLOAD_KEYSTORE_B64` (base64 of `D:\sindhu_keys\sindhu-upload.jks`) and `UPLOAD_KEYSTORE_PASSWORD`, then Actions > "mobile release" > Run workflow. The AAB appears as a 7-day artifact. Nothing is published.
+- Option B: you decide whether to allow those two Flutter tools in Windows Security (your choice; I will not do it).
