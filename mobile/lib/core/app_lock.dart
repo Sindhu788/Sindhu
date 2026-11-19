@@ -217,7 +217,9 @@ class LockController extends StateNotifier<LockState> {
     if (state.hasPin) state = state.copy(locked: true);
   }
 
-  void onBackground() => _backgroundAt = now;
+  /// Keeps the FIRST moment the app left the screen: on the way back Android passes through "hidden" again, which must not
+  /// restart the 60-second clock (found by the lifecycle widget test).
+  void onBackground() => _backgroundAt ??= now;
 
   void onForeground() {
     final b = _backgroundAt;
