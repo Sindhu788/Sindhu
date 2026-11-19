@@ -10,7 +10,7 @@ Long jobs: Terminal-panel tabs. Push helper (github.com is flaky here): `scripts
 ## Parts
 | part | status | note |
 |---|---|---|
-| A release pipeline | DONE | gh logged in; 4 secrets set (names only); tag mobile-v0.2.0 -> signed AAB + APK in D:sindhu_releases| A release pipeline | **BLOCKED (gh login)** | gh 2.105.0 installed (checksum ok). Device login failed 3x: GitHub's token endpoint timed out on this network. Workflow + one-command release script ready (`scripts/m2_release.ps1`). |.2.0, checksums + signature verified locally |
+| A release pipeline | DONE | gh logged in; 4 secrets set (names only); tag mobile-v0.2.0 -> signed AAB + APK in `D:\sindhu_releases\0.2.0`, checksums + signature verified locally |
 | B RLS lock-down | **DONE, live verified** | 78/78 RLS on, 0 anon grants, advisor ERROR gone, app writes fine, rollback SQL ready |
 | C architecture | DONE | Riverpod, go_router (5-tab shell), dio + Auth/Retry interceptors, ETag + Hive offline cache, error model, ARB EN/Hinglish, isolates for big JSON |
 | D screens | DONE (code) | 17 screens, all states; NOT run on a device in P2 (see G/H) |
