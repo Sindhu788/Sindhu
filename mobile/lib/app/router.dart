@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../features/home/home_screen.dart';
 import '../features/journal/journal_screen.dart';
 import '../features/lab/lab_screen.dart';
+import '../features/lab/lab_wallets_screen.dart';
 import '../features/more/more_screens.dart';
 import '../features/pairing/pairing_screen.dart';
 import '../features/results/results_screen.dart';
@@ -13,6 +14,7 @@ import '../features/splash/splash_screen.dart';
 import '../features/wallets/wallets_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/update_banner.dart';
 import 'providers.dart';
 
 /// Bottom navigation (5): Home · Wallets · Results · Lab · More. Each tab keeps its own back stack (StatefulShellRoute);
@@ -38,7 +40,13 @@ GoRouter buildRouter(Ref ref) {
               GoRoute(path: 'names', builder: (_, __) => const NamesScreen()),
             ]),
           ]),
-          StatefulShellBranch(routes: [GoRoute(path: '/lab', builder: (_, __) => const LabScreen())]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: '/lab', builder: (_, __) => const LabScreen(), routes: [
+              GoRoute(path: 'wallets', builder: (_, __) => const LabWalletsScreen(), routes: [
+                GoRoute(path: ':id', builder: (_, s) => LabWalletDetailScreen(id: s.pathParameters['id']!)),
+              ]),
+            ]),
+          ]),
           StatefulShellBranch(routes: [
             GoRoute(path: '/more', builder: (_, __) => const MoreScreen(), routes: [
               GoRoute(path: 'school', builder: (_, __) => const SchoolScreen(), routes: [
@@ -72,7 +80,7 @@ class _Shell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     return Scaffold(
-      body: shell,
+      body: UpdateGate(child: shell),
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) {

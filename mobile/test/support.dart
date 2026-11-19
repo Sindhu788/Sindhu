@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sindhu/app/providers.dart';
+import 'package:sindhu/core/app_lock.dart';
 import 'package:sindhu/core/api.dart';
 import 'package:sindhu/core/cache.dart';
 import 'package:sindhu/core/config.dart';
@@ -30,6 +31,12 @@ const fixtureByPath = {
   '/portfolio-lab': 'portfolio-lab.json',
   '/school': 'school.json',
   '/system/health': 'system_health.json',
+  '/lab/wallets': 'lab_wallets.json',
+  '/lab/wallets/LAB-1': 'lab_wallets_LAB-1.json',
+  '/lab/wallets/LAB-2': 'lab_wallets_LAB-2.json',
+  '/lab/wallets/LAB-2/trades': 'lab_trades.json',
+  '/lab/wallets/LAB-2/equity': 'lab_equity.json',
+  '/app_version': 'app_version.json',
 };
 
 class Reply {
@@ -108,7 +115,8 @@ Dio fakeDio(FakeAdapter adapter) => Dio(BaseOptions(baseUrl: AppConfig.baseUrl +
 Api fakeApi(FakeAdapter adapter, {ApiCache? cache, TokenStore? tokens}) =>
     Api(tokens ?? FakeTokens(), cache ?? MemoryApiCache(), dio: fakeDio(adapter), retrySleep: (_) async {});
 
-Future<List<Override>> testOverrides(FakeAdapter adapter, {ApiCache? cache, Map<String, Object> prefs = const {}}) async {
+Future<List<Override>> testOverrides(FakeAdapter adapter,
+    {ApiCache? cache, Map<String, Object> prefs = const {}, LockStore? lockStore, Biometric? biometric}) async {
   SharedPreferences.setMockInitialValues(prefs);
   final p = await SharedPreferences.getInstance();
   final c = cache ?? MemoryApiCache();
@@ -117,6 +125,8 @@ Future<List<Override>> testOverrides(FakeAdapter adapter, {ApiCache? cache, Map<
     prefsProvider.overrideWithValue(p),
     cacheProvider.overrideWithValue(c),
     tokenStoreProvider.overrideWithValue(tokens),
+    lockStoreProvider.overrideWithValue(lockStore ?? MemoryLockStore()),
+    biometricProvider.overrideWithValue(biometric ?? FakeBiometric()),
     apiProvider.overrideWith((ref) {
       final api = fakeApi(adapter, cache: c, tokens: tokens);
       api.onUnpaired = () => ref.read(unpairedTickProvider.notifier).state++;
@@ -165,5 +175,18 @@ Future<void> loadFonts() async {
   if (iconFile.existsSync()) {
     icons.addFont(Future.value(ByteData.view(iconFile.readAsBytesSync().buffer)));
     await icons.load();
+  }
+}
+
+class FakeBiometric implements Biometric {
+  FakeBiometric({this.has = true, this.result = true});
+  bool has, result;
+  int asked = 0;
+  @override
+  Future<bool> available() async => has;
+  @override
+  Future<bool> authenticate(String reason) async {
+    asked++;
+    return result;
   }
 }

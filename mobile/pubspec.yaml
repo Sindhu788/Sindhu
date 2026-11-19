@@ -1,7 +1,7 @@
 name: sindhu
 description: SINDHU owner app (read-only, paper-trading research). Publisher SINDHU Intelligent Systems.
 publish_to: "none"
-version: 0.2.0+2
+version: 1.0.0+3
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
@@ -20,6 +20,8 @@ dependencies:
   hive_ce: ">=2.6.0 <3.0.0"
   path_provider: ^2.1.4
   fl_chart: ">=0.70.0 <2.0.0"
+  crypto: ^3.0.6
+  local_auth: ^2.3.0
 
 dev_dependencies:
   flutter_test:

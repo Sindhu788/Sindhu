@@ -524,6 +524,276 @@ class LEn extends L {
 
   @override
   String get demo => 'DEMO DATA (synthetic)';
+
+  @override
+  String get errForbidden => 'Not allowed. Nothing was changed.';
+
+  @override
+  String get labwEntry => '5 LAB research wallets';
+
+  @override
+  String get labwEntrySub =>
+      'Strategies grouped by past backtest results (paper, research only)';
+
+  @override
+  String get labwTitle => 'LAB wallets';
+
+  @override
+  String get labwDisclaimer =>
+      'Research only. These groups describe past backtests; they are not evidence of future edge. Most tested strategies failed robustness checks.';
+
+  @override
+  String get labwActive => 'Active';
+
+  @override
+  String get labwPaused => 'Paused';
+
+  @override
+  String get labwEmpty => 'Empty';
+
+  @override
+  String get labwNoEligible => 'No eligible strategy';
+
+  @override
+  String labwMembers(int n) {
+    return '$n strategies';
+  }
+
+  @override
+  String get labwEquity => 'Paper equity';
+
+  @override
+  String get labwPnl => 'P&L';
+
+  @override
+  String get labwOpen => 'Open positions';
+
+  @override
+  String get labwOverlap => 'Strategies in more than one wallet';
+
+  @override
+  String get labwIneligible => 'Not eligible (under 50 backtest trades)';
+
+  @override
+  String get labwSnapshot => 'Frozen snapshot';
+
+  @override
+  String get labwMembersTitle => 'Members';
+
+  @override
+  String get labwEquityTitle => 'Paper equity curve';
+
+  @override
+  String get labwEquityWaiting =>
+      'The curve starts after the first hourly points are recorded.';
+
+  @override
+  String labwWin(String v) {
+    return 'Backtest win $v';
+  }
+
+  @override
+  String labwTrades(int n) {
+    return '$n backtest trades';
+  }
+
+  @override
+  String labwNet(String v) {
+    return 'Net $v R';
+  }
+
+  @override
+  String labwPaper(int n, String pnl) {
+    return 'Paper: $n trades, $pnl';
+  }
+
+  @override
+  String get labwSignalLive => 'Live signal from the research engine';
+
+  @override
+  String get labwSignalPaused =>
+      'Paused in the research engine (no new signals now)';
+
+  @override
+  String get labwSignalNone => 'Backtest only: no live signal source';
+
+  @override
+  String get labwPause => 'Pause new entries';
+
+  @override
+  String get labwResume => 'Resume';
+
+  @override
+  String labwPauseTitle(String id) {
+    return 'Pause $id?';
+  }
+
+  @override
+  String labwResumeTitle(String id) {
+    return 'Resume $id?';
+  }
+
+  @override
+  String get labwPauseBody =>
+      'This wallet will not open new paper positions. Open positions still close normally. MAIN and its forward test are not touched.';
+
+  @override
+  String get labwResumeBody =>
+      'This wallet will mirror new research signals again. Paper only.';
+
+  @override
+  String labwPausedOk(String id) {
+    return '$id paused.';
+  }
+
+  @override
+  String labwResumedOk(String id) {
+    return '$id running again.';
+  }
+
+  @override
+  String get labwTradesTitle => 'Closed paper trades';
+
+  @override
+  String get labwNoTrades => 'No closed paper trades yet.';
+
+  @override
+  String get labwLoadMore => 'Load more';
+
+  @override
+  String controlFailed(String why) {
+    return 'Not done: $why';
+  }
+
+  @override
+  String get lockTitle => 'Enter your PIN';
+
+  @override
+  String get lockSubtitle => 'SINDHU is locked';
+
+  @override
+  String lockDigits(int n, int total) {
+    return '$n of $total digits entered';
+  }
+
+  @override
+  String get lockBackspace => 'Delete last digit';
+
+  @override
+  String lockLockedOut(String time) {
+    return 'Too many wrong PINs. Try again in $time.';
+  }
+
+  @override
+  String get lockUseBiometric => 'Use fingerprint';
+
+  @override
+  String get lockBiometricReason => 'Unlock SINDHU';
+
+  @override
+  String lockWrong(int left) {
+    return 'Wrong PIN. $left tries left before a pause.';
+  }
+
+  @override
+  String get lockSetTitle => 'Choose a 6-digit PIN';
+
+  @override
+  String get lockConfirmTitle => 'Type the PIN again';
+
+  @override
+  String get lockSetHelp =>
+      'The PIN stays on this phone only (stored as a hash). Do not use your bank PIN.';
+
+  @override
+  String get lockMismatch => 'The two PINs were different. Start again.';
+
+  @override
+  String get lockNeedPin => 'Set an app PIN first (Settings).';
+
+  @override
+  String get lockConfirmOwner => 'Confirm it is you';
+
+  @override
+  String get lockConfirmOwnerHelp =>
+      'Owner actions always need a fresh PIN or fingerprint.';
+
+  @override
+  String get lockPinChanged => 'PIN changed.';
+
+  @override
+  String get lockSettingsTitle => 'App lock';
+
+  @override
+  String get lockSettingsHelp =>
+      'Locks when the app starts and after 60 seconds in the background. Works offline.';
+
+  @override
+  String get lockChangePin => 'Change PIN';
+
+  @override
+  String get lockBiometric => 'Fingerprint unlock';
+
+  @override
+  String get lockBiometricHelp => 'Optional. The PIN always works too.';
+
+  @override
+  String get lockBiometricMissing => 'No fingerprint is set up on this phone.';
+
+  @override
+  String get lockNow => 'Lock now';
+
+  @override
+  String get lockAuto => 'Auto-lock';
+
+  @override
+  String lockAutoValue(int s) {
+    return 'after $s s in background';
+  }
+
+  @override
+  String get updateTitle => 'Updates';
+
+  @override
+  String get updateThis => 'This app';
+
+  @override
+  String get updateLatest => 'Latest';
+
+  @override
+  String get updateChecked => 'Last checked';
+
+  @override
+  String get updateNone => 'You have the latest version.';
+
+  @override
+  String updateAvailable(String latest, String current) {
+    return 'Update available: $latest (you have $current). See INSTALL_ON_PHONE.';
+  }
+
+  @override
+  String get updateDismiss => 'Hide';
+
+  @override
+  String get updateCheckNow => 'Check for updates';
+
+  @override
+  String get updateNeededTitle => 'Update needed';
+
+  @override
+  String updateNeededBody(String current, String min, String latest) {
+    return 'This app ($current) is older than the oldest supported version ($min). Install version $latest from the release folder.';
+  }
+
+  @override
+  String get pushTitle => 'Push notifications';
+
+  @override
+  String get pushOff =>
+      'Off. Needs the owner Firebase setup first (OWNER_TODO). Telegram alerts keep working.';
+
+  @override
+  String get pushOn => 'On: health alerts and the daily 08:00 PKT All OK.';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -1047,4 +1317,274 @@ class LEnIn extends LEn {
 
   @override
   String get demo => 'DEMO DATA (nakli)';
+
+  @override
+  String get errForbidden => 'Ijazat nahi. Kuch nahi badla.';
+
+  @override
+  String get labwEntry => '5 LAB research wallets';
+
+  @override
+  String get labwEntrySub =>
+      'Strategies purane backtest results ke hisaab se groups mein (paper, sirf research)';
+
+  @override
+  String get labwTitle => 'LAB wallets';
+
+  @override
+  String get labwDisclaimer =>
+      'Sirf research. Yeh groups purane backtests batate hain; yeh future edge ka saboot nahi. Zyada tar test ki gayi strategies robustness checks mein fail hui.';
+
+  @override
+  String get labwActive => 'Chalu';
+
+  @override
+  String get labwPaused => 'Ruka hua';
+
+  @override
+  String get labwEmpty => 'Khali';
+
+  @override
+  String get labwNoEligible => 'Koi eligible strategy nahi';
+
+  @override
+  String labwMembers(int n) {
+    return '$n strategies';
+  }
+
+  @override
+  String get labwEquity => 'Paper equity';
+
+  @override
+  String get labwPnl => 'Nafa/nuqsan';
+
+  @override
+  String get labwOpen => 'Khuli positions';
+
+  @override
+  String get labwOverlap => 'Ek se zyada wallet mein strategies';
+
+  @override
+  String get labwIneligible => 'Eligible nahi (50 se kam backtest trades)';
+
+  @override
+  String get labwSnapshot => 'Frozen snapshot';
+
+  @override
+  String get labwMembersTitle => 'Members';
+
+  @override
+  String get labwEquityTitle => 'Paper equity curve';
+
+  @override
+  String get labwEquityWaiting =>
+      'Pehle hourly points record hone ke baad curve dikhega.';
+
+  @override
+  String labwWin(String v) {
+    return 'Backtest jeet $v';
+  }
+
+  @override
+  String labwTrades(int n) {
+    return '$n backtest trades';
+  }
+
+  @override
+  String labwNet(String v) {
+    return 'Net $v R';
+  }
+
+  @override
+  String labwPaper(int n, String pnl) {
+    return 'Paper: $n trades, $pnl';
+  }
+
+  @override
+  String get labwSignalLive => 'Research engine se live signal';
+
+  @override
+  String get labwSignalPaused =>
+      'Research engine mein ruka hua (abhi naye signal nahi)';
+
+  @override
+  String get labwSignalNone => 'Sirf backtest: koi live signal source nahi';
+
+  @override
+  String get labwPause => 'Nayi entries roko';
+
+  @override
+  String get labwResume => 'Dobara chalao';
+
+  @override
+  String labwPauseTitle(String id) {
+    return '$id rokna hai?';
+  }
+
+  @override
+  String labwResumeTitle(String id) {
+    return '$id dobara chalana hai?';
+  }
+
+  @override
+  String get labwPauseBody =>
+      'Yeh wallet nayi paper positions nahi kholega. Khuli positions normal tareeqe se band hongi. MAIN aur uska forward test bilkul nahi chhuye jayenge.';
+
+  @override
+  String get labwResumeBody =>
+      'Yeh wallet phir se naye research signals copy karega. Sirf paper.';
+
+  @override
+  String labwPausedOk(String id) {
+    return '$id ruk gaya.';
+  }
+
+  @override
+  String labwResumedOk(String id) {
+    return '$id phir chal raha hai.';
+  }
+
+  @override
+  String get labwTradesTitle => 'Band paper trades';
+
+  @override
+  String get labwNoTrades => 'Abhi koi band paper trade nahi.';
+
+  @override
+  String get labwLoadMore => 'Aur dikhao';
+
+  @override
+  String controlFailed(String why) {
+    return 'Nahi hua: $why';
+  }
+
+  @override
+  String get lockTitle => 'Apna PIN daalo';
+
+  @override
+  String get lockSubtitle => 'SINDHU locked hai';
+
+  @override
+  String lockDigits(int n, int total) {
+    return '$total mein se $n digits daale';
+  }
+
+  @override
+  String get lockBackspace => 'Aakhri digit mitao';
+
+  @override
+  String lockLockedOut(String time) {
+    return 'Bohat galat PIN. $time baad dobara try karo.';
+  }
+
+  @override
+  String get lockUseBiometric => 'Fingerprint use karo';
+
+  @override
+  String get lockBiometricReason => 'SINDHU kholo';
+
+  @override
+  String lockWrong(int left) {
+    return 'Galat PIN. Rukawat se pehle $left try baaki.';
+  }
+
+  @override
+  String get lockSetTitle => '6-digit PIN chuno';
+
+  @override
+  String get lockConfirmTitle => 'PIN dobara likho';
+
+  @override
+  String get lockSetHelp =>
+      'PIN sirf is phone par rehta hai (hash ki shakal mein). Bank wala PIN mat rakhna.';
+
+  @override
+  String get lockMismatch => 'Dono PIN alag the. Dobara shuru karo.';
+
+  @override
+  String get lockNeedPin => 'Pehle app PIN set karo (Settings).';
+
+  @override
+  String get lockConfirmOwner => 'Tasdeeq karo ke aap hi ho';
+
+  @override
+  String get lockConfirmOwnerHelp =>
+      'Owner actions ke liye hamesha naya PIN ya fingerprint chahiye.';
+
+  @override
+  String get lockPinChanged => 'PIN badal gaya.';
+
+  @override
+  String get lockSettingsTitle => 'App lock';
+
+  @override
+  String get lockSettingsHelp =>
+      'App khulte waqt aur 60 second background ke baad lock hota hai. Offline bhi chalta hai.';
+
+  @override
+  String get lockChangePin => 'PIN badlo';
+
+  @override
+  String get lockBiometric => 'Fingerprint se kholo';
+
+  @override
+  String get lockBiometricHelp => 'Marzi ki baat. PIN hamesha chalta hai.';
+
+  @override
+  String get lockBiometricMissing => 'Is phone par fingerprint set nahi.';
+
+  @override
+  String get lockNow => 'Abhi lock karo';
+
+  @override
+  String get lockAuto => 'Khud lock';
+
+  @override
+  String lockAutoValue(int s) {
+    return 'background mein $s s baad';
+  }
+
+  @override
+  String get updateTitle => 'Updates';
+
+  @override
+  String get updateThis => 'Yeh app';
+
+  @override
+  String get updateLatest => 'Sab se naya';
+
+  @override
+  String get updateChecked => 'Aakhri check';
+
+  @override
+  String get updateNone => 'Aap ke paas sab se naya version hai.';
+
+  @override
+  String updateAvailable(String latest, String current) {
+    return 'Update mojood: $latest (aap ke paas $current). INSTALL_ON_PHONE dekho.';
+  }
+
+  @override
+  String get updateDismiss => 'Chhupao';
+
+  @override
+  String get updateCheckNow => 'Updates check karo';
+
+  @override
+  String get updateNeededTitle => 'Update zaroori hai';
+
+  @override
+  String updateNeededBody(String current, String min, String latest) {
+    return 'Yeh app ($current) sab se purane supported version ($min) se bhi purani hai. Release folder se version $latest install karo.';
+  }
+
+  @override
+  String get pushTitle => 'Push notifications';
+
+  @override
+  String get pushOff =>
+      'Band. Pehle owner ka Firebase setup chahiye (OWNER_TODO). Telegram alerts chalte rahenge.';
+
+  @override
+  String get pushOn => 'Chalu: health alerts aur roz 08:00 PKT All OK.';
 }

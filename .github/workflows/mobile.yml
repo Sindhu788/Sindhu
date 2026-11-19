@@ -28,6 +28,7 @@ jobs:
       - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
         with: { channel: stable, flutter-version: 3.50.0, cache: true }
       - run: flutter pub get
+      - run: flutter gen-l10n
       - run: flutter analyze --no-fatal-infos
       - run: flutter test --exclude-tags golden --reporter expanded
       - name: Golden images (generated on this Linux runner, kept as an artifact)
@@ -76,6 +77,7 @@ jobs:
           keytool -list -keystore "$RUNNER_TEMP/upload.jks" -storepass:env KS_PW -alias "$KEY_ALIAS" > /dev/null || { echo "keystore/password check failed"; exit 1; }
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=%s\n' "$KS_PW" "$KEY_PW" "$KEY_ALIAS" "$RUNNER_TEMP/upload.jks" > android/key.properties
       - run: flutter pub get
+      - run: flutter gen-l10n
       - run: flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
       - run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
       - name: Remove signing material

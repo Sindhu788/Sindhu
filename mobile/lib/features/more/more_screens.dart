@@ -9,6 +9,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
+import 'security_settings.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
@@ -160,6 +161,15 @@ class SettingsScreen extends ConsumerWidget {
             value: prefs.secure,
             onChanged: notifier.setSecure,
           ),
+        ),
+        gap(),
+        const SecuritySection(),
+        gap(),
+        const UpdateSection(),
+        gap(),
+        SectionCard(
+          title: l.pushTitle,
+          child: Text(AppConfig.pushEnabled ? l.pushOn : l.pushOff, style: TextStyle(color: Tok.mutedOf(context))),
         ),
         gap(),
         SectionCard(
