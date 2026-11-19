@@ -44,14 +44,16 @@ class Reply {
 
 /// A dio adapter answering from a handler (or the live fixtures). `network: true` simulates no internet.
 class FakeAdapter implements HttpClientAdapter {
-  FakeAdapter({this.handler, this.network = true});
+  FakeAdapter({this.handler, this.network = true, this.delay = Duration.zero});
   Reply? Function(RequestOptions o)? handler;
   bool network;
+  Duration delay;
   final requests = <RequestOptions>[];
 
   @override
   Future<ResponseBody> fetch(RequestOptions o, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
     requests.add(o);
+    if (delay > Duration.zero) await Future<void>.delayed(delay);
     if (!network) throw DioException.connectionError(requestOptions: o, reason: 'offline');
     final path = o.uri.path.replaceFirst(AppConfig.apiPrefix, '');
     Reply? r = handler?.call(o);
