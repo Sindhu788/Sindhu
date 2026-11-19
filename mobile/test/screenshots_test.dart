@@ -40,9 +40,16 @@ void main() {
     for (final loc in const [Locale('en'), Locale('en', 'IN')]) {
       final name = '${s.key}_${loc.countryCode == 'IN' ? 'hinglish' : 'english'}';
       testWidgets('screenshot $name', (t) async {
-        await pumpScreen(t, s.value(), await testOverrides(FakeAdapter()), locale: loc, size: const Size(412, 915));
-        await settle(t, frames: s.key == '01_splash' ? 3 : 15);
+        final splash = s.key == '01_splash';
+        // splash is captured while the server is still waking (it navigates with the app router once awake; no router here)
+        final adapter = FakeAdapter(delay: splash ? const Duration(seconds: 30) : Duration.zero);
+        await pumpScreen(t, s.value(), await testOverrides(adapter), locale: loc, size: const Size(412, 915));
+        await settle(t, frames: splash ? 3 : 15);
         await expectLater(find.byType(MaterialApp), matchesGoldenFile('screenshots/$name.png'));
+        if (splash) {
+          await t.pumpWidget(const SizedBox()); // dispose first: the splash must not navigate (no router in this test)
+          await t.pump(const Duration(seconds: 31)); // let the slow fake request finish so no timer is left pending
+        }
       }, tags: ['golden']);
     }
   }
