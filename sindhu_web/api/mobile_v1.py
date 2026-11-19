@@ -520,3 +520,133 @@ def meta(request: Request):
     if not MA.rate_ok(("meta", ip), 30):
         return envelope(request, None, 429, "rate_limited")
     return envelope(request, b_meta())
+
+
+# ------------------------------------------------------------------ Mobile P3 Part A: five backtest-bucket LAB wallets (read-only)
+def _lab_demo(kind):
+    from paper_trading import lab_buckets as LB
+    base = {"demo": True, "paper_only": True, "disclaimer": LB.DISCLAIMER, "note": "DEMO DATA: synthetic numbers for app review, not real."}
+    if kind == "lab5":
+        return {**base, "snapshot": {"snapshot_id": "DEMO"}, "in_more_than_one": [], "ineligible": [],
+                "wallets": [{"id": w, "name": n, "rule": r, "members": 0, "equity": 0.0, "pnl": 0.0, "pnl_pct": 0.0, "status": "empty",
+                             "status_text": "No eligible strategy", "open_positions": 0, "closed_trades": 0} for w, n, r in LB.WALLETS]}
+    if kind == "lab5_trades":
+        return {**base, "items": [], "page": 1, "page_size": PAGE_SIZE, "total": 0, "has_more": False}
+    if kind == "lab5_equity":
+        return {**base, "points": [], "start_cash": 0.0}
+    return {**base, "id": "LAB-1", "members_list": [], "open": [], "status": "empty"}
+
+
+def _lab_id(wallet_id):
+    w = str(wallet_id or "").upper()[:8]
+    return w if re.fullmatch(r"LAB-[1-5]", w) else None
+
+
+def _serve_lab(request, endpoint, kind, fn, *args):
+    dev, err = authed(request, endpoint)
+    if err is not None:
+        return err
+    if is_demo(dev):
+        return envelope(request, _lab_demo(kind))
+    try:
+        data = snapshot((kind,) + args, lambda: fn(*args))
+    except KeyError:
+        return envelope(request, None, 404, "not_found")
+    except Exception as e:
+        return envelope(request, None, 503, f"unavailable:{type(e).__name__}")
+    return envelope(request, data)
+
+
+@router.get(BASE + "/lab/wallets")
+def lab_wallets(request: Request):
+    from paper_trading import lab_buckets as LB
+    return _serve_lab(request, "lab/wallets", "lab5", LB.overview)
+
+
+@router.get(BASE + "/lab/wallets/{wallet_id}")
+def lab_wallet(wallet_id: str, request: Request):
+    from paper_trading import lab_buckets as LB
+    wid = _lab_id(wallet_id)
+    if wid is None:
+        dev, err = authed(request, "lab/wallets/{id}")
+        return err if err is not None else envelope(request, None, 404, "not_found")
+    return _serve_lab(request, "lab/wallets/{id}", "lab5_wallet", LB.detail, wid)
+
+
+@router.get(BASE + "/lab/wallets/{wallet_id}/trades")
+def lab_trades(wallet_id: str, request: Request, page: int = 1):
+    from paper_trading import lab_buckets as LB
+    wid = _lab_id(wallet_id)
+    if wid is None:
+        dev, err = authed(request, "lab/wallets/{id}/trades")
+        return err if err is not None else envelope(request, None, 404, "not_found")
+    return _serve_lab(request, "lab/wallets/{id}/trades", "lab5_trades", LB.trades, wid, max(1, min(int(page), 500)))
+
+
+@router.get(BASE + "/lab/wallets/{wallet_id}/equity")
+def lab_equity(wallet_id: str, request: Request):
+    from paper_trading import lab_buckets as LB
+    wid = _lab_id(wallet_id)
+    if wid is None:
+        dev, err = authed(request, "lab/wallets/{id}/equity")
+        return err if err is not None else envelope(request, None, 404, "not_found")
+    return _serve_lab(request, "lab/wallets/{id}/equity", "lab5_equity", LB.equity_curve, wid)
+
+
+# ------------------------------------------------------------------ Mobile P3 Part B: owner controls (allow-list, control token)
+def _no_store(status, body):
+    return Response(json.dumps({"ok": status == 200, "data": body if status == 200 else None,
+                                "error": None if status == 200 else body.get("error"), "ts": _ts()}, default=str),
+                    status_code=status, media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
+@router.post(BASE + "/control/session")
+async def control_session(request: Request):
+    from sindhu_web import mobile_control as MC
+    dev, err = authed(request, "control/session")
+    if err is not None:
+        return err
+    b = await _json_body(request)
+    from starlette.concurrency import run_in_threadpool
+    status, body = await run_in_threadpool(MC.open_session, dev, b.get("reauth"))
+    return _no_store(status, body)
+
+
+@router.post(BASE + "/control/action")
+async def control_action(request: Request):
+    from sindhu_web import mobile_control as MC
+    dev, err = authed(request, "control/action")
+    if err is not None:
+        return err
+    b = await _json_body(request)
+    from starlette.concurrency import run_in_threadpool
+    status, body = await run_in_threadpool(MC.run_action, dev, request.headers.get("x-control-token"), request.headers.get("idempotency-key"), b)
+    return _no_store(status, body)
+
+
+# ------------------------------------------------------------------ Mobile P3 Part E: update check (public-safe, like /meta)
+RELEASE = {"latest_version": "0.2.0", "min_supported_version": APP_MIN_VERSION, "published_at": "2026-11-19",
+           "release_notes": "Read-only SINDHU app: Home, wallets, results, lab, school, health, alerts, journal."}
+
+
+@router.get(BASE + "/app_version")
+def app_version(request: Request):
+    ip = _ip(request)
+    if not MA.rate_ok(("meta", ip), 30):
+        return envelope(request, None, 429, "rate_limited")
+    return envelope(request, {**RELEASE, "paper_only": True, "auto_install": False})
+
+
+# ------------------------------------------------------------------ Mobile P3 Part D: push (feature flag, OFF; needs the owner's Firebase)
+def push_enabled():
+    return (os.environ.get("SINDHU_PUSH_ENABLED") or "off").strip().lower() == "on" and bool((os.environ.get("SINDHU_FCM_PROJECT_ID") or "").strip())
+
+
+@router.post(BASE + "/push/register")
+async def push_register(request: Request):
+    dev, err = authed(request, "push/register")
+    if err is not None:
+        return err
+    if not push_enabled():
+        return envelope(request, None, 503, "push_disabled")
+    return envelope(request, None, 501, "push_not_configured")

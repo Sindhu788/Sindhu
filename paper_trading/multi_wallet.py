@@ -282,6 +282,11 @@ def on_offer(research_pos, snapshot=None, now=None):
                 _event(w["id"], "skip", "error", type(e).__name__, sid, research_pos.get("symbol"))
     except Exception:
         pass
+    try:                                                 # Mobile P3: the five backtest-bucket LAB wallets (own lab_wallet_* tables only)
+        from paper_trading import lab_buckets
+        lab_buckets.on_signal(research_pos, now)
+    except Exception:
+        pass
 
 
 def _offer_to(w, pos, snap, now=None):
@@ -362,6 +367,11 @@ def on_research_close(research_pos, raw_exit_price, reason):
                 _exec("UPDATE wallets SET cash = ? WHERE id = ?", (float(w["cash"]) + proceeds - fee, p["wallet_id"]))
             _event(p["wallet_id"], "exit", "exit", f"closed ({reason}): pnl {pnl:+.4f}", p["strategy_id"], p["symbol"])
             _review_wallet(p["wallet_id"])
+    except Exception:
+        pass
+    try:                                                 # Mobile P3: mirror the close in the backtest-bucket LAB wallets
+        from paper_trading import lab_buckets
+        lab_buckets.on_close(research_pos, raw_exit_price, reason)
     except Exception:
         pass
 
