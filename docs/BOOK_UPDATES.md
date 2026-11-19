@@ -9,3 +9,7 @@
 | 2026-11-18 | Mobile API v1 + pairing | Read-only API for the owner's Android app; a phone is paired with a 5-minute one-time code and can be revoked from the web or Telegram. Why: look at SINDHU from the phone without opening the dashboard. |
 | 2026-11-19 | Tracker data fix | The S-A-vt shadow tracker never wrote a record: the cloud server is in the US and api.binance.com refuses US addresses. It now reads the identical Binance spot candles from Binance's public data host (data-api.binance.vision). Why: the 90-day forward test needs its daily records. |
 | 2026-11-19 | Privacy page | Public /privacy page (needed for Google Play): owner-only app, no ads, no data selling, paper only. |
+| 2026-11-19 | Database lock-down | Supabase's public Data API could read every table (even login sessions). Row Level Security is now on for all 78 tables and the public roles have no rights; the app itself is unaffected. Why: close a real security hole. |
+| 2026-11-19 | Full phone app (read-only) | Home with the animated SINDHU brain, Wallets, Results, Portfolio Lab, School, Health, Alerts, Journal, Settings, About; English + Hinglish; dark + light; works offline with saved data. Why: see everything from the phone. |
+| 2026-11-19 | Charts | Equity, tracker vs BTC, drawdown, verdict bars and price candles with touch, zoom and 7D/1M/3M/ALL. |
+| 2026-11-19 | Cloud build pipeline | Tests and signed releases run on GitHub Actions because the laptop's Smart App Control blocks Flutter's tools. |
