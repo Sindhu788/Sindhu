@@ -35,6 +35,7 @@ class _SplashState extends ConsumerState<SplashScreen> {
     });
     try {
       final meta = Meta.fromJson(await ref.read(apiProvider).wake(onTick: (s) => mounted ? setState(() => _waited = s) : null));
+      if (!mounted) return; // the owner may have left the splash while the server was waking
       if (versionLess(AppConfig.appVersion, meta.minVersion)) {
         setState(() => _tooOld = true);
         return;
@@ -44,6 +45,7 @@ class _SplashState extends ConsumerState<SplashScreen> {
     } on AppError catch (e) {
       if (!mounted) return;
       final paired = await ref.read(tokenStoreProvider).access() != null;
+      if (!mounted) return;
       // Offline but already paired: open the app on cached data instead of blocking the owner.
       if (paired && e.kind == ErrorKind.network && mounted) {
         context.go('/home');
