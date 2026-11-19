@@ -384,7 +384,7 @@ def tick(now=None, send=None):
         results = run_checks(now)
         process_alerts(results, now, send)
         kv_set("last_check", {"at": now.isoformat(), "results": results})
-        for name, fn in (("fresh", _maybe_fresh), ("backup", _maybe_backup)):
+        for name, fn in (("fresh", _maybe_fresh), ("backup", _maybe_backup), ("lab", _maybe_lab)):
             try:
                 fn(now)
             except Exception as e:
@@ -407,6 +407,12 @@ def _maybe_fresh(now):
     if now.hour * 60 + now.minute >= 10 and kv_get("fresh_day") != now.strftime("%Y-%m-%d"):
         m1_fresh.collect(now)
         kv_set("fresh_day", now.strftime("%Y-%m-%d"))
+
+
+def _maybe_lab(now):
+    """Mobile P3: the five backtest-bucket LAB wallets (snapshot once, hourly equity point). Own tables only, fail-soft inside."""
+    from paper_trading import lab_buckets
+    lab_buckets.tick(now)
 
 
 def _maybe_backup(now):
