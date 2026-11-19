@@ -14,3 +14,18 @@
 | 10 | Riverpod + go_router + dio | prompt suggestion | n/a |
 | 11 | Pairing/admin endpoints use the owner's web session + X-Sindhu-Token | no new weakening | n/a |
 | 12 | Toolchain installed user-level in `D:\dev` (JDK 17, Flutter, Android SDK); Android SDK licences accepted for this dev install | no admin rights, no system settings changed | delete `D:\dev` |
+
+## Mobile P2 (2026-11-19)
+| # | decision | reason | how to change |
+|---|---|---|---|
+| 13 | RLS on all 78 public tables + REVOKE ALL from anon/authenticated + default privileges for future tables; no policies; never FORCE | app connects as `postgres` (owner, BYPASSRLS); nothing uses the Data API; anon could read login sessions | `sql/rls_v2_rollback.sql` |
+| 14 | Hinglish = locale `en_IN` (not `hi`) | Material system texts stay English instead of Devanagari | `lib/l10n/app_en_IN.arb` |
+| 15 | Typed models hand-written (no freezed/json_serializable code generation) | tolerant parsing of a changing server; no build_runner step | `lib/data/models.dart` |
+| 16 | Charts: fl_chart 1.3.1 (line, bar, candlestick, pinch-zoom/pan) | well maintained, one package for all chart types | `pubspec.yaml` |
+| 17 | Offline cache: hive_ce (no hive_ce_flutter) + path_provider | hive_ce_flutter pulled a shader package that the laptop cannot compile | `lib/core/cache.dart` |
+| 18 | No certificate pinning | Render rotates its TLS certificates; a pin would lock the app out after a rotation | add pinning only with a backup pin + update path |
+| 19 | Screenshot blocking (FLAG_SECURE) off by default, toggle in Settings | owner needs book screenshots | Settings |
+| 20 | Tests, goldens, screenshots and builds run on GitHub Actions | Smart App Control blocks Flutter native tools on the laptop; security is not changed | `.github/workflows/mobile.yml` |
+| 21 | Release only on tag `mobile-v*`; workflow_dispatch not used | dispatch needs the workflow on main, which we never touch | MOBILE_RELEASE.md |
+| 22 | Slow screens (School, results, lab) never compute inside a request; "warming" answer + stale-while-refresh | School takes ~3 min cold on the free server | `sindhu_web/api/mobile_v1.py` |
+| 23 | `material.dart` kept although Flutter 3.50 marks it deprecated (info only) | third-party widgets (charts) still depend on it | migrate to material_ui later |

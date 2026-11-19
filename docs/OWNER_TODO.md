@@ -479,3 +479,10 @@ Poori detail: `docs/PRIVATE_ACCESS.md`. Ek waqt mein ek step, har step ke baad R
 3. **Keep-awake cron (5 min):** follow `docs/CRON_SETUP.md` (make secret SINDHU_CRON_SECRET on Render, enable pg_cron + pg_net in Supabase, paste the two SQL lines). Until then the server can sleep and miss the 00:02 UTC tracker day (it is backfilled later, but awake is better).
 4. **Backup storage (optional, recommended):** Supabase > Storage > new PRIVATE bucket `sindhu-backups`; then Render env `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Until then backups stay in the same database + your laptop.
 5. **Play Console:** create the developer account yourself (one-time fee) when you want to publish; then follow `docs/PLAY_STORE_PLAN.md` (closed test, 12 testers, 14 days). Nothing was submitted.
+
+## MOBILE P2 (19 Nov 2026): what only you can do (simplest first)
+1. **GitHub login (2 minutes):** run `D:\dev\gh\bin\gh.exe auth login --web` in PowerShell, open https://github.com/login/device, type the code it shows, approve. If it times out, try from another network (mobile hotspot) - github.com was unstable from this laptop today.
+2. **Release build (one command, after step 1):** `powershell -NoProfile -ExecutionPolicy Bypass -File D:\sindhu_m2\scripts\m2_release.ps1 -Version 0.2.0` -> secrets set, tag pushed, signed APK + AAB downloaded to `D:\sindhu_releases\0.2.0\` and verified. Then follow `docs/INSTALL_ON_PHONE.md`.
+3. **Smart App Control (your decision, optional):** Windows now blocks Flutter's build tools on this laptop, so builds and tests run on GitHub instead. Nothing is needed unless you want local builds again; I did not change it.
+4. Still open from P1: keystore backup (D:\sindhu_keys to 2 places), OWNER_CHAT_ID, cron (docs/CRON_SETUP.md), backup Storage bucket.
+5. Supabase anon key rotation: not needed now (see docs/SECURITY_RLS.md B5).
