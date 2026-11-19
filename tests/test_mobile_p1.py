@@ -439,3 +439,16 @@ def test_tracker_and_watchers_use_the_us_safe_host():
     for f in ("paper_trading/p13_shadow.py", "paper_trading/m1_watch.py", "paper_trading/m1_fresh.py"):
         src = open(os.path.join(ROOT, f), encoding="utf-8").read()
         assert "binance_public as binance_client" in src and "import binance_client\n" not in src, f
+
+
+def test_first_backup_made_at_once_then_weekly(db, monkeypatch):
+    made = []
+    monkeypatch.setattr(m1_backup, "run_backup", lambda now, kind="manual", **k: made.append(kind))
+    monkeypatch.setattr(m1_backup, "last_backup", lambda: None)
+    m1_watch._maybe_backup(datetime(2026, 11, 19, 1, 0, tzinfo=UTC))                    # Thursday, no backup yet
+    assert made == ["initial"]
+    monkeypatch.setattr(m1_backup, "last_backup", lambda: {"created_at": "2026-11-19T01:00:00+00:00"})
+    m1_watch._maybe_backup(datetime(2026, 11, 20, 1, 0, tzinfo=UTC))                    # Friday: nothing
+    m1_watch._maybe_backup(datetime(2026, 11, 22, 2, 0, tzinfo=UTC))                    # Sunday, 3 days later: nothing
+    m1_watch._maybe_backup(datetime(2026, 11, 29, 2, 0, tzinfo=UTC))                    # next Sunday: weekly
+    assert made == ["initial", "weekly"]

@@ -7,3 +7,5 @@
 | 2026-11-18 | Sealed fresh data | From 2026-11-05 the server stores new closed candles that research code cannot read until the owner unseals them with a registered pre-registration. Why: a future lockbox that nobody has peeked at. |
 | 2026-11-18 | Backups | Weekly and on-demand backup with checksums and a dry-run restore check. Why: free hosting has no safety net. |
 | 2026-11-18 | Mobile API v1 + pairing | Read-only API for the owner's Android app; a phone is paired with a 5-minute one-time code and can be revoked from the web or Telegram. Why: look at SINDHU from the phone without opening the dashboard. |
+| 2026-11-19 | Tracker data fix | The S-A-vt shadow tracker never wrote a record: the cloud server is in the US and api.binance.com refuses US addresses. It now reads the identical Binance spot candles from Binance's public data host (data-api.binance.vision). Why: the 90-day forward test needs its daily records. |
+| 2026-11-19 | Privacy page | Public /privacy page (needed for Google Play): owner-only app, no ads, no data selling, paper only. |

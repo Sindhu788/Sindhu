@@ -390,6 +390,9 @@ def _maybe_fresh(now):
 def _maybe_backup(now):
     from paper_trading import m1_backup
     lb = m1_backup.last_backup()
+    if not lb:                                                   # first run on a new server: one backup right away
+        m1_backup.run_backup(now, kind="initial")
+        return
     if now.weekday() == 6 and now.hour >= 1:                     # Sunday after 01:00 UTC
         if not lb or (now - datetime.fromisoformat(lb["created_at"])).days >= 6:
             m1_backup.run_backup(now, kind="weekly")
