@@ -377,6 +377,12 @@ def tick(now=None, send=None):
             daily_summary(now, send, results)
         except Exception:
             pass
+        if not os.environ.get("PYTEST_CURRENT_TEST"):
+            try:                                   # keep the phone's slow screens (School ~2 min cold) ready
+                from sindhu_web.api import mobile_v1
+                mobile_v1.warm()
+            except Exception:
+                pass
         return results
 
 
