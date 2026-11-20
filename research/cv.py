@@ -7,13 +7,13 @@ def walk_forward_splits(n, train, test, step=None, anchored=False):
     """Index splits over n ordered periods: train window then the NEXT test window (never overlapping, never looking back).
     anchored=True keeps the train start at 0 (expanding window). Yields (train_idx, test_idx) numpy arrays."""
     step = step or test
-    if train <= 0 or test <= 0:
-        raise ValueError("train and test must be > 0")
+    if train < 0 or test <= 0:
+        raise ValueError("train must be >= 0 (0 = frozen strategy, nothing fitted) and test > 0")
     out = []
     s = 0
     while s + train + test <= n:
         tr0 = 0 if anchored else s
-        out.append((np.arange(tr0, s + train), np.arange(s + train, s + train + test)))
+        out.append((np.arange(tr0, s + train, dtype=int), np.arange(s + train, s + train + test)))
         s += step
     return out
 
