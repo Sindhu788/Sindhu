@@ -25,14 +25,16 @@ OUTLIER_MOVE, CROSS_DIFF = 0.50, 0.03
 
 
 def _get(url, tries=4):
+    import requests                                    # Bitstamp drops urllib's default TLS client; requests works (checked 20 Nov)
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-                return json.loads(r.read().decode())
+            r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (sindhu research script)", "Accept": "application/json"}, timeout=60)
+            r.raise_for_status()
+            return r.json()
         except Exception:
             if i == tries - 1:
                 raise
-            time.sleep(2 * (i + 1))
+            time.sleep(3 * (i + 1))
 
 
 def _day(ts):

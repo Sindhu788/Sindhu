@@ -48,3 +48,13 @@ Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1`, push
 | W8 | DONE (local) | paper_trading/ggm_alerts.py + alert history in grand_risk._send; web #/alerts with filters + explanations |
 | W9 | DONE (local) | restore drill button (POST /api/v6/ggm/restore-drill, confirm, 1 per 10 min); monthly drill already in grand tick (k11) with Telegram |
 | W10 | PARTIAL | web: automatic retry with countdown while the server wakes (timeout/502/503, up to 6 x 15 s); app in Phase 4 |
+| DEPLOY-1 | DONE | Phase 1-3 deploy 5080b7e live 10:47:16 UTC; /health 200; /api/v6/ggm/* 401 without login; GGM tick live "ok" 10:49; migration ggm_tables applied (tested first inside BEGIN..ROLLBACK: 3 tables, 3 RLS, cut-off check; rollback -> 0); RLS 96/96, grants 0; MAIN md5 8a63edc1 + cash 100 + epoch 2 and tracker md5 5d87d9da identical at 10:51 |
+| L1 | DONE | docs/PC_STATE.md: 9 uncommitted files in D:\sindhu, secret scan clean, decision = leave all (checkout 560 commits behind; meta.json touches the frozen library and must never be committed) |
+| L2 | DONE | 21 worktrees tabled; 13 clean + merged (~0.7 GB) -> scripts/pc/close_safe_worktrees.ps1 (dry run default, NOT run) |
+| L3 | DONE | docs/VENVS.md (stable 77 pkgs, data 11; difference pyarrow 21.0.0), requirements-research.txt, requirements-data.txt |
+| L4 | DONE | scripts/pc/refresh_market_data.ps1 + per-user task "SINDHU research data refresh" Ready, next run 21 Nov 03:30 (verified Get-ScheduledTask); disable: Disable-ScheduledTask -TaskName "SINDHU research data refresh" |
+| L5 | DONE | research/ggm/runner.py (prereg sha256 check, no data after 2026-11-04, never imports engine/wallets) + scripts/pc/run_research.ps1; tests/test_pc_tools.py 5 passed |
+| L6 | BLOCKED | scripts/pc/weekly_backup.ps1 copy-only; Google Drive for desktop not installed (exit 3) |
+| L7 | DONE | scripts/pc/disk_check.ps1 (warn < 20 GB); D: 29.1 GB free |
+| L8 | DONE | docs/INDEX.md (180 docs grouped) |
+| L9 | DONE | dev_local_server.py + Playwright scripts documented as the standard safe UI test path |
