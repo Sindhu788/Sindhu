@@ -50,3 +50,23 @@ Secret NAMES added: SINDHU_PUSH_ENABLED, SINDHU_FCM_PROJECT_ID (push stays off u
 | APK: HTTPS only, no cleartext | see release | no `usesCleartextTraffic` in any manifest, targetSdk 36 (cleartext off by default); release workflow now dumps the built manifest and fails if cleartext is allowed |
 | screenshot block toggle | PASS (code) / NOT VERIFIED on a phone | MainActivity channel `sindhu/secure` unchanged apart from FlutterFragmentActivity |
 | app lock cannot be bypassed by back / deep link | PASS (widget tests) / NOT VERIFIED on a phone | LockGate covers the whole router (no touch, no TalkBack, own Overlay); tests: back button keeps the lock screen, covered content not hit-testable |
+
+## Grand plan audit (Q1, 2026-11-20) - PASS / FAIL per check
+| # | check | result | evidence |
+|---|---|---|---|
+| 1 | Auth on every new endpoint (26 GET + 2 POST) | PASS | `tests/test_grand_risk.py::test_every_endpoint_needs_auth` (no token -> 401, bad token -> 401 for all 25 paths) |
+| 2 | Demo-scope devices cannot read research / export / notes | PASS | `test_demo_scope_forbidden` (403 demo_forbidden; only /flags allowed) |
+| 3 | Rate limits on new endpoints | PASS | same `authed()` as mobile_v1: per-IP 240/min, per-device 120/min, IP lockout after bad tokens |
+| 4 | Injection inputs: bad ids, path tricks, SQL-like search, bad note refs / tags, bad prefs | PASS | `test_bad_ids_and_injection`, `test_notes_validation_and_roundtrip`, `test_alert_prefs_validation`; all SQL uses bound parameters |
+| 5 | CSV injection in exports | PASS | cells starting with = + - @ are prefixed with ' (`test_csv_export_is_injection_safe`) |
+| 6 | No secrets in API answers | PASS | `mask()` drops keys like token/secret/hash/url from every envelope; ledger shows `config_id` instead of `config_hash` |
+| 7 | No secrets in the APK | PASS (release CI) | release job string-scan for private keys, store passwords, cron secret, live keys, postgres URLs; demo APK also scanned for server addresses |
+| 8 | No secrets in logs | NOT VERIFIED today | Render log search returned "log retrieval unavailable" (503) during the audit; P3 check (0 hits) is the last verified result |
+| 9 | RLS on all tables | PASS | 91 / 91 public tables RLS on, anon/authenticated grants 0 (SQL, 2026-11-20) |
+| 10 | Live anon read test | PASS | publishable key against all 91 tables: 91 x HTTP 401, 0 readable |
+| 11 | Demo isolation | PASS | `tests/test_grand_telegram_demo.py` (no INTERNET permission, no server address, no HTTP package, own app id) + demo release job `aapt2` manifest check |
+| 12 | Guest expiry / revocation | PASS (with documented limit) | codes expire (tests); tampered / too-long codes refused; offline codes cannot be revoked early (docs/DEMO.md) |
+| 13 | Dependency vulnerabilities | PASS | OSV database: 84 pinned Python packages -> 0 known vulnerabilities; 106 Dart/Flutter packages (app + demo) -> 0 |
+| 14 | Secret scan of git history | PASS | 669,945 added diff lines, 10 patterns (JWT, private keys, DB URLs with password, live keys, AWS, Telegram, GitHub, Google, Slack): 1 hit = a fake fixture in `tests/test_overnight_quality.py` (redaction test), no real secret |
+| 15 | LAB-only risk actions, MAIN shadow | PASS | `test_main_shadow_never_writes`, `test_decay_pauses_lab_only_and_alerts_main` (MAIN fingerprint unchanged) |
+| 16 | Telegram owner-only | PASS | new commands and panel buttons from another chat return nothing and change nothing (`test_panel_buttons_and_lab_confirm`, `test_guest_commands_via_telegram`) |

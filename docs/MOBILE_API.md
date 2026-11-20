@@ -58,3 +58,34 @@ POST /api/mobile/v1/control/action  X-Control-Token: <...>  Idempotency-Key: app
 -> {"ok":true,"data":{"done":"lab_pause","wallet_id":"LAB-4","paused":true}}
 POST same with {"action":"lab_pause","target":"MAIN_WALLET"} -> 403 {"ok":false,"error":"main_forbidden"}
 ```
+
+## Grand plan endpoints (2026-11-20)
+Same envelope, bearer auth, rate limits, audit and ETag as above. Module `sindhu_web/api/mobile_grand.py`. Demo-scope devices get
+`403 demo_forbidden` on everything except `/flags`. Bad ids answer 404 (strategy ids must match `GP-S43|GP-S44|S-A-vt|12 hex`, wallets `LAB-1..5|MAIN`).
+
+| method + path | answer | notes |
+|---|---|---|
+| GET `/flags` | `{flags: {name: bool}}` | remote feature flags; the app keeps local fallbacks |
+| GET `/research/experiments?kind=&strategy=&page=` | ledger page (`config_id` = config hash) | imports stored result files idempotently on first call |
+| GET `/research/experiments/{EXP-…}` | one ledger row with config | |
+| GET `/research/integrity` | R6 summary + 42 rows (DSR, PBO, folds, fee drag) | report only |
+| GET `/research/prereg` | S43 / S44 verdicts, criteria, neighbourhood | one pre-registered run each |
+| GET `/research/health`, `/research/health/{id}` | health cards (+ integrity, ledger ids, readiness) | |
+| GET `/research/explorer/{id}` | frozen settings, equity curve, folds, last trades | read-only |
+| GET `/risk/readiness` | READY / NOT READY checklist per strategy + S-A-vt | never enables money |
+| GET `/risk/decay` | CUSUM per strategy, LAB pauses, rule | |
+| GET `/risk/breakers` | LAB breaker state per wallet + MAIN shadow numbers | MAIN: alert only |
+| GET `/risk/portfolio` | correlation, inverse-vol + HRP weights, warnings | shadow report |
+| GET `/risk/regime` | `trend_up / trend_down / range / high_vol`, labels EN + Hinglish | BTC daily, cached 1 h |
+| GET `/risk/signals` | funding, open interest, stablecoin supply with quality labels | research only |
+| GET `/risk/data_quality` | last hourly check, retry attempts | |
+| GET `/forward_test` | S-A-vt days left, equity vs BTC, drawdowns, points | read-only |
+| GET `/ops/backup` | last backup, last restore drill | |
+| GET `/today` | U1 status line + U2 traffic lights | |
+| GET `/changes?since=` | U16 events since the last open | |
+| GET `/search?q=` | U7 screens, wallets, strategies, trades | |
+| GET `/summary/{daily|weekly}`, `/summary/{kind}/pdf` | U15 text lines / PDF | |
+| GET `/compare?a=&b=` | U17 two wallets or strategies | |
+| GET `/export/{lab_trades|experiments|health}.{csv|pdf}` | U19 file | owner only, CSV-injection safe |
+| GET/POST `/notes` | U18 note + tags on a paper trade (`ref` = `lab:…|research:…|main:…`) | own table `trade_notes`; max 1000 chars, 8 tags |
+| GET/POST `/alert_prefs` | U13 quiet hours (PKT), decay / data alerts, LAB daily loss limit (1-20 %) | |

@@ -53,10 +53,12 @@ void main() {
     await settle(t);
     // lazy list: scroll to each item in order (items are disposed once scrolled away)
     expect(find.text('1'), findsWidgets); // one open alert in the fixture (app bar badge)
-    await t.scrollUntilVisible(find.textContaining('NO ELIGIBLE STRATEGY').first, 200);
+    // the Grand cards (today, favourites, weather) sit above it now: scroll with a finder that may start empty (no .first)
+    await t.scrollUntilVisible(find.textContaining('NO ELIGIBLE STRATEGY'), 200, scrollable: find.byType(Scrollable).first);
     expect(find.textContaining('NO ELIGIBLE STRATEGY'), findsWidgets);
     await t.scrollUntilVisible(find.text('Paper only: no real money, no orders.'), 300);
     expect(find.text('Paper only: no real money, no orders.'), findsOneWidget);
+    await t.pump(const Duration(seconds: 2)); // let gesture timers from the drags finish
   });
 
   testWidgets('loading state shows a skeleton', (t) async {

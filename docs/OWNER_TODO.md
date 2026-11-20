@@ -1,5 +1,14 @@
 # OWNER / MANAGER TODO (only what truly needs a person) - updated 4 Nov 2026
 
+## GRAND PLAN (20 Nov 2026) - ek waqt mein ek kaam, sab se zaroori pehle
+1. **Keystore ka offline backup (5 min) - sab se zaroori:** `D:\sindhu_keys` ko USB par copy karke mehfooz rakho. Ye kho gaya to app kabhi update nahi ho payegi.
+2. **Naya app v1.1.0 lagao (10 min):** `docs/INSTALL_ON_PHONE.md`. APK `D:\sindhu_releases\1.1.0\` mein. Purane app ke upar install hota hai (data aur PIN rehte hain).
+3. **Research ka nateeja padho (10 min):** app > Results > Research hub, ya `docs/RESEARCH_INTEGRITY_REPORT.md`. Seedhi baat: S43 aur S44 dono FAIL; 42 purani strategies mein se koi DSR test paas nahi karti.
+4. **Decay monitor ne 2 LAB strategies rok di hain (sirf jaankari):** app > Results > Research hub > Risk. Wapas chalu karni hon to Telegram `/panel` > LAB resume (pure wallet ke liye) - strategy-level resume agle prompt mein.
+5. **Demo dikhana ho to (5 min):** `docs/DEMO.md`. Demo APK `D:\sindhu_releases\demo-1.0.0\`. Telegram `/guest_new` se 1 ghante ka code banao.
+6. **Quiet hours (1 min, chahein to):** Telegram `/quiet 23 7` (raat 11 se subah 7 PKT tak research alerts ruki rahengi).
+7. **Push notifications:** abhi bhi BLOCKED (Firebase) - neeche MOBILE P3 ka step 5 wahi hai.
+
 ## MOBILE P3 (20 Nov 2026) - subah ye karo, ek waqt mein ek kaam (sab se zaroori pehle)
 1. **Naya app lagao (10 min):** `docs/INSTALL_ON_PHONE.md` dekho. APK `D:\sindhu_releases\1.0.0\` mein hai (na ho to 0.2.0 wala). Install -> 6-digit PIN rakho -> Telegram `/pair` se code lo -> pair karo.
 2. **LAB wallets dekho (5 min):** app > Lab > "5 LAB research wallets". Yaad rahe: sirf research, purane backtest; zyada tar strategies robustness mein fail hui thin.
