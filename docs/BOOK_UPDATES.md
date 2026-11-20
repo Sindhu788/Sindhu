@@ -19,3 +19,9 @@
 | 2026-11-20 | App lock | 6-digit PIN (stored only as a hash) + optional fingerprint; locks on start and after one minute in the background. |
 | 2026-11-20 | Update check | The app tells the owner when a newer version exists (no auto-install). |
 | 2026-11-20 | Market gate text fixed | Home now shows the real BTC daily-average reading instead of repeating the system state. |
+| 2026-11-20 | Research integrity | All 42 library strategies re-checked for luck (deflated Sharpe), overfitting (PBO), walk-forward and stricter costs: none passes. Why: honest numbers before any idea of real money. |
+| 2026-11-20 | Pre-registered S43 / S44 | Two new strategy ideas were written down before testing and run once: both FAILED. Why: shows the process works even when the answer is "no". |
+| 2026-11-20 | Risk + monitoring | LAB wallets got brakes (daily loss stop, drawdown sizing, decay pause, emergency stop); MAIN gets the same numbers as alerts only. |
+| 2026-11-20 | App 1.1.0 | Research hub, forward-test countdown, readiness checklist, market weather, explain buttons, glossary, voice summary, widget, shortcuts. |
+| 2026-11-20 | Demo app | "SINDHU Intelligence": an offline showcase with sample data and 1-hour guest codes, for friends and teachers. |
+

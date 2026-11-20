@@ -76,3 +76,11 @@ tables and the two control tables; owner OK needed).
 ## API (read-only, device token, ETag)
 `GET /api/mobile/v1/lab/wallets`, `/lab/wallets/{LAB-n}`, `/lab/wallets/{LAB-n}/trades?page=`, `/lab/wallets/{LAB-n}/equity`.
 Any other id (MAIN_WALLET, LAB-9, junk) -> 404. Pause / resume: owner controls (docs/MOBILE_SECURITY.md).
+
+## Grand plan risk gates (2026-11-20)
+New LAB paper entries now pass `grand_risk.lab_gate` (fail-open: if the gate itself errors, LAB behaves as before; MAIN is never touched):
+- emergency stop flag `lab_emergency_stop` (Telegram `/lab_stop`, `/lab_go`) -> no new LAB entries;
+- decay monitor (CUSUM, flag `k2_lab_autopause`, ON) -> a strategy whose paper R per trade falls clearly below its backtest is paused for new LAB entries;
+- daily loss stop (default 5 %, 1-20 % from the app) and drawdown size scaling (x0.5 below -10 %, x0.25 below -20 % from the wallet peak);
+- optional regime gate (flag `k5_lab_regime_gate`, OFF by default): no new longs in downtrend / stormy weather.
+First live run (2026-11-20 00:21 UTC): the decay monitor paused new LAB entries for 2 strategies (45040c58cf5a, 74c3a80238d4). LAB-6 does not exist: neither pre-registered strategy passed.
