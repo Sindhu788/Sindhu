@@ -157,7 +157,7 @@ def test_api_owner_flow(client):
     d = client.get("/api/v5/wallets").json()
     assert d["count"] >= 1 and d["main"][0]["type"] == "MAIN" and d["paper_only"] is True
     sid = client.get("/api/v5/strategies").json()["strategies"][0]["id"]
-    r = client.post("/api/v5/wallets", json={"name": "Lab api", "start_balance": 250, "strategies": [sid]}, headers=h)
+    r = client.post("/api/v5/wallets", json={"name": "Lab-api", "start_balance": 250, "strategies": [sid]}, headers=h)
     assert r.status_code == 200, r.text
     wid = r.json()["wallet"]["id"]
     assert client.get(f"/api/v5/wallets/{wid}").json()["type"] == "LAB"

@@ -366,6 +366,39 @@ td.good { color: var(--good, #15803d); font-weight: 600; } td.bad { color: var(-
 .wl-strats { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow: auto; margin: 8px 0; }
 .wl-s { display: flex; align-items: center; gap: 6px; font-size: 13px; }
 .wl-s input { flex: none; }
+/* Web LAB wallets (pages_labw.js) */
+a.lw-card { display: block; text-decoration: none; color: inherit; }
+a.lw-card:hover, a.lw-card:focus-visible { border-color: var(--accent); outline: none; }
+.lw-main { cursor: default; }
+.lw-disc { margin-bottom: 12px; }
+.lw-ok { border-color: var(--profit); background: var(--profit-soft); margin-bottom: 12px; }
+.lw-explain { margin: 4px 0 12px; }
+.lw-maindash summary, .lw-why summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.lw-why { padding: var(--space-3) var(--space-4); } .lw-why ul { margin: 6px 0 6px 18px; display: grid; gap: 4px; font-size: var(--fs-13); }
+.lw-form { display: flex; flex-direction: column; gap: 14px; }
+.lw-err { color: var(--loss-text, var(--loss)); font-size: var(--fs-12); min-height: 0; }
+.lw-err:empty { display: none; }
+.lw-pick-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.lw-pick-bar .input { flex: 1 1 220px; width: auto; }
+.lw-pick { display: flex; flex-direction: column; max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.lw-opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); cursor: pointer; }
+.lw-opt:last-child { border-bottom: 0; }
+.lw-opt:hover { background: var(--hover); }
+.lw-opt input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--accent); }
+.lw-opt-main { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-13); min-width: 0; overflow-wrap: anywhere; }
+.lw-opt-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lw-headrow { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.lw-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.lw-head { margin-bottom: 12px; } .lw-stats { margin-bottom: 12px; }
+.lw-range { display: flex; gap: 6px; margin-bottom: 8px; } .lw-range .btn.on { outline: 2px solid var(--accent); }
+.lw-chart { position: relative; } .lw-chart svg { touch-action: pan-y; }
+.lw-cross { stroke: var(--text-3); }
+.lw-tip { position: absolute; top: 4px; right: 4px; padding: 4px 8px; border-radius: 6px; background: var(--surface-3); border: 1px solid var(--line); font-size: var(--fs-12); font-family: var(--font-mono); }
+.lw-tw { max-height: none; } .lw-tw .tbl td.wrap { min-width: 150px; max-width: 260px; }
+.lw-page .card { margin-bottom: 12px; }
+@media (max-width: 640px) { .wl-grid { grid-template-columns: 1fr; } .lw-tw .tbl th, .lw-tw .tbl td { padding: 6px 8px; } }
+@media (max-width: 640px) { .ds-grid.lw-stats { grid-template-columns: 1fr 1fr; gap: 8px; } .ds-grid.lw-stats > * { grid-column: auto !important; }
+  .lw-stats .stat { min-height: 0; padding: 10px 12px; } .lw-stats .stat .v { font-size: 18px; } }
 
 /* SINDHU School (Prompt 8, owner only) */
 .sc-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }

@@ -55,8 +55,18 @@ def wallets(request: Request):
 async def create(request: Request):
     _owner_only(request)
     b = await _body(request)
-    from paper_trading import multi_wallet as M
-    w = _wrap(lambda: M.create_wallet(b.get("name"), b.get("start_balance"), b.get("strategies") or [], b.get("exit_profile") or "none"))
+    from fastapi.responses import JSONResponse
+    from paper_trading import lab_web as L, multi_wallet as M
+    if not L.rate_ok("create"):
+        return JSONResponse({"detail": "Bahut zyada badlav, 10 minute baad / Too many changes, try again in 10 minutes."}, status_code=429)
+    try:                                                 # same validation + audit + Telegram note as /api/v5/lab/wallets (field-level errors)
+        w = L.create_custom(b, actor="owner:web")
+    except L.LabInputError as e:
+        import logging
+        logging.getLogger("sindhu.lab_web").info("[lab-web] create rejected: field=%s", e.field)
+        return JSONResponse(e.as_dict(), status_code=400)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
     return {"ok": True, "wallet": M.summary(w["id"])}
 
 

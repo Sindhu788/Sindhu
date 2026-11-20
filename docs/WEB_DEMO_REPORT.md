@@ -2,9 +2,9 @@
 
 ## 1. Link aur kitna kaam hua
 **Link:** https://sindhu-intelligence-demo.onrender.com
-**Lag bhag 95 % kaam ho gaya.** Website live hai: login page, guest login, 11 screens, English + Hinglish, dark + light, animation,
-aur real system se poori tarah alag. Kami: poore resolution wale 192 CI screenshots laptop par download nahi ho sake (network reset);
-folder mein local preview ke 15 screenshots hain. Asli phone/iPhone par haath se test nahi hua (CI mein Chromium phone + desktop size par hua).
+**Lag bhag 97 % kaam ho gaya.** Website live hai: login page, guest login, 11 screens, English + Hinglish, dark + light, animation,
+aur real system se poori tarah alag. Screenshots: CI ke 98 full-page screenshots (12 routes x English/Hinglish x dark/light x 360/1280 px + login) aur local preview ke 15 screenshots
+`D:\sindhu_releases\web-demo-1.0.0\screenshots\` mein hain; Lighthouse reports `lighthouse\` mein. Asli phone/iPhone par haath se test nahi hua (CI mein Chromium phone + desktop size par hua).
 
 ## 2. Har qadam
 | qadam | haal | saboot |
@@ -17,7 +17,7 @@ folder mein local preview ke 15 screenshots hain. Asli phone/iPhone par haath se
 | Render service | DONE | `sindhu-intelligence-demo` (free, Oregon); auto-deploy band (tool mein build filter nahi), deploy manually |
 | Secret | DONE | 64-char `DEMO_BRIDGE_SECRET` dono services par; file `D:\sindhu_keys\demo_bridge_secret.txt`; kahin print nahi |
 | Live check | DONE | test guest se login, data, headers, revoke, network; phir guest revoke |
-| Screenshots | PARTIAL | 15 local screenshots `D:\sindhu_releases\web-demo-1.0.0\screenshots\`; 192 full set CI artifact mein |
+| Screenshots | DONE | 98 CI + 15 local = 113 files in `D:\sindhu_releases\web-demo-1.0.0\screenshots\` (download retried after network resets) |
 | Docs | DONE | WEB_DEMO.md, WEB_DEMO_STATE.md, yeh report, OWNER_TODO, BOOK_UPDATES, CHANGELOG |
 
 ## 3. Security checklist
@@ -69,5 +69,5 @@ Cold start (18 min khaali ke baad): **22.8 s**; warm load 1.1 s; login (bridge k
 - Free server so jata hai: pehli baar ~20-60 s.
 - Demo server restart hone par guests ko dobara login karna padta hai (sessions memory mein).
 - Auto-deploy band hai: `demo_web/` badle to manual deploy chahiye.
-- NOT VERIFIED: asli iPhone/Android browser par haath se; 192 CI screenshots ka local copy; live Lighthouse (sirf CI local warm server).
+- NOT VERIFIED: asli iPhone/Android browser par haath se; live Lighthouse (sirf CI local warm server).
 - Flutter web istemal nahi kiya (wajah WEB_DEMO.md mein); design tokens wahi hain.

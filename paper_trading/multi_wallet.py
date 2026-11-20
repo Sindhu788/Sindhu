@@ -106,8 +106,8 @@ def create_wallet(name, start_balance, strategies=None, exit_profile="none", act
     """New LAB wallet. MAIN cannot be created (there is exactly one)."""
     ensure()
     name = str(name or "").strip()
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 _-]{2,31}", name):
-        raise ValueError("naam 3-32 characters: letters, numbers, space, _ -")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 _-]{2,39}", name):
+        raise ValueError("naam 3-40 characters: letters, numbers, space, _ -")
     if name.upper().replace(" ", "_") in ("MAIN", "MAIN_WALLET"):
         raise ValueError("ye naam MAIN ke liye reserved hai")
     try:
@@ -296,9 +296,25 @@ def _offer_to(w, pos, snap, now=None):
     def skip(code, why):
         _event(wid, "skip", code, why, sid, sym)
         return None
+    try:                                                 # Web LAB: owner's per-strategy pause, then the shared LAB risk gate (decay pause, emergency stop, regime)
+        from paper_trading import lab_web
+        blk = lab_web.entry_block(wid, sid)
+    except Exception:
+        blk = None
+    if blk:
+        return skip(blk[0], blk[1])
     side = str(pos.get("direction") or pos.get("side") or "long").lower()
     if side not in ("long", "buy"):
         return skip("long_only", "short signal: LAB wallets are long-only (spot)")
+    size_mult = 1.0
+    try:
+        from paper_trading import grand_risk, lab_web
+        g_ok, g_mult, g_why = grand_risk.lab_gate(wid, sid, "long", now)
+        if not g_ok:
+            return skip(lab_web.gate_code(g_why), g_why)
+        size_mult = max(0.0, min(1.0, float(g_mult)))
+    except Exception:
+        size_mult = 1.0
     if pos.get("timeframe") not in lim["allowed_timeframes"]:
         return skip("timeframe", f"timeframe {pos.get('timeframe')} is not in this wallet's allowed list")
     allow = [str(x).upper() for x in lim["coin_allowlist"]]
@@ -334,7 +350,7 @@ def _offer_to(w, pos, snap, now=None):
         per_unit = fill - stop
         if per_unit <= 0:
             return skip("levels", "stop is above the fill price")
-        risk_usd = eq * lim["risk_per_trade_pct"] / 100
+        risk_usd = eq * lim["risk_per_trade_pct"] / 100 * size_mult
         qty = risk_usd / per_unit
         notional = min(qty * fill, eq * lim["max_position_pct"] / 100, float(w["cash"]) / (1 + lim["fee_pct"] / 100))
         if notional < lim["min_notional_usd"]:

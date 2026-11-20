@@ -82,42 +82,15 @@
     }
   }
 
-  async function renderWallets(el, o) {
-    o.actions.innerHTML = `<button class="btn sm" id="wlRefresh" type="button">${icon("refresh-cw")}Refresh</button>`;
-    const [w, st, pr] = await Promise.all([S2.api("/api/v5/wallets", { timeout: 30000 }), S2.api("/api/v5/strategies", { timeout: 30000 }), S2.api("/api/v5/exit-profiles", { timeout: 20000 })]);
-    if (o.stale()) return;
-    const strategies = st.strategies;
-    if (!selected && w.main.length) selected = w.main[0].id;
-    el.innerHTML = `<div class="notice" style="margin-bottom:12px">${icon("info")}<div><strong>Paper trading only.</strong> MAIN = asli paper wallet, saare gates ke saath. LAB = experiment wallets (not trusted): alag paisa, MAIN se kabhi mix nahi hota, kabhi apne aap MAIN nahi banta.</div></div>
-      <h2 class="rs-h">Kul wallets: ${w.count}</h2>
-      <h3 class="rs-h">MAIN</h3><div class="ds-grid wl-grid">${w.main.map(card).join("")}</div>
-      <h3 class="rs-h">LAB (experiment - not trusted)</h3><div class="ds-grid wl-grid">${w.lab.length ? w.lab.map(card).join("") : `<p class="t-hint">Abhi koi LAB wallet nahi.</p>`}</div>
-      <div class="card"><div class="card-h"><h3>Naya LAB wallet</h3></div><div class="card-b wi-scope">
-        <label>Naam <input class="inp" id="nwName" maxlength="32" placeholder="jaise test-4h"></label>
-        <label>Starting balance (USD, paper, 10 se 10000) <input class="inp" id="nwBal" type="number" value="100" min="10" max="10000"></label>
-        <label>Strategies (baad mein bhi badal sakte hain) <select class="inp" id="nwStr" multiple size="6">${strategies.map(x => `<option value="${esc(x.id)}">${esc(x.short)}  ${esc(String(x.name).slice(0, 44))}  [${esc(x.class || "")} ${esc(x.tf || "")}]</option>`).join("")}</select></label>
-        <label>Exit profile <select class="inp" id="nwProf">${Object.keys(pr.profiles).map(p => `<option>${esc(p)}</option>`).join("")}</select></label>
-        <button class="btn pri" id="nwCreate" type="button">${icon("play")}LAB wallet banao</button></div></div>
-      <div id="wlDash"></div>`;
-    const again = () => S2.route();
-    document.getElementById("wlRefresh").addEventListener("click", again);
-    el.querySelectorAll(".wl-card").forEach(b => b.addEventListener("click", () => { selected = b.dataset.w; again(); }));
-    document.getElementById("nwCreate").addEventListener("click", async () => {
-      const name = document.getElementById("nwName").value.trim(), bal = Number(document.getElementById("nwBal").value);
-      const ids = Array.from(document.getElementById("nwStr").selectedOptions).map(x => x.value), prof = document.getElementById("nwProf").value;
-      if (!(await S2.confirm("LAB wallet banayein?", `${name} - ${bal} USD (paper) - ${ids.length} strategies. Experiment hai, MAIN se alag.`, "Haan, banao", false))) return;
-      try { const r = await S2.api("/api/v5/wallets", { method: "POST", body: { name, start_balance: bal, strategies: ids, exit_profile: prof } }); selected = r.wallet.id; S2.toast("LAB wallet ban gaya."); again(); }
-      catch (e) { S2.toast("Fail: " + e.message, "err"); }
-    });
-    if (selected) { try { await dashboard(document.getElementById("wlDash"), selected, strategies, pr.profiles, again); } catch (e) { document.getElementById("wlDash").innerHTML = `<p class="t-hint">Dashboard nahi khula: ${esc(e.message)}</p>`; } }
-  }
+  // The Wallets overview (MAIN + LAB-1..5 + custom LAB) and the LAB detail page live in pages_labw.js (Web LAB prompt); MAIN's dashboard is shared.
+  S2._mainDashboard = dashboard;
 
   // ------------------------------------------------------------ Limits
   async function renderLimits(el, o) {
     o.actions.innerHTML = "";
     const w = await S2.api("/api/v5/wallets", { timeout: 30000 });
     if (o.stale()) return;
-    const all = w.main.concat(w.lab);
+    const all = w.main.concat(w.lab);   // limits exist for MAIN and custom LAB wallets (LAB-1..5 use the shared LAB risk gate)
     let cur = null;
     try { cur = sessionStorage.getItem("limitsWallet"); } catch (e) { cur = null; }
     if (!cur || !all.some(x => x.id === cur)) cur = all[0].id;
@@ -169,6 +142,5 @@
     await load(cur);
   }
 
-  S2.pages.wallets = { title: "Wallets", crumb: "MAIN aur LAB wallets", render: renderWallets };
   S2.pages.limits = { title: "Limits", crumb: "Hard floors aur ceilings", render: renderLimits };
 })();

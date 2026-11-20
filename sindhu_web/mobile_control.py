@@ -2,6 +2,8 @@
 
 Allow-list (server side; anything else -> 403 and audited):
     lab_pause / lab_resume   target LAB-1..LAB-5 only (MAIN_WALLET or any other id -> 403 "main_forbidden" / "bad_target")
+    lab_strategy_pause / lab_strategy_resume   target "<LAB wallet id>:<strategy id>" (LAB-1..5 or a custom LAB-xxxxxxxx; MAIN -> 403).
+                             Resuming a strategy the decay monitor paused also needs "confirm_decay": true (else 409).
     device_revoke            target = a paired device id
     health_check             no target: runs the m1_watch checks and clears the phone snapshot cache (data refresh)
 Flow: POST /control/session (device token + owner device + the app's fresh PIN / biometric re-check) -> short-lived control token
@@ -23,12 +25,13 @@ CONTROL_TTL_S = 600
 RATE_MAX = 5
 RATE_WINDOW_S = 600
 IDEM_TTL_S = 24 * 3600
-ALLOWED = ("lab_pause", "lab_resume", "device_revoke", "health_check")
+ALLOWED = ("lab_pause", "lab_resume", "lab_strategy_pause", "lab_strategy_resume", "device_revoke", "health_check")
 REAUTH_METHODS = ("pin", "biometric")
 REAUTH_MAX_AGE_S = 120
 _PEPPER = "sindhu-mobile-control-v1"
 _LAB_RE = re.compile(r"^LAB-[1-5]$")
 _DEV_RE = re.compile(r"^[0-9a-f]{12}$")
+_STRAT_RE = re.compile(r"^(LAB-[1-5]|LAB-[0-9a-f]{8}):[A-Za-z0-9_-]{2,40}$")
 _lock = threading.RLock()
 _hits = {}
 _ready = [None]
@@ -149,7 +152,18 @@ def _reset_for_tests():
         _ready[0] = None
 
 
-def _execute(action, target, dev):
+def _execute(action, target, dev, body=None):
+    if action in ("lab_strategy_pause", "lab_strategy_resume"):
+        from paper_trading import lab_web
+        wid, sid = target.split(":", 1)
+        res = lab_web.set_strategy_paused(wid, sid, action == "lab_strategy_pause", actor="phone:" + dev["id"],
+                                          confirm_decay=bool((body or {}).get("confirm_decay")))
+        try:
+            from sindhu_web.api import mobile_v1
+            mobile_v1.clear_snapshots()
+        except Exception:
+            pass
+        return {"done": action, "wallet_id": wid, "strategy_id": sid, "status": res["status"], "decay_cleared": res["decay_cleared"]}
     if action in ("lab_pause", "lab_resume"):
         from paper_trading import lab_buckets
         res = lab_buckets.set_paused(target, action == "lab_pause", actor="phone:" + dev["id"])
@@ -205,16 +219,23 @@ def run_action(dev, control_token, idem_key, body, now=None):
         status, out = 403, {"error": "action_not_allowed"}
     elif action in ("lab_pause", "lab_resume") and not _LAB_RE.match(target):
         status, out = 403, {"error": "main_forbidden" if "MAIN" in target.upper() else "bad_target"}
+    elif action in ("lab_strategy_pause", "lab_strategy_resume") and not _STRAT_RE.match(target):
+        status, out = 403, {"error": "main_forbidden" if "MAIN" in target.upper() else "bad_target"}
     elif action == "device_revoke" and not _DEV_RE.match(target):
         status, out = 403, {"error": "bad_target"}
     else:
         try:
-            out = _execute(action, target, dev)
-        except PermissionError:
-            status, out = 403, {"error": "action_not_allowed"}
+            out = _execute(action, target, dev, b)
+        except PermissionError as e:
+            if str(e) == "decay_confirm_required":
+                status, out = 409, {"error": "decay_confirm_required"}
+            else:
+                status, out = 403, {"error": "action_not_allowed"}
+        except KeyError:
+            status, out = 404, {"error": "unknown_wallet_or_strategy"}
         except Exception as e:
             status, out = 500, {"error": "failed:" + type(e).__name__}
-    shown = target if (_LAB_RE.match(target) or _DEV_RE.match(target) or target.upper().startswith("MAIN")) else "-"
+    shown = target if (_LAB_RE.match(target) or _STRAT_RE.match(target) or _DEV_RE.match(target) or target.upper().startswith("MAIN")) else "-"
     audit(dev["id"], f"{label}:{shown}", status)
     _note(f"SINDHU control: {label} {shown} -> {'OK' if status == 200 else out.get('error')} (phone {dev['id']}).")
     _exec("DELETE FROM mobile_idempotency WHERE key_hash = ?", (kh,))

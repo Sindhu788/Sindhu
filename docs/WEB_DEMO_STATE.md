@@ -30,5 +30,5 @@ Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1`, push
 | cold start | DONE | 22.8 s after 18 min idle; warm 1.1 s |
 | real system after | DONE | MAIN identical (md5 8a63edc1), tracker md5 0f3e77ed, LAB 41, RLS 93/93 (+2 new), grants 0, anon 401 on new tables, /health 200, 0 error logs on both services 04:07-04:29 UTC |
 | test guest | DONE | guest-verify01 revoked (row kept for audit) |
-| screenshots | see report | D:\sindhu_releases\web-demo-1.0.0\screenshots\ |
+| screenshots | DONE | 98 CI (run 44673087232) + 15 local = 113 files + Lighthouse JSON in D:\sindhu_releases\web-demo-1.0.0\ |
 | docs | DONE | WEB_DEMO.md, WEB_DEMO_REPORT.md, OWNER_TODO, BOOK_UPDATES, CHANGELOG, DEMO.md (command rename) |

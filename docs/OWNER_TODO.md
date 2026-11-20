@@ -1,5 +1,12 @@
 # OWNER / MANAGER TODO (only what truly needs a person) - updated 4 Nov 2026
 
+## WEB LAB WALLETS (20 Nov 2026) - sirf jab chahein
+1. **LAB wallet banane wala form ab chalta hai.** Pehle request server tak jati thi magar galat field par 400 aata tha aur wajah sirf 7 second dikhti thi.
+   Ab galti wahi field par likhi aati hai. Kaise: `docs/LAB_WALLETS.md` > "Custom LAB wallet kaise banayein".
+2. **Decay monitor ki 2 roki strategies:** ab web par strategy-level resume hai (Wallets > LAB-x > members > Resume, wajah dikha kar confirm).
+3. **BLOCKED (sirf aap):** live dashboard par Playwright walk-through owner login maangta hai; main aapka password nahi daal sakta. Chahein to:
+   `set LAB_E2E_USER=...` aur `set LAB_E2E_PASS=...` phir `python tests/web_lab_e2e/run_ui.py https://sindhu-cloud-1.onrender.com out` (ek test wallet bana kar archive kar deta hai).
+
 ## WEB DEMO (20 Nov 2026) - sirf jab chahein
 1. **Demo link:** https://sindhu-intelligence-demo.onrender.com. Guest banane ke liye Telegram par `/guest_new` likho (docs/WEB_DEMO.md).
 2. Kuch aur zaroori nahi. Secret file `D:\sindhu_keys\demo_bridge_secret.txt` ko bhi USB backup mein shamil kar lo (keys wale backup ke saath).
@@ -8,7 +15,7 @@
 1. **Keystore ka offline backup (5 min) - sab se zaroori:** `D:\sindhu_keys` ko USB par copy karke mehfooz rakho. Ye kho gaya to app kabhi update nahi ho payegi.
 2. **Naya app v1.1.0 lagao (10 min):** `docs/INSTALL_ON_PHONE.md`. APK `D:\sindhu_releases\1.1.0\` mein. Purane app ke upar install hota hai (data aur PIN rehte hain).
 3. **Research ka nateeja padho (10 min):** app > Results > Research hub, ya `docs/RESEARCH_INTEGRITY_REPORT.md`. Seedhi baat: S43 aur S44 dono FAIL; 42 purani strategies mein se koi DSR test paas nahi karti.
-4. **Decay monitor ne 2 LAB strategies rok di hain (sirf jaankari):** app > Results > Research hub > Risk. Wapas chalu karni hon to Telegram `/panel` > LAB resume (pure wallet ke liye) - strategy-level resume agle prompt mein.
+4. **Decay monitor ne 2 LAB strategies rok di hain (sirf jaankari):** app > Results > Research hub > Risk. Wapas chalu karni hon to web Wallets > LAB wallet > members > Resume (strategy-level, 20 Nov se).
 5. **Demo dikhana ho to (5 min):** `docs/DEMO.md`. Demo APK `D:\sindhu_releases\demo-1.0.0\`. Telegram `/guest_new` se 1 ghante ka code banao.
 6. **Quiet hours (1 min, chahein to):** Telegram `/quiet 23 7` (raat 11 se subah 7 PKT tak research alerts ruki rahengi).
 7. **Push notifications:** abhi bhi BLOCKED (Firebase) - neeche MOBILE P3 ka step 5 wahi hai.
