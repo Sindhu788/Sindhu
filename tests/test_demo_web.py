@@ -238,3 +238,13 @@ def test_sample_data_is_deterministic():
     sys.path.remove(DEMO)
     assert s1 == s2 and len(s1["cells"]) == 6 and len(s1["experiments"]) == 18
     assert all(5 <= v <= 95 for e in s1["experiments"] for v in e["scores"])
+
+
+def test_spoofed_forwarded_for_does_not_bypass_rate_limit(demo):
+    _, c, _, _ = demo
+    codes = []
+    for i in range(7):
+        tok = c.get("/api/csrf").json()["data"]["token"]
+        codes.append(c.post("/api/login", json={"username": "guest-river07", "password": f"bad{i}"},
+                            headers={"X-CSRF-Token": tok, "X-Forwarded-For": f"10.0.0.{i}, 203.0.113.9"}).status_code)
+    assert 429 in codes
