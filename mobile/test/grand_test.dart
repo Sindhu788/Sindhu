@@ -92,7 +92,7 @@ void main() {
   }
 
   testWidgets('integrity screen shows the plain summary from the server', (t) async {
-    await pumpScreen(t, const IntegrityScreen(), await testOverrides(FakeAdapter()));
+    await pumpScreen(t, const IntegrityScreen(), await testOverrides(FakeAdapter()), size: const Size(390, 3000));
     await settle(t);
     expect(find.textContaining('pass the luck test'), findsOneWidget);
     expect(find.text('FAIL'), findsWidgets);

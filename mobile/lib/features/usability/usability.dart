@@ -217,13 +217,22 @@ class _SearchState extends ConsumerState<SearchScreen> {
 }
 
 // ------------------------------------------------------------------ U16 "Kya badla?"
-class ChangesScreen extends ConsumerWidget {
+class ChangesScreen extends ConsumerStatefulWidget {
   const ChangesScreen({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = L.of(context);
+  ConsumerState<ChangesScreen> createState() => _ChangesState();
+}
+
+class _ChangesState extends ConsumerState<ChangesScreen> {
+  // fixed once per visit: a key that changed on every build would start a new request on every frame
+  late final String key = () {
     final since = ref.read(uiPrefsProvider.notifier).previousOpen;
-    final key = since.isEmpty ? DateTime.now().toUtc().subtract(const Duration(days: 1)).toIso8601String() : since;
+    return since.isEmpty ? DateTime.now().toUtc().subtract(const Duration(days: 1)).toIso8601String().substring(0, 16) : since;
+  }();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.gChanges)),
       body: AsyncBody<J>(
