@@ -155,3 +155,4 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
 }
 .reduce *, .reduce *::before, .reduce *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 .reduce .card.stagger { opacity: 1; }
+.list a.item svg { width: 1.4rem; height: 1.4rem; flex: none; }

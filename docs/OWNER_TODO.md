@@ -1,5 +1,9 @@
 # OWNER / MANAGER TODO (only what truly needs a person) - updated 4 Nov 2026
 
+## WEB DEMO (20 Nov 2026) - sirf jab chahein
+1. **Demo link:** https://sindhu-intelligence-demo.onrender.com. Guest banane ke liye Telegram par `/guest_new` likho (docs/WEB_DEMO.md).
+2. Kuch aur zaroori nahi. Secret file `D:\sindhu_keys\demo_bridge_secret.txt` ko bhi USB backup mein shamil kar lo (keys wale backup ke saath).
+
 ## GRAND PLAN (20 Nov 2026) - ek waqt mein ek kaam, sab se zaroori pehle
 1. **Keystore ka offline backup (5 min) - sab se zaroori:** `D:\sindhu_keys` ko USB par copy karke mehfooz rakho. Ye kho gaya to app kabhi update nahi ho payegi.
 2. **Naya app v1.1.0 lagao (10 min):** `docs/INSTALL_ON_PHONE.md`. APK `D:\sindhu_releases\1.1.0\` mein. Purane app ke upar install hota hai (data aur PIN rehte hain).
