@@ -61,7 +61,7 @@ Secret NAMES added: SINDHU_PUSH_ENABLED, SINDHU_FCM_PROJECT_ID (push stays off u
 | 5 | CSV injection in exports | PASS | cells starting with = + - @ are prefixed with ' (`test_csv_export_is_injection_safe`) |
 | 6 | No secrets in API answers | PASS | `mask()` drops keys like token/secret/hash/url from every envelope; ledger shows `config_id` instead of `config_hash` |
 | 7 | No secrets in the APK | PASS (release CI) | release job string-scan for private keys, store passwords, cron secret, live keys, postgres URLs; demo APK also scanned for server addresses |
-| 8 | No secrets in logs | NOT VERIFIED today | Render log search returned "log retrieval unavailable" (503) during the audit; P3 check (0 hits) is the last verified result |
+| 8 | No secrets in logs | PASS | Render logs 2026-11-19 23:00 -> 2026-11-20 01:42 UTC (all Grand deploys + the live token test): 0 hits for JWT, Bearer, postgres URLs, sb_secret, service_role, access_token (first try at 01:00 got a 503 from the log API; re-run at 01:42) |
 | 9 | RLS on all tables | PASS | 91 / 91 public tables RLS on, anon/authenticated grants 0 (SQL, 2026-11-20) |
 | 10 | Live anon read test | PASS | publishable key against all 91 tables: 91 x HTTP 401, 0 readable |
 | 11 | Demo isolation | PASS | `tests/test_grand_telegram_demo.py` (no INTERNET permission, no server address, no HTTP package, own app id) + demo release job `aapt2` manifest check |

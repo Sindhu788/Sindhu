@@ -45,10 +45,10 @@ Flutter only on GitHub Actions. Local: only changed server tests.
 | K11 | DONE (deviation) | backup status + monthly restore drill; drill loads into an in-memory scratch DB (existing m1_backup.restore_check), not a Postgres scratch schema |
 | D1-D6 | DONE | offline demo app `demo/` (Plan B), ban-word + isolation tests, guest codes /guest_*; demo CI 44648273085 green |
 | U1-U22 | DONE in code, CI | see docs/MOBILE_SCREENS.md (Grand rows); U12 deep links work from widget / shortcuts / links, Telegram does not linkify custom schemes (NOT VERIFIED on a phone) |
-| Q1 | DONE | docs/MOBILE_SECURITY.md Grand audit (16 checks; logs check NOT VERIFIED: Render log API 503) |
+| Q1 | DONE | docs/MOBILE_SECURITY.md Grand audit: 16/16 PASS (logs 0 secret hits 23:00-01:42 UTC) |
 | Q2 | DONE | server tests 3675 passed / 5 skipped (CI 44649457021); app 132 tests + goldens (CI 44649457037); demo 8 tests (CI 44648273085) |
 | Q3 | DONE | tag mobile-v1.1.0 run 44650591406 (1st attempt: Maven Central jar fetch failed, job re-run -> green); APK 58,497,552 B sha 06fda3cc..., AAB 57,566,465 B sha df4b4c77...; laptop apksigner Verifies v2, cert = upload key; versionCode 4; demo-v1.0.0 run 44650593180: APK 46,133,330 B sha 3222e3c1..., no INTERNET; /app_version 1.1.0 |
-| Q4 | DONE | MAIN 100 / epoch 2 / 0 open / 66 closed, wallet_positions md5 unchanged; tracker 2026-11-19 rows md5 unchanged (tracker added its own 2026-11-20 rows); 26 new endpoints 200 with token / 401 without (live); test device ae777f08b242 revoked -> access 401, refresh 401; RLS 91/91, anon 0 |
+| Q4 | DONE | final deploy 36a6421 live 01:38 UTC, health 200, app_version 1.1.0, server CI 44654897762 3675 passed; logs 01:38-01:49 UTC: 0 error lines (one old coingecko fallback line just before, at 01:36); MAIN re-checked 01:49 unchanged; MAIN 100 / epoch 2 / 0 open / 66 closed, wallet_positions md5 unchanged; tracker 2026-11-19 rows md5 unchanged (tracker added its own 2026-11-20 rows); 26 new endpoints 200 with token / 401 without (live); test device ae777f08b242 revoked -> access 401, refresh 401; RLS 91/91, anon 0 |
 | Q5 | DONE | docs listed in GRAND_PLAN_REPORT section 7 |
 | Q6 | DONE | docs/GRAND_PLAN_REPORT.md |
 | perf budget | PARTIAL | warm p95 incl. network 0.87-1.4 s; /health alone 0.37 s median; server-side p95 not measured directly |

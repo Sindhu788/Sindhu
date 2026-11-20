@@ -6,7 +6,7 @@ Paper only. Asli paisa nahi, koi order nahi. Started 2026-11-19 23:50 UTC, finis
 **Lag bhag 92 % kaam ho gaya.** Research integrity, 2 naye pre-registered tests, risk aur nigrani, offline demo app, 22 usability features aur
 security audit, sab live hai. **S43 aur S44 dono FAIL** hui. Purani 42 strategies mein se **koi bhi** DSR test paas nahi karti.
 Kami: asli phone par kuch test nahi hua, push abhi bhi Firebase ki wajah se ruka hai, server ki speed (p95 < 800 ms) theek se naap nahi saka,
-aur Render ke logs ka secret-check aaj nahi ho saka (log API band thi).
+aur S-A-vt / MAIN par kuch nahi badla.
 
 ## 2. Har item ka haal
 | ID | haal | saboot |
@@ -35,10 +35,10 @@ aur Render ke logs ka secret-check aaj nahi ho saka (log API band thi).
 | K11 backup | DONE (farq ke saath) | drill scratch in-memory DB mein (Postgres scratch schema nahi) |
 | D1-D6 demo | DONE | Plan B offline app, release `D:\sindhu_releases\demo-1.0.0\` |
 | U1-U22 | DONE (CI) | sab app mein; asli phone par NOT VERIFIED; Telegram custom `sindhu://` links clickable nahi karta |
-| Q1 security | DONE | 16 checks; 15 PASS, logs NOT VERIFIED |
+| Q1 security | DONE | 16 checks, sab PASS (logs: 0 secret hits, 23:00-01:42 UTC) |
 | Q2 tests | DONE | server 3675 passed / 5 skipped; app 132 tests + goldens; demo 8 tests |
 | Q3 release 1.1.0 | see section 6 | |
-| Q4 live verify | DONE | section 3 |
+| Q4 live verify | DONE | final deploy 36a6421 live 01:38 UTC, /health 200, /app_version 1.1.0, CI 3675 passed; section 3 |
 | Q5 docs | DONE | list in section 7 |
 | Q6 report | DONE | yahi file |
 
@@ -112,7 +112,7 @@ MOBILE_API, MOBILE_SCREENS, MOBILE_DECISIONS, MOBILE_SECURITY, DEMO, INSTALL_ON_
 ## 8. Risks aur NOT VERIFIED
 - **Asli phone par kuch verify nahi hua** (app 1.1.0 aur demo): widget, shortcuts, voice, deep links, share sheet sirf CI mein build/test hue.
 - **Speed:** warm p95 (Pakistan se, network ke saath) 0.9-1.4 s; network akela ~0.37 s. Server-side p95 < 800 ms seedha naap nahi saka.
-- **Render logs ka secret-check** aaj NOT VERIFIED (log API 503); P3 mein 0 hits the.
+- Deploy ke baad sirf ek purana error log: coingecko top-coins fetch (pehle se, fallback list use hoti hai). Naya error 0.
 - **Decay monitor ne 2 LAB strategies rok di** (design ke mutabiq). Strategy-level resume button abhi nahi, sirf wallet-level.
 - **K11 drill** in-memory scratch DB mein hota hai, Postgres scratch schema mein nahi.
 - **Survivorship:** multi-coin results (S43 aur 42 library) par risk baqi hai.
