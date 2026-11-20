@@ -43,3 +43,23 @@ Priority: 1 = zaroori, 2 = achha hoga, 3 = kabhi bhi.
 | | | | |
 | | | | |
 | | | | |
+
+## v1.1.0 screens (Grand plan) - `D:\sindhu_releases\1.1.0\screenshots\` (148 files: 37 screens x dark/light x English/Hinglish)
+| # | screen | kya dekhna hai | aapka feedback |
+|---|---|---|---|
+| 03 | Home (naya) | "Aaj ka haal" card, favourites, market weather meter; Simple mode | |
+| 23 | Research hub | 8 entries saaf hain? | |
+| 24 | Research integrity | seedhi baat wala card samajh aata hai? | |
+| 25 | S43 / S44 | FAIL saaf dikhta hai? criteria list | |
+| 26 | Health card | chart, folds, last trades | |
+| 27 | Forward test | ring (din baaki), S-A-vt vs BTC chart | |
+| 28 | Readiness | checklist | |
+| 29 | Risk & monitoring | meter, breakers, decay, portfolio | |
+| 30 | Ledger | | |
+| 31 | Compare | table padhne mein aasan? | |
+| 32 | Summary | Suno / PDF buttons | |
+| 33 | Quiet hours | | |
+| 34-35 | Glossary, Help | Hinglish theek hai? | |
+| 36 | Tour | 5 slides | |
+| 37 | Backup | | |
+Note: screenshots test data (fixtures) se bane hain; live numbers alag ho sakte hain.
