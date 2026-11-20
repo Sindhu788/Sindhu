@@ -110,7 +110,8 @@ def run():
     rows = []
     for sid in ids:
         net, gross, r4, n_tr, eng_cost, r4_extra, n_coins = S[sid]
-        d = O.dsr_of_returns(r4.to_numpy(), N_TRIALS, var_sr)
+        d = O.dsr_of_returns(r4.to_numpy(), N_TRIALS, var_sr)                 # cross-sectional variance (dominated by cost differences)
+        dn = O.dsr_of_returns(r4.to_numpy(), N_TRIALS, 1.0 / (len(r4) - 1))   # variance of the SR estimator under the null (as amendment A1)
         wf = cv.evaluate_folds(r4.to_numpy(), splits)
         des, lb = r4.loc[:pd.Timestamp(LOCK) - pd.Timedelta(days=1)], r4.loc[LOCK:]
         g, n = _tot(gross), _tot(net)
@@ -119,9 +120,10 @@ def run():
         rows.append({"strategy_id": sid, **m, "coins": n_coins, "trades": n_tr, "gross_total": g, "net_total_engine": n, "net_total_r4": _tot(r4),
                      "cost_engine": eng_cost, "cost_r4_extra": r4_extra, "fee_drag_share": float((g - n) / abs(g)) if abs(g) > 1e-12 else None,
                      "sharpe_r4": _sh(r4), "maxdd_r4": _dd(r4), "design_sharpe_r4": _sh(des), "lockbox_sharpe_r4": _sh(lb),
-                     "psr0": d["psr0"], "dsr": d["dsr"], "skew": d["skew"], "kurt": d["kurt"], "wf_share_positive": wf["share_positive"],
-                     "wf_folds": [round(f["total"], 5) for f in wf["folds"]], "overfit_suspect": overfit, "dsr_pass": bool(d["dsr"] >= 0.95)})
+                     "psr0": d["psr0"], "dsr": dn["dsr"], "dsr_xsec": d["dsr"], "skew": d["skew"], "kurt": d["kurt"], "wf_share_positive": wf["share_positive"],
+                     "wf_folds": [round(f["total"], 5) for f in wf["folds"]], "overfit_suspect": overfit, "dsr_pass": bool(dn["dsr"] >= 0.95)})
     out = {"window": [START, END], "lockbox_from": LOCK, "n_trials": N_TRIALS, "var_sharpe_per_obs": var_sr, "sr0_per_obs": O.expected_max_sharpe(N_TRIALS, var_sr),
+           "sr0_per_obs_null": O.expected_max_sharpe(N_TRIALS, 1.0 / (len(mat) - 1)),
            "library_pbo": {k: pbo[k] for k in ("pbo", "n_combinations", "n_splits", "T", "N")}, "cost_model": X.describe(),
            "per_obs_sharpe": per_obs, "strategies": rows,
            "summary": {"n": len(rows), "dsr_pass": sum(r["dsr_pass"] for r in rows), "overfit_suspect": sum(r["overfit_suspect"] for r in rows),

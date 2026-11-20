@@ -283,6 +283,17 @@ def on_signal(research_pos, now=None):
         return []
 
 
+def _grand_gate(wallet_id, strategy_id, side, now=None):
+    """Grand plan K2/K3/K5 risk gate for NEW LAB entries (emergency stop, decay pause, daily loss stop, drawdown size scaling, optional
+    regime gate). Fail-open: if the gate itself fails, LAB behaves exactly as before."""
+    try:
+        from paper_trading import grand_risk
+        ok, mult, _why = grand_risk.lab_gate(wallet_id, strategy_id, side, now)
+        return bool(ok), float(mult)
+    except Exception:
+        return True, 1.0
+
+
 def _open_for(m, pos, now=None):
     wid = m["wallet_id"]
     if is_paused(wid):
@@ -293,6 +304,9 @@ def _open_for(m, pos, now=None):
     if entry <= 0 or not stop:
         return None
     stop = float(stop)
+    allowed, size_mult = _grand_gate(wid, m["strategy_id"], side, now)
+    if not allowed:
+        return None
     with _lock:
         if _rows("SELECT id FROM lab_wallet_positions WHERE wallet_id = ? AND research_position_id = ?", (wid, str(pos.get("id")))):
             return None
@@ -304,7 +318,7 @@ def _open_for(m, pos, now=None):
         per_unit = sgn * (fill - stop)
         if per_unit <= 0:
             return None
-        risk_usd = eq * float(m["risk_pct"] or DEFAULT_RISK_PCT) / 100
+        risk_usd = eq * float(m["risk_pct"] or DEFAULT_RISK_PCT) / 100 * size_mult
         notional = min(risk_usd / per_unit * fill, cash / (1 + FEE_PCT / 100))
         if notional < MIN_NOTIONAL_USD:
             return None

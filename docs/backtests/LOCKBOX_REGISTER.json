@@ -584,5 +584,23 @@
   "opened_at_utc": "2026-11-18 05:31:47",
   "kind": "p13",
   "verdict": "OPENED"
+ },
+ {
+  "strategy_id": "GP-S43",
+  "config_hash": "6140cfabf8554548",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-20 00:01:02",
+  "kind": "grand_prereg",
+  "verdict": "FAIL",
+  "prereg_commit": "c374108c7149"
+ },
+ {
+  "strategy_id": "GP-S44",
+  "config_hash": "f16b8108cb3abe63",
+  "attempt": 1,
+  "opened_at_utc": "2026-11-20 00:01:11",
+  "kind": "grand_prereg",
+  "verdict": "FAIL",
+  "prereg_commit": "c374108c7149"
  }
 ]
