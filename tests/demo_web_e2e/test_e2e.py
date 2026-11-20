@@ -76,8 +76,25 @@ def browser():
         b.close()
 
 
+_n = [0]
+
+
 def _ctx(browser, width=390, scheme="dark", reduced=False):
-    return browser.new_context(viewport={"width": width, "height": 860}, color_scheme=scheme, reduced_motion="reduce" if reduced else "no-preference")
+    """Each browser context looks like a different visitor (own X-Forwarded-For), because the demo's real 5-per-minute login limit
+    per IP would otherwise stop a fast test run. The limit itself is unchanged (covered in tests/test_demo_web.py)."""
+    _n[0] += 1
+    return browser.new_context(viewport={"width": width, "height": 860}, color_scheme=scheme, reduced_motion="reduce" if reduced else "no-preference",
+                               extra_http_headers={"X-Forwarded-For": f"10.9.{_n[0] // 250}.{_n[0] % 250 + 1}"})
+
+
+def _until(page, js, timeout=15.0):
+    """Poll a JS expression through page.evaluate (the strict CSP blocks wait_for_function's string eval, which is good)."""
+    end = time.time() + timeout
+    while time.time() < end:
+        if page.evaluate(js):
+            return
+        page.wait_for_timeout(150)
+    raise AssertionError("timed out waiting for " + js)
 
 
 def _login(page, base, user=GOOD[0], password=GOOD[1]):
@@ -109,10 +126,10 @@ def test_wrong_password_generic_error(servers, browser):
     base, _ = servers
     page = _ctx(browser).new_page()
     _login(page, base, password="wrong-one-000")
-    page.wait_for_function("document.getElementById('err').textContent.length > 0")
+    _until(page, "document.getElementById('err').textContent.length > 0")
     assert "Login failed" in page.inner_text("#err")
     _login(page, base, user="nobody-here", password="wrong-one-000")
-    page.wait_for_function("document.getElementById('err').textContent.length > 0")
+    _until(page, "document.getElementById('err').textContent.length > 0")
     assert "Login failed" in page.inner_text("#err")
 
 
@@ -122,7 +139,7 @@ def test_expired_guest_cannot_login(servers, browser):
     time.sleep(2)
     page = _ctx(browser).new_page()
     _login(page, base, "guest-short01", "pine-lake-star-111")
-    page.wait_for_function("document.getElementById('err').textContent.length > 0")
+    _until(page, "document.getElementById('err').textContent.length > 0")
     assert "Login failed" in page.inner_text("#err")
 
 
@@ -149,14 +166,16 @@ def test_every_route_renders_clean(servers, browser, width, lang, scheme):
     errors, hosts = [], set()
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("request", lambda r: hosts.add(re.sub(r"^https?://([^/:]+).*$", r"\1", r.url)))
+    user = f"guest-r{width}{lang}{scheme}"
+    _admin(servers[1], "/admin/add", {"username": user, "password": "oak-river-moon-123", "seconds": 3600})
     page.goto(base + "/")
     page.evaluate(f"localStorage.setItem('sx_lang','{lang}'); localStorage.setItem('sx_theme','{scheme}')")
-    _login(page, base)
+    _login(page, base, user)
     page.wait_for_selector("#timer")
     os.makedirs(SHOTS, exist_ok=True)
     for r in ROUTES:
         page.goto(f"{base}/#/{r}")
-        page.wait_for_function("!document.querySelector('main') || !document.querySelector('main').innerText.startsWith('Load')", timeout=10_000)
+        _until(page, "!document.querySelector('main') || !document.querySelector('main').innerText.startsWith('Load')")
         page.wait_for_timeout(400)
         text = page.inner_text("body")
         hit = BANNED.search(text)
