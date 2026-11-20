@@ -3,6 +3,15 @@
 All times are commit author times from `git log --format='%h %ad %s'`, shown as `HH:MM UTC (HH:MM PKT)` (PKT = UTC+5). "Deployed" means the commit went live on the Cloud service (Render, `sindhu-cloud-1.onrender.com`, branch `codex/trading-intelligence`); deploy times come from docs/ROLLBACK.md. Paper trading only in every version. No version demonstrated a trading edge.
 The build id is shown in the dashboard footer (`build <commit>-<hash>`, since V2) and in `/health/details` after login.
 
+## Grand plan (20 Nov 2026) - research integrity, S43/S44, risk + monitoring, demo app, 22 usability features, app 1.1.0
+- `0e123d3` R1-R4: experiments ledger, DSR/PSR + PBO (CSCV), walk-forward + purged k-fold, cost-floor execution model.
+- `f570557` / `c374108` pre-registration of S43 / S44 (+ amendment A1), both committed before any data run. `f185ae9` integrity report,
+  one evaluation run each: **S43 FAIL, S44 FAIL**; risk + readiness + monitoring server (LAB gates, MAIN shadow). Deployed `8209c88`.
+- `4eea1f4` app: research hub, forward test, readiness, risk, ledger, compare, backup; Home today card, lights, weather, favourites, search,
+  "Kya badla?", summary + voice + PDF, quiet hours, glossary, help, tour, notes, export, widget, shortcuts, deep links. Deployed `da66142`.
+- demo app "SINDHU Intelligence" (offline, synthetic data, guest codes) + Telegram `/panel`, `/quiet`, `/lab_stop`, `/guest_*`. Deployed `519ac0a`.
+Paper only. MAIN, gates, epoch 2 and the S-A-vt forward test unchanged (verified by SQL).
+
 ## Mobile P3 (20 Nov 2026) - app 1.0.0, five LAB research wallets, owner controls, app lock
 - `463ce5a` - five backtest-bucket LAB wallets (own tables, frozen snapshot, mirrors existing research positions), owner controls
   (allow-list, 10-min control token, idempotency, 5 per 10 min, MAIN rejected), `/app_version`, push flag (off). Deployed (`3841656`).
