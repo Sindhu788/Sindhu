@@ -8,6 +8,8 @@ import 'package:sindhu/features/lab/lab_wallets_screen.dart';
 import 'package:sindhu/features/lock/lock_screen.dart';
 import 'package:sindhu/features/more/more_screens.dart';
 import 'package:sindhu/features/pairing/pairing_screen.dart';
+import 'package:sindhu/features/research/research_screens.dart';
+import 'package:sindhu/features/usability/usability.dart';
 import 'package:sindhu/features/results/results_screen.dart';
 import 'package:sindhu/features/school/school_screen.dart';
 import 'package:sindhu/features/splash/splash_screen.dart';
@@ -44,6 +46,22 @@ void main() {
     '20_app_lock': () => const LockGate(child: Scaffold()),
     '21_set_pin': () => const LockGate(child: Scaffold()),
     '22_update_needed': () => const ForceUpdateView(latest: '1.0.0', minSupported: '1.0.0'),
+    // Grand plan (v1.1.0)
+    '23_research_hub': () => const ResearchHubScreen(),
+    '24_integrity': () => const IntegrityScreen(),
+    '25_prereg_s43_s44': () => const PreregScreen(),
+    '26_health_card': () => const HealthCardScreen(id: 'GP-S43'),
+    '27_forward_test': () => const ForwardTestScreen(),
+    '28_readiness': () => const ReadinessScreen(),
+    '29_risk': () => const RiskScreen(),
+    '30_ledger': () => const LedgerScreen(),
+    '31_compare': () => const CompareScreen(),
+    '32_summary': () => const SummaryScreen(),
+    '33_alert_settings': () => const AlertSettingsScreen(),
+    '34_glossary': () => const GlossaryScreen(),
+    '35_help': () => const HelpScreen(),
+    '36_tour': () => const TourScreen(),
+    '37_backup': () => const BackupScreen(),
   };
   for (final s in screens.entries) {
     for (final b in const [Brightness.dark, Brightness.light]) {

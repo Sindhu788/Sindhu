@@ -344,5 +344,6 @@ void main() {
     await t.scrollUntilVisible(find.text('Check for updates'), 200, scrollable: find.byType(Scrollable).first);
     await t.scrollUntilVisible(find.text('Push notifications'), 200, scrollable: find.byType(Scrollable).first);
     expect(find.textContaining('Needs the owner Firebase setup'), findsOneWidget);
+    await t.pump(const Duration(seconds: 2)); // let gesture timers from the drags finish (the Expert-mode card moved the drag start)
   });
 }

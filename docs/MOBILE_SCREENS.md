@@ -30,3 +30,22 @@ Data comes only from `/api/mobile/v1` (same builders as the web dashboard) and i
 | **P3** Owner confirm sheet | fresh PIN / fingerprint before any owner action | phone only | then `/control/session` + `/control/action` |
 | **P3** Update banner / Update needed | banner when a newer version exists; full screen only below `min_supported_version` | `/app_version` | max once per 6 h; never auto-installs |
 | **P3** Settings additions | App lock (change PIN, fingerprint, lock now), Updates (this / latest / check now), Push (off until Firebase) | phone + `/app_version` | |
+| **Grand** Research hub | entry list: integrity, pre-registered S43/S44, health cards, forward test, readiness, risk, ledger, compare | - | from Results (button + card) |
+| **Grand** Research integrity | plain summary (DSR pass count, net positive after costs), library PBO, 42 rows sorted by Sharpe after R4 costs | `/research/integrity` | explain buttons |
+| **Grand** Pre-registered S43 / S44 | verdict chip, Sharpe vs BTC, max DD, trades, every criterion with pass / fail | `/research/prereg` | |
+| **Grand** Health cards + card | filter chips; card: why, DSR, fee drag, Sharpe, folds, gross/net, equity curve, last trades, frozen settings, ledger ids | `/research/health`, `/research/explorer/{id}` | read-only |
+| **Grand** Forward test | progress ring (days left), S-A-vt vs BTC chart, returns, drawdowns | `/forward_test` | |
+| **Grand** Readiness | READY count, per strategy checklist (expandable) | `/risk/readiness` | never enables money |
+| **Grand** Risk & monitoring | weather meter, LAB breakers + MAIN shadow, decay monitor, portfolio (HRP), market data signals, data quality | `/risk/*` | |
+| **Grand** Ledger | filter by kind, paged, commit / config / window / seed / survivorship per run, CSV / PDF export | `/research/experiments` | |
+| **Grand** Compare | two pickers (MAIN, LAB-1..5, S43, S44), side-by-side table | `/compare` | |
+| **Grand** Home additions | U1 "Aaj ka haal" card, U2 lights (expert or when something is wrong), U8 favourites, U22 weather meter, search + "Kya badla?" icons, Simple / Expert | `/today`, `/risk/regime` | tour on first run |
+| **Grand** Search | strategies, wallets, trades, screens + offline glossary / help | `/search` | debounce 350 ms |
+| **Grand** Kya badla? | events since the last open | `/changes` | |
+| **Grand** Summary | daily / weekly text, Listen (on-device voice), PDF, CSV of LAB trades | `/summary/*`, `/export/*` | |
+| **Grand** Quiet hours & alerts | quiet hours (PKT), decay / data alerts, LAB daily loss limit | `/alert_prefs` | |
+| **Grand** Glossary / Help & FAQ | 18 terms, 9 questions, English + Hinglish, offline | phone only | |
+| **Grand** Backup status | last backup, last restore drill | `/ops/backup` | |
+| **Grand** Tour | 5 slides on first run (Help > show again) | phone only | |
+| **Grand** Note sheet | tap a LAB trade: note + tags | `/notes` | |
+| **Grand** Android extras | home-screen widget (status + days left), long-press shortcuts (Health, Lab, Journal), deep links `sindhu://app/PATH` | phone only | |
