@@ -31,7 +31,7 @@ def until(pg, js, timeout=40):
 
 
 PAGES = [("scorecard", "Pass: 0 / 45"), ("scoreboard", "Pass strategies"), ("leaderboard", "NOT a recommendation"), ("heatmap", "Har mahine"),
-         ("execution", "Execution quality"), ("prereg", "Nayi pre-registration"), ("tools", "Position size calculator")]
+         ("execution", "Execution quality"), ("prereg", "Nayi pre-registration"), ("tools", "Position size calculator"), ("alerts", "Backup + restore drill")]
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -53,7 +53,7 @@ with sync_playwright() as p:
         pg.goto(BASE + "/#/home")
         ok(until(pg, "!!document.querySelector('#ggmEdge .ggm-edge-b')", 60), f"{label}: edge card")
         ok("Pass strategies" in pg.inner_text("#ggmEdge") and "/45" in pg.inner_text("#ggmEdge"), f"{label}: edge card text")
-        ok(until(pg, "!!document.querySelector('#ggmPerf table')", 60), f"{label}: performance strip")
+        ok(until(pg, "!!document.querySelector('#ggmPerf .ggm-row')", 60), f"{label}: performance strip")
         t = pg.inner_text("#ggmPerf")
         ok("MAIN" in t and "LAB" in t and "Forward test" in t, f"{label}: three separate rows")
         pg.locator("#ggmPerf [data-pp=today]").click()

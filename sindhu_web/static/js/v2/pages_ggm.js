@@ -34,18 +34,18 @@
       try { period = sessionStorage.getItem("ggmPeriod") || "7d"; } catch (e2) { /* storage blocked */ }
       const draw = () => {
         const cell = (k, pr) => {
-          if (!pr) return `<td>--</td>`;
-          if (k === "FORWARD") return `<td><strong class="${cls(pr.ret_pct)}">${pct(pr.ret_pct)}</strong><div class="t-hint">BTC ${pct(pr.btc_pct)} &middot; ${pr.arrow === "up" ? "&#9650;" : pr.arrow === "down" ? "&#9660;" : "="} ${pct(pr.delta)}</div></td>`;
-          return `<td><strong class="${cls(pr.net_pnl)}">${usd(pr.net_pnl)}</strong> <span class="t-hint">(${pct(pr.ret_pct)})</span>
+          if (!pr) return `--`;
+          if (k === "FORWARD") return `<strong class="${cls(pr.ret_pct)}">${pct(pr.ret_pct)}</strong><div class="t-hint">BTC ${pct(pr.btc_pct)} &middot; ${pr.arrow === "up" ? "&#9650;" : pr.arrow === "down" ? "&#9660;" : "="} ${pct(pr.delta)}</div>`;
+          return `<strong class="${cls(pr.net_pnl)}">${usd(pr.net_pnl)}</strong> <span class="t-hint">(${pct(pr.ret_pct)})</span>
             <div class="t-hint">${pr.trades} trades &middot; win ${pr.win_pct === null ? "--" : num(pr.win_pct, 1) + "%"} &middot; RR ${num(pr.rr)} &middot; PF ${num(pr.pf)} &middot; DD ${num(pr.max_dd_pct)}%</div>
-            <div class="t-hint">${pr.arrow === "up" ? "&#9650;" : pr.arrow === "down" ? "&#9660;" : "="} ${usd(pr.delta)} pichle barabar period se &middot; vs BTC ${pct(pr.vs_btc_pct)}</div>${pr.few ? FEW : ""}</td>`;
+            <div class="t-hint">${pr.arrow === "up" ? "&#9650;" : pr.arrow === "down" ? "&#9660;" : "="} ${usd(pr.delta)} pichle barabar period se &middot; vs BTC ${pct(pr.vs_btc_pct)}</div>${pr.few ? FEW : ""}`;
         };
-        const rows = p.rows.map(r => `<tr><th scope="row">${esc(r.label)}</th>${cell(r.row, r.periods[period])}</tr>` +
-          (r.wallets ? `<tr class="ggm-sub"><td colspan="2"><details><summary>Har LAB wallet</summary>${tbl([["Wallet"], ["Net P&L"], ["Trades"]],
-            r.wallets.map(w => { const x = w.periods[period] || {}; return `<tr><td class="mono">${esc(w.wallet_id)}</td><td class="${cls(x.net_pnl)}">${usd(x.net_pnl)}</td><td>${x.trades || 0}${x.few ? " " + FEW : ""}</td></tr>`; }))}</details></td></tr>` : ""));
+        const rows = p.rows.map(r => `<div class="ggm-row"><div class="ggm-row-h">${esc(r.label)}</div><div class="ggm-row-b">${cell(r.row, r.periods[period])}</div>` +
+          (r.wallets ? `<details class="ggm-sub"><summary>Har LAB wallet</summary><ul class="ggm-wl">${r.wallets.map(w => { const x = w.periods[period] || {};
+            return `<li><span class="mono">${esc(w.wallet_id)}</span><span class="${cls(x.net_pnl)}">${usd(x.net_pnl)}</span><span class="t-hint">${x.trades || 0} trades</span>${x.few ? FEW : ""}</li>`; }).join("")}</ul></details>` : "") + `</div>`);
         document.getElementById("ggmPerf").innerHTML = `<div class="card-h"><h3>Performance (fees ke baad)</h3>
           <div class="lw-range" role="group" aria-label="Period">${p.periods.map(x => `<button class="btn sm ${x.id === period ? "on" : ""}" type="button" data-pp="${x.id}" aria-pressed="${x.id === period}">${esc(x.label)}</button>`).join("")}</div></div>
-          <div class="card-b flush">${tbl([["Kaun"], ["Nateeja"]], rows)}</div><div class="card-b">${NOTE_SEP}${p.btc_available ? "" : `<p class="t-hint">BTC data abhi nahi mila (Kraken).</p>`}</div>`;
+          <div class="card-b ggm-rows">${rows.join("")}</div><div class="card-b">${NOTE_SEP}${p.btc_available ? "" : `<p class="t-hint">BTC data abhi nahi mila (Kraken).</p>`}</div>`;
         host.querySelectorAll("[data-pp]").forEach(b => b.addEventListener("click", () => { period = b.dataset.pp; try { sessionStorage.setItem("ggmPeriod", period); } catch (e3) { /* ignore */ } draw(); }));
       };
       draw();
@@ -210,6 +210,38 @@
       <div class="card"><div class="card-h"><h3>Paper vs live</h3><span class="badge">${pv.enabled ? "on" : "off"}</span></div><div class="card-b"><p><strong>${esc(pv.status)}</strong> (${esc(pv.mode)})</p><p class="t-hint">${esc(pv.note)}</p></div></div>`;
   }
 
+  // ------------------------------------------------------------------ W8 alerts & errors + W9 restore drill
+  async function alerts(el, o) {
+    o.actions.innerHTML = `<button class="btn sm" id="alRef" type="button">${icon("refresh-cw")}Refresh</button>`;
+    document.getElementById("alRef").onclick = () => S2.route();
+    const [d, bk] = await Promise.all([A("/alerts"), A("/backup").catch(() => null)]);
+    if (o.stale()) return;
+    let kind = "all";
+    const LV = { bad: "chip-bad", warn: "chip-warn", ok: "chip-ok", info: "chip-unknown" };
+    const draw = () => {
+      const items = d.items.filter(e => kind === "all" || e.kind === kind);
+      el.innerHTML = `<p class="t-hint">Saare alerts, errors, data ki gadbad, catch-up, decay aur circuit breaker ek jagah. Paper only.</p>
+        <div class="lw-range" role="group" aria-label="Filter">${["all"].concat(Object.keys(d.counts)).map(k => `<button class="btn sm ${k === kind ? "on" : ""}" type="button" data-k="${esc(k)}">${esc(k)}${k === "all" ? "" : ` (${d.counts[k]})`}</button>`).join("")}</div>
+        <div class="card"><div class="card-b flush">${items.length ? tbl([["Kab"], ["Kya"], ["Status"], ["Matlab"]], items.map(e => `<tr><td>${esc(S2.tz.time(e.at))}</td>
+          <td class="wrap"><strong>${esc(e.title)}</strong>${e.detail && e.detail !== e.title ? `<div class="t-hint">${esc(e.detail.slice(0, 300))}</div>` : ""}</td>
+          <td><span class="badge chip ${LV[e.level] || ""}">${esc(e.status)}</span></td><td class="wrap t-hint">${esc(e.explain_hi)}</td></tr>`)) : `<p class="t-hint" style="padding:12px">Koi alert nahi.</p>`}</div></div>
+        <div class="card"><div class="card-h"><h3>Backup + restore drill</h3></div><div class="card-b">
+          <p class="t-hint">${bk ? esc(bk.schedule) + ". " + esc(bk.drill_method) : "Backup status nahi mila."}</p>
+          <p>Aakhri backup: <span class="mono">${esc(bk && bk.last_backup ? (bk.last_backup.id || "") + " " + S2.tz.time(bk.last_backup.created_at || bk.last_backup.at) : "--")}</span>
+            &middot; aakhri drill: <span class="mono">${esc(bk && bk.last_drill ? (bk.last_drill.ok ? "OK" : "PROBLEM") + " " + S2.tz.time(bk.last_drill.at) : "--")}</span></p>
+          <button class="btn sm" id="alDrill" type="button">${icon("database")}Restore drill abhi chalao</button> <span id="alDrillOut" aria-live="polite"></span></div></div>`;
+      el.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => { kind = b.dataset.k; draw(); }));
+      document.getElementById("alDrill").addEventListener("click", async () => {
+        if (!(await S2.confirm("Restore drill chalayein?", "Aakhri backup ek alag (scratch) database mein load hoga aur gina jayega. Live data ko kuch nahi hota.", "Haan, chalao", false))) return;
+        const out = document.getElementById("alDrillOut"); out.textContent = "chal raha hai...";
+        try { const r = await S2.api("/api/v6/ggm/restore-drill", { method: "POST", body: { confirm: true }, timeout: 120000 }); out.textContent = (r.result.ok ? "OK: " : "PROBLEM: ") + r.result.tables + " tables check hue."; }
+        catch (e) { out.textContent = "Nahi hua: " + e.message; }
+      });
+    };
+    draw();
+  }
+
+  S2.pages.alerts = { title: "Alerts & Errors", crumb: "Sab alerts, errors, catch-ups ek jagah", render: alerts };
   S2.pages.scorecard = { title: "Scorecard", crumb: "Research: har strategy, fees se pehle aur baad", render: scorecard };
   S2.pages.prereg = { title: "Pre-registration", crumb: "Research: pehle rules, phir data", render: prereg };
   S2.pages.scoreboard = { title: "Edge scoreboard", crumb: "Research: har mahine ka 1 page", render: scoreboard };

@@ -156,3 +156,22 @@ async def strategy_action(wallet_id: str, strategy_id: str, action: str, request
             raise ValueError("confirmation required")
         return {"ok": True, **L.set_strategy_paused(wallet_id, strategy_id, action == "pause", actor="owner:web", confirm_decay=bool(b.get("confirm_decay")))}
     return await run_in_threadpool(_write, request, wallet_id, "strategy_" + action, go)
+
+
+@router.post(P + "/wallets/{wallet_id}/shorts")
+async def shorts(wallet_id: str, request: Request):
+    """GGM W5: allow / stop simulated shorts in ONE custom LAB wallet (also needs the global flag w5_lab_shorts, default OFF)."""
+    _owner_only(request)
+    b = await _body(request)
+    from paper_trading import lab_web as L, multi_wallet as M
+
+    def go():
+        if not b.get("confirm"):
+            raise ValueError("confirmation required")
+        if L.kind_of(wallet_id) != "custom":
+            raise PermissionError("simulated shorts exist only for custom LAB wallets")
+        M.set_allow_shorts(wallet_id, bool(b.get("on")), actor="owner:web")
+        L.audit(f"lab_web:{wallet_id}:allow_shorts", "", str(bool(b.get("on"))), "owner:web", M.SHORT_LABEL)
+        return {"ok": True, "wallet_id": wallet_id, "allow_shorts": bool(b.get("on")), "active_now": M.shorts_allowed(wallet_id),
+                "label": M.SHORT_LABEL}
+    return await run_in_threadpool(_write, request, wallet_id, "shorts", go)

@@ -221,3 +221,37 @@ async def flags(request: Request):
     _owner_only(request)
     from paper_trading import grand_risk as G
     return {k: v for k, v in G.all_flags().items() if k.startswith(("ggm_", "t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "w", "m3"))}
+
+
+# ------------------------------------------------------------------ W8 alerts & errors, W9 restore drill
+@router.get(P + "/alerts")
+async def alerts(request: Request):
+    _owner_only(request)
+    _on("w8_alerts_page")
+    from paper_trading import ggm_alerts as AL
+    return await run_in_threadpool(AL.collect)
+
+
+@router.get(P + "/backup")
+async def backup(request: Request):
+    _owner_only(request)
+    from paper_trading import grand_risk as G
+    return await run_in_threadpool(G.backup_status)
+
+
+@router.post(P + "/restore-drill")
+async def restore_drill(request: Request):
+    _owner_only(request)
+    b = await _body(request)
+    if not b.get("confirm"):
+        raise HTTPException(400, "confirmation required")
+    from paper_trading import ggm_alerts as AL
+
+    def go():
+        try:
+            return AL.drill_now()
+        except PermissionError:
+            raise HTTPException(404, "feature off")
+        except ValueError as e:
+            raise HTTPException(429, str(e))
+    return {"ok": True, "result": await run_in_threadpool(go)}

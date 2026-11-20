@@ -193,7 +193,8 @@ def tick(now=None, send=None):
     G = _G()
     done = {}
     from paper_trading import ggm_trading as T
-    jobs = [("savt_alert", lambda: T.savt_alert(send))]
+    from paper_trading import lab_exits
+    jobs = [("savt_alert", lambda: T.savt_alert(send)), ("lab_exit_profiles", lambda: lab_exits.apply(now=now))]
     hour = now.strftime("%Y-%m-%dT%H")
     if G.state_get("ggm_hourly") != hour:
         jobs += [("exec_quality", lambda: T.execution_check(send)), ("scan_gaps", lambda: G.flag("w1_catchup") and scan_gap_alert(now, send)),

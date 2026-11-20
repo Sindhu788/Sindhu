@@ -185,3 +185,31 @@ def test_ggm_api_endpoints(client):
     pid = ok.json()["item"]["id"]
     assert client.get(f"/api/v6/ggm/prereg/{pid}.md").text.startswith(f"# Pre-registration {pid}")
     assert client.get("/api/v6/ggm/replay/none").status_code == 404
+
+
+# ------------------------------------------------------------------ W8 alerts page, W9 restore drill button
+def test_alerts_collect_and_history(db):
+    from paper_trading import ggm_alerts as AL, grand_risk as G
+    G._send("SINDHU test alert: something happened", send=lambda t: None)
+    J._log({"kind": "scan_gap", "gap_start": "2026-11-20T01:05:00+00:00", "minutes": 120.0, "action": "logged"})
+    d = AL.collect()
+    kinds = {e["kind"] for e in d["items"]}
+    assert {"alert", "scan_gap"} <= kinds and all(e["explain_hi"] for e in d["items"])
+    assert d["items"] == sorted(d["items"], key=lambda e: str(e["at"]), reverse=True)
+
+
+def test_restore_drill_button_rate_limited(db, monkeypatch):
+    from paper_trading import ggm_alerts as AL, grand_risk as G
+    calls = []
+    monkeypatch.setattr(G, "restore_drill", lambda now=None, send=None: calls.append(1) or {"ok": True, "tables": 3, "problems": [], "at": "x"})
+    assert AL.drill_now()["ok"] is True
+    with pytest.raises(ValueError):
+        AL.drill_now()
+    assert len(calls) == 1
+
+
+def test_alerts_api(client):
+    h = _owner(client)
+    assert client.get("/api/v6/ggm/alerts").status_code == 200
+    assert client.get("/api/v6/ggm/backup").status_code == 200
+    assert client.post("/api/v6/ggm/restore-drill", json={}, headers=h).status_code == 400

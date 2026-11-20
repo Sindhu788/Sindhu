@@ -39,3 +39,12 @@ Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1`, push
 | T9 | DONE | heatmap + streaks for MAIN, each LAB, S-A-vt; web #/heatmap |
 | T10 | DONE | savt_alert reads tracker rows only (test proves rows unchanged), once per day |
 | W1 | PARTIAL | scan-gap detector + catch-up log + alert (ggm_jobs.scan_gaps); tracker missed days already backfilled by m1_watch.backfill_missing; paper engine NOT re-run for missed windows (would open MAIN/LAB trades late: decision GGM-D3) |
+| W2 | DONE / BLOCKED | docs/KEEP_AWAKE.md (paid ~$7 BLOCKED owner purchase; cron-job.org BLOCKED owner account; GitHub Actions rejected: minutes); live /health 200, 15 bytes, no login |
+| W3 | BLOCKED | live LAB walk-through needs the owner's password (tests/web_lab_e2e/run_ui.py; steps in OWNER_TODO); unauthenticated checks live: LAB routes 401 |
+| W4 | DONE (local) | paper_trading/lab_exits.py on the GGM tick (flag w4 ON): breakeven, partial 50 %, trail (R-based), time stop, cooldown entry check; tests/test_lab_exits_shorts.py proves an exit profile changes exits + reconcile ok + MAIN untouched |
+| W5 | DONE (local) | simulated shorts for custom LAB: flag w5_lab_shorts OFF + per-wallet allow_shorts; borrow 0.03 %/day; label "simulated short (not spot)"; tests |
+| W6 | DONE | Advanced grouped (Research / Wallets & trades / Tools / System & learning), nothing removed; docs/WEB_PAGES.md |
+| W7 | DONE (local) | tests/web_lab_e2e/check_360.py: 32/32 pages no overflow after fixing the Home strip |
+| W8 | DONE (local) | paper_trading/ggm_alerts.py + alert history in grand_risk._send; web #/alerts with filters + explanations |
+| W9 | DONE (local) | restore drill button (POST /api/v6/ggm/restore-drill, confirm, 1 per 10 min); monthly drill already in grand tick (k11) with Telegram |
+| W10 | PARTIAL | web: automatic retry with countdown while the server wakes (timeout/502/503, up to 6 x 15 s); app in Phase 4 |

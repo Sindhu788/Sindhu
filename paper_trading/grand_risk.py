@@ -137,6 +137,11 @@ def all_flags():
 
 
 def _send(text, send=None):
+    try:                                                  # GGM W8: keep an alert history for the Alerts & Errors page
+        from paper_trading import ggm_alerts
+        ggm_alerts.log_alert(text, now_utc().isoformat())
+    except Exception:
+        pass
     try:
         if send is not None:
             return send(text)
