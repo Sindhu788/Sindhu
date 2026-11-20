@@ -31,6 +31,13 @@
     { id: "lab", label: "Portfolio Lab", icon: "flask-conical" },
     { id: "backtests", label: "Backtests", icon: "flask-conical" },
     { id: "reports", label: "Reports", icon: "file-text" },
+    { id: "scorecard", label: "Scorecard", icon: "list" },
+    { id: "prereg", label: "Pre-registration", icon: "lock" },
+    { id: "scoreboard", label: "Edge scoreboard", icon: "file-text" },
+    { id: "leaderboard", label: "Leaderboard", icon: "trending-up" },
+    { id: "heatmap", label: "Monthly heatmap", icon: "layers" },
+    { id: "tools", label: "Risk tools", icon: "shield" },
+    { id: "execution", label: "Execution quality", icon: "activity" },
   ];
   const TABBAR = ["home", "mission", "chart", "system"];
   // old hash ids (legacy app) -> new page; anything else opens in /legacy so no bookmark breaks
@@ -38,7 +45,7 @@
                 configuration_panel: "settings", control_center: "system", project_status: "system" };
   S2.NAV = NAV;
   S2.ADVANCED = ADVANCED;
-  const ADV_IDS = new Set(ADVANCED.map(a => a.id).concat(["more", "ui-kit", "school_chart", "school_exams", "school_teacher", "school_cards", "school_mistakes", "replay"]));
+  const ADV_IDS = new Set(ADVANCED.map(a => a.id).concat(["more", "ui-kit", "school_chart", "school_exams", "school_teacher", "school_cards", "school_mistakes", "replay", "tradereplay", "labwallet"]));
   // every page id of the old dashboard (app.js PAGES), so old bookmarks keep working; anything else is a real 404
   const LEGACY_IDS = new Set(["ai_center", "backtest_history", "backtesting", "ceo", "challenge_mode", "clarification_center", "compare", "configuration_panel", "control_center", "data", "evolution", "evolution_history", "external_signals", "home", "incidents", "knowledge", "knowledge_compiler", "live_logs", "market", "memory_core", "paper_trading", "pipeline_history", "practice_mode", "project_status", "reports", "risk_department", "self_learning", "settings", "signal_tracker", "sindhu_strategy", "strategies", "strategy_lab", "strategy_lifecycle", "strategy_overview", "strategy_wizard", "telegram_dashboard", "wallet", "web_sourced_strategies"]);
 
