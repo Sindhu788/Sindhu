@@ -1524,6 +1524,840 @@ abstract class L {
   /// In en, this message translates to:
   /// **'On: health alerts and the daily 08:00 PKT All OK.'**
   String get pushOn;
+
+  /// No description provided for @gAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'ALARM'**
+  String get gAlarm;
+
+  /// No description provided for @gAlertSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours & alerts'**
+  String get gAlertSettings;
+
+  /// No description provided for @gAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get gAll;
+
+  /// No description provided for @gAvgCorr.
+  ///
+  /// In en, this message translates to:
+  /// **'Average correlation'**
+  String get gAvgCorr;
+
+  /// No description provided for @gBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup status'**
+  String get gBackup;
+
+  /// No description provided for @gBreakers.
+  ///
+  /// In en, this message translates to:
+  /// **'Circuit breakers'**
+  String get gBreakers;
+
+  /// No description provided for @gBtcMaxDd.
+  ///
+  /// In en, this message translates to:
+  /// **'BTC max drawdown'**
+  String get gBtcMaxDd;
+
+  /// No description provided for @gBtcReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'BTC buy-and-hold'**
+  String get gBtcReturn;
+
+  /// No description provided for @gChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'What changed?'**
+  String get gChanges;
+
+  /// No description provided for @gCommit.
+  ///
+  /// In en, this message translates to:
+  /// **'Code commit'**
+  String get gCommit;
+
+  /// No description provided for @gCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get gCompare;
+
+  /// No description provided for @gCompareSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Two wallets or strategies side by side'**
+  String get gCompareSub;
+
+  /// No description provided for @gConfigId.
+  ///
+  /// In en, this message translates to:
+  /// **'Config id'**
+  String get gConfigId;
+
+  /// No description provided for @gDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get gDaily;
+
+  /// No description provided for @gDailyStop.
+  ///
+  /// In en, this message translates to:
+  /// **'daily stop'**
+  String get gDailyStop;
+
+  /// No description provided for @gDataAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Price-data alerts'**
+  String get gDataAlerts;
+
+  /// No description provided for @gDataOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Price data looks healthy.'**
+  String get gDataOk;
+
+  /// No description provided for @gDataQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Data quality'**
+  String get gDataQuality;
+
+  /// No description provided for @gDd.
+  ///
+  /// In en, this message translates to:
+  /// **'DD'**
+  String get gDd;
+
+  /// No description provided for @gDecay.
+  ///
+  /// In en, this message translates to:
+  /// **'Decay monitor'**
+  String get gDecay;
+
+  /// No description provided for @gDecayAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Decay alerts'**
+  String get gDecayAlerts;
+
+  /// No description provided for @gDecayNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No strategy has enough paper trades to judge yet.'**
+  String get gDecayNone;
+
+  /// No description provided for @gEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get gEdit;
+
+  /// No description provided for @gEmergencyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'LAB emergency stop is ON: no new LAB entries.'**
+  String get gEmergencyOn;
+
+  /// No description provided for @gEquityCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'Equity curve (backtest, after costs)'**
+  String get gEquityCurve;
+
+  /// No description provided for @gExpertHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Show every section on Home (strategies, latest events, all traffic lights).'**
+  String get gExpertHelp;
+
+  /// No description provided for @gExpertMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert mode'**
+  String get gExpertMode;
+
+  /// No description provided for @gExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV'**
+  String get gExportCsv;
+
+  /// No description provided for @gExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed. Try again.'**
+  String get gExportFailed;
+
+  /// No description provided for @gExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get gExportPdf;
+
+  /// No description provided for @gFavHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin the screens you use most (Edit).'**
+  String get gFavHint;
+
+  /// No description provided for @gFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get gFavourites;
+
+  /// No description provided for @gFeeDrag.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee drag'**
+  String get gFeeDrag;
+
+  /// No description provided for @gFolds.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-forward folds'**
+  String get gFolds;
+
+  /// No description provided for @gForward.
+  ///
+  /// In en, this message translates to:
+  /// **'S-A-vt forward test'**
+  String get gForward;
+
+  /// No description provided for @gForwardEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'The forward test has just started; the chart appears after a few days.'**
+  String get gForwardEarly;
+
+  /// No description provided for @gForwardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Days left, equity and drawdown vs BTC'**
+  String get gForwardSub;
+
+  /// No description provided for @gForwardTrades.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward paper trades'**
+  String get gForwardTrades;
+
+  /// No description provided for @gFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get gFrom;
+
+  /// No description provided for @gFrozenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Frozen settings'**
+  String get gFrozenSettings;
+
+  /// No description provided for @gGlossary.
+  ///
+  /// In en, this message translates to:
+  /// **'Glossary (School mode)'**
+  String get gGlossary;
+
+  /// No description provided for @gGrossNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross / net (R4 costs)'**
+  String get gGrossNet;
+
+  /// No description provided for @gHealthCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategy health card'**
+  String get gHealthCard;
+
+  /// No description provided for @gHealthCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategy health cards'**
+  String get gHealthCards;
+
+  /// No description provided for @gHealthCardsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Verdict, why, DSR, fee drag for every strategy'**
+  String get gHealthCardsSub;
+
+  /// No description provided for @gHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & FAQ'**
+  String get gHelp;
+
+  /// No description provided for @gHelpOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'This help works offline.'**
+  String get gHelpOffline;
+
+  /// No description provided for @gIntegrity.
+  ///
+  /// In en, this message translates to:
+  /// **'Research integrity'**
+  String get gIntegrity;
+
+  /// No description provided for @gIntegritySub.
+  ///
+  /// In en, this message translates to:
+  /// **'42 strategies through DSR, PBO, walk-forward and strict costs'**
+  String get gIntegritySub;
+
+  /// No description provided for @gLabDailyLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'LAB daily loss limit'**
+  String get gLabDailyLoss;
+
+  /// No description provided for @gLastBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup'**
+  String get gLastBackup;
+
+  /// No description provided for @gLastDrill.
+  ///
+  /// In en, this message translates to:
+  /// **'Last restore drill'**
+  String get gLastDrill;
+
+  /// No description provided for @gLastTrades.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backtest trades'**
+  String get gLastTrades;
+
+  /// No description provided for @gLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Experiments ledger'**
+  String get gLedger;
+
+  /// No description provided for @gLedgerIds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger rows'**
+  String get gLedgerIds;
+
+  /// No description provided for @gLedgerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every research run with commit, config, data window, costs'**
+  String get gLedgerSub;
+
+  /// No description provided for @gLibraryPbo.
+  ///
+  /// In en, this message translates to:
+  /// **'Library PBO'**
+  String get gLibraryPbo;
+
+  /// No description provided for @gListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get gListen;
+
+  /// No description provided for @gMaxDd.
+  ///
+  /// In en, this message translates to:
+  /// **'Max drawdown'**
+  String get gMaxDd;
+
+  /// No description provided for @gNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get gNext;
+
+  /// No description provided for @gNextSlide.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get gNextSlide;
+
+  /// No description provided for @gNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get gNo;
+
+  /// No description provided for @gNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changed since your last visit.'**
+  String get gNoChanges;
+
+  /// No description provided for @gNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results.'**
+  String get gNoResults;
+
+  /// No description provided for @gNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'not yet'**
+  String get gNotYet;
+
+  /// No description provided for @gNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get gNote;
+
+  /// No description provided for @gOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get gOff;
+
+  /// No description provided for @gOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get gOk;
+
+  /// No description provided for @gOpenCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Open health card'**
+  String get gOpenCard;
+
+  /// No description provided for @gPlainSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain summary'**
+  String get gPlainSummary;
+
+  /// No description provided for @gPortfolio.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio risk (shadow)'**
+  String get gPortfolio;
+
+  /// No description provided for @gPrereg.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-registered S43 / S44'**
+  String get gPrereg;
+
+  /// No description provided for @gPreregSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules written before the data was run; one run each'**
+  String get gPreregSub;
+
+  /// No description provided for @gPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get gPrev;
+
+  /// No description provided for @gQuietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours (PKT)'**
+  String get gQuietHours;
+
+  /// No description provided for @gQuietNote.
+  ///
+  /// In en, this message translates to:
+  /// **'During quiet hours research alerts wait and arrive together afterwards. MAIN\'s own safety alerts are not affected.'**
+  String get gQuietNote;
+
+  /// No description provided for @gReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only. Nothing here changes a strategy, MAIN or LAB.'**
+  String get gReadOnly;
+
+  /// No description provided for @gReadiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Live-readiness scorecard'**
+  String get gReadiness;
+
+  /// No description provided for @gReadinessSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist per strategy; never enables real money'**
+  String get gReadinessSub;
+
+  /// No description provided for @gReasons.
+  ///
+  /// In en, this message translates to:
+  /// **'reasons'**
+  String get gReasons;
+
+  /// No description provided for @gRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracker records'**
+  String get gRecords;
+
+  /// No description provided for @gReportOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Report only: no verdict, config, MAIN or LAB row was changed.'**
+  String get gReportOnly;
+
+  /// No description provided for @gResearchHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Research hub'**
+  String get gResearchHub;
+
+  /// No description provided for @gResearchHubSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Integrity, pre-registered tests, forward test, readiness, risk'**
+  String get gResearchHubSub;
+
+  /// No description provided for @gResearchOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Research only. Paper trading, no real money.'**
+  String get gResearchOnly;
+
+  /// No description provided for @gRetries.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry attempts'**
+  String get gRetries;
+
+  /// No description provided for @gReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'S-A-vt return'**
+  String get gReturn;
+
+  /// No description provided for @gRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk & monitoring'**
+  String get gRisk;
+
+  /// No description provided for @gRiskSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakers, decay, weather, portfolio, data'**
+  String get gRiskSub;
+
+  /// No description provided for @gS43.
+  ///
+  /// In en, this message translates to:
+  /// **'S43 relative-strength rotation'**
+  String get gS43;
+
+  /// No description provided for @gS44.
+  ///
+  /// In en, this message translates to:
+  /// **'S44 dip-in-uptrend'**
+  String get gS44;
+
+  /// No description provided for @gSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get gSave;
+
+  /// No description provided for @gSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get gSearch;
+
+  /// No description provided for @gSearchHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Search strategies, wallets, trades, screens, glossary and help.'**
+  String get gSearchHelp;
+
+  /// No description provided for @gSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search...'**
+  String get gSearchHint;
+
+  /// No description provided for @gSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get gSeed;
+
+  /// No description provided for @gShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'shadow'**
+  String get gShadow;
+
+  /// No description provided for @gShowExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more (expert mode)'**
+  String get gShowExpert;
+
+  /// No description provided for @gSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'Market data signals (research)'**
+  String get gSignals;
+
+  /// No description provided for @gSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get gSize;
+
+  /// No description provided for @gSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get gSkip;
+
+  /// No description provided for @gStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get gStart;
+
+  /// No description provided for @gStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get gStop;
+
+  /// No description provided for @gSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily / weekly summary'**
+  String get gSummary;
+
+  /// No description provided for @gSurvivorship.
+  ///
+  /// In en, this message translates to:
+  /// **'Survivorship risk'**
+  String get gSurvivorship;
+
+  /// No description provided for @gTables.
+  ///
+  /// In en, this message translates to:
+  /// **'Tables checked'**
+  String get gTables;
+
+  /// No description provided for @gTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get gTo;
+
+  /// No description provided for @gToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Aaj ka haal'**
+  String get gToday;
+
+  /// No description provided for @gTour1T.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to SINDHU'**
+  String get gTour1T;
+
+  /// No description provided for @gTour1B.
+  ///
+  /// In en, this message translates to:
+  /// **'A paper-trading research system. It watches, tests and learns. No real money, no orders.'**
+  String get gTour1B;
+
+  /// No description provided for @gTour2T.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets'**
+  String get gTour2T;
+
+  /// No description provided for @gTour2B.
+  ///
+  /// In en, this message translates to:
+  /// **'MAIN is the strict paper wallet. LAB wallets group old strategies for research.'**
+  String get gTour2B;
+
+  /// No description provided for @gTour3T.
+  ///
+  /// In en, this message translates to:
+  /// **'Research you can trust'**
+  String get gTour3T;
+
+  /// No description provided for @gTour3B.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules are written down before tests. Luck and overfitting are measured. Failures are shown plainly.'**
+  String get gTour3B;
+
+  /// No description provided for @gTour4T.
+  ///
+  /// In en, this message translates to:
+  /// **'The forward test'**
+  String get gTour4T;
+
+  /// No description provided for @gTour4B.
+  ///
+  /// In en, this message translates to:
+  /// **'S-A-vt runs on new days until 2027-02-15. Home shows the days left.'**
+  String get gTour4B;
+
+  /// No description provided for @gTour5T.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone, your lock'**
+  String get gTour5T;
+
+  /// No description provided for @gTour5B.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a PIN in Settings. Tap ? next to any number to see what it means.'**
+  String get gTour5B;
+
+  /// No description provided for @gTourAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the tour again'**
+  String get gTourAgain;
+
+  /// No description provided for @gTrades.
+  ///
+  /// In en, this message translates to:
+  /// **'Trades'**
+  String get gTrades;
+
+  /// No description provided for @gTrials.
+  ///
+  /// In en, this message translates to:
+  /// **'Trials counted'**
+  String get gTrials;
+
+  /// No description provided for @gVoiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice is not available on this phone.'**
+  String get gVoiceUnavailable;
+
+  /// No description provided for @gVsBtc.
+  ///
+  /// In en, this message translates to:
+  /// **'S-A-vt vs BTC buy-and-hold'**
+  String get gVsBtc;
+
+  /// No description provided for @gWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Market weather'**
+  String get gWeather;
+
+  /// No description provided for @gWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get gWeekly;
+
+  /// No description provided for @gWf70.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive in 70 %+ of folds'**
+  String get gWf70;
+
+  /// No description provided for @gWfPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive folds'**
+  String get gWfPositive;
+
+  /// No description provided for @gWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get gWhen;
+
+  /// No description provided for @gWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Data window'**
+  String get gWindow;
+
+  /// No description provided for @gYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get gYes;
+
+  /// No description provided for @gExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'What is this?'**
+  String get gExplain;
+
+  /// No description provided for @gIntegrityLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{pass} of {n} strategies pass the luck test (DSR). After strict costs {net} are net positive; before costs {gross} were positive.'**
+  String gIntegrityLine(int pass, int n, int net, int gross);
+
+  /// No description provided for @gPreregIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Both strategies were written down (commit {commit}) before any data was run. One run each. Results are shown as they came out.'**
+  String gPreregIntro(String commit);
+
+  /// No description provided for @gDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days left'**
+  String gDaysLeft(int n);
+
+  /// No description provided for @gDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision date {date}'**
+  String gDecision(String date);
+
+  /// No description provided for @gReadyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} of {total} READY'**
+  String gReadyCount(int ready, int total);
+
+  /// No description provided for @gWouldDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Would trigger (shadow only): {what}'**
+  String gWouldDo(String what);
+
+  /// No description provided for @gChangesSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {time}'**
+  String gChangesSince(String time);
+
+  /// No description provided for @gQuietRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start}:00 to {end}:00 PKT'**
+  String gQuietRange(int start, int end);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

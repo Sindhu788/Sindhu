@@ -4,23 +4,44 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme.dart';
+import '../../data/grand.dart';
 import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/brain.dart';
 import '../../widgets/common.dart';
+import '../usability/usability.dart';
 
 /// Home: the animated brain panel, system state, market gate, why there are no trades (plain words), today's cards, the
 /// latest events and the open-alert count. Pull to refresh.
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
+  @override
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // U5: first-run tour (once); U16: remember this open for "Kya badla?"
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final ui = ref.read(uiPrefsProvider.notifier);
+      await ui.markOpened();
+      if (!mounted) return;
+      if (flagOn(ref, 'u_tour') && !ref.read(uiPrefsProvider).tourDone && GoRouter.maybeOf(context) != null) context.push('/tour');
+    });
+  }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = L.of(context);
+    final expert = ref.watch(uiPrefsProvider).expert;
     final health = ref.watch(healthProvider);
     final openAlerts = health.valueOrNull?.data.openAlerts ?? 0;
     return Scaffold(
       appBar: AppBar(title: Text(l.appName), actions: [
+        if (flagOn(ref, 'u_search')) IconButton(tooltip: l.gSearch, onPressed: () => context.push('/search'), icon: const Icon(Icons.search)),
+        if (flagOn(ref, 'u_changes')) IconButton(tooltip: l.gChanges, onPressed: () => context.push('/changes'), icon: const Icon(Icons.history)),
         IconButton(
           tooltip: l.alertsTitle,
           onPressed: () => context.push('/more/alerts'),
@@ -31,10 +52,14 @@ class HomeScreen extends ConsumerWidget {
         value: ref.watch(homeProvider),
         onRefresh: () async {
           ref.invalidate(healthProvider);
+          ref.invalidate(todayProvider);
+          ref.invalidate(regimeProvider);
           await ref.refresh(homeProvider.future).then((_) {});
         },
         builder: (context, h) => [
           if (h.demo) Text(l.demo, style: TextStyle(color: Tok.warnOf(context), fontWeight: FontWeight.w700)),
+          const TodayCard(),
+          const FavouritesRow(),
           SectionCard(
             child: Column(children: [
               BrainPanel(mood: h.lightColor, semantics: '${l.homeTitle}: ${h.sentence}'),
@@ -48,6 +73,7 @@ class HomeScreen extends ConsumerWidget {
             ]),
           ),
           gap(),
+          const WeatherCard(),
           SectionCard(
             title: l.homeState,
             child: Column(children: [
@@ -64,6 +90,7 @@ class HomeScreen extends ConsumerWidget {
             StatTile(label: l.homeDayPnl, value: money(h.dayPnl), color: Tok.signOf(context, h.dayPnl), icon: Icons.today),
             StatTile(label: l.homeAlerts, value: '$openAlerts', color: openAlerts > 0 ? Tok.warnOf(context) : null, icon: Icons.notifications_none),
           ]),
+          if (expert) ...[
           gap(),
           SectionCard(title: l.homeStrategies, child: Text(l.homeStrategiesValue(h.active, h.shadow, h.paused))),
           gap(),
@@ -82,6 +109,9 @@ class HomeScreen extends ConsumerWidget {
             ]),
           ),
           const SourceText('/api/mobile/v1/home (brain panel)'),
+          ] else
+            TextButton.icon(
+                onPressed: () => ref.read(uiPrefsProvider.notifier).setExpert(true), icon: const Icon(Icons.tune), label: Text(l.gShowExpert)),
           gap(),
           Text(l.paperOnly, textAlign: TextAlign.center, style: TextStyle(color: Tok.mutedOf(context), fontSize: 12)),
         ],

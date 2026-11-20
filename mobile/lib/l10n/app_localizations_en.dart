@@ -794,6 +794,456 @@ class LEn extends L {
 
   @override
   String get pushOn => 'On: health alerts and the daily 08:00 PKT All OK.';
+
+  @override
+  String get gAlarm => 'ALARM';
+
+  @override
+  String get gAlertSettings => 'Quiet hours & alerts';
+
+  @override
+  String get gAll => 'All';
+
+  @override
+  String get gAvgCorr => 'Average correlation';
+
+  @override
+  String get gBackup => 'Backup status';
+
+  @override
+  String get gBreakers => 'Circuit breakers';
+
+  @override
+  String get gBtcMaxDd => 'BTC max drawdown';
+
+  @override
+  String get gBtcReturn => 'BTC buy-and-hold';
+
+  @override
+  String get gChanges => 'What changed?';
+
+  @override
+  String get gCommit => 'Code commit';
+
+  @override
+  String get gCompare => 'Compare';
+
+  @override
+  String get gCompareSub => 'Two wallets or strategies side by side';
+
+  @override
+  String get gConfigId => 'Config id';
+
+  @override
+  String get gDaily => 'Daily';
+
+  @override
+  String get gDailyStop => 'daily stop';
+
+  @override
+  String get gDataAlerts => 'Price-data alerts';
+
+  @override
+  String get gDataOk => 'Price data looks healthy.';
+
+  @override
+  String get gDataQuality => 'Data quality';
+
+  @override
+  String get gDd => 'DD';
+
+  @override
+  String get gDecay => 'Decay monitor';
+
+  @override
+  String get gDecayAlerts => 'Decay alerts';
+
+  @override
+  String get gDecayNone => 'No strategy has enough paper trades to judge yet.';
+
+  @override
+  String get gEdit => 'Edit';
+
+  @override
+  String get gEmergencyOn => 'LAB emergency stop is ON: no new LAB entries.';
+
+  @override
+  String get gEquityCurve => 'Equity curve (backtest, after costs)';
+
+  @override
+  String get gExpertHelp =>
+      'Show every section on Home (strategies, latest events, all traffic lights).';
+
+  @override
+  String get gExpertMode => 'Expert mode';
+
+  @override
+  String get gExportCsv => 'CSV';
+
+  @override
+  String get gExportFailed => 'Export failed. Try again.';
+
+  @override
+  String get gExportPdf => 'PDF';
+
+  @override
+  String get gFavHint => 'Pin the screens you use most (Edit).';
+
+  @override
+  String get gFavourites => 'Favourites';
+
+  @override
+  String get gFeeDrag => 'Fee drag';
+
+  @override
+  String get gFolds => 'Walk-forward folds';
+
+  @override
+  String get gForward => 'S-A-vt forward test';
+
+  @override
+  String get gForwardEarly =>
+      'The forward test has just started; the chart appears after a few days.';
+
+  @override
+  String get gForwardSub => 'Days left, equity and drawdown vs BTC';
+
+  @override
+  String get gForwardTrades => 'Forward paper trades';
+
+  @override
+  String get gFrom => 'From';
+
+  @override
+  String get gFrozenSettings => 'Frozen settings';
+
+  @override
+  String get gGlossary => 'Glossary (School mode)';
+
+  @override
+  String get gGrossNet => 'Gross / net (R4 costs)';
+
+  @override
+  String get gHealthCard => 'Strategy health card';
+
+  @override
+  String get gHealthCards => 'Strategy health cards';
+
+  @override
+  String get gHealthCardsSub =>
+      'Verdict, why, DSR, fee drag for every strategy';
+
+  @override
+  String get gHelp => 'Help & FAQ';
+
+  @override
+  String get gHelpOffline => 'This help works offline.';
+
+  @override
+  String get gIntegrity => 'Research integrity';
+
+  @override
+  String get gIntegritySub =>
+      '42 strategies through DSR, PBO, walk-forward and strict costs';
+
+  @override
+  String get gLabDailyLoss => 'LAB daily loss limit';
+
+  @override
+  String get gLastBackup => 'Last backup';
+
+  @override
+  String get gLastDrill => 'Last restore drill';
+
+  @override
+  String get gLastTrades => 'Last backtest trades';
+
+  @override
+  String get gLedger => 'Experiments ledger';
+
+  @override
+  String get gLedgerIds => 'Ledger rows';
+
+  @override
+  String get gLedgerSub =>
+      'Every research run with commit, config, data window, costs';
+
+  @override
+  String get gLibraryPbo => 'Library PBO';
+
+  @override
+  String get gListen => 'Listen';
+
+  @override
+  String get gMaxDd => 'Max drawdown';
+
+  @override
+  String get gNext => 'Next';
+
+  @override
+  String get gNextSlide => 'Next';
+
+  @override
+  String get gNo => 'No';
+
+  @override
+  String get gNoChanges => 'Nothing changed since your last visit.';
+
+  @override
+  String get gNoResults => 'No results.';
+
+  @override
+  String get gNotYet => 'not yet';
+
+  @override
+  String get gNote => 'Note';
+
+  @override
+  String get gOff => 'Off';
+
+  @override
+  String get gOk => 'OK';
+
+  @override
+  String get gOpenCard => 'Open health card';
+
+  @override
+  String get gPlainSummary => 'Plain summary';
+
+  @override
+  String get gPortfolio => 'Portfolio risk (shadow)';
+
+  @override
+  String get gPrereg => 'Pre-registered S43 / S44';
+
+  @override
+  String get gPreregSub =>
+      'Rules written before the data was run; one run each';
+
+  @override
+  String get gPrev => 'Previous';
+
+  @override
+  String get gQuietHours => 'Quiet hours (PKT)';
+
+  @override
+  String get gQuietNote =>
+      'During quiet hours research alerts wait and arrive together afterwards. MAIN\'s own safety alerts are not affected.';
+
+  @override
+  String get gReadOnly =>
+      'Read-only. Nothing here changes a strategy, MAIN or LAB.';
+
+  @override
+  String get gReadiness => 'Live-readiness scorecard';
+
+  @override
+  String get gReadinessSub =>
+      'Checklist per strategy; never enables real money';
+
+  @override
+  String get gReasons => 'reasons';
+
+  @override
+  String get gRecords => 'Tracker records';
+
+  @override
+  String get gReportOnly =>
+      'Report only: no verdict, config, MAIN or LAB row was changed.';
+
+  @override
+  String get gResearchHub => 'Research hub';
+
+  @override
+  String get gResearchHubSub =>
+      'Integrity, pre-registered tests, forward test, readiness, risk';
+
+  @override
+  String get gResearchOnly => 'Research only. Paper trading, no real money.';
+
+  @override
+  String get gRetries => 'Retry attempts';
+
+  @override
+  String get gReturn => 'S-A-vt return';
+
+  @override
+  String get gRisk => 'Risk & monitoring';
+
+  @override
+  String get gRiskSub => 'Breakers, decay, weather, portfolio, data';
+
+  @override
+  String get gS43 => 'S43 relative-strength rotation';
+
+  @override
+  String get gS44 => 'S44 dip-in-uptrend';
+
+  @override
+  String get gSave => 'Save';
+
+  @override
+  String get gSearch => 'Search';
+
+  @override
+  String get gSearchHelp =>
+      'Search strategies, wallets, trades, screens, glossary and help.';
+
+  @override
+  String get gSearchHint => 'Search...';
+
+  @override
+  String get gSeed => 'Seed';
+
+  @override
+  String get gShadow => 'shadow';
+
+  @override
+  String get gShowExpert => 'Show more (expert mode)';
+
+  @override
+  String get gSignals => 'Market data signals (research)';
+
+  @override
+  String get gSize => 'Size';
+
+  @override
+  String get gSkip => 'Skip';
+
+  @override
+  String get gStart => 'Start';
+
+  @override
+  String get gStop => 'Stop';
+
+  @override
+  String get gSummary => 'Daily / weekly summary';
+
+  @override
+  String get gSurvivorship => 'Survivorship risk';
+
+  @override
+  String get gTables => 'Tables checked';
+
+  @override
+  String get gTo => 'To';
+
+  @override
+  String get gToday => 'Aaj ka haal';
+
+  @override
+  String get gTour1T => 'Welcome to SINDHU';
+
+  @override
+  String get gTour1B =>
+      'A paper-trading research system. It watches, tests and learns. No real money, no orders.';
+
+  @override
+  String get gTour2T => 'Wallets';
+
+  @override
+  String get gTour2B =>
+      'MAIN is the strict paper wallet. LAB wallets group old strategies for research.';
+
+  @override
+  String get gTour3T => 'Research you can trust';
+
+  @override
+  String get gTour3B =>
+      'Rules are written down before tests. Luck and overfitting are measured. Failures are shown plainly.';
+
+  @override
+  String get gTour4T => 'The forward test';
+
+  @override
+  String get gTour4B =>
+      'S-A-vt runs on new days until 2027-02-15. Home shows the days left.';
+
+  @override
+  String get gTour5T => 'Your phone, your lock';
+
+  @override
+  String get gTour5B =>
+      'Set a PIN in Settings. Tap ? next to any number to see what it means.';
+
+  @override
+  String get gTourAgain => 'Show the tour again';
+
+  @override
+  String get gTrades => 'Trades';
+
+  @override
+  String get gTrials => 'Trials counted';
+
+  @override
+  String get gVoiceUnavailable => 'Voice is not available on this phone.';
+
+  @override
+  String get gVsBtc => 'S-A-vt vs BTC buy-and-hold';
+
+  @override
+  String get gWeather => 'Market weather';
+
+  @override
+  String get gWeekly => 'Weekly';
+
+  @override
+  String get gWf70 => 'Positive in 70 %+ of folds';
+
+  @override
+  String get gWfPositive => 'Positive folds';
+
+  @override
+  String get gWhen => 'When';
+
+  @override
+  String get gWindow => 'Data window';
+
+  @override
+  String get gYes => 'Yes';
+
+  @override
+  String get gExplain => 'What is this?';
+
+  @override
+  String gIntegrityLine(int pass, int n, int net, int gross) {
+    return '$pass of $n strategies pass the luck test (DSR). After strict costs $net are net positive; before costs $gross were positive.';
+  }
+
+  @override
+  String gPreregIntro(String commit) {
+    return 'Both strategies were written down (commit $commit) before any data was run. One run each. Results are shown as they came out.';
+  }
+
+  @override
+  String gDaysLeft(int n) {
+    return '$n days left';
+  }
+
+  @override
+  String gDecision(String date) {
+    return 'Decision date $date';
+  }
+
+  @override
+  String gReadyCount(int ready, int total) {
+    return '$ready of $total READY';
+  }
+
+  @override
+  String gWouldDo(String what) {
+    return 'Would trigger (shadow only): $what';
+  }
+
+  @override
+  String gChangesSince(String time) {
+    return 'Since $time';
+  }
+
+  @override
+  String gQuietRange(int start, int end) {
+    return '$start:00 to $end:00 PKT';
+  }
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -1587,4 +2037,456 @@ class LEnIn extends LEn {
 
   @override
   String get pushOn => 'Chalu: health alerts aur roz 08:00 PKT All OK.';
+
+  @override
+  String get gAlarm => 'ALARM';
+
+  @override
+  String get gAlertSettings => 'Quiet hours aur alerts';
+
+  @override
+  String get gAll => 'Sab';
+
+  @override
+  String get gAvgCorr => 'Ausat correlation';
+
+  @override
+  String get gBackup => 'Backup ka haal';
+
+  @override
+  String get gBreakers => 'Circuit breakers';
+
+  @override
+  String get gBtcMaxDd => 'BTC ka sab se bada girna';
+
+  @override
+  String get gBtcReturn => 'BTC khareed kar rakhna';
+
+  @override
+  String get gChanges => 'Kya badla?';
+
+  @override
+  String get gCommit => 'Code commit';
+
+  @override
+  String get gCompare => 'Muqabla';
+
+  @override
+  String get gCompareSub => 'Do wallets ya strategies saath saath';
+
+  @override
+  String get gConfigId => 'Config id';
+
+  @override
+  String get gDaily => 'Rozana';
+
+  @override
+  String get gDailyStop => 'aaj ka stop';
+
+  @override
+  String get gDataAlerts => 'Price-data alerts';
+
+  @override
+  String get gDataOk => 'Price data theek hai.';
+
+  @override
+  String get gDataQuality => 'Data ki quality';
+
+  @override
+  String get gDd => 'DD';
+
+  @override
+  String get gDecay => 'Decay monitor';
+
+  @override
+  String get gDecayAlerts => 'Decay alerts';
+
+  @override
+  String get gDecayNone =>
+      'Abhi kisi strategy ke itne paper trades nahi ke faisla ho sake.';
+
+  @override
+  String get gEdit => 'Badlo';
+
+  @override
+  String get gEmergencyOn =>
+      'LAB emergency stop ON hai: koi nayi LAB entry nahi.';
+
+  @override
+  String get gEquityCurve => 'Equity curve (backtest, costs ke baad)';
+
+  @override
+  String get gExpertHelp =>
+      'Home par har hissa dikhao (strategies, taaza events, saari lights).';
+
+  @override
+  String get gExpertMode => 'Expert mode';
+
+  @override
+  String get gExportCsv => 'CSV';
+
+  @override
+  String get gExportFailed => 'Export nahi hua. Dobara koshish karein.';
+
+  @override
+  String get gExportPdf => 'PDF';
+
+  @override
+  String get gFavHint =>
+      'Jo screens zyada use hoti hain unhein pin karein (Badlo).';
+
+  @override
+  String get gFavourites => 'Pasandeeda';
+
+  @override
+  String get gFeeDrag => 'Fee drag';
+
+  @override
+  String get gFolds => 'Walk-forward folds';
+
+  @override
+  String get gForward => 'S-A-vt forward test';
+
+  @override
+  String get gForwardEarly =>
+      'Forward test abhi shuru hua hai; chart kuch dinon baad aayega.';
+
+  @override
+  String get gForwardSub => 'Baaki din, equity aur BTC ke muqable mein girna';
+
+  @override
+  String get gForwardTrades => 'Forward paper trades';
+
+  @override
+  String get gFrom => 'Se';
+
+  @override
+  String get gFrozenSettings => 'Jami hui settings';
+
+  @override
+  String get gGlossary => 'Lughat (School mode)';
+
+  @override
+  String get gGrossNet => 'Gross / net (R4 costs)';
+
+  @override
+  String get gHealthCard => 'Strategy health card';
+
+  @override
+  String get gHealthCards => 'Strategy health cards';
+
+  @override
+  String get gHealthCardsSub => 'Har strategy ka faisla, wajah, DSR, fee drag';
+
+  @override
+  String get gHelp => 'Madad aur sawal';
+
+  @override
+  String get gHelpOffline => 'Yeh madad offline bhi chalti hai.';
+
+  @override
+  String get gIntegrity => 'Research ki imaandari';
+
+  @override
+  String get gIntegritySub =>
+      '42 strategies: DSR, PBO, walk-forward aur sakht costs';
+
+  @override
+  String get gLabDailyLoss => 'LAB rozana nuksan ki had';
+
+  @override
+  String get gLastBackup => 'Aakhri backup';
+
+  @override
+  String get gLastDrill => 'Aakhri restore drill';
+
+  @override
+  String get gLastTrades => 'Aakhri backtest trades';
+
+  @override
+  String get gLedger => 'Experiments ledger';
+
+  @override
+  String get gLedgerIds => 'Ledger rows';
+
+  @override
+  String get gLedgerSub =>
+      'Har research run: commit, config, data window, costs';
+
+  @override
+  String get gLibraryPbo => 'Library PBO';
+
+  @override
+  String get gListen => 'Suno';
+
+  @override
+  String get gMaxDd => 'Sab se bada girna';
+
+  @override
+  String get gNext => 'Agla';
+
+  @override
+  String get gNextSlide => 'Aage';
+
+  @override
+  String get gNo => 'Nahi';
+
+  @override
+  String get gNoChanges => 'Pichhli baar se kuch nahi badla.';
+
+  @override
+  String get gNoResults => 'Kuch nahi mila.';
+
+  @override
+  String get gNotYet => 'abhi nahi';
+
+  @override
+  String get gNote => 'Note';
+
+  @override
+  String get gOff => 'Band';
+
+  @override
+  String get gOk => 'Theek';
+
+  @override
+  String get gOpenCard => 'Health card kholo';
+
+  @override
+  String get gPlainSummary => 'Seedhi baat';
+
+  @override
+  String get gPortfolio => 'Portfolio risk (shadow)';
+
+  @override
+  String get gPrereg => 'Pehle se likhe S43 / S44';
+
+  @override
+  String get gPreregSub =>
+      'Data chalane se pehle rules likhe; har ek ka sirf ek run';
+
+  @override
+  String get gPrev => 'Pichhla';
+
+  @override
+  String get gQuietHours => 'Quiet hours (PKT)';
+
+  @override
+  String get gQuietNote =>
+      'Quiet hours mein research alerts ruk jati hain aur baad mein ikathi aati hain. MAIN ki apni safety alerts par asar nahi.';
+
+  @override
+  String get gReadOnly =>
+      'Sirf dekhne ke liye. Yahan se strategy, MAIN ya LAB nahi badalta.';
+
+  @override
+  String get gReadiness => 'Live-readiness scorecard';
+
+  @override
+  String get gReadinessSub =>
+      'Har strategy ki checklist; asli paisa kabhi chalu nahi hota';
+
+  @override
+  String get gReasons => 'wajahein';
+
+  @override
+  String get gRecords => 'Tracker records';
+
+  @override
+  String get gReportOnly =>
+      'Sirf report: koi verdict, config, MAIN ya LAB row nahi badla.';
+
+  @override
+  String get gResearchHub => 'Research hub';
+
+  @override
+  String get gResearchHubSub =>
+      'Imaandari, pehle se likhe tests, forward test, readiness, risk';
+
+  @override
+  String get gResearchOnly => 'Sirf research. Paper trading, asli paisa nahi.';
+
+  @override
+  String get gRetries => 'Dobara koshishein';
+
+  @override
+  String get gReturn => 'S-A-vt return';
+
+  @override
+  String get gRisk => 'Risk aur nigrani';
+
+  @override
+  String get gRiskSub => 'Breakers, decay, mausam, portfolio, data';
+
+  @override
+  String get gS43 => 'S43 relative-strength rotation';
+
+  @override
+  String get gS44 => 'S44 dip-in-uptrend';
+
+  @override
+  String get gSave => 'Save karo';
+
+  @override
+  String get gSearch => 'Dhoondo';
+
+  @override
+  String get gSearchHelp =>
+      'Strategies, wallets, trades, screens, lughat aur madad mein dhoondo.';
+
+  @override
+  String get gSearchHint => 'Dhoondo...';
+
+  @override
+  String get gSeed => 'Seed';
+
+  @override
+  String get gShadow => 'shadow';
+
+  @override
+  String get gShowExpert => 'Aur dikhao (expert mode)';
+
+  @override
+  String get gSignals => 'Market data signals (research)';
+
+  @override
+  String get gSize => 'Size';
+
+  @override
+  String get gSkip => 'Chhodo';
+
+  @override
+  String get gStart => 'Shuru karo';
+
+  @override
+  String get gStop => 'Roko';
+
+  @override
+  String get gSummary => 'Rozana / haftawar khulasa';
+
+  @override
+  String get gSurvivorship => 'Survivorship risk';
+
+  @override
+  String get gTables => 'Tables check hue';
+
+  @override
+  String get gTo => 'Tak';
+
+  @override
+  String get gToday => 'Aaj ka haal';
+
+  @override
+  String get gTour1T => 'SINDHU mein khush aamdeed';
+
+  @override
+  String get gTour1B =>
+      'Paper-trading research system. Dekhta hai, test karta hai, seekhta hai. Asli paisa nahi, koi order nahi.';
+
+  @override
+  String get gTour2T => 'Wallets';
+
+  @override
+  String get gTour2B =>
+      'MAIN sakht paper wallet hai. LAB wallets purani strategies ko research ke liye group karte hain.';
+
+  @override
+  String get gTour3T => 'Bharose wali research';
+
+  @override
+  String get gTour3B =>
+      'Test se pehle rules likhe jate hain. Kismat aur overfitting naapi jati hai. Fail saaf dikhaya jata hai.';
+
+  @override
+  String get gTour4T => 'Forward test';
+
+  @override
+  String get gTour4B =>
+      'S-A-vt naye dinon par 2027-02-15 tak chalta hai. Home par baaki din dikhte hain.';
+
+  @override
+  String get gTour5T => 'Aapka phone, aapka lock';
+
+  @override
+  String get gTour5B =>
+      'Settings mein PIN rakhein. Kisi number ke saath ? dabayein to matlab dikhega.';
+
+  @override
+  String get gTourAgain => 'Tour dobara dikhao';
+
+  @override
+  String get gTrades => 'Trades';
+
+  @override
+  String get gTrials => 'Gine gaye trials';
+
+  @override
+  String get gVoiceUnavailable => 'Is phone par awaaz available nahi.';
+
+  @override
+  String get gVsBtc => 'S-A-vt bamuqabla BTC khareed kar rakhna';
+
+  @override
+  String get gWeather => 'Market ka mausam';
+
+  @override
+  String get gWeekly => 'Haftawar';
+
+  @override
+  String get gWf70 => '70 %+ folds mein positive';
+
+  @override
+  String get gWfPositive => 'Positive folds';
+
+  @override
+  String get gWhen => 'Kab';
+
+  @override
+  String get gWindow => 'Data window';
+
+  @override
+  String get gYes => 'Haan';
+
+  @override
+  String get gExplain => 'Ye kya hai?';
+
+  @override
+  String gIntegrityLine(int pass, int n, int net, int gross) {
+    return '$n mein se $pass strategies kismat wala test (DSR) paas karti hain. Sakht costs ke baad $net net positive; costs se pehle $gross positive thin.';
+  }
+
+  @override
+  String gPreregIntro(String commit) {
+    return 'Dono strategies data chalane se pehle likhi gayi (commit $commit). Har ek ka ek run. Nateeje jaise aaye waise dikhaye gaye.';
+  }
+
+  @override
+  String gDaysLeft(int n) {
+    return '$n din baaki';
+  }
+
+  @override
+  String gDecision(String date) {
+    return 'Faisle ki tareekh $date';
+  }
+
+  @override
+  String gReadyCount(int ready, int total) {
+    return '$total mein se $ready READY';
+  }
+
+  @override
+  String gWouldDo(String what) {
+    return 'Shadow mein yeh hota: $what';
+  }
+
+  @override
+  String gChangesSince(String time) {
+    return '$time se';
+  }
+
+  @override
+  String gQuietRange(int start, int end) {
+    return '$start:00 se $end:00 PKT';
+  }
 }

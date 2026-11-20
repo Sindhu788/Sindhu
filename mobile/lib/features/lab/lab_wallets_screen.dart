@@ -9,6 +9,7 @@ import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/charts.dart';
 import '../../widgets/common.dart';
+import '../usability/usability.dart';
 import '../lock/lock_screen.dart';
 
 /// Mobile P3 Part F: the five LAB research wallets (strategies grouped by their stored backtest results). Paper only, research only.
@@ -332,6 +333,7 @@ class _LabTradesState extends ConsumerState<_LabTrades> {
             title: Text('${t.symbol} · ${t.side}'),
             subtitle: Text('${price(t.entry)} → ${price(t.exit)} · ${utcPkt(t.raw['closed_at']?.toString() ?? '')}'),
             trailing: Text(money(t.pnl), style: TextStyle(color: Tok.signOf(context, t.pnl), fontWeight: FontWeight.w700)),
+            onTap: () => showNoteSheet(context, ref, noteRef('lab', t.raw), '${t.symbol} · ${t.side}'),
           ),
         if (_error != null) Text(_error!.message(l), style: TextStyle(color: Tok.badOf(context))),
         if (_loading) const Padding(padding: EdgeInsets.all(8), child: Center(child: CircularProgressIndicator())),

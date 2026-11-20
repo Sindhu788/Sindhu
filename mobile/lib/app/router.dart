@@ -8,9 +8,11 @@ import '../features/lab/lab_screen.dart';
 import '../features/lab/lab_wallets_screen.dart';
 import '../features/more/more_screens.dart';
 import '../features/pairing/pairing_screen.dart';
+import '../features/research/research_screens.dart';
 import '../features/results/results_screen.dart';
 import '../features/school/school_screen.dart';
 import '../features/splash/splash_screen.dart';
+import '../features/usability/usability.dart';
 import '../features/wallets/wallets_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
@@ -25,6 +27,9 @@ GoRouter buildRouter(Ref ref) {
     routes: [
       GoRoute(path: '/', builder: (_, __) => const SplashScreen()),
       GoRoute(path: '/pair', builder: (_, __) => const PairingScreen()),
+      GoRoute(path: '/tour', builder: (_, __) => const TourScreen()),
+      GoRoute(path: '/search', builder: (_, __) => const SearchScreen()),
+      GoRoute(path: '/changes', builder: (_, __) => const ChangesScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _Shell(shell: shell),
         branches: [
@@ -38,6 +43,19 @@ GoRouter buildRouter(Ref ref) {
             GoRoute(path: '/results', builder: (_, __) => const ResultsScreen(), routes: [
               GoRoute(path: 'group/:status', builder: (_, s) => GroupDetailScreen(status: s.pathParameters['status']!)),
               GoRoute(path: 'names', builder: (_, __) => const NamesScreen()),
+            ]),
+            // Grand plan: research integrity, pre-registered strategies, health cards, forward test, readiness, risk, ledger, compare
+            GoRoute(path: '/research', builder: (_, __) => const ResearchHubScreen(), routes: [
+              GoRoute(path: 'integrity', builder: (_, __) => const IntegrityScreen()),
+              GoRoute(path: 'prereg', builder: (_, __) => const PreregScreen()),
+              GoRoute(path: 'health', builder: (_, __) => const HealthListScreen(), routes: [
+                GoRoute(path: ':id', builder: (_, s) => HealthCardScreen(id: s.pathParameters['id']!)),
+              ]),
+              GoRoute(path: 'forward', builder: (_, __) => const ForwardTestScreen()),
+              GoRoute(path: 'readiness', builder: (_, __) => const ReadinessScreen()),
+              GoRoute(path: 'risk', builder: (_, __) => const RiskScreen()),
+              GoRoute(path: 'ledger', builder: (_, __) => const LedgerScreen()),
+              GoRoute(path: 'compare', builder: (_, s) => CompareScreen(a: s.uri.queryParameters['a'] ?? 'LAB-1', b: s.uri.queryParameters['b'] ?? 'LAB-2')),
             ]),
           ]),
           StatefulShellBranch(routes: [
@@ -57,6 +75,11 @@ GoRouter buildRouter(Ref ref) {
               GoRoute(path: 'journal', builder: (_, __) => const JournalScreen()),
               GoRoute(path: 'settings', builder: (_, __) => const SettingsScreen()),
               GoRoute(path: 'about', builder: (_, __) => const AboutScreen()),
+              GoRoute(path: 'summary', builder: (_, __) => const SummaryScreen()),
+              GoRoute(path: 'glossary', builder: (_, __) => const GlossaryScreen()),
+              GoRoute(path: 'help', builder: (_, __) => const HelpScreen()),
+              GoRoute(path: 'alert-settings', builder: (_, __) => const AlertSettingsScreen()),
+              GoRoute(path: 'backup', builder: (_, __) => const BackupScreen()),
             ]),
           ]),
         ],
