@@ -531,7 +531,8 @@ async def middleware(request, call_next):
         return await call_next(request)
     # Mobile P1: the phone app (bearer token, checked by the mobile router itself), the cron endpoints (own secret header, neutral
     # 404 otherwise) and the public privacy page skip the browser layers. Unknown paths under them still get the neutral 404.
-    if path.startswith("/api/mobile/v1/") or path.startswith("/internal/") or path == "/privacy":
+    # Web demo bridge (/api/demo-bridge/*): server-to-server only, guarded by its own secret header (sindhu_web/api/demo_bridge.py).
+    if path.startswith("/api/mobile/v1/") or path.startswith("/internal/") or path.startswith("/api/demo-bridge/") or path == "/privacy":
         from sindhu_web import security as _sec
         if not _sec._matches_any_route(request):
             return neutral_404()
