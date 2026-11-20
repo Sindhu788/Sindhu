@@ -26,12 +26,12 @@ Flutter tests/builds only on GitHub Actions (Smart App Control). Local: only the
 | E update check | DONE | live /app_version 200; app check every 6 h, banner + force screen (tests); App Distribution BLOCKED (needs Firebase); PLAY_STORE_PLAN updated, nothing submitted |
 | F LAB screens | DONE (CI), NOT VERIFIED on a phone | overview + detail + pause/resume; screenshots 18/19 in 4 variants (run 44625594485) |
 | G security audit | DONE | docs/MOBILE_SECURITY.md table: all server checks PASS with live evidence; anon key 86/86 tables 401; logs 0 secret hits; APK checks run in the release workflow (Part H) |
-| H release v1.0.0 | DONE | tag mobile-v1.0.0 -> c798d25, run 44629022189 green (1st try); D:\sindhu_releases.0.0: APK 56,832,288 B sha fb7282235c4b..., AAB 56,010,042 B sha c78688a03644...; sha256sum -c OK; apksigner Verifies v2 (laptop); cert = upload key 92:2C:...:40:DD; secret scan clean; no cleartext; RELEASE_NOTES.md + 88 screenshots |
+| H release v1.0.0 | DONE | tag mobile-v1.0.0 -> c798d25, run 44629022189 green (1st try); D:\sindhu_releases\1.0.0: APK 56,832,288 B sha fb7282235c4b..., AAB 56,010,042 B sha c78688a03644...; sha256sum -c OK; apksigner Verifies v2 (laptop); cert = upload key 92:2C:...:40:DD; secret scan clean; no cleartext; RELEASE_NOTES.md + 88 screenshots |
 | I docs | DONE | LAB_WALLETS (new), MOBILE_API, MOBILE_SECURITY, MOBILE_DECISIONS 30-45, MOBILE_SCREENS, MOBILE_DESIGN_SYSTEM (restyle), INSTALL_ON_PHONE (Hinglish), OWNER_TODO, PLAY_STORE_PLAN, BOOK_UPDATES, CHANGELOG |
 | J deploy + live verify | DONE | final deploy 29b70f8 live 22:57:30 UTC, /health 200; 0 error/critical logs 22:57-23:15 (scans complete, 0 errors); auth matrix: 11 GET endpoints 401 without / 200 with token, MAIN via lab 404, push 503, control 403 without proof; test device e1d7e927830f revoked via the live device_revoke action -> access 401, refresh 401; 0 active devices; MAIN 100 / epoch 2 / 0 / 66; RLS 86/86, anon 0; advisor 0 ERROR; heartbeat 23:14 |
 | K D: organisation | DONE | 21 moves, 0 skipped, 51 protected paths intact, git status unchanged (local .git/info/exclude); D:\sindhu\_ORGANIZE\{PLAN.md, plan.json, move_log.csv, UNDO.ps1 (parse OK, not run), manifests} |
 | L folder report | DONE | D:\sindhu\_ORGANIZE\FOLDER_REPORT.md + .csv (1,003 folders); duplicates 37,880 groups, ~26.7 GB reclaimable (owner decides) |
-| M UI review kit | DONE | 88 screenshots (22 screens x dark/light x EN/Hinglish) in D:\sindhu_releases.0.0\screenshots; docs/UI_REVIEW.md; restyle guide in MOBILE_DESIGN_SYSTEM.md |
+| M UI review kit | DONE | 88 screenshots (22 screens x dark/light x EN/Hinglish) in D:\sindhu_releases\1.0.0\screenshots; docs/UI_REVIEW.md; restyle guide in MOBILE_DESIGN_SYSTEM.md |
 | N final report | DONE | docs/MOBILE_P3_REPORT.md (also posted in chat) |
 
 ## Extra fixes found tonight

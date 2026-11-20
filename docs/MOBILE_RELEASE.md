@@ -35,6 +35,6 @@ local upload key. Bump `version:` in `mobile/pubspec.yaml` (e.g. `0.2.1+3`) befo
 
 ## Release 1.0.0 (Mobile P3, 20 Nov 2026)
 Tag `mobile-v1.0.0` -> `c798d25`, run 44629022189 (check 13m17s + release 7m47s, both green, first try). Files in
-`D:\sindhu_releases.0.0\`: APK 56,832,288 B (SHA-256 fb7282235c4b...367714a1a), AAB 56,010,042 B (SHA-256 c78688a03644...24a3378a83),
+`D:\sindhu_releases\1.0.0\`: APK 56,832,288 B (SHA-256 fb7282235c4b...367714a1a), AAB 56,010,042 B (SHA-256 c78688a03644...24a3378a83),
 SHA256SUMS.txt OK on the laptop, apksigner "Verifies" (v2) on the laptop, certificate SHA-256 = the upload key above. New in the
 workflow: the built manifest is checked for cleartext traffic. `/app_version` now says latest 1.0.0, min supported 0.1.0.
