@@ -1,0 +1,185 @@
+"""Playwright end-to-end tests for the demo website (run in .github/workflows/demo_web.yml; skipped where Playwright is not installed).
+Starts the FAKE bridge + the real demo_web app on localhost (re-check period 5 s for speed; production is 60 s) and drives Chromium:
+login ok / wrong / expired, revoke mid-session -> kicked, session timer, logout, every route in English + Hinglish, dark + light,
+360 px + 1280 px (no horizontal scroll, banned-word scan of the visible text), and network isolation (only localhost is contacted).
+Screenshots go to $E2E_SHOTS (default build/e2e_shots)."""
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+import urllib.request
+
+import pytest
+
+pw = pytest.importorskip("playwright.sync_api")
+if not os.environ.get("RUN_DEMO_E2E"):
+    pytest.skip("set RUN_DEMO_E2E=1 to run the browser tests", allow_module_level=True)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SECRET = "e2e-only-bridge-secret-not-used-anywhere-else-000"
+SHOTS = os.environ.get("E2E_SHOTS", os.path.join(ROOT, "build", "e2e_shots"))
+BANNED = re.compile(r"(?<![a-z])(trade|trades|trading|crypto|coins?|bitcoin|btc|eth|ethereum|wallets?|profit|loss|losses|p&l|signals?|"
+                    r"strateg(y|ies)|buy|sell|prices?|markets?|exchange|portfolio|binance|coingecko|candles?|ohlc|usdt)(?![a-z])", re.I)
+ROUTES = ["home", "cells", "cells/aurora", "experiments", "results", "research", "events", "health", "school", "settings", "about", "more"]
+GOOD = ("guest-river07", "oak-river-moon-123")
+
+
+def _free():
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    p = s.getsockname()[1]
+    s.close()
+    return p
+
+
+def _wait(url, t=30):
+    end = time.time() + t
+    while time.time() < end:
+        try:
+            urllib.request.urlopen(url, timeout=2)
+            return
+        except Exception:
+            time.sleep(0.3)
+    raise RuntimeError("server did not start: " + url)
+
+
+@pytest.fixture(scope="module")
+def servers():
+    bp, dp = _free(), _free()
+    env = dict(os.environ, DEMO_BRIDGE_SECRET=SECRET, DEMO_BRIDGE_URL=f"http://127.0.0.1:{bp}", DEMO_RECHECK_SECONDS="5")
+    b = subprocess.Popen([sys.executable, "-m", "uvicorn", "--app-dir", os.path.join(ROOT, "tests", "demo_web_e2e"), "fake_bridge:app",
+                          "--host", "127.0.0.1", "--port", str(bp)], env=env)
+    d = subprocess.Popen([sys.executable, "-m", "uvicorn", "--app-dir", os.path.join(ROOT, "demo_web"), "app:app", "--host", "127.0.0.1",
+                          "--port", str(dp)], env=env)
+    try:
+        _wait(f"http://127.0.0.1:{dp}/healthz")
+        time.sleep(1)
+        yield f"http://localhost:{dp}", f"http://127.0.0.1:{bp}"
+    finally:
+        b.terminate()
+        d.terminate()
+
+
+def _admin(bridge, path, body):
+    req = urllib.request.Request(bridge + path, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
+    urllib.request.urlopen(req, timeout=5).read()
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with pw.sync_playwright() as p:
+        b = p.chromium.launch()
+        yield b
+        b.close()
+
+
+def _ctx(browser, width=390, scheme="dark", reduced=False):
+    return browser.new_context(viewport={"width": width, "height": 860}, color_scheme=scheme, reduced_motion="reduce" if reduced else "no-preference")
+
+
+def _login(page, base, user=GOOD[0], password=GOOD[1]):
+    page.goto(base + "/")
+    page.fill("#u", user)
+    page.fill("#p", password)
+    page.click("#go")
+
+
+def test_login_ok_timer_and_logout(servers, browser):
+    base, _ = servers
+    ctx = _ctx(browser)
+    page = ctx.new_page()
+    hosts = set()
+    page.on("request", lambda r: hosts.add(re.sub(r"^https?://([^/:]+).*$", r"\1", r.url)))
+    _login(page, base)
+    page.wait_for_selector("#timer")
+    assert re.search(r"Session ends in \d+ min", page.inner_text("#timer"))
+    assert page.inner_text("#demo-label") == "Demo — sample data"
+    page.goto(base + "/#/settings")
+    page.wait_for_selector("#out")
+    page.click("#out")
+    page.wait_for_selector("#lf")
+    assert hosts <= {"localhost"}, hosts                       # network isolation: nothing but this demo server
+    ctx.close()
+
+
+def test_wrong_password_generic_error(servers, browser):
+    base, _ = servers
+    page = _ctx(browser).new_page()
+    _login(page, base, password="wrong-one-000")
+    page.wait_for_function("document.getElementById('err').textContent.length > 0")
+    assert "Login failed" in page.inner_text("#err")
+    _login(page, base, user="nobody-here", password="wrong-one-000")
+    page.wait_for_function("document.getElementById('err').textContent.length > 0")
+    assert "Login failed" in page.inner_text("#err")
+
+
+def test_expired_guest_cannot_login(servers, browser):
+    base, bridge = servers
+    _admin(bridge, "/admin/add", {"username": "guest-short01", "password": "pine-lake-star-111", "seconds": 1})
+    time.sleep(2)
+    page = _ctx(browser).new_page()
+    _login(page, base, "guest-short01", "pine-lake-star-111")
+    page.wait_for_function("document.getElementById('err').textContent.length > 0")
+    assert "Login failed" in page.inner_text("#err")
+
+
+def test_revoke_mid_session_kicks_out(servers, browser):
+    base, bridge = servers
+    _admin(bridge, "/admin/add", {"username": "guest-kick02", "password": "fern-hill-wave-222", "seconds": 3600})
+    page = _ctx(browser).new_page()
+    _login(page, base, "guest-kick02", "fern-hill-wave-222")
+    page.wait_for_selector("#timer")
+    _admin(bridge, "/admin/revoke", {"username": "guest-kick02"})
+    t0 = time.time()
+    page.wait_for_selector("#lf", timeout=60_000)              # the page's own 30 s check sends it back to the login form
+    assert time.time() - t0 <= 60
+    assert "ended" in page.inner_text("#err").lower()
+
+
+@pytest.mark.parametrize("width", [360, 1280])
+@pytest.mark.parametrize("lang", ["en", "hi"])
+@pytest.mark.parametrize("scheme", ["dark", "light"])
+def test_every_route_renders_clean(servers, browser, width, lang, scheme):
+    base, _ = servers
+    ctx = _ctx(browser, width, scheme, reduced=True)
+    page = ctx.new_page()
+    errors, hosts = [], set()
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("request", lambda r: hosts.add(re.sub(r"^https?://([^/:]+).*$", r"\1", r.url)))
+    page.goto(base + "/")
+    page.evaluate(f"localStorage.setItem('sx_lang','{lang}'); localStorage.setItem('sx_theme','{scheme}')")
+    _login(page, base)
+    page.wait_for_selector("#timer")
+    os.makedirs(SHOTS, exist_ok=True)
+    for r in ROUTES:
+        page.goto(f"{base}/#/{r}")
+        page.wait_for_function("!document.querySelector('main') || !document.querySelector('main').innerText.startsWith('Load')", timeout=10_000)
+        page.wait_for_timeout(400)
+        text = page.inner_text("body")
+        hit = BANNED.search(text)
+        assert not hit, (r, lang, hit.group(0))
+        over = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+        assert not over, (r, width)
+        assert "Demo — sample data" in text
+        page.screenshot(path=os.path.join(SHOTS, f"{r.replace('/', '_')}_{width}_{lang}_{scheme}.png"), full_page=True)
+    assert not errors, errors
+    assert hosts <= {"localhost"}, hosts
+    ctx.close()
+
+
+def test_login_page_screens_and_text_scale(servers, browser):
+    base, _ = servers
+    for width in (360, 1280):
+        ctx = _ctx(browser, width)
+        page = ctx.new_page()
+        page.goto(base + "/")
+        page.wait_for_selector("#lf")
+        assert not BANNED.search(page.inner_text("body"))
+        page.screenshot(path=os.path.join(SHOTS, f"login_{width}.png"), full_page=True)
+        page.evaluate("document.documentElement.style.fontSize = '200%'")      # text scaled to 200 %
+        page.wait_for_timeout(200)
+        assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), width
+        ctx.close()
