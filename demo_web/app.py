@@ -118,7 +118,10 @@ def _reset_for_tests():
 
 
 def _ip(request):
-    return (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "") or "").split(",")[0].strip()
+    """Client IP for rate limits. Render's proxy APPENDS the real address to X-Forwarded-For, so the LAST entry is the one a visitor
+    cannot fake (the first entry is whatever the visitor sent)."""
+    xff = [x.strip() for x in (request.headers.get("x-forwarded-for") or "").split(",") if x.strip()]
+    return xff[-1] if xff else (request.client.host if request.client else "")
 
 
 # ------------------------------------------------------------------ responses
