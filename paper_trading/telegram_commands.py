@@ -221,6 +221,15 @@ def _pair_reply(args=""):
 _COMMANDS.update({"/devices": _devices_reply, "/revoke": _revoke_reply, "/pair": _pair_reply})
 
 
+def _register_grand_commands():
+    """Grand plan: /panel (inline buttons), /quiet, /lab_stop, /lab_go, /guest_* (demo guest codes). Owner chat only."""
+    from paper_trading import telegram_grand
+    _COMMANDS.update(telegram_grand.COMMANDS)
+
+
+_register_grand_commands()
+
+
 def _answer_callback_query(callback_query_id, text=None):
     if not _bot_token():
         return
@@ -247,6 +256,18 @@ def _handle_callback_query(callback_query):
     if not chat_id or not _is_authorized(chat_id):
         _answer_callback_query(callback_query_id)
         return None
+
+    data = str(callback_query.get("data") or "")
+    if data.startswith("g:"):                      # Grand plan U11 panel buttons
+        from paper_trading import telegram_grand
+        try:
+            text, markup = telegram_grand.handle_callback(data)
+        except Exception as e:
+            text, markup = f"Could not do that ({type(e).__name__}). Nothing changed.", None
+        _answer_callback_query(callback_query_id)
+        telegram_grand.send(chat_id, text, markup)
+        default_log(f"[telegram-commands] owner button {data}")
+        return text
 
     parsed = signal_reactions.parse_reaction_callback(callback_query.get("data"))
     if not parsed:
@@ -289,6 +310,10 @@ def handle_update(update):
         return None
     default_log(f"[telegram-commands] owner command {command}")
     reply = handler(args)
+    if isinstance(reply, tuple) and reply and reply[0] == "__PANEL__":
+        from paper_trading import telegram_grand
+        telegram_grand.send(chat_id, reply[1], telegram_grand.PANEL)
+        return reply[1]
     _reply(chat_id, reply)
     return reply
 

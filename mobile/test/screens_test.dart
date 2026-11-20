@@ -49,7 +49,7 @@ void main() {
       final d = fixtureData('system_health.json')..['open_alerts'] = [{'code': 'data', 'title': 'Market data not fresh'}];
       return Reply.ok(d);
     });
-    await pumpScreen(t, const HomeScreen(), await testOverrides(a));
+    await pumpScreen(t, const HomeScreen(), await testOverrides(a, prefs: {'expert': true})); // expert mode shows every section
     await settle(t);
     // lazy list: scroll to each item in order (items are disposed once scrolled away)
     expect(find.text('1'), findsWidgets); // one open alert in the fixture (app bar badge)
