@@ -1,0 +1,604 @@
+{
+ "prereg": "docs/preregistration/S43_S44.md",
+ "prereg_commit": "c374108c7149",
+ "code_commit": "44218d036f00",
+ "window": [
+  "2019-08-01",
+  "2026-10-31"
+ ],
+ "account_usd": 10000.0,
+ "cost_model": {
+  "floor_per_side": 0.0015,
+  "fee_floor": 0.001,
+  "slippage_floor": 0.0005,
+  "fee_tiers": {
+   "retail": 0.001,
+   "vip1": 0.0009,
+   "vip2": 0.0008,
+   "bnb_discount": 0.00075
+  },
+  "liquidity_buckets": [
+   [
+    5000000.0,
+    0.003
+   ],
+   [
+    50000000.0,
+    0.0012
+   ],
+   [
+    500000000.0,
+    0.0004
+   ],
+   [
+    "inf",
+    0.0
+   ]
+  ],
+  "vol_buckets": [
+   [
+    0.02,
+    1.0
+   ],
+   [
+    0.04,
+    1.25
+   ],
+   [
+    0.08,
+    1.75
+   ],
+   [
+    "inf",
+    2.5
+   ]
+  ],
+  "impact_k": 0.1,
+  "rule": "costs can only be raised above the 0.10 % fee + 0.05 % slippage floor, never lowered"
+ },
+ "var_sr_original_rule": 0.18926057342354108,
+ "survivorship": {
+  "coins_in_archive": 77,
+  "ended_before_2026_10": [
+   "EOS",
+   "FTM",
+   "MATIC",
+   "MKR",
+   "RNDR",
+   "WAVES",
+   "XMR"
+  ],
+  "known_events": {
+   "LUNA": "Terra collapsed 2022-05; ticker re-used for a new token after a gap -> later bars are a different asset",
+   "FTT": "FTX collapse 2022-11; still in the archive after the crash (kept)",
+   "EOS": "spot pair ends 2025-05 (renamed / delisted)",
+   "FTM": "ends 2025-01 (migrated to S)",
+   "MKR": "ends 2025-09 (migrated to SKY)",
+   "WAVES": "delisted 2024-06",
+   "XMR": "delisted 2024-02",
+   "MATIC": "renamed POL 2024-09 (merged as one series)",
+   "RNDR": "renamed RENDER 2024-07 (merged as one series)"
+  },
+  "not_available_free": [
+   "point-in-time market-cap ranking (free sources only give today's list)",
+   "coins never listed on Binance spot",
+   "coins delisted before 2019-01 that are not in the P12 list (e.g. older BCC / VEN style tickers)",
+   "intraday delisting prices (the last daily bar is used; a real exit could be worse)"
+  ],
+  "rule": "multi-coin results carry survivorship_risk = true; gap > 5 days = delisted at the gap start"
+ },
+ "results": {
+  "GP-S43": {
+   "verdict": "FAIL",
+   "criteria": [
+    {
+     "id": 1,
+     "name": ">= 50 trades",
+     "value": 170,
+     "pass": true
+    },
+    {
+     "id": 2,
+     "name": "Sharpe > BTC buy-hold AND smaller max drawdown",
+     "value": {
+      "sharpe": 0.44108700781213384,
+      "btc_sharpe": 0.7732801741696564,
+      "maxdd": -0.7375938214258573,
+      "btc_maxdd": -0.7662925085545054
+     },
+     "pass": false
+    },
+    {
+     "id": 3,
+     "name": "DSR >= 0.95 (trials 44, amendment A1: V = 1/(T-1))",
+     "value": 0.14953879927494163,
+     "pass": false,
+     "original_rule_value": 0.0,
+     "original_rule_pass": false
+    },
+    {
+     "id": 4,
+     "name": "PBO <= 0.20 (CSCV, S=16, 9 variants)",
+     "value": 0.568997668997669,
+     "pass": false
+    },
+    {
+     "id": 5,
+     "name": "walk-forward: positive in >= 70 % of 6-month folds",
+     "value": 0.5,
+     "folds": [
+      -0.2093,
+      0.4854,
+      0.1022,
+      0.0231,
+      -0.1903,
+      0.0,
+      0.1567,
+      -0.3753,
+      0.4938,
+      0.5575,
+      0.2479,
+      -0.4305,
+      -0.1212,
+      0.0
+     ],
+     "pass": false
+    },
+    {
+     "id": 6,
+     "name": ">= 7 of 9 neighbours positive AND median Sharpe >= 50 % of frozen",
+     "value": {
+      "positive": 8,
+      "median_sharpe": 0.5771703794531204,
+      "frozen_sharpe": 0.44108700781213384
+     },
+     "pass": true
+    }
+   ],
+   "metrics": {
+    "days": 2648,
+    "cagr": 0.07431010505219815,
+    "vol": 0.6615719565928716,
+    "sharpe": 0.44108700781213384,
+    "sortino": 0.48501738281936074,
+    "maxdd": -0.7375938214258573,
+    "calmar": 0.10074664794310208,
+    "worst_month": -0.3016244092228403,
+    "per_year": {
+     "2019": -0.19328899759427776,
+     "2020": 0.6590706704073512,
+     "2021": -0.19870416777283817,
+     "2022": 0.0,
+     "2023": 0.25004913059632927,
+     "2024": 0.2880029356610443,
+     "2025": -0.3478379382644273,
+     "2026": 0.4937023913577341
+    },
+    "total": 0.6820515143215267,
+    "trades": 170,
+    "exposure_mean": 0.5789274924471299,
+    "gross_total": 1.352103869962558,
+    "gross_sharpe": 0.5110198407580603,
+    "cost_total_frac": 0.334687732492162,
+    "cost_drag": 0.6700523556410314
+   },
+   "btc": {
+    "days": 2648,
+    "cagr": 0.32406641886670595,
+    "vol": 0.6001723610429681,
+    "sharpe": 0.7732801741696564,
+    "sortino": 1.0473218221834295,
+    "maxdd": -0.7662925085545054,
+    "calmar": 0.4229017186635533,
+    "worst_month": -0.37290718388229316,
+    "per_year": {
+     "2019": -0.2872947017666725,
+     "2020": 3.019828386544437,
+     "2021": 0.5978952157803161,
+     "2022": -0.6420841886295773,
+     "2023": 1.5561702284580252,
+     "2024": 1.2130576455446795,
+     "2025": -0.06334733264939452,
+     "2026": -0.11728077504378043
+    },
+    "total": 6.663556068976562,
+    "trades": 0,
+    "exposure_mean": 1.0,
+    "gross_total": 6.663556068976562,
+    "gross_sharpe": 0.7732801741696564,
+    "cost_total_frac": 0.0015,
+    "cost_drag": 0.0
+   },
+   "dsr_amended": {
+    "sharpe_per_obs": 0.023091909849874987,
+    "n": 2648,
+    "skew": 0.03056652113340677,
+    "kurt": 12.391713278479688,
+    "n_trials": 44,
+    "var_sharpe": 0.00037778617302606723,
+    "sr0": 0.04328346482777123,
+    "psr0": 0.8824992070578577,
+    "dsr": 0.14953879927494163
+   },
+   "dsr_original": {
+    "sharpe_per_obs": 0.023091909849874987,
+    "n": 2648,
+    "skew": 0.03056652113340677,
+    "kurt": 12.391713278479688,
+    "n_trials": 44,
+    "var_sharpe": 0.18926057342354108,
+    "sr0": 0.9687887012026759,
+    "psr0": 0.8824992070578577,
+    "dsr": 0.0
+   },
+   "pbo": {
+    "pbo": 0.568997668997669,
+    "n_combinations": 12870,
+    "n_splits": 16,
+    "T": 2648,
+    "N": 9
+   },
+   "neighbourhood": [
+    {
+     "config": {
+      "lookback": 60,
+      "top_n": 2
+     },
+     "total": -0.2223789595323934,
+     "sharpe": 0.3131269392969398,
+     "maxdd": -0.9248268161736647,
+     "trades": 125
+    },
+    {
+     "config": {
+      "lookback": 60,
+      "top_n": 3
+     },
+     "total": 2.23803326832098,
+     "sharpe": 0.5771703794531204,
+     "maxdd": -0.7753186095206129,
+     "trades": 169
+    },
+    {
+     "config": {
+      "lookback": 60,
+      "top_n": 4
+     },
+     "total": 2.2157091361653474,
+     "sharpe": 0.57396920473002,
+     "maxdd": -0.729727183937624,
+     "trades": 200
+    },
+    {
+     "config": {
+      "lookback": 90,
+      "top_n": 2
+     },
+     "total": 1.0100247872588413,
+     "sharpe": 0.49471000501714624,
+     "maxdd": -0.774936402989255,
+     "trades": 124
+    },
+    {
+     "config": {
+      "lookback": 90,
+      "top_n": 3
+     },
+     "total": 0.6820515143215267,
+     "sharpe": 0.44108700781213384,
+     "maxdd": -0.7375938214258573,
+     "trades": 170
+    },
+    {
+     "config": {
+      "lookback": 90,
+      "top_n": 4
+     },
+     "total": 2.6190211942875665,
+     "sharpe": 0.6006237613384776,
+     "maxdd": -0.6175638270842756,
+     "trades": 211
+    },
+    {
+     "config": {
+      "lookback": 120,
+      "top_n": 2
+     },
+     "total": 3.97935616499349,
+     "sharpe": 0.6648917682078908,
+     "maxdd": -0.6951061005409578,
+     "trades": 115
+    },
+    {
+     "config": {
+      "lookback": 120,
+      "top_n": 3
+     },
+     "total": 6.916581008112729,
+     "sharpe": 0.7653186683105022,
+     "maxdd": -0.680626680747763,
+     "trades": 158
+    },
+    {
+     "config": {
+      "lookback": 120,
+      "top_n": 4
+     },
+     "total": 2.590820477653835,
+     "sharpe": 0.597179716320522,
+     "maxdd": -0.6474373487354077,
+     "trades": 203
+    }
+   ],
+   "config": {
+    "id": "GP-S43",
+    "lookback": 90,
+    "top_n": 3,
+    "universe_top": 20,
+    "universe_win": 90,
+    "btc_sma": 200,
+    "rebalance": "monthly"
+   },
+   "config_hash": "6140cfabf8554548",
+   "survivorship_risk": true
+  },
+  "GP-S44": {
+   "verdict": "FAIL",
+   "criteria": [
+    {
+     "id": 1,
+     "name": ">= 50 trades",
+     "value": 96,
+     "pass": true
+    },
+    {
+     "id": 2,
+     "name": "Sharpe > BTC buy-hold AND smaller max drawdown",
+     "value": {
+      "sharpe": 0.48405954329240786,
+      "btc_sharpe": 0.7732801741696564,
+      "maxdd": -0.11430466094339242,
+      "btc_maxdd": -0.7662925085545054
+     },
+     "pass": false
+    },
+    {
+     "id": 3,
+     "name": "DSR >= 0.95 (trials 44, amendment A1: V = 1/(T-1))",
+     "value": 0.17932162302788823,
+     "pass": false,
+     "original_rule_value": 0.0,
+     "original_rule_pass": false
+    },
+    {
+     "id": 4,
+     "name": "PBO <= 0.20 (CSCV, S=16, 9 variants)",
+     "value": 0.7493395493395494,
+     "pass": false
+    },
+    {
+     "id": 5,
+     "name": "walk-forward: positive in >= 70 % of 6-month folds",
+     "value": 0.6428571428571429,
+     "folds": [
+      -0.1143,
+      0.1284,
+      0.0771,
+      -0.0033,
+      0.0025,
+      0.0,
+      0.0126,
+      0.0894,
+      0.0635,
+      -0.0511,
+      0.0324,
+      0.033,
+      0.0427,
+      0.0
+     ],
+     "pass": false
+    },
+    {
+     "id": 6,
+     "name": ">= 7 of 9 neighbours positive AND median Sharpe >= 50 % of frozen",
+     "value": {
+      "positive": 9,
+      "median_sharpe": 0.41389292361093327,
+      "frozen_sharpe": 0.48405954329240786
+     },
+     "pass": true
+    }
+   ],
+   "metrics": {
+    "days": 2648,
+    "cagr": 0.043006789282178826,
+    "vol": 0.09664655907355275,
+    "sharpe": 0.48405954329240786,
+    "sortino": 0.2218482187583325,
+    "maxdd": -0.11430466094339242,
+    "calmar": 0.37624703076174,
+    "worst_month": -0.09749433500950921,
+    "per_year": {
+     "2019": -0.11430466094339242,
+     "2020": 0.15541136240741027,
+     "2021": 0.050985635468725476,
+     "2022": 0.0,
+     "2023": 0.1783782988603726,
+     "2024": -0.036021221599411346,
+     "2025": 0.08975415639029616,
+     "2026": 0.019461649384162616
+    },
+    "total": 0.35727987521699345,
+    "trades": 96,
+    "exposure_mean": 0.04718581646232523,
+    "gross_total": 0.5345835600942745,
+    "gross_sharpe": 0.6580879216458967,
+    "cost_total_frac": 0.12272150176267385,
+    "cost_drag": 0.1773036848772811
+   },
+   "btc": {
+    "days": 2648,
+    "cagr": 0.32406641886670595,
+    "vol": 0.6001723610429681,
+    "sharpe": 0.7732801741696564,
+    "sortino": 1.0473218221834295,
+    "maxdd": -0.7662925085545054,
+    "calmar": 0.4229017186635533,
+    "worst_month": -0.37290718388229316,
+    "per_year": {
+     "2019": -0.2872947017666725,
+     "2020": 3.019828386544437,
+     "2021": 0.5978952157803161,
+     "2022": -0.6420841886295773,
+     "2023": 1.5561702284580252,
+     "2024": 1.2130576455446795,
+     "2025": -0.06334733264939452,
+     "2026": -0.11728077504378043
+    },
+    "total": 6.663556068976562,
+    "trades": 0,
+    "exposure_mean": 1.0,
+    "gross_total": 6.663556068976562,
+    "gross_sharpe": 0.7732801741696564,
+    "cost_total_frac": 0.0015,
+    "cost_drag": 0.0
+   },
+   "dsr_amended": {
+    "sharpe_per_obs": 0.02534161999267222,
+    "n": 2648,
+    "skew": -0.06988210807298417,
+    "kurt": 59.87177582509068,
+    "n_trials": 44,
+    "var_sharpe": 0.00037778617302606723,
+    "sr0": 0.04328346482777123,
+    "psr0": 0.9026062776705122,
+    "dsr": 0.17932162302788823
+   },
+   "dsr_original": {
+    "sharpe_per_obs": 0.02534161999267222,
+    "n": 2648,
+    "skew": -0.06988210807298417,
+    "kurt": 59.87177582509068,
+    "n_trials": 44,
+    "var_sharpe": 0.18926057342354108,
+    "sr0": 0.9687887012026759,
+    "psr0": 0.9026062776705122,
+    "dsr": 0.0
+   },
+   "pbo": {
+    "pbo": 0.7493395493395494,
+    "n_combinations": 12870,
+    "n_splits": 16,
+    "T": 2648,
+    "N": 9
+   },
+   "neighbourhood": [
+    {
+     "config": {
+      "rsi_entry": 5,
+      "sma_trend": 150
+     },
+     "total": 0.20567984831348984,
+     "sharpe": 0.4138962663392718,
+     "maxdd": -0.0769850291579467,
+     "trades": 44
+    },
+    {
+     "config": {
+      "rsi_entry": 5,
+      "sma_trend": 200
+     },
+     "total": 0.3080919288598487,
+     "sharpe": 0.5651363949987322,
+     "maxdd": -0.07322379411045044,
+     "trades": 44
+    },
+    {
+     "config": {
+      "rsi_entry": 5,
+      "sma_trend": 250
+     },
+     "total": 0.18446258674458105,
+     "sharpe": 0.3952816486318717,
+     "maxdd": -0.0833944997703776,
+     "trades": 43
+    },
+    {
+     "config": {
+      "rsi_entry": 10,
+      "sma_trend": 150
+     },
+     "total": 0.3113307704816002,
+     "sharpe": 0.4393103287205356,
+     "maxdd": -0.12590251105380412,
+     "trades": 98
+    },
+    {
+     "config": {
+      "rsi_entry": 10,
+      "sma_trend": 200
+     },
+     "total": 0.35727987521699345,
+     "sharpe": 0.48405954329240786,
+     "maxdd": -0.11430466094339242,
+     "trades": 96
+    },
+    {
+     "config": {
+      "rsi_entry": 10,
+      "sma_trend": 250
+     },
+     "total": 0.28503496242531146,
+     "sharpe": 0.41389292361093327,
+     "maxdd": -0.10923130413593685,
+     "trades": 97
+    },
+    {
+     "config": {
+      "rsi_entry": 15,
+      "sma_trend": 150
+     },
+     "total": 0.2737818515204651,
+     "sharpe": 0.3485148460528355,
+     "maxdd": -0.17459531696819608,
+     "trades": 148
+    },
+    {
+     "config": {
+      "rsi_entry": 15,
+      "sma_trend": 200
+     },
+     "total": 0.2527762825529549,
+     "sharpe": 0.32491683824676376,
+     "maxdd": -0.20133608153613003,
+     "trades": 145
+    },
+    {
+     "config": {
+      "rsi_entry": 15,
+      "sma_trend": 250
+     },
+     "total": 0.23441950919630972,
+     "sharpe": 0.3063775389464588,
+     "maxdd": -0.1655447335108221,
+     "trades": 148
+    }
+   ],
+   "config": {
+    "id": "GP-S44",
+    "rsi_n": 2,
+    "rsi_entry": 10,
+    "sma_trend": 200,
+    "sma_slope": 50,
+    "slope_lag": 5,
+    "sma_exit": 5,
+    "max_hold": 10,
+    "vol_target": 0.4,
+    "vol_n": 20,
+    "cap": 0.5
+   },
+   "config_hash": "f16b8108cb3abe63",
+   "survivorship_risk": false
+  }
+ }
+}

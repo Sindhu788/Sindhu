@@ -384,7 +384,7 @@ def tick(now=None, send=None):
         results = run_checks(now)
         process_alerts(results, now, send)
         kv_set("last_check", {"at": now.isoformat(), "results": results})
-        for name, fn in (("fresh", _maybe_fresh), ("backup", _maybe_backup), ("lab", _maybe_lab)):
+        for name, fn in (("fresh", _maybe_fresh), ("backup", _maybe_backup), ("lab", _maybe_lab), ("grand", _maybe_grand)):
             try:
                 fn(now)
             except Exception as e:
@@ -413,6 +413,14 @@ def _maybe_lab(now):
     """Mobile P3: the five backtest-bucket LAB wallets (snapshot once, hourly equity point). Own tables only, fail-soft inside."""
     from paper_trading import lab_buckets
     lab_buckets.tick(now)
+
+
+def _maybe_grand(now):
+    """Grand plan Phase 2: decay monitor, MAIN shadow breakers, data quality, market signals, monthly restore drill. Own tables only."""
+    if os.environ.get("PYTEST_CURRENT_TEST") and not os.environ.get("SINDHU_TEST_GRAND_TICK"):
+        return
+    from paper_trading import grand_risk
+    grand_risk.tick(now)
 
 
 def _maybe_backup(now):
