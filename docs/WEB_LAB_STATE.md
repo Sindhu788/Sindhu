@@ -1,6 +1,6 @@
 # WEB LAB WALLETS state (resume file)
 
-**NEXT STEP:** full suite result -> commit -> CI -> deploy -> live verify (MAIN hash, SQL vs page numbers) -> screenshots -> report.
+**NEXT STEP:** done. Only BLOCKED item: live Playwright walk-through needs the owner login (docs/OWNER_TODO.md, WEB LAB section).
 
 Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1`, push `codex/trading-intelligence` (never main).
 
@@ -32,5 +32,5 @@ Fix plan: browser-side validation with field messages (EN + Hinglish) before the
 | Part 2 create flow | DONE (local) | `paper_trading/lab_web.py` validate_create (3-40, letters/numbers/-/_, reserved MAIN/LAB-1..5, unique, 10-10000, >=1 strategy, max 10); field errors EN+HI; browser pre-check; searchable checklist picker with verdict/win/trades; warning text; pause/resume/archive (soft) with confirm; audit config_change_log + Telegram note; rate limit 5 creates / 30 writes per 10 min; custom LAB routing gets per-strategy pause + shared LAB gate |
 | Part 3 web sections | DONE (local) | `pages_labw.js`: MAIN + explainer, LAB-1..5 cards, custom cards + form, total counter; detail page (header numbers, members + per-strategy pause/resume + decay confirm, open, closed paged/sortable/CSV, equity + drawdown with zoom/tooltip, why-not 7 days, disclaimer) |
 | Part 4 API | DONE (local) | `sindhu_web/api/lab_web.py` registered in cloud_runtime/app.py + server.py; MAIN -> 403 + audit; phone `lab_strategy_pause/resume` in mobile_control allow-list |
-| Part 5 tests | PARTIAL | tests/test_web_lab.py 26 passed; old wallet/mobile/grand tests 100 passed; Playwright run_ui.py on the isolated local dev server: desktop 1280 + mobile 360 all PASS (create, inline errors with no POST, picker tap, detail, strategy pause/resume, sort, archive, 0 console errors). Full suite: running. Live Playwright: BLOCKED (needs the owner's password) |
-| Part 6 deploy/verify/docs | in progress | docs: LAB_WALLETS.md web section, OWNER_TODO, BOOK_UPDATES, CHANGELOG |
+| Part 5 tests | PARTIAL | tests/test_web_lab.py 26 passed; old wallet/mobile/grand tests 100 passed; Playwright run_ui.py on the isolated local dev server: desktop 1280 + mobile 360 all PASS (create, inline errors with no POST, picker tap, detail, strategy pause/resume, sort, archive, 0 console errors). Full suite local 3738 passed; CI tests run 44707299998 green. Live Playwright: BLOCKED (needs the owner's password) |
+| Part 6 deploy/verify/docs | DONE | deploy bda93fc live 09:03:51 UTC, /health 200, new routes 401 without login, logs 09:03-09:15 clean (only the old coingecko fallback line); MAIN md5 8a63edc1 + cash 100 + epoch 2 + tracker md5 5d87d9da identical at 09:05 and 09:15; RLS 93/93, grants 0; no test wallet created live; 16 screenshots in D:\sindhu_releases\web-lab-1.0.0\screenshots (local isolated server); docs + docs/WEB_LAB_REPORT.md |
