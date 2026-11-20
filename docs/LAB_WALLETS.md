@@ -84,3 +84,48 @@ New LAB paper entries now pass `grand_risk.lab_gate` (fail-open: if the gate its
 - daily loss stop (default 5 %, 1-20 % from the app) and drawdown size scaling (x0.5 below -10 %, x0.25 below -20 % from the wallet peak);
 - optional regime gate (flag `k5_lab_regime_gate`, OFF by default): no new longs in downtrend / stormy weather.
 First live run (2026-11-20 00:21 UTC): the decay monitor paused new LAB entries for 2 strategies (45040c58cf5a, 74c3a80238d4). LAB-6 does not exist: neither pre-registered strategy passed.
+
+## Web dashboard (Web LAB prompt, 20 Nov 2026)
+Wallets page (`#/wallets`) ab teen hisson mein hai:
+1. **MAIN (asli paper wallet):** wahi data, koi badlav nahi. State `NO_ELIGIBLE_STRATEGY` ho to ek box samjhata hai: MAIN sirf woh strategies chalata hai
+   jo saare tests pass karein; abhi 0 pass hain, isliye trades nahi khulte. Ye design hai, bug nahi.
+2. **Research groups (auto) - LAB-1 to LAB-5:** har wallet ka card: naam, rule, kitni strategies, paper equity, P&L (fees ke baad), khule/band trades,
+   status (Active / Paused / Empty), aakhri activity. Card dabao to detail page.
+3. **Custom LAB (aapke banaye):** aapke banaye LAB wallets + naya wallet banane ka form. Archive kiye wallets list se chhup jate hain (gine jate hain).
+"Kul wallets" = 1 MAIN + 5 research groups + custom (archived nahi).
+
+### Custom LAB wallet kaise banayein (4 qadam)
+1. Wallets page > "Naya LAB wallet". Upar ki warning padho: LAB = experiment, in strategies ne test pass nahi kiya, MAIN par koi asar nahi.
+2. **Naam** (3-40: letters, numbers, `-`, `_`; space nahi) aur **starting balance** (10-10000 USD, paper) likho.
+3. **Strategies** chuno: list mein dhoondo (naam / ST no. / verdict), checkbox lagao (phone par tap). Har line par verdict (FAILED / INCONCLUSIVE),
+   backtest win ratio aur backtest trades dikhte hain. "Sab chuno" / "Clear" bhi hai. Kam se kam 1.
+4. "LAB wallet banao" > confirm. Galti ho to wahi field laal hota hai aur upar wajah likhi aati hai (Hinglish + English); request tab tak jati hi nahi.
+   Ban jaye to hara message aur naya card. Telegram par note aata hai; record `config_change_log` mein.
+Zyada se zyada 10 custom LAB wallets (archived nahi gine jate).
+
+### Detail page (`#/labwallet?id=LAB-2` ya custom id)
+Header: rule, snapshot (auto), bana kab, status, start cash, equity, P&L, win %, max drawdown, profit factor, fee drag (gross -> net).
+Members table: naam, verdict, backtest win ratio, backtest trades, paper trades, paper P&L, status (Active / Manually paused / Auto-paused by decay
+monitor) + wajah, aur **Pause / Resume** button har strategy ke liye. Phir: khule trades (abhi ka P&L), band trades (pages, column dabane se sort,
+CSV), equity curve aur drawdown (7d / 30d / Sab zoom, chhoone par value), aur "Trade kyun nahi liya" (pichle 7 din: wajah, kitni baar, matlab).
+
+### Pause / resume
+- **Poora wallet:** detail page > "Wallet pause karo" / "resume". Naye trades band; khule trades normal band hote hain.
+- **Ek strategy (naya):** members table > Pause / Resume. Sirf us wallet mein asar. Confirm poochha jata hai, record + Telegram note.
+- **Decay monitor ki roki strategy:** status "Auto-paused by decay monitor" + wajah. Resume dabane par wajah dikhakar dobara confirm poochha jata hai;
+  ye decay pause **saare** LAB wallets ke liye hat jata hai (decay monitor ek hi list rakhta hai).
+- **Archive (sirf custom):** soft. Wallet chhup jata hai, trade history kabhi delete nahi hoti. Khule trades ho to pehle band hone ka intezar.
+- Phone: same per-strategy pause/resume `/api/mobile/v1/control/action` par (`lab_strategy_pause` / `lab_strategy_resume`, target `LAB-2:<strategy id>`,
+  control-token rules wahi; decay wali ke liye `confirm_decay: true`).
+
+### Engine (paper)
+- Custom LAB wallets ko unki chuni strategies ke signals milte hain (same research positions, fee 0.10 % + slippage 0.05 % per side ke floor ke saath,
+  wallet ke apne limits). Ab un par bhi shared LAB risk gate lagta hai (emergency stop, decay pause, regime gate) aur per-strategy pause.
+  Fark: custom wallets sirf long (spot) lete hain; research groups shorts bhi mirror karte hain.
+- Har chhoda gaya signal `lab_journal` mein code ke saath likha jata hai (dono kism ke wallets) - yahi "Trade kyun nahi liya" table hai.
+- MAIN par kuch nahi chalta: har write MAIN ko 403 deta hai aur audit hota hai. Nayi table nahi bani (pauses `lab_control_state` mein).
+
+### API (owner, session + X-Sindhu-Token)
+`GET /api/v5/lab/overview`, `/strategies`, `/wallets/{id}`, `/wallets/{id}/trades?page&size&sort&dir`, `/wallets/{id}/trades.csv`, `/wallets/{id}/why-not?days=7`;
+`POST /api/v5/lab/wallets`, `/wallets/{id}/{pause|resume|archive}`, `/wallets/{id}/strategies/{sid}/{pause|resume}` (sab `{confirm: true}`).
+Writes: 30 / 10 min, create 5 / 10 min (429). Code: `paper_trading/lab_web.py`, `sindhu_web/api/lab_web.py`, `sindhu_web/static/js/v2/pages_labw.js`.

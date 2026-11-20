@@ -286,27 +286,55 @@ def on_signal(research_pos, now=None):
 def _grand_gate(wallet_id, strategy_id, side, now=None):
     """Grand plan K2/K3/K5 risk gate for NEW LAB entries (emergency stop, decay pause, daily loss stop, drawdown size scaling, optional
     regime gate). Fail-open: if the gate itself fails, LAB behaves exactly as before."""
+    ok, mult, _why = _grand_gate_why(wallet_id, strategy_id, side, now)
+    return ok, mult
+
+
+def _grand_gate_why(wallet_id, strategy_id, side, now=None):
     try:
         from paper_trading import grand_risk
-        ok, mult, _why = grand_risk.lab_gate(wallet_id, strategy_id, side, now)
-        return bool(ok), float(mult)
+        ok, mult, why = grand_risk.lab_gate(wallet_id, strategy_id, side, now)
+        return bool(ok), float(mult), why
     except Exception:
-        return True, 1.0
+        return True, 1.0, "ok"
+
+
+def _skip(wid, code, why, sid=None, sym=None):
+    """Web LAB: journal a skipped entry (the 'why not taken' count). Never raises."""
+    try:
+        from paper_trading import lab_web
+        lab_web.journal_skip(wid, code, why, sid, sym)
+    except Exception:
+        pass
+    return None
 
 
 def _open_for(m, pos, now=None):
     wid = m["wallet_id"]
+    sid, sym = m["strategy_id"], pos.get("symbol")
     if is_paused(wid):
-        return None
+        return _skip(wid, "wallet_paused", "wallet paused by the owner", sid, sym)
+    try:
+        from paper_trading import lab_web
+        blk = lab_web.entry_block(wid, sid)
+    except Exception:
+        blk = None
+    if blk:
+        return _skip(wid, blk[0], blk[1], sid, sym)
     side = "short" if str(pos.get("direction") or pos.get("side") or "long").lower() in ("short", "sell") else "long"
     sgn = _sgn(side)
     entry, stop, target = float(pos.get("entry_price") or 0), pos.get("stop_loss"), pos.get("take_profit")
     if entry <= 0 or not stop:
-        return None
+        return _skip(wid, "levels", "signal has no valid entry/stop", sid, sym)
     stop = float(stop)
-    allowed, size_mult = _grand_gate(wid, m["strategy_id"], side, now)
+    allowed, size_mult, gwhy = _grand_gate_why(wid, sid, side, now)
     if not allowed:
-        return None
+        try:
+            from paper_trading import lab_web
+            code = lab_web.gate_code(gwhy)
+        except Exception:
+            code = "breaker"
+        return _skip(wid, code, gwhy, sid, sym)
     with _lock:
         if _rows("SELECT id FROM lab_wallet_positions WHERE wallet_id = ? AND research_position_id = ?", (wid, str(pos.get("id")))):
             return None
@@ -317,11 +345,11 @@ def _open_for(m, pos, now=None):
         fill = entry * (1 + sgn * SLIPPAGE_PCT / 100)
         per_unit = sgn * (fill - stop)
         if per_unit <= 0:
-            return None
+            return _skip(wid, "levels", "stop is on the wrong side of the fill", sid, sym)
         risk_usd = eq * float(m["risk_pct"] or DEFAULT_RISK_PCT) / 100 * size_mult
         notional = min(risk_usd / per_unit * fill, cash / (1 + FEE_PCT / 100))
         if notional < MIN_NOTIONAL_USD:
-            return None
+            return _skip(wid, "min_size", f"size {notional:.2f} USD below {MIN_NOTIONAL_USD:g}", sid, sym)
         qty = notional / fill
         fee = notional * FEE_PCT / 100
         pid = "LW-" + uuid.uuid4().hex[:10]

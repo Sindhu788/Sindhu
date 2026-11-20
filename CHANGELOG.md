@@ -3,6 +3,17 @@
 All times are commit author times from `git log --format='%h %ad %s'`, shown as `HH:MM UTC (HH:MM PKT)` (PKT = UTC+5). "Deployed" means the commit went live on the Cloud service (Render, `sindhu-cloud-1.onrender.com`, branch `codex/trading-intelligence`); deploy times come from docs/ROLLBACK.md. Paper trading only in every version. No version demonstrated a trading edge.
 The build id is shown in the dashboard footer (`build <commit>-<hash>`, since V2) and in `/health/details` after login.
 
+## Web LAB wallets (20 Nov 2026) - LAB-1..5 and custom LAB on the web dashboard
+- Root cause of the "nothing happens" create form: the POST reached the server and got 400 (validation); the reason showed only in a short toast.
+  Now: browser-side checks, field-level errors (EN + Hinglish), server logs the failing field, searchable checklist picker.
+- Wallets page: MAIN (+ NO_ELIGIBLE_STRATEGY explainer), research groups LAB-1..5, custom LAB; LAB detail page; per-strategy pause/resume (web + phone);
+  skip journal for the research groups; custom LAB now also gets the shared LAB risk gate. No new tables. MAIN unchanged.
+
+## Web demo (20 Nov 2026) - SINDHU Intelligence website
+- `8255d03` real server: web guests (bcrypt 12, max 5), narrow bridge (verify / session-check), Telegram /guest_new|list|extend|revoke|revoke_all
+  (offline Android codes moved to /guest_code*). `cddb76d` demo_web site + tests + Playwright/Lighthouse workflow.
+- New Render service `sindhu-intelligence-demo` (free); real server deploys `9f7db74`, `b611532`, `cb37c56`. MAIN unchanged.
+
 ## Grand plan (20 Nov 2026) - research integrity, S43/S44, risk + monitoring, demo app, 22 usability features, app 1.1.0
 - `0e123d3` R1-R4: experiments ledger, DSR/PSR + PBO (CSCV), walk-forward + purged k-fold, cost-floor execution model.
 - `f570557` / `c374108` pre-registration of S43 / S44 (+ amendment A1), both committed before any data run. `f185ae9` integrity report,
