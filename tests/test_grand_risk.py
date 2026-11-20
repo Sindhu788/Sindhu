@@ -177,8 +177,8 @@ def test_regime_uses_closed_bars_and_caches(g):
 def test_market_signals_quality(g):
     def get(url):
         if "kraken" in url:
-            return {"tickers": [{"symbol": "PF_XBTUSD", "fundingRate": 0.0001, "openInterest": 5000.0},
-                                {"symbol": "PF_ETHUSD", "fundingRate": 9.0, "openInterest": None}]}
+            return {"tickers": [{"symbol": "PF_XBTUSD", "fundingRate": 0.99, "relativeFundingRate": 0.0001, "openInterest": 5000.0},
+                                {"symbol": "PF_ETHUSD", "relativeFundingRate": 9.0, "openInterest": None}]}
         return [{"totalCirculatingUSD": {"peggedUSD": 2.5e11}}]
     out = G.fetch_market_signals(NOW, get)
     q = {(o["metric"], o["symbol"]): o["quality"] for o in out}

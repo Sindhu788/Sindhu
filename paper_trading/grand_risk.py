@@ -661,7 +661,9 @@ def fetch_market_signals(now=None, get=None):
         for tk in t.get("tickers", []):
             sym = {"PF_XBTUSD": "BTC", "PF_ETHUSD": "ETH"}.get(tk.get("symbol"))
             if sym:
-                got.append(("kraken_futures", "funding_rate", sym, _f(tk.get("fundingRate"))))
+                # relativeFundingRate is the fraction per period; Kraken's plain fundingRate is an absolute USD amount
+                # (found live 2026-11-20: BTC 0.9976 was flagged out_of_range by the quality check)
+                got.append(("kraken_futures", "funding_rate", sym, _f(tk.get("relativeFundingRate"))))
                 got.append(("kraken_futures", "open_interest", sym, _f(tk.get("openInterest"))))
     except Exception as e:
         got.append(("kraken_futures", "fetch_error", type(e).__name__, None))
