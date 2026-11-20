@@ -37,6 +37,31 @@ const fixtureByPath = {
   '/lab/wallets/LAB-2/trades': 'lab_trades.json',
   '/lab/wallets/LAB-2/equity': 'lab_equity.json',
   '/app_version': 'app_version.json',
+  // Grand plan endpoints (generated from the server code with the repo's research result files, 2026-11-20)
+  '/flags': 'grand_flags.json',
+  '/research/integrity': 'grand_research_integrity.json',
+  '/research/prereg': 'grand_research_prereg.json',
+  '/research/health': 'grand_research_health.json',
+  '/research/health/GP-S43': 'grand_research_health_GP-S43.json',
+  '/research/explorer/GP-S44': 'grand_research_explorer_GP-S44.json',
+  '/research/explorer/GP-S43': 'grand_research_explorer_GP-S44.json',
+  '/research/experiments': 'grand_research_experiments.json',
+  '/risk/readiness': 'grand_risk_readiness.json',
+  '/risk/decay': 'grand_risk_decay.json',
+  '/risk/breakers': 'grand_risk_breakers.json',
+  '/risk/portfolio': 'grand_risk_portfolio.json',
+  '/risk/regime': 'grand_risk_regime.json',
+  '/risk/signals': 'grand_risk_signals.json',
+  '/forward_test': 'grand_forward_test.json',
+  '/ops/backup': 'grand_ops_backup.json',
+  '/today': 'grand_today.json',
+  '/changes': 'grand_changes.json',
+  '/search': 'grand_search.json',
+  '/summary/daily': 'grand_summary_daily.json',
+  '/summary/weekly': 'grand_summary_daily.json',
+  '/compare': 'grand_compare.json',
+  '/notes': 'grand_notes.json',
+  '/alert_prefs': 'grand_alert_prefs.json',
 };
 
 class Reply {
@@ -117,7 +142,7 @@ Api fakeApi(FakeAdapter adapter, {ApiCache? cache, TokenStore? tokens}) =>
 
 Future<List<Override>> testOverrides(FakeAdapter adapter,
     {ApiCache? cache, Map<String, Object> prefs = const {}, LockStore? lockStore, Biometric? biometric}) async {
-  SharedPreferences.setMockInitialValues(prefs);
+  SharedPreferences.setMockInitialValues({'tour_done': true, ...prefs});
   final p = await SharedPreferences.getInstance();
   final c = cache ?? MemoryApiCache();
   final tokens = FakeTokens();

@@ -11,11 +11,26 @@
   "waking": "Waking the server...",
   "wakingHelp": "The free server sleeps when nobody uses it. This can take up to 90 seconds.",
   "wakingProgress": "{seconds} of {max} seconds",
-  "@wakingProgress": {"placeholders": {"seconds": {"type": "int"}, "max": {"type": "int"}}},
+  "@wakingProgress": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "retry": "Try again",
   "refresh": "Refresh",
   "lastUpdated": "Last updated {time}",
-  "@lastUpdated": {"placeholders": {"time": {"type": "String"}}},
+  "@lastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "offlineBanner": "Offline: showing saved data",
   "staleBanner": "Saved data, may be old",
   "errNetwork": "Server not reachable. Check the internet and try again.",
@@ -44,7 +59,19 @@
   "homeAlerts": "Open alerts",
   "homeStrategies": "Strategies",
   "homeStrategiesValue": "{active} active · {shadow} shadow · {paused} paused",
-  "@homeStrategiesValue": {"placeholders": {"active": {"type": "int"}, "shadow": {"type": "int"}, "paused": {"type": "int"}}},
+  "@homeStrategiesValue": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "shadow": {
+        "type": "int"
+      },
+      "paused": {
+        "type": "int"
+      }
+    }
+  },
   "homeFeed": "Latest events",
   "engineRunning": "Engine running",
   "engineStopped": "Engine stopped",
@@ -55,9 +82,24 @@
   "walletEquity": "Equity",
   "walletPnl": "P&L",
   "walletOpenClosed": "{open} open · {closed} closed",
-  "@walletOpenClosed": {"placeholders": {"open": {"type": "int"}, "closed": {"type": "int"}}},
+  "@walletOpenClosed": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "closed": {
+        "type": "int"
+      }
+    }
+  },
   "walletEpoch": "Epoch {epoch}",
-  "@walletEpoch": {"placeholders": {"epoch": {"type": "int"}}},
+  "@walletEpoch": {
+    "placeholders": {
+      "epoch": {
+        "type": "int"
+      }
+    }
+  },
   "walletEquityCurve": "Equity curve",
   "walletStats": "Stats",
   "walletWinPct": "Win %",
@@ -91,11 +133,23 @@
   "resultsWorst": "Worst",
   "resultsNames": "Name ↔ Code",
   "resultsCount": "{count} strategies",
-  "@resultsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@resultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "resultsLockbox": "Lockbox tries",
   "resultsEligible": "MAIN eligible",
   "source": "Source: {name}",
-  "@source": {"placeholders": {"name": {"type": "String"}}},
+  "@source": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "groupActive": "Active",
   "groupShadow": "Shadow (watched, no money)",
   "groupInactive": "Off",
@@ -106,7 +160,13 @@
   "labInMarket": "In market",
   "labDecision": "Decision date",
   "labCountdown": "{days} days left",
-  "@labCountdown": {"placeholders": {"days": {"type": "int"}}},
+  "@labCountdown": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "labEquity": "Equity: $1,000 accounts",
   "labDrawdown": "Drawdown %",
   "labBackfilled": "Backfilled days",
@@ -169,7 +229,25 @@
   "chartRange3m": "3M",
   "chartRangeAll": "ALL",
   "chartSummary": "{name}: {count} points, latest {last}, lowest {min}, highest {max}",
-  "@chartSummary": {"placeholders": {"name": {"type": "String"}, "count": {"type": "int"}, "last": {"type": "String"}, "min": {"type": "String"}, "max": {"type": "String"}}},
+  "@chartSummary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "last": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "demo": "DEMO DATA (synthetic)",
   "errForbidden": "Not allowed. Nothing was changed.",
   "labwEntry": "5 LAB research wallets",
@@ -181,7 +259,13 @@
   "labwEmpty": "Empty",
   "labwNoEligible": "No eligible strategy",
   "labwMembers": "{n} strategies",
-  "@labwMembers": {"placeholders": {"n": {"type": "int"}}},
+  "@labwMembers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "labwEquity": "Paper equity",
   "labwPnl": "P&L",
   "labwOpen": "Open positions",
@@ -192,44 +276,122 @@
   "labwEquityTitle": "Paper equity curve",
   "labwEquityWaiting": "The curve starts after the first hourly points are recorded.",
   "labwWin": "Backtest win {v}",
-  "@labwWin": {"placeholders": {"v": {"type": "String"}}},
+  "@labwWin": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
   "labwTrades": "{n} backtest trades",
-  "@labwTrades": {"placeholders": {"n": {"type": "int"}}},
+  "@labwTrades": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "labwNet": "Net {v} R",
-  "@labwNet": {"placeholders": {"v": {"type": "String"}}},
+  "@labwNet": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
   "labwPaper": "Paper: {n} trades, {pnl}",
-  "@labwPaper": {"placeholders": {"n": {"type": "int"}, "pnl": {"type": "String"}}},
+  "@labwPaper": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "pnl": {
+        "type": "String"
+      }
+    }
+  },
   "labwSignalLive": "Live signal from the research engine",
   "labwSignalPaused": "Paused in the research engine (no new signals now)",
   "labwSignalNone": "Backtest only: no live signal source",
   "labwPause": "Pause new entries",
   "labwResume": "Resume",
   "labwPauseTitle": "Pause {id}?",
-  "@labwPauseTitle": {"placeholders": {"id": {"type": "String"}}},
+  "@labwPauseTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "labwResumeTitle": "Resume {id}?",
-  "@labwResumeTitle": {"placeholders": {"id": {"type": "String"}}},
+  "@labwResumeTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "labwPauseBody": "This wallet will not open new paper positions. Open positions still close normally. MAIN and its forward test are not touched.",
   "labwResumeBody": "This wallet will mirror new research signals again. Paper only.",
   "labwPausedOk": "{id} paused.",
-  "@labwPausedOk": {"placeholders": {"id": {"type": "String"}}},
+  "@labwPausedOk": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "labwResumedOk": "{id} running again.",
-  "@labwResumedOk": {"placeholders": {"id": {"type": "String"}}},
+  "@labwResumedOk": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "labwTradesTitle": "Closed paper trades",
   "labwNoTrades": "No closed paper trades yet.",
   "labwLoadMore": "Load more",
   "controlFailed": "Not done: {why}",
-  "@controlFailed": {"placeholders": {"why": {"type": "String"}}},
+  "@controlFailed": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
   "lockTitle": "Enter your PIN",
   "lockSubtitle": "SINDHU is locked",
   "lockDigits": "{n} of {total} digits entered",
-  "@lockDigits": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "@lockDigits": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "lockBackspace": "Delete last digit",
   "lockLockedOut": "Too many wrong PINs. Try again in {time}.",
-  "@lockLockedOut": {"placeholders": {"time": {"type": "String"}}},
+  "@lockLockedOut": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "lockUseBiometric": "Use fingerprint",
   "lockBiometricReason": "Unlock SINDHU",
   "lockWrong": "Wrong PIN. {left} tries left before a pause.",
-  "@lockWrong": {"placeholders": {"left": {"type": "int"}}},
+  "@lockWrong": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  },
   "lockSetTitle": "Choose a 6-digit PIN",
   "lockConfirmTitle": "Type the PIN again",
   "lockSetHelp": "The PIN stays on this phone only (stored as a hash). Do not use your bank PIN.",
@@ -247,20 +409,257 @@
   "lockNow": "Lock now",
   "lockAuto": "Auto-lock",
   "lockAutoValue": "after {s} s in background",
-  "@lockAutoValue": {"placeholders": {"s": {"type": "int"}}},
+  "@lockAutoValue": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
   "updateTitle": "Updates",
   "updateThis": "This app",
   "updateLatest": "Latest",
   "updateChecked": "Last checked",
   "updateNone": "You have the latest version.",
   "updateAvailable": "Update available: {latest} (you have {current}). See INSTALL_ON_PHONE.",
-  "@updateAvailable": {"placeholders": {"latest": {"type": "String"}, "current": {"type": "String"}}},
+  "@updateAvailable": {
+    "placeholders": {
+      "latest": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "updateDismiss": "Hide",
   "updateCheckNow": "Check for updates",
   "updateNeededTitle": "Update needed",
   "updateNeededBody": "This app ({current}) is older than the oldest supported version ({min}). Install version {latest} from the release folder.",
-  "@updateNeededBody": {"placeholders": {"current": {"type": "String"}, "min": {"type": "String"}, "latest": {"type": "String"}}},
+  "@updateNeededBody": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "latest": {
+        "type": "String"
+      }
+    }
+  },
   "pushTitle": "Push notifications",
   "pushOff": "Off. Needs the owner Firebase setup first (OWNER_TODO). Telegram alerts keep working.",
-  "pushOn": "On: health alerts and the daily 08:00 PKT All OK."
+  "pushOn": "On: health alerts and the daily 08:00 PKT All OK.",
+  "gAlarm": "ALARM",
+  "gAlertSettings": "Quiet hours & alerts",
+  "gAll": "All",
+  "gAvgCorr": "Average correlation",
+  "gBackup": "Backup status",
+  "gBreakers": "Circuit breakers",
+  "gBtcMaxDd": "BTC max drawdown",
+  "gBtcReturn": "BTC buy-and-hold",
+  "gChanges": "What changed?",
+  "gCommit": "Code commit",
+  "gCompare": "Compare",
+  "gCompareSub": "Two wallets or strategies side by side",
+  "gConfigId": "Config id",
+  "gDaily": "Daily",
+  "gDailyStop": "daily stop",
+  "gDataAlerts": "Price-data alerts",
+  "gDataOk": "Price data looks healthy.",
+  "gDataQuality": "Data quality",
+  "gDd": "DD",
+  "gDecay": "Decay monitor",
+  "gDecayAlerts": "Decay alerts",
+  "gDecayNone": "No strategy has enough paper trades to judge yet.",
+  "gEdit": "Edit",
+  "gEmergencyOn": "LAB emergency stop is ON: no new LAB entries.",
+  "gEquityCurve": "Equity curve (backtest, after costs)",
+  "gExpertHelp": "Show every section on Home (strategies, latest events, all traffic lights).",
+  "gExpertMode": "Expert mode",
+  "gExportCsv": "CSV",
+  "gExportFailed": "Export failed. Try again.",
+  "gExportPdf": "PDF",
+  "gFavHint": "Pin the screens you use most (Edit).",
+  "gFavourites": "Favourites",
+  "gFeeDrag": "Fee drag",
+  "gFolds": "Walk-forward folds",
+  "gForward": "S-A-vt forward test",
+  "gForwardEarly": "The forward test has just started; the chart appears after a few days.",
+  "gForwardSub": "Days left, equity and drawdown vs BTC",
+  "gForwardTrades": "Forward paper trades",
+  "gFrom": "From",
+  "gFrozenSettings": "Frozen settings",
+  "gGlossary": "Glossary (School mode)",
+  "gGrossNet": "Gross / net (R4 costs)",
+  "gHealthCard": "Strategy health card",
+  "gHealthCards": "Strategy health cards",
+  "gHealthCardsSub": "Verdict, why, DSR, fee drag for every strategy",
+  "gHelp": "Help & FAQ",
+  "gHelpOffline": "This help works offline.",
+  "gIntegrity": "Research integrity",
+  "gIntegritySub": "42 strategies through DSR, PBO, walk-forward and strict costs",
+  "gLabDailyLoss": "LAB daily loss limit",
+  "gLastBackup": "Last backup",
+  "gLastDrill": "Last restore drill",
+  "gLastTrades": "Last backtest trades",
+  "gLedger": "Experiments ledger",
+  "gLedgerIds": "Ledger rows",
+  "gLedgerSub": "Every research run with commit, config, data window, costs",
+  "gLibraryPbo": "Library PBO",
+  "gListen": "Listen",
+  "gMaxDd": "Max drawdown",
+  "gNext": "Next",
+  "gNextSlide": "Next",
+  "gNo": "No",
+  "gNoChanges": "Nothing changed since your last visit.",
+  "gNoResults": "No results.",
+  "gNotYet": "not yet",
+  "gNote": "Note",
+  "gOff": "Off",
+  "gOk": "OK",
+  "gOpenCard": "Open health card",
+  "gPlainSummary": "Plain summary",
+  "gPortfolio": "Portfolio risk (shadow)",
+  "gPrereg": "Pre-registered S43 / S44",
+  "gPreregSub": "Rules written before the data was run; one run each",
+  "gPrev": "Previous",
+  "gQuietHours": "Quiet hours (PKT)",
+  "gQuietNote": "During quiet hours research alerts wait and arrive together afterwards. MAIN's own safety alerts are not affected.",
+  "gReadOnly": "Read-only. Nothing here changes a strategy, MAIN or LAB.",
+  "gReadiness": "Live-readiness scorecard",
+  "gReadinessSub": "Checklist per strategy; never enables real money",
+  "gReasons": "reasons",
+  "gRecords": "Tracker records",
+  "gReportOnly": "Report only: no verdict, config, MAIN or LAB row was changed.",
+  "gResearchHub": "Research hub",
+  "gResearchHubSub": "Integrity, pre-registered tests, forward test, readiness, risk",
+  "gResearchOnly": "Research only. Paper trading, no real money.",
+  "gRetries": "Retry attempts",
+  "gReturn": "S-A-vt return",
+  "gRisk": "Risk & monitoring",
+  "gRiskSub": "Breakers, decay, weather, portfolio, data",
+  "gS43": "S43 relative-strength rotation",
+  "gS44": "S44 dip-in-uptrend",
+  "gSave": "Save",
+  "gSearch": "Search",
+  "gSearchHelp": "Search strategies, wallets, trades, screens, glossary and help.",
+  "gSearchHint": "Search...",
+  "gSeed": "Seed",
+  "gShadow": "shadow",
+  "gShowExpert": "Show more (expert mode)",
+  "gSignals": "Market data signals (research)",
+  "gSize": "Size",
+  "gSkip": "Skip",
+  "gStart": "Start",
+  "gStop": "Stop",
+  "gSummary": "Daily / weekly summary",
+  "gSurvivorship": "Survivorship risk",
+  "gTables": "Tables checked",
+  "gTo": "To",
+  "gToday": "Aaj ka haal",
+  "gTour1T": "Welcome to SINDHU",
+  "gTour1B": "A paper-trading research system. It watches, tests and learns. No real money, no orders.",
+  "gTour2T": "Wallets",
+  "gTour2B": "MAIN is the strict paper wallet. LAB wallets group old strategies for research.",
+  "gTour3T": "Research you can trust",
+  "gTour3B": "Rules are written down before tests. Luck and overfitting are measured. Failures are shown plainly.",
+  "gTour4T": "The forward test",
+  "gTour4B": "S-A-vt runs on new days until 2027-02-15. Home shows the days left.",
+  "gTour5T": "Your phone, your lock",
+  "gTour5B": "Set a PIN in Settings. Tap ? next to any number to see what it means.",
+  "gTourAgain": "Show the tour again",
+  "gTrades": "Trades",
+  "gTrials": "Trials counted",
+  "gVoiceUnavailable": "Voice is not available on this phone.",
+  "gVsBtc": "S-A-vt vs BTC buy-and-hold",
+  "gWeather": "Market weather",
+  "gWeekly": "Weekly",
+  "gWf70": "Positive in 70 %+ of folds",
+  "gWfPositive": "Positive folds",
+  "gWhen": "When",
+  "gWindow": "Data window",
+  "gYes": "Yes",
+  "gExplain": "What is this?",
+  "gIntegrityLine": "{pass} of {n} strategies pass the luck test (DSR). After strict costs {net} are net positive; before costs {gross} were positive.",
+  "@gIntegrityLine": {
+    "placeholders": {
+      "pass": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      },
+      "net": {
+        "type": "int"
+      },
+      "gross": {
+        "type": "int"
+      }
+    }
+  },
+  "gPreregIntro": "Both strategies were written down (commit {commit}) before any data was run. One run each. Results are shown as they came out.",
+  "@gPreregIntro": {
+    "placeholders": {
+      "commit": {
+        "type": "String"
+      }
+    }
+  },
+  "gDaysLeft": "{n} days left",
+  "@gDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gDecision": "Decision date {date}",
+  "@gDecision": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gReadyCount": "{ready} of {total} READY",
+  "@gReadyCount": {
+    "placeholders": {
+      "ready": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gWouldDo": "Would trigger (shadow only): {what}",
+  "@gWouldDo": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "gChangesSince": "Since {time}",
+  "@gChangesSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "gQuietRange": "{start}:00 to {end}:00 PKT",
+  "@gQuietRange": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  }
 }

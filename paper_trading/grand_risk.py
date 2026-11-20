@@ -399,7 +399,7 @@ def decay_check(now=None, send=None):
             continue
         sid = d["strategy_id"]
         if sid in lab and flag("k2_lab_autopause") and sid not in paused:
-            paused[sid] = {"at": now.isoformat(), "why": f"CUSUM decay alarm (S={d['s']:.1f} > {CUSUM_H})", "trades": d["trades"]}
+            paused[sid] = {"at": now.isoformat(), "why": f"CUSUM decay alarm (peak S={d['peak']:.1f} > {CUSUM_H})", "trades": d["trades"]}
             acted.append(sid)
             _alert_once("decay:lab:" + sid, plain_alert(
                 f"LAB strategy {d['name'] or sid} is doing clearly worse than its backtest ({d['live_expectancy_r']:+.2f} R vs {d['backtest_expectancy_r']:+.2f} R per trade).",

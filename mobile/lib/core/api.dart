@@ -227,6 +227,23 @@ class Api {
     throw AppError.fromStatus(r.statusCode ?? 0, j?['error'] as String?);
   }
 
+  /// U15 / U19: download a file (PDF / CSV) with the same bearer auth + one refresh. Owner app only; the server refuses demo devices.
+  Future<List<int>> download(String path) async {
+    Future<Response<dynamic>> go() async {
+      try {
+        return await _dio.request<dynamic>(path, options: Options(method: 'GET', responseType: ResponseType.bytes, extra: {'auth': true}));
+      } on DioException {
+        throw const AppError(ErrorKind.network, 0);
+      }
+    }
+
+    var r = await go();
+    if (r.statusCode == 401 && await _refreshOnce()) r = await go();
+    if (r.statusCode == 200 && r.data is List<int>) return r.data as List<int>;
+    if (r.statusCode == 401) onUnpaired?.call();
+    throw AppError.fromStatus(r.statusCode ?? 0, null);
+  }
+
   Future<void> pair(String code, String deviceName) async {
     final r = await _send('POST', '/pair', body: {'code': code, 'device_name': deviceName}, auth: false);
     final raw = r.data;

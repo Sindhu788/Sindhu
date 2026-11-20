@@ -22,6 +22,7 @@ dependencies:
   fl_chart: ">=0.70.0 <2.0.0"
   crypto: ^3.0.6
   local_auth: ^2.3.0
+  share_plus: ^10.1.4
 
 dev_dependencies:
   flutter_test:

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="health" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_health" android:shortcutLongLabel="@string/shortcut_health">
+        <intent android:action="android.intent.action.VIEW" android:data="sindhu://app/more/health"
+            android:targetPackage="com.sindhuintelligent.sindhu" android:targetClass="com.sindhuintelligent.sindhu.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="lab" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_lab" android:shortcutLongLabel="@string/shortcut_lab">
+        <intent android:action="android.intent.action.VIEW" android:data="sindhu://app/lab/wallets"
+            android:targetPackage="com.sindhuintelligent.sindhu" android:targetClass="com.sindhuintelligent.sindhu.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="journal" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_journal" android:shortcutLongLabel="@string/shortcut_journal">
+        <intent android:action="android.intent.action.VIEW" android:data="sindhu://app/more/journal"
+            android:targetPackage="com.sindhuintelligent.sindhu" android:targetClass="com.sindhuintelligent.sindhu.MainActivity"/>
+    </shortcut>
+</shortcuts>

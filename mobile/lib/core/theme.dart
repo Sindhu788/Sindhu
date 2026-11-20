@@ -25,6 +25,7 @@ class Tok {
   static const s4 = 4.0, s8 = 8.0, s12 = 12.0, s16 = 16.0, s24 = 24.0;
 
   static bool isDark(BuildContext c) => Theme.of(c).brightness == Brightness.dark;
+  static Color brandOf(BuildContext c) => isDark(c) ? violet : violetLight;
   static Color goodOf(BuildContext c) => isDark(c) ? good : goodLight;
   static Color warnOf(BuildContext c) => isDark(c) ? warn : warnLight;
   static Color badOf(BuildContext c) => isDark(c) ? bad : badLight;

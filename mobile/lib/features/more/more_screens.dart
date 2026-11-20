@@ -9,6 +9,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
+import '../../data/grand.dart';
 import 'security_settings.dart';
 
 class MoreScreen extends StatelessWidget {
@@ -21,6 +22,11 @@ class MoreScreen extends StatelessWidget {
       (Icons.monitor_heart_outlined, l.healthTitle, '/more/health'),
       (Icons.notifications_outlined, l.alertsTitle, '/more/alerts'),
       (Icons.receipt_long_outlined, l.journalMenu, '/more/journal'),
+      (Icons.summarize_outlined, l.gSummary, '/more/summary'),
+      (Icons.notifications_paused_outlined, l.gAlertSettings, '/more/alert-settings'),
+      (Icons.backup_outlined, l.gBackup, '/more/backup'),
+      (Icons.menu_book_outlined, l.gGlossary, '/more/glossary'),
+      (Icons.help_outline, l.gHelp, '/more/help'),
       (Icons.settings_outlined, l.settingsTitle, '/more/settings'),
       (Icons.info_outline, l.aboutTitle, '/more/about'),
     ];
@@ -137,6 +143,16 @@ class SettingsScreen extends ConsumerWidget {
             segments: [ButtonSegment(value: false, label: Text(l.settingsLangEn)), ButtonSegment(value: true, label: Text(l.settingsLangHi))],
             selected: {notifier.hinglish},
             onSelectionChanged: (s) => notifier.setHinglish(s.first),
+          ),
+        ),
+        gap(),
+        SectionCard(
+          child: SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.gExpertMode),
+            subtitle: Text(l.gExpertHelp),
+            value: ref.watch(uiPrefsProvider).expert,
+            onChanged: (v) => ref.read(uiPrefsProvider.notifier).setExpert(v),
           ),
         ),
         gap(),

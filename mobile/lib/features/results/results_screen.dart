@@ -24,12 +24,23 @@ class ResultsScreen extends ConsumerWidget {
     final l = L.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.resultsTitle), actions: [
+        IconButton(tooltip: l.gResearchHub, onPressed: () => context.push('/research'), icon: const Icon(Icons.science_outlined)),
         TextButton(onPressed: () => context.push('/results/names'), child: Text(l.resultsNames)),
       ]),
       body: AsyncBody<ResultsData>(
         value: ref.watch(resultsProvider),
         onRefresh: () => ref.refresh(resultsProvider.future),
         builder: (context, r) => [
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.science_outlined),
+              title: Text(l.gResearchHub),
+              subtitle: Text(l.gResearchHubSub),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/research'),
+            ),
+          ),
+          gap(),
           SectionCard(
             title: l.resultsWhyCash,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
