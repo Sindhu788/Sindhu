@@ -1,11 +1,11 @@
-# SINDHU app phone par kaise lagayein (Android) - version 1.0.0
+# SINDHU app phone par kaise lagayein (Android) - version 1.1.0
 
 Ye app sirf aapke liye hai, sirf dekhne ke liye (paper only: asli paisa nahi, koi order nahi).
 
 ## 1. APK file phone par lao
-1. Laptop par folder kholo: `D:\sindhu_releases\1.0.0\`
-   (agar 1.0.0 wala folder na ho to `D:\sindhu_releases\0.2.0\` wala APK use karo).
-2. File `sindhu-mobile-v1.0.0.apk` ko phone par bhejo: USB cable, Google Drive (private) ya Bluetooth.
+1. Laptop par folder kholo: `D:\sindhu_releases\1.1.0\`
+   (agar 1.1.0 wala folder na ho to `D:\sindhu_releases\1.0.0\` wala APK use karo).
+2. File `sindhu-mobile-v1.1.0.apk` ko phone par bhejo: USB cable, Google Drive (private) ya Bluetooth.
    WhatsApp se mat bhejo, kyunki wahan file badal sakti hai.
 3. Chahein to check kar lo: `SHA256SUMS.txt` mein likha number aur file ka number ek jaisa hona chahiye.
 
@@ -51,3 +51,14 @@ Ye app sirf aapke liye hai, sirf dekhne ke liye (paper only: asli paisa nahi, ko
 - Abhi lock karna ho: Settings > App lock > **Abhi lock karo**.
 - Screenshot band karna ho: Settings > "Screenshot band karo".
 - Internet na ho to app aakhri save kiya hua data dikhati hai. Upar "Offline" likha aata hai.
+
+## 6. Naye hisse (1.1.0)
+- **Results > Research hub:** research ki imaandari (42 strategies), S43 / S44 ka nateeja (dono FAIL), har strategy ka health card, S-A-vt forward test (baaki din), readiness checklist, risk aur nigrani, experiments ledger, muqabla (compare).
+- **Home:** "Aaj ka haal" card, market ka mausam (meter), pasandeeda screens (Badlo dabao), upar search aur "Kya badla?" ke buttons. Shuru mein Simple mode; Settings > Expert mode se sab kuch dikhega.
+- **Har number ke saath ?** dabao to matlab (English + Hinglish). Aur > Lughat aur Aur > Madad aur sawal offline chalte hain.
+- **Aur > Rozana / haftawar khulasa:** "Suno" se phone khud padh kar sunata hai (phone ki apni awaaz, internet nahi); PDF / CSV share.
+- **Aur > Quiet hours aur alerts:** raat ko research alerts rok sakte ho (PKT).
+- **Home-screen widget:** phone ki home screen par lamba dabao > Widgets > "SINDHU status".
+- **App icon par lamba dabao:** Health, Lab, Journal seedhe khulte hain.
+- LAB trade par tap: note aur tags likh sakte ho.
+- Update ke baad pehli baar 5 slides ka tour aata hai (Madad se dobara dekh sakte ho).
