@@ -51,6 +51,7 @@ WHY = {
     "duplicate": ("Ye signal pehle hi is wallet mein liya ja chuka tha.", "This signal was already taken in this wallet."),
     "drifted": ("Price entry se door chala gaya tha (drift).", "Price had drifted away from the entry."),
     "stale_data": ("Market data purana tha.", "Market data was stale."),
+    "cooldown": ("Is coin par haar ke baad thoda ruk rahe hain (cooldown).", "Cooling down on this coin after a loss (cooldown)."),
 }
 
 

@@ -38,6 +38,12 @@ FLAGS = {
     "u_search": True, "u_favourites": True, "u_quick_actions": True, "u_quiet_hours": True, "u_summary": True, "u_changes": True,
     "u_compare": True, "u_journal_notes": True, "u_export": True, "u_help": True, "u_voice": True, "u_weather": True,
     "k_research_hub": True, "k_forward_dashboard": True, "k_readiness": True, "k_backup_status": True,
+    # GGM (20 Nov 2026): read-only features ON after tests; T1 paper-vs-live OFF; W5 simulated shorts for custom LAB OFF
+    "ggm_scorecard": True, "ggm_edge_card": True, "ggm_perf_strip": True, "ggm_prereg": True, "ggm_scoreboard": True,
+    "t1_paper_vs_live": False, "t2_exec_quality": True, "t3_shadow_real": True, "t4_replay": True, "t5_leaderboard": True,
+    "t6_ruin": True, "t7_sizer": True, "t8_benchmarks": True, "t9_heatmap": True, "t10_savt_alert": True,
+    "w1_catchup": True, "w4_lab_exit_profile": True, "w5_lab_shorts": False, "w8_alerts_page": True, "w9_restore_button": True,
+    "m3_crash_reports": True,
 }
 BREAKER = {"daily_loss_pct": 5.0, "dd_half_pct": 10.0, "dd_quarter_pct": 20.0}
 CUSUM_K, CUSUM_H, CUSUM_MIN_TRADES = 0.5, 5.0, 20
@@ -131,6 +137,11 @@ def all_flags():
 
 
 def _send(text, send=None):
+    try:                                                  # GGM W8: keep an alert history for the Alerts & Errors page
+        from paper_trading import ggm_alerts
+        ggm_alerts.log_alert(text, now_utc().isoformat())
+    except Exception:
+        pass
     try:
         if send is not None:
             return send(text)
@@ -904,6 +915,11 @@ def restore_drill(now=None, send=None):
     return rec
 
 
+def _ggm_tick(now, send=None):
+    from paper_trading import ggm_jobs
+    return ggm_jobs.tick(now, send)
+
+
 # ------------------------------------------------------------------ heartbeat hook (called from m1_watch.tick, fail-soft per job)
 def tick(now=None, send=None):
     now = now or now_utc()
@@ -915,6 +931,7 @@ def tick(now=None, send=None):
         jobs.append(("signals", lambda: (fetch_market_signals(now), state_set("signals_day", now.strftime("%Y-%m-%d"), now))))
     if flag("k11_restore_drill") and now.day == 1 and now.hour >= 2 and state_get("drill_month") != now.strftime("%Y-%m"):
         jobs.append(("drill", lambda: (restore_drill(now, send), state_set("drill_month", now.strftime("%Y-%m"), now))))
+    jobs.append(("ggm", lambda: _ggm_tick(now, send)))                 # GGM: S-A-vt alert, execution quality, catch-up monitor, monthly scoreboard
     if not in_quiet_hours(now):
         q = state_get("quiet_queue", []) or []
         if q:

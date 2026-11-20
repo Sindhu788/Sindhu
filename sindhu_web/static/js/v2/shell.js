@@ -15,30 +15,40 @@
     { id: "system", label: "System", icon: "activity" },
     { id: "settings", label: "Settings", icon: "settings" },
   ];
+  // GGM W6: Advanced pages grouped (nothing removed; old ids unchanged). Groups: research, wallets & trades, tools, system & learning.
   const ADVANCED = [
-    { id: "wallet", label: "Wallet (detail)", icon: "wallet" },
-    { id: "trades", label: "Trades", icon: "arrow-left-right" },
-    { id: "strategies", label: "Strategies", icon: "layers" },
-    { id: "results", label: "Results", icon: "list" },
-    { id: "whatif", label: "What-If", icon: "flask-conical" },
-    { id: "wallets", label: "Wallets", icon: "wallet" },
-    { id: "limits", label: "Limits", icon: "shield" },
-    { id: "school", label: "School", icon: "trending-up" },
-    { id: "realmoney", label: "Asli paise meter", icon: "shield" },
-    { id: "whynot", label: "Kyun nahi liya", icon: "list" },
-    { id: "coins", label: "Coin report", icon: "layers" },
-    { id: "aichart", label: "AI chart opinion", icon: "trending-up" },
-    { id: "lab", label: "Portfolio Lab", icon: "flask-conical" },
-    { id: "backtests", label: "Backtests", icon: "flask-conical" },
-    { id: "reports", label: "Reports", icon: "file-text" },
+    { id: "scorecard", label: "Scorecard", icon: "list", group: "Research" },
+    { id: "prereg", label: "Pre-registration", icon: "lock", group: "Research" },
+    { id: "scoreboard", label: "Edge scoreboard", icon: "file-text", group: "Research" },
+    { id: "results", label: "Results", icon: "list", group: "Research" },
+    { id: "backtests", label: "Backtests", icon: "flask-conical", group: "Research" },
+    { id: "lab", label: "Portfolio Lab", icon: "flask-conical", group: "Research" },
+    { id: "whatif", label: "What-If", icon: "flask-conical", group: "Research" },
+    { id: "wallets", label: "Wallets", icon: "wallet", group: "Wallets & trades" },
+    { id: "wallet", label: "Wallet (detail)", icon: "wallet", group: "Wallets & trades" },
+    { id: "trades", label: "Trades", icon: "arrow-left-right", group: "Wallets & trades" },
+    { id: "leaderboard", label: "Leaderboard", icon: "trending-up", group: "Wallets & trades" },
+    { id: "heatmap", label: "Monthly heatmap", icon: "layers", group: "Wallets & trades" },
+    { id: "whynot", label: "Kyun nahi liya", icon: "list", group: "Wallets & trades" },
+    { id: "strategies", label: "Strategies", icon: "layers", group: "Wallets & trades" },
+    { id: "limits", label: "Limits", icon: "shield", group: "Tools" },
+    { id: "tools", label: "Risk tools", icon: "shield", group: "Tools" },
+    { id: "execution", label: "Execution quality", icon: "activity", group: "Tools" },
+    { id: "realmoney", label: "Asli paise meter", icon: "shield", group: "Tools" },
+    { id: "coins", label: "Coin report", icon: "layers", group: "Tools" },
+    { id: "aichart", label: "AI chart opinion", icon: "trending-up", group: "Tools" },
+    { id: "alerts", label: "Alerts & Errors", icon: "bell", group: "System & learning" },
+    { id: "reports", label: "Reports", icon: "file-text", group: "System & learning" },
+    { id: "school", label: "School", icon: "trending-up", group: "System & learning" },
   ];
+
   const TABBAR = ["home", "mission", "chart", "system"];
   // old hash ids (legacy app) -> new page; anything else opens in /legacy so no bookmark breaks
   const OLD = { wallet: "home", paper_trading: "trades", strategies: "strategies", backtesting: "backtests", settings: "settings",
                 configuration_panel: "settings", control_center: "system", project_status: "system" };
   S2.NAV = NAV;
   S2.ADVANCED = ADVANCED;
-  const ADV_IDS = new Set(ADVANCED.map(a => a.id).concat(["more", "ui-kit", "school_chart", "school_exams", "school_teacher", "school_cards", "school_mistakes", "replay"]));
+  const ADV_IDS = new Set(ADVANCED.map(a => a.id).concat(["more", "ui-kit", "school_chart", "school_exams", "school_teacher", "school_cards", "school_mistakes", "replay", "tradereplay", "labwallet"]));
   // every page id of the old dashboard (app.js PAGES), so old bookmarks keep working; anything else is a real 404
   const LEGACY_IDS = new Set(["ai_center", "backtest_history", "backtesting", "ceo", "challenge_mode", "clarification_center", "compare", "configuration_panel", "control_center", "data", "evolution", "evolution_history", "external_signals", "home", "incidents", "knowledge", "knowledge_compiler", "live_logs", "market", "memory_core", "paper_trading", "pipeline_history", "practice_mode", "project_status", "reports", "risk_department", "self_learning", "settings", "signal_tracker", "sindhu_strategy", "strategies", "strategy_lab", "strategy_lifecycle", "strategy_overview", "strategy_wizard", "telegram_dashboard", "wallet", "web_sourced_strategies"]);
 
@@ -180,7 +190,20 @@
     } catch (e) {
       if (token === S2._routeToken) document.getElementById("pageBody").innerHTML = S2.errorBlock(e, "pageRetry");
       const b = document.getElementById("pageRetry"); if (b) b.addEventListener("click", route);
+      // GGM W10: the free server sleeps; when it is waking (timeout / 502 / 503) retry by itself with a visible countdown
+      if (b && token === S2._routeToken && (e.timeout || e.status === 502 || e.status === 503) && (S2._wakeTries = (S2._wakeTries || 0) + 1) <= 6) {
+        let left = 15;
+        const note = document.createElement("p"); note.className = "t-hint wake-count"; note.setAttribute("aria-live", "polite");
+        b.parentNode.appendChild(note);
+        const tick = () => {
+          if (token !== S2._routeToken) return;
+          if (left <= 0) { route(); return; }
+          note.textContent = `Server jaag raha hai... ${left} second mein khud dobara koshish (${S2._wakeTries}/6).`; left--; setTimeout(tick, 1000);
+        };
+        tick();
+      }
     }
+    if (token === S2._routeToken && document.getElementById("pageBody") && !document.getElementById("pageRetry")) S2._wakeTries = 0;
     if (token === S2._routeToken) explainBox(id);
     if (q.focus !== "keep") main.focus({ preventScroll: true });
   }

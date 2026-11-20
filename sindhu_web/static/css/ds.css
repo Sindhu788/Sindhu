@@ -485,3 +485,33 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .sc-bar .sc-row > *, .sc-bar .sc-tfs { flex: none; flex-wrap: nowrap; }
   .sc-bar .card-b { padding: 8px; }
 }
+
+/* GGM pages (pages_ggm.js) */
+.ggm-edge { margin-bottom: 12px; }
+.ggm-edge-b { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.ggm-edge-b > div { display: flex; flex-direction: column; gap: 2px; }
+.ggm-edge-b .k { color: var(--text-2); font-size: var(--fs-12); }
+.ggm-edge-b strong { font-size: 20px; }
+.ggm-edge-b .btn { margin-left: auto; }
+.ggm-perf { margin-bottom: 12px; }
+.ggm-perf .card-h { flex-wrap: wrap; }
+.ggm-perf .tbl td, .ggm-perf .tbl th { white-space: normal; }
+.ggm-sub td { background: var(--surface); }
+.ggm-hm-up { background: rgba(22, 163, 74, calc(var(--a, 0) * .45)); }
+.ggm-hm-dn { background: rgba(220, 38, 38, calc(var(--a, 0) * .45)); }
+.wi-chart .ggm-dca { fill: none; stroke: var(--warn, #b45309); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.wi-key.ggm-dca { background: var(--warn, #b45309); }
+.lw-legend { margin-top: 4px; }
+.wi-chart .ggm-cu { stroke: #16a34a; stroke-width: 3; } .wi-chart .ggm-cd { stroke: #dc2626; stroke-width: 3; }
+.wi-chart .ggm-stop { stroke: #dc2626; stroke-dasharray: 4 3; } .wi-chart .ggm-tp { stroke: #16a34a; stroke-dasharray: 4 3; }
+.wi-chart .ggm-entry { stroke: var(--accent); stroke-dasharray: 2 2; }
+.wi-chart .ggm-in { fill: var(--accent); } .wi-chart .ggm-out { fill: var(--warn, #b45309); }
+.ggm-rows { display: flex; flex-direction: column; gap: 10px; }
+.ggm-row { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 6px 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line-soft); }
+.ggm-row:last-child { border-bottom: 0; }
+.ggm-row-h { font-weight: 600; font-size: var(--fs-13); }
+.ggm-row-b { min-width: 0; overflow-wrap: anywhere; }
+.ggm-row .ggm-sub { grid-column: 1 / -1; }
+.ggm-wl { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.ggm-wl li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: var(--fs-13); }
+@media (max-width: 640px) { .ggm-row { grid-template-columns: 1fr; } .ggm-edge-b .btn { margin-left: 0; } }

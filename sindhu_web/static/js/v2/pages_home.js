@@ -162,8 +162,9 @@
   async function renderToday(el, o) {
     o.actions.innerHTML = `<button class="btn sm" id="ahRefresh" type="button">${icon("refresh-cw")}Refresh</button>`;
     const root = el;                                           // Prompt 3: the brain panel stays mounted; only #ahBody is re-rendered
-    root.innerHTML = `<div id="sbHost"></div><div id="ahBody"></div><div class="card" id="aiRepHost" style="margin-top:12px"></div>`;
+    root.innerHTML = `<div id="sbHost"></div><div id="ggmHost"></div><div id="ahBody"></div><div class="card" id="aiRepHost" style="margin-top:12px"></div>`;
     if (S2.homeAiReport) S2.homeAiReport(root.querySelector("#aiRepHost"));
+    if (S2.ggmHome) S2.ggmHome(root.querySelector("#ggmHost"), o);          // GGM R6 edge card + P1 performance strip (pages_ggm.js)
     el = root.querySelector("#ahBody");
     const stopBrain = S2.brainPanel ? S2.brainPanel(root.querySelector("#sbHost"), o) : null;
     async function load(force) {

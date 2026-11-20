@@ -156,15 +156,21 @@
       }
       const btns = `<div class="lw-range" role="group" aria-label="Zoom">${["7d", "30d", "all"].map(r => `<button class="btn sm ${r === range ? "on" : ""}" type="button" data-r="${r}" aria-pressed="${r === range}">${r === "all" ? "Sab" : r}</button>`).join("")}</div>`;
       if (data.length < 2) { box.innerHTML = btns + `<p class="t-hint">${esc(opts.empty)}</p>`; bind(); return; }
-      const ys = data.map(p => Number(p[key])), y0 = Math.min.apply(null, ys.concat(opts.zero ? [0] : [])), y1 = Math.max.apply(null, ys.concat(opts.zero ? [0] : []));
-      const X = i => P + (W - 2 * P) * i / (data.length - 1), Y = v => H - P - (H - 2 * P) * (v - y0) / ((y1 - y0) || 1);
+      const t0 = S2.tz.toDate(data[0].t).getTime(), t1 = S2.tz.toDate(data[data.length - 1].t).getTime();
+      const extra = (opts.extra || []).map(x => ({ cls: x.cls, label: x.label, pts: (x.pts || []).filter(p => { const t = S2.tz.toDate(p.t); return t && t.getTime() >= t0 && t.getTime() <= t1; }) }));
+      const shown = extra.filter(x => x.pts.length > 1);
+      const ys = data.map(p => Number(p[key])).concat(...shown.map(x => x.pts.map(p => Number(p.equity)))), y0 = Math.min.apply(null, ys.concat(opts.zero ? [0] : [])), y1 = Math.max.apply(null, ys.concat(opts.zero ? [0] : []));
+      const XT = t => P + (W - 2 * P) * ((S2.tz.toDate(t).getTime() - t0) / ((t1 - t0) || 1));
+      const X = i => XT(data[i].t), Y = v => H - P - (H - 2 * P) * (v - y0) / ((y1 - y0) || 1);
       const ax = v => (y1 - y0 < 0.05 ? Number(v).toFixed(4) : opts.fmt(v));                // tiny ranges: show enough decimals
       const path = data.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(Number(p[key])).toFixed(1)).join(" ");
+      const xpaths = shown.map(x => `<path d="${x.pts.map((p, i) => (i ? "L" : "M") + XT(p.t).toFixed(1) + " " + Y(Number(p.equity)).toFixed(1)).join(" ")}" class="${x.cls}"/>`).join("");
+      const legend = shown.length ? `<p class="t-hint lw-legend"><span class="wi-key after"></span>Wallet ${shown.map(x => `<span class="wi-key ${x.cls}"></span>${esc(x.label)}`).join(" ")}</p>` : "";
       box.innerHTML = btns + `<div class="lw-chart"><svg viewBox="0 0 ${W} ${H}" class="wi-chart" role="img" aria-label="${esc(opts.label)}">
-        <path d="${path}" class="${opts.cls}"/><line class="zero lw-cross" x1="0" x2="0" y1="${P / 2}" y2="${H - P}" visibility="hidden"/>
+        ${xpaths}<path d="${path}" class="${opts.cls}"/><line class="zero lw-cross" x1="0" x2="0" y1="${P / 2}" y2="${H - P}" visibility="hidden"/>
         <text x="4" y="14" class="lbl">${esc(ax(y1))}</text><text x="4" y="${H - P + 4}" class="lbl">${esc(ax(y0))}</text>
         <text x="${P}" y="${H - 8}" class="lbl">${esc(S2.tz.pktDay(data[0].t))}</text><text x="${W - P}" y="${H - 8}" class="lbl" text-anchor="end">${esc(S2.tz.pktDay(data[data.length - 1].t))}</text></svg>
-        <div class="lw-tip" hidden></div></div>`;
+        <div class="lw-tip" hidden></div></div>${legend}`;
       const svg = box.querySelector("svg"), tip = box.querySelector(".lw-tip"), cross = box.querySelector(".lw-cross");
       const move = ev => {
         const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * W;
@@ -240,7 +246,15 @@
         <details class="lw-why"><summary>Saari wajahon ka matlab</summary><ul>${Object.keys(wn.explain).map(k => `<li><span class="mono">${esc(k)}</span>: ${esc(wn.explain[k].hi)}</li>`).join("")}</ul><p class="t-hint">${esc(wn.note)}</p></details></div></div>`;
     const fl = document.getElementById("lwFlash"); if (fl) { flash = null; setTimeout(() => fl && fl.remove(), 12000); }
     document.getElementById("lwRef").addEventListener("click", () => S2.route());
-    chart(document.getElementById("lwEq"), d.equity_curve, "equity", { cls: "after", label: "Equity curve", fmt: v => usd(v), empty: "Abhi curve ke liye kaafi data nahi." });
+    const eqOpts = { cls: "after", label: "Equity curve", fmt: v => usd(v), empty: "Abhi curve ke liye kaafi data nahi.", extra: [] };
+    chart(document.getElementById("lwEq"), d.equity_curve, "equity", eqOpts);
+    if (d.equity_curve.length > 1 && d.start_cash) {           // GGM T8: BTC buy-and-hold + monthly DCA with the same start cash
+      S2.api(`/api/v6/ggm/benchmarks?start=${encodeURIComponent(d.equity_curve[0].t)}&start_cap=${d.start_cash}`, { timeout: 20000 }).then(b => {
+        if (!b || !b.available || o.stale()) return;
+        eqOpts.extra = [{ cls: "before", label: "BTC buy-and-hold", pts: b.bh }, { cls: "ggm-dca", label: "BTC monthly DCA", pts: b.dca }];
+        chart(document.getElementById("lwEq"), d.equity_curve, "equity", eqOpts);
+      }).catch(() => { /* benchmark is optional */ });
+    }
     chart(document.getElementById("lwDd"), d.drawdown_curve, "dd_pct", { cls: "before", zero: true, label: "Drawdown", fmt: v => F.pct(v, 2), empty: "Abhi drawdown nahi." });
 
     const ST = { active: "chip-ok", manual: "chip-warn", decay: "chip-bad" };
@@ -286,7 +300,7 @@
         { h: "Entry", sort: "opened_at", f: r => esc(when(r.opened_at)) }, { h: "Exit", sort: "closed_at", f: r => esc(when(r.closed_at)) },
         { h: "Coin", sort: "symbol", k: "symbol" }, { h: "Strategy", sort: "strategy_id", f: r => `<span class="mono">${esc(r.strategy_id)}</span>` },
         { h: "P&L", sort: "pnl", num: 1, f: r => sUsd(r.pnl), cls: r => cls(r.pnl) }, { h: "Fees", sort: "fees", num: 1, f: r => usd(r.fees) },
-        { h: "Kyun band", k: "close_reason" }], t.items, "Abhi koi band trade nahi.", { sort: { key: tst.key, dir: tst.dir } }) +
+        { h: "Kyun band", k: "close_reason" }, { h: "", f: r => `<a class="btn sm" href="#/tradereplay?id=${encodeURIComponent(r.id)}">Replay</a>` }], t.items, "Abhi koi band trade nahi.", { sort: { key: tst.key, dir: tst.dir } }) +
         `<div class="tbl-foot"><span class="grow">${t.total} band trades &middot; page ${t.page}</span>
           <button class="btn sm" type="button" id="lwPrev" ${t.page <= 1 ? "disabled" : ""}>${icon("chevron-left")}Pichla</button>
           <button class="btn sm" type="button" id="lwNext" ${t.has_more ? "" : "disabled"}>Agla${icon("chevron-right")}</button></div>`;

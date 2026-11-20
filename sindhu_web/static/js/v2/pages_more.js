@@ -15,8 +15,10 @@
     // phone: the 6 main items too (the bottom bar has room for 4 of them)
     const main = `<div class="card adv-main" style="margin-bottom:16px"><div class="card-h"><h3>Main menu</h3></div><div class="card-b"><div class="ds-grid">
       ${S2.NAV.map(tile).join("")}</div></div></div>`;
-    const adv = `<div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Advanced pages</h3><span class="t-hint">details for checking, paper trading only</span></div>
-      <div class="card-b"><div class="ds-grid">${(S2.ADVANCED || []).map(tile).join("")}<a class="btn span-3" href="#/ui-kit">${icon("layers")}UI kit</a></div></div></div>`;
+    const groups2 = {};
+    (S2.ADVANCED || []).forEach(a => { (groups2[a.group || "Other"] = groups2[a.group || "Other"] || []).push(a); });
+    const adv = Object.entries(groups2).map(([g, items]) => `<div class="card" style="margin-bottom:16px"><div class="card-h"><h3>${esc(g)}</h3><span class="t-hint">${items.length} pages, paper trading only</span></div>
+      <div class="card-b"><div class="ds-grid">${items.map(tile).join("")}${g === "System & learning" ? `<a class="btn span-3" href="#/ui-kit">${icon("layers")}UI kit</a>` : ""}</div></div></div>`).join("");
     el.innerHTML = main + adv + `<details class="card"><summary class="card-h" style="cursor:pointer"><h3>Purane pages (old dashboard)</h3><span class="t-hint">${LEGACY.length} pages, sab chalte hain</span></summary>
       <div class="card-b"><p class="t-2" style="margin-bottom:12px">Old dashboard ke saare pages yahan hain; kuch nahi hataya gaya. Naye bane pages par "new" likha hai.
       <a href="/legacy">Old dashboard kholo</a>.</p><div class="ds-grid">` +

@@ -19,6 +19,8 @@ MAIN_ID = "MAIN_WALLET"
 MAX_LAB_WALLETS = 10
 LAB_BALANCE_RANGE = (10.0, 10000.0)
 LABEL_LAB = "experiment - not trusted"
+SHORT_BORROW_PCT_PER_DAY = 0.03      # GGM W5: simulated short = borrow / funding cost per day on the notional (no spot short exists)
+SHORT_LABEL = "simulated short (not spot)"
 _lock = threading.RLock()
 _ready = [None]
 
@@ -253,7 +255,11 @@ def _marks():
 def equity(wallet_id):
     w = get_wallet(wallet_id)
     marks = _marks()
-    return float(w["cash"] or 0) + sum(p["qty"] * float(marks.get(p["symbol"], p["entry_price"])) for p in open_positions(wallet_id))
+    total = float(w["cash"] or 0)
+    for p in open_positions(wallet_id):
+        m = float(marks.get(p["symbol"], p["entry_price"]))
+        total += (float(p["notional"]) + (float(p["entry_price"]) - m) * float(p["qty"])) if str(p.get("side") or "long") == "short" else p["qty"] * m
+    return total
 
 
 def _day_pnl_closed(wallet_id):
@@ -266,6 +272,12 @@ def _net_rr(entry, stop, target, cost_pct):
     c = entry * cost_pct / 100
     d = entry - stop + c
     return (target - entry - c) / d if d > 0 else 0.0
+
+
+def _net_rr_short(entry, stop, target, cost_pct):
+    c = entry * cost_pct / 100
+    d = stop - entry + c
+    return (entry - target - c) / d if d > 0 else 0.0
 
 
 def on_offer(research_pos, snapshot=None, now=None):
@@ -304,12 +316,20 @@ def _offer_to(w, pos, snap, now=None):
     if blk:
         return skip(blk[0], blk[1])
     side = str(pos.get("direction") or pos.get("side") or "long").lower()
-    if side not in ("long", "buy"):
-        return skip("long_only", "short signal: LAB wallets are long-only (spot)")
+    short = side not in ("long", "buy")
+    if short and not shorts_allowed(wid):
+        return skip("long_only", "short signal: LAB wallets are long-only (spot) unless simulated shorts are switched on")
+    if (w.get("exit_profile") or "none") == "cooldown_6_bars":
+        try:
+            from paper_trading import lab_exits
+            if lab_exits.in_cooldown(wid, sym, now):
+                return skip("cooldown", "cooldown after a losing trade on this coin (exit profile cooldown_6_bars)")
+        except Exception:
+            pass
     size_mult = 1.0
     try:
         from paper_trading import grand_risk, lab_web
-        g_ok, g_mult, g_why = grand_risk.lab_gate(wid, sid, "long", now)
+        g_ok, g_mult, g_why = grand_risk.lab_gate(wid, sid, "short" if short else "long", now)
         if not g_ok:
             return skip(lab_web.gate_code(g_why), g_why)
         size_mult = max(0.0, min(1.0, float(g_mult)))
@@ -327,11 +347,14 @@ def _offer_to(w, pos, snap, now=None):
             if not ok:
                 return skip("regime", reason or code)
     entry, stop, target = float(pos.get("entry_price") or 0), pos.get("stop_loss"), pos.get("take_profit")
-    if entry <= 0 or not stop or not target or float(stop) >= entry:
+    if short:
+        if entry <= 0 or not stop or not target or float(stop) <= entry or float(target) >= entry:
+            return skip("levels", "signal has no valid stop/target for a short")
+    elif entry <= 0 or not stop or not target or float(stop) >= entry:
         return skip("levels", "signal has no valid stop/target for a long")
     stop, target = float(stop), float(target)
     cost = 2 * (lim["fee_pct"] + lim["slippage_pct"])
-    rr = _net_rr(entry, stop, target, cost)
+    rr = _net_rr(entry, stop, target, cost) if not short else _net_rr_short(entry, stop, target, cost)
     if rr < lim["min_net_rr"] - 1e-9:
         return skip("rr", f"net RR {rr:.2f} is below this wallet's minimum {lim['min_net_rr']:g}")
     with _lock:
@@ -346,10 +369,10 @@ def _offer_to(w, pos, snap, now=None):
         eq = equity(wid)
         if _day_pnl_closed(wid) <= -eq * lim["daily_loss_limit_pct"] / 100:
             return skip("daily_loss", "today's loss limit of this wallet is hit")
-        fill = entry * (1 + lim["slippage_pct"] / 100)
-        per_unit = fill - stop
+        fill = entry * (1 + (-1 if short else 1) * lim["slippage_pct"] / 100)
+        per_unit = (stop - fill) if short else (fill - stop)
         if per_unit <= 0:
-            return skip("levels", "stop is above the fill price")
+            return skip("levels", "stop is on the wrong side of the fill price")
         risk_usd = eq * lim["risk_per_trade_pct"] / 100 * size_mult
         qty = risk_usd / per_unit
         notional = min(qty * fill, eq * lim["max_position_pct"] / 100, float(w["cash"]) / (1 + lim["fee_pct"] / 100))
@@ -360,9 +383,10 @@ def _offer_to(w, pos, snap, now=None):
         pid = "LP-" + uuid.uuid4().hex[:10]
         _exec("INSERT INTO lab_positions (id, wallet_id, research_position_id, strategy_id, strategy_name, symbol, timeframe, side, entry_price, qty, notional, fee_entry, "
               "stop_loss, take_profit, risk_usd, opened_at, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-              (pid, wid, pos.get("id"), sid, pos.get("strategy_name"), sym, pos.get("timeframe"), "long", fill, qty, notional, fee, stop, target, qty * per_unit, _now(), "open"))
-        _exec("UPDATE wallets SET cash = ? WHERE id = ?", (float(w["cash"]) - notional - fee, wid))
-    _event(wid, "entry", "entry", f"opened {sym} {notional:.2f} USD, net RR {rr:.2f}", sid, sym)
+              (pid, wid, pos.get("id"), sid, pos.get("strategy_name"), sym, pos.get("timeframe"), "short" if short else "long", fill, qty, notional, fee, stop, target,
+               qty * per_unit, _now(), "open"))
+        _exec("UPDATE wallets SET cash = ? WHERE id = ?", (float(w["cash"]) - notional - fee, wid))     # a short reserves the notional as collateral
+    _event(wid, "entry", "entry", f"opened {sym} {notional:.2f} USD{' (' + SHORT_LABEL + ')' if short else ''}, net RR {rr:.2f}", sid, sym)
     return pid
 
 
@@ -372,15 +396,12 @@ def on_research_close(research_pos, raw_exit_price, reason):
         ensure()
         for p in _rows("SELECT * FROM lab_positions WHERE research_position_id = ? AND status = 'open'", (research_pos.get("id"),)):
             lim = lab_limits(p["wallet_id"])
-            px = float(raw_exit_price) * (1 - lim["slippage_pct"] / 100)
-            proceeds = p["qty"] * px
-            fee = proceeds * lim["fee_pct"] / 100
-            pnl = proceeds - fee - p["notional"] - p["fee_entry"]
+            px, back, fee, pnl = close_numbers(p, raw_exit_price, lim)
             with _lock:
                 _exec("UPDATE lab_positions SET status = 'closed', exit_price = ?, fee_exit = ?, pnl = ?, closed_at = ?, close_reason = ? WHERE id = ? AND status = 'open'",
                       (px, fee, pnl, _now(), reason, p["id"]))
                 w = get_wallet(p["wallet_id"])
-                _exec("UPDATE wallets SET cash = ? WHERE id = ?", (float(w["cash"]) + proceeds - fee, p["wallet_id"]))
+                _exec("UPDATE wallets SET cash = ? WHERE id = ?", (float(w["cash"]) + back, p["wallet_id"]))
             _event(p["wallet_id"], "exit", "exit", f"closed ({reason}): pnl {pnl:+.4f}", p["strategy_id"], p["symbol"])
             _review_wallet(p["wallet_id"])
     except Exception:
@@ -390,6 +411,50 @@ def on_research_close(research_pos, raw_exit_price, reason):
         lab_buckets.on_close(research_pos, raw_exit_price, reason)
     except Exception:
         pass
+
+
+def shorts_allowed(wallet_id):
+    """GGM W5: simulated shorts need BOTH the global flag w5_lab_shorts (default OFF) and the wallet setting allow_shorts = 1."""
+    try:
+        from paper_trading import grand_risk
+        if not grand_risk.flag("w5_lab_shorts"):
+            return False
+    except Exception:
+        return False
+    r = _rows("SELECT v FROM wallet_settings WHERE wallet_id = ? AND k = 'allow_shorts'", (wallet_id,))
+    return bool(r and str(r[0]["v"]) in ("1", "true", "on"))
+
+
+def set_allow_shorts(wallet_id, on, actor="owner"):
+    _lab_only(wallet_id)
+    _exec("DELETE FROM wallet_settings WHERE wallet_id = ? AND k = 'allow_shorts'", (wallet_id,))
+    _exec("INSERT INTO wallet_settings (wallet_id, k, v) VALUES (?, 'allow_shorts', ?)", (wallet_id, "1" if on else "0"))
+    storage.record_config_change(f"wallet:{wallet_id}:allow_shorts", "", "1" if on else "0", "neutral", True, actor, SHORT_LABEL, _now())
+
+
+def _held_days(p):
+    try:
+        o = datetime.strptime(str(p["opened_at"])[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        return max(0.0, (datetime.now(timezone.utc) - o).total_seconds() / 86400)
+    except Exception:
+        return 0.0
+
+
+def close_numbers(p, raw_exit_price, lim):
+    """(exit fill, cash back, exit fee, pnl) for a LAB close. Long: sell at price - slippage. Simulated short: buy back at price + slippage,
+    minus the borrow / funding cost for the days held; the reserved notional comes back."""
+    q, notional, fee_in = float(p["qty"]), float(p["notional"]), float(p["fee_entry"])
+    if str(p.get("side") or "long") == "short":
+        px = float(raw_exit_price) * (1 + lim["slippage_pct"] / 100)
+        fee = q * px * lim["fee_pct"] / 100
+        borrow = notional * SHORT_BORROW_PCT_PER_DAY / 100 * _held_days(p)
+        gross = (float(p["entry_price"]) - px) * q
+        back = notional + gross - fee - borrow
+        return px, back, fee + borrow, gross - fee - borrow - fee_in
+    px = float(raw_exit_price) * (1 - lim["slippage_pct"] / 100)
+    proceeds = q * px
+    fee = proceeds * lim["fee_pct"] / 100
+    return px, proceeds - fee, fee, proceeds - fee - notional - fee_in
 
 
 def stats(trades):
@@ -421,7 +486,10 @@ def reconcile(wallet_id):
     for r in rows:
         expected -= r["notional"] + r["fee_entry"]
         if r["status"] == "closed":
-            expected += r["qty"] * r["exit_price"] - r["fee_exit"]
+            if str(r.get("side") or "long") == "short":              # fee_exit includes the borrow cost for a simulated short
+                expected += r["notional"] + (r["entry_price"] - r["exit_price"]) * r["qty"] - r["fee_exit"]
+            else:
+                expected += r["qty"] * r["exit_price"] - r["fee_exit"]
     return {"ok": abs(expected - float(w["cash"])) < 0.005, "cash": round(float(w["cash"]), 4), "expected_cash": round(expected, 4)}
 
 
