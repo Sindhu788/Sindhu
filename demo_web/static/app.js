@@ -217,7 +217,7 @@
   }
   function page(main, html) {
     main.innerHTML = '<div class="page">' + html + '<p class="muted">' + esc(t("sampleNote")) + "</p></div>";
-    main.querySelectorAll(".card.stagger").forEach(function (c, i) { c.style.animationDelay = (reduced() ? 0 : i * 70) + "ms"; });
+    main.querySelectorAll(".card.stagger").forEach(function (c, i) { c.style.animationDelay = (reduced() ? 0 : Math.min(i, 8) * 60) + "ms"; });
     main.focus({ preventScroll: true });
   }
 

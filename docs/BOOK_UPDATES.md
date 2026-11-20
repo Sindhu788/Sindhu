@@ -24,4 +24,4 @@
 | 2026-11-20 | Risk + monitoring | LAB wallets got brakes (daily loss stop, drawdown sizing, decay pause, emergency stop); MAIN gets the same numbers as alerts only. |
 | 2026-11-20 | App 1.1.0 | Research hub, forward-test countdown, readiness checklist, market weather, explain buttons, glossary, voice summary, widget, shortcuts. |
 | 2026-11-20 | Demo app | "SINDHU Intelligence": an offline showcase with sample data and 1-hour guest codes, for friends and teachers. |
-
+| 2026-11-20 | Demo website | "SINDHU Intelligence" website with owner-issued guest logins (Telegram /guest_new), sample data only, strict security and full isolation from the real system. |
