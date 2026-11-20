@@ -158,6 +158,10 @@ def _help_reply(args=""):
         "/test -- sends a clearly-labeled fake signal to the main channel, for format checking only\n"
         "/challenge, /stopchallenge, /resumechallenge, /mychallenges, /report -- see /menu for full details\n"
         "/menu -- the complete guide (every command + every signal marker explained)\n"
+        "/panel -- buttons: Status, Report, Health, LAB pause/resume\n"
+        "/guest_new [hours], /guest_list, /guest_extend <user> <hours>, /guest_revoke <user>, /guest_revoke_all -- web demo guests\n"
+        "/guest_code [hours], /guest_code_list, /guest_code_revoke G1, /guest_code_extend G1 [hours] -- offline Android demo codes\n"
+        "/quiet 23 7 | off, /lab_stop, /lab_go\n"
         "/help -- this message"
     )
 

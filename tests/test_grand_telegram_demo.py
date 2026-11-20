@@ -80,14 +80,14 @@ def test_five_slots_issue_list_revoke(env):
 
 
 def test_guest_commands_via_telegram(env):
-    out = TC.handle_update(_msg("/guest_new 2"))
+    out = TC.handle_update(_msg("/guest_code 2"))
     assert "Demo guest G1" in out and "cannot be revoked early" in out
     code = re.search(r"[A-Z2-7]{4}(-[A-Z2-7]{4}){3}", out).group(0)
     assert D.verify(code)[0] == "G1"
-    assert "G1: active" in TC.handle_update(_msg("/guest_list"))
-    assert "marked revoked" in TC.handle_update(_msg("/guest_revoke g1"))
-    assert "New code for G2" in TC.handle_update(_msg("/guest_extend G2 5"))
-    assert TC.handle_update(_msg("/guest_new 2", chat="999")) is None          # not the owner chat
+    assert "G1: active" in TC.handle_update(_msg("/guest_code_list"))
+    assert "marked revoked" in TC.handle_update(_msg("/guest_code_revoke g1"))
+    assert "New code for G2" in TC.handle_update(_msg("/guest_code_extend G2 5"))
+    assert TC.handle_update(_msg("/guest_code 2", chat="999")) is None          # not the owner chat
 
 
 # ------------------------------------------------------------------ U11 / U13 / K3 Telegram

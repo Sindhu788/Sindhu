@@ -1,5 +1,7 @@
 # SINDHU Intelligence: the neutral demo app (Grand plan Phase 3)
 
+> Since 2026-11-20 the offline Android codes use `/guest_code*`; `/guest_new` now makes **website** guests (docs/WEB_DEMO.md).
+
 A separate showcase app for friends and teachers. It shows the engineering and the design (animated brain with "learning rounds",
 animated progress rings, a live-moving chart, smooth page transitions) and nothing about trading. **Every number is synthetic sample
 data**; every screen shows the label "Demo — sample data".
@@ -18,16 +20,16 @@ The owner makes codes in the private Telegram chat with the bot:
 
 | command | what it does |
 |---|---|
-| `/guest_new` or `/guest_new 3` | next free slot (G1..G5), valid 1 hour by default (max 72 h). Replies with a code like `AIDR-X3CK-UDRG-J4BH`. |
-| `/guest_list` | the 5 slots: free / active (minutes left) / expired / revoked |
-| `/guest_extend G2 4` | a new code for slot G2, valid 4 hours (the old one still works until its own end) |
-| `/guest_revoke G2` | marks G2 revoked and frees the slot |
+| `/guest_code` or `/guest_code 3` | next free slot (G1..G5), valid 1 hour by default (max 72 h). Replies with a code like `AIDR-X3CK-UDRG-J4BH`. |
+| `/guest_code_list` | the 5 slots: free / active (minutes left) / expired / revoked |
+| `/guest_code_extend G2 4` | a new code for slot G2, valid 4 hours (the old one still works until its own end) |
+| `/guest_code_revoke G2` | marks G2 revoked and frees the slot |
 
 The guest types the code in the demo app. The app checks it **offline**: a 6-byte HMAC-SHA256 over (slot, expiry) with a key that is
 compiled into the app.
 
 **Honest limits (by design of Plan B):**
-- **An offline code cannot be revoked early.** The demo never talks to a server, so `/guest_revoke` only frees the slot in your list; the
+- **An offline code cannot be revoked early.** The demo never talks to a server, so `/guest_code_revoke` only frees the slot in your list; the
   code keeps opening the demo until its expiry. Use short codes (1 hour).
 - The phone's clock decides expiry; a guest who sets the clock back can stretch a code.
 - The key ships inside the app, so a determined person could make their own codes. All three limits only ever unlock the same
@@ -39,5 +41,5 @@ Tag `demo-v1.0.0` -> workflow `.github/workflows/demo.yml` -> signed APK + `sign
 
 ## How to show it
 1. Install `sindhu-intelligence-demo-v1.0.0.apk` (same steps as `docs/INSTALL_ON_PHONE.md`, it is a separate app).
-2. Telegram: `/guest_new` -> give the code to the guest.
+2. Telegram: `/guest_code` -> give the code to the guest.
 3. Guest opens "SINDHU Intelligence", types the code: Overview (brain + rings + Environment), Cells (tap an Experiment for the live chart), About.

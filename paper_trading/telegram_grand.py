@@ -2,7 +2,9 @@
 - U11 /panel: inline buttons Status, Report, Health, LAB pause / resume (LAB changes need a second "Yes" tap; MAIN is never touched).
 - U13 /quiet 23 7 | /quiet off: quiet hours (PKT) for research alerts.
 - K3 /lab_stop, /lab_go: LAB emergency stop on / off (no new LAB paper entries). MAIN is never touched.
-- D5 /guest_new [hours], /guest_list, /guest_revoke G2, /guest_extend G2 [hours]: offline demo guest codes (paper_trading/demo_guests)."""
+- D5 /guest_code [hours], /guest_code_list, /guest_code_revoke G2, /guest_code_extend G2 [hours]: offline codes for the Android demo app.
+- Web demo: /guest_new [hours], /guest_list, /guest_extend <username> <hours>, /guest_revoke <username>, /guest_revoke_all
+  (website guests in the real DB, paper_trading/web_guests; the demo website checks them through the narrow bridge)."""
 from datetime import datetime, timezone
 
 import requests
@@ -127,11 +129,11 @@ def guest_new_reply(args=""):
     try:
         hours = int(a[0]) if a else D.DEFAULT_HOURS
     except ValueError:
-        return "Usage: /guest_new [hours 1-72]"
+        return "Usage: /guest_code [hours 1-72]"
     try:
         slot, code, exp = D.issue(hours)
     except PermissionError as e:
-        return f"Cannot: {e}. Free one with /guest_revoke G1 .. G5."
+        return f"Cannot: {e}. Free one with /guest_code_revoke G1 .. G5."
     return (f"Demo guest {slot}: {code}\nValid until {exp.strftime('%Y-%m-%d %H:%M')} UTC. Give it to the guest; they type it in the "
             "'SINDHU Intelligence' demo app. Demo shows synthetic sample data only. Note: an offline code cannot be revoked early.")
 
@@ -145,7 +147,7 @@ def guest_revoke_reply(args=""):
     from paper_trading import demo_guests as D
     s = (args or "").strip().upper()[:3]
     if s not in D.SLOTS:
-        return "Usage: /guest_revoke G1 .. G5"
+        return "Usage: /guest_code_revoke G1 .. G5"
     ok = D.revoke(s)
     return (f"{s} marked revoked and freed. The offline code may still open the demo until it expires (it holds only synthetic data)."
             if ok else f"{s} was never issued.")
@@ -155,18 +157,78 @@ def guest_extend_reply(args=""):
     from paper_trading import demo_guests as D
     a = (args or "").split()
     if not a or a[0].upper() not in D.SLOTS:
-        return "Usage: /guest_extend G2 [hours 1-72]"
+        return "Usage: /guest_code_extend G2 [hours 1-72]"
     try:
         hours = int(a[1]) if len(a) > 1 else D.DEFAULT_HOURS
     except ValueError:
-        return "Usage: /guest_extend G2 [hours 1-72]"
+        return "Usage: /guest_code_extend G2 [hours 1-72]"
     slot, code, exp = D.issue(hours, slot=a[0].upper())
     return f"New code for {slot}: {code}\nValid until {exp.strftime('%Y-%m-%d %H:%M')} UTC (the old code still works until its own expiry)."
 
 
+# ------------------------------------------------------------------ web demo guests (SINDHU Intelligence website)
+def web_new_reply(args=""):
+    from paper_trading import web_guests as W
+    a = (args or "").split()
+    try:
+        hours = int(a[0]) if a else W.DEFAULT_HOURS
+    except ValueError:
+        return "Usage: /guest_new [hours 1-72]"
+    try:
+        u, pw, exp = W.create(hours)
+    except PermissionError as e:
+        return f"Cannot: {e}. End one with /guest_revoke <username> or /guest_revoke_all."
+    return (f"Web demo guest created\nLink: {W.demo_url()}\nUsername: {u}\nPassword: {pw}\nExpires: {W.pkt(exp)} "
+            f"({exp.strftime('%Y-%m-%d %H:%M')} UTC)\nThe guest sees only sample data. Revoke any time: /guest_revoke {u}")
+
+
+def web_list_reply(args=""):
+    from paper_trading import web_guests as W
+    rows = W.listing()
+    if not rows:
+        return "No web demo guests yet. Create one: /guest_new"
+    lines = ["Web demo guests (latest 10):"]
+    for r in rows:
+        exp = W._dt(r["expires_at"])
+        lines.append(f"{r['username']}: {r['state']}, expires {W.pkt(exp) if exp else '?'}, logins {r['login_count']}, "
+                     f"last login {r['last_login_at'][:16].replace('T', ' ') + ' UTC' if r['last_login_at'] else '-'}")
+    return "\n".join(lines)
+
+
+def web_extend_reply(args=""):
+    from paper_trading import web_guests as W
+    a = (args or "").split()
+    if len(a) < 2:
+        return "Usage: /guest_extend <username> <hours 1-72>"
+    try:
+        hours = int(a[1])
+    except ValueError:
+        return "Usage: /guest_extend <username> <hours 1-72>"
+    exp = W.extend(a[0], hours)
+    return f"{a[0]} now expires {W.pkt(exp)} ({exp.strftime('%Y-%m-%d %H:%M')} UTC)." if exp else f"No active web guest named {a[0]}."
+
+
+def web_revoke_reply(args=""):
+    from paper_trading import web_guests as W
+    u = (args or "").strip().split()[0] if (args or "").strip() else ""
+    if not u:
+        return "Usage: /guest_revoke <username>"
+    if W.revoke(u):
+        return f"{u} revoked. Any open session is ended within 60 seconds (the demo re-checks every minute)."
+    return f"No active web guest named {u}."
+
+
+def web_revoke_all_reply(args=""):
+    from paper_trading import web_guests as W
+    done = W.revoke_all()
+    return (f"Revoked {len(done)} web guest(s): {', '.join(done)}. Open sessions end within 60 seconds." if done else "No active web guests.")
+
+
 COMMANDS = {"/panel": panel_reply, "/quiet": quiet_reply, "/lab_stop": lab_stop_reply, "/lab_go": lab_go_reply,
-            "/guest_new": guest_new_reply, "/guest_list": guest_list_reply, "/guest_revoke": guest_revoke_reply,
-            "/guest_extend": guest_extend_reply}
+            "/guest_code": guest_new_reply, "/guest_code_list": guest_list_reply, "/guest_code_revoke": guest_revoke_reply,
+            "/guest_code_extend": guest_extend_reply,
+            "/guest_new": web_new_reply, "/guest_list": web_list_reply, "/guest_extend": web_extend_reply, "/guest_revoke": web_revoke_reply,
+            "/guest_revoke_all": web_revoke_all_reply}
 
 
 def now_utc():
