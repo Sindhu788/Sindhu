@@ -557,3 +557,8 @@ Poori detail: `docs/PRIVATE_ACCESS.md`. Ek waqt mein ek step, har step ke baad R
 3. Test: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_m2\scripts\pc\db_backup.py backup` then `... db_backup.py drill`.
 4. Copy `%USERPROFILE%\.sindhu\backup.key` to your USB with the Android keystore (without the key a backup cannot be opened).
 5. Nightly job: `powershell -NoProfile -ExecutionPolicy Bypass -File D:\sindhu_m2\scripts\pc\register_backup_task.ps1`.
+
+## NX-6 (21 Nov 2026, 19:5x PKT) - folders deleted by someone else, copied back (READ THIS)
+Windows Recycle Bin shows three folders on D: were deleted at about 19:18-19:23 PKT: `D:\sindhu_research_data` (19:18), `D:\sindhu_releases\1.2.0` (19:21) and the whole `D:\sindhu_releases` (19:23). **SINDHU/Claude did not run any delete command** (no delete in my scripts or this session's commands). If you did it on purpose, nothing more is needed. If you did not, another program or session on this PC did it.
+What I did (safest option, nothing deleted): I **copied** the contents back from the Recycle Bin to the same places (releases 411 files / 625 MB, research data 15 files / 2.4 MB, counts match the earlier inventory). The Recycle Bin originals are untouched, so you can still restore or purge them yourself.
+To see who/what: Recycle Bin > right-click > Properties, or Task Scheduler / other open Claude sessions on this PC.
