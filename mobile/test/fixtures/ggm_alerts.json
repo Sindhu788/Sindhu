@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "data": {
+  "items": [
+   {
+    "kind": "alert",
+    "at": "2026-11-20T14:09:41.072118+00:00",
+    "title": "SINDHU (fixture): LAB-4 daily loss stop reached; new LAB entries paused for today.",
+    "detail": "SINDHU (fixture): LAB-4 daily loss stop reached; new LAB entries paused for today.",
+    "level": "info",
+    "status": "sent",
+    "explain_hi": "Server ne Telegram par ye message bheja.",
+    "explain_en": "The server sent this message on Telegram."
+   },
+   {
+    "kind": "scan_gap",
+    "at": "2026-11-20T09:09:41.136157+00:00",
+    "title": "Scans ruke: 95.0 min",
+    "detail": "logged; the tracker backfills its own missed days",
+    "level": "warn",
+    "status": "logged",
+    "explain_hi": "Server so gaya tha (free plan); us dauraan scans nahi hue.",
+    "explain_en": "The free server slept; no scans ran in this window."
+   }
+  ],
+  "counts": {
+   "alert": 1,
+   "scan_gap": 1
+  },
+  "paper_only": true
+ },
+ "error": null,
+ "ts": "2026-11-20T14:09:55.753268+00:00"
+}

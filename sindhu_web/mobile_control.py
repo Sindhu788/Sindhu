@@ -4,6 +4,8 @@ Allow-list (server side; anything else -> 403 and audited):
     lab_pause / lab_resume   target LAB-1..LAB-5 only (MAIN_WALLET or any other id -> 403 "main_forbidden" / "bad_target")
     lab_strategy_pause / lab_strategy_resume   target "<LAB wallet id>:<strategy id>" (LAB-1..5 or a custom LAB-xxxxxxxx; MAIN -> 403).
                              Resuming a strategy the decay monitor paused also needs "confirm_decay": true (else 409).
+    lab_custom_create        GGM M1: target = the new custom LAB wallet name; body "params": {start_balance, strategies, exit_profile}.
+                             Same validation as the web form (paper_trading/lab_web.validate_create); field errors -> 400 with field + hi + en.
     device_revoke            target = a paired device id
     health_check             no target: runs the m1_watch checks and clears the phone snapshot cache (data refresh)
 Flow: POST /control/session (device token + owner device + the app's fresh PIN / biometric re-check) -> short-lived control token
@@ -25,7 +27,7 @@ CONTROL_TTL_S = 600
 RATE_MAX = 5
 RATE_WINDOW_S = 600
 IDEM_TTL_S = 24 * 3600
-ALLOWED = ("lab_pause", "lab_resume", "lab_strategy_pause", "lab_strategy_resume", "device_revoke", "health_check")
+ALLOWED = ("lab_pause", "lab_resume", "lab_strategy_pause", "lab_strategy_resume", "lab_custom_create", "device_revoke", "health_check")
 REAUTH_METHODS = ("pin", "biometric")
 REAUTH_MAX_AGE_S = 120
 _PEPPER = "sindhu-mobile-control-v1"
@@ -153,6 +155,18 @@ def _reset_for_tests():
 
 
 def _execute(action, target, dev, body=None):
+    if action == "lab_custom_create":
+        from paper_trading import lab_web
+        p = (body or {}).get("params") or {}
+        p = p if isinstance(p, dict) else {}
+        w = lab_web.create_custom({"name": target, "start_balance": p.get("start_balance"), "strategies": p.get("strategies") or [],
+                                   "exit_profile": p.get("exit_profile") or "none"}, actor="phone:" + dev["id"])
+        try:
+            from sindhu_web.api import mobile_v1
+            mobile_v1.clear_snapshots()
+        except Exception:
+            pass
+        return {"done": action, "wallet_id": w["id"], "name": w["name"], "paper_only": True}
     if action in ("lab_strategy_pause", "lab_strategy_resume"):
         from paper_trading import lab_web
         wid, sid = target.split(":", 1)
@@ -233,6 +247,8 @@ def run_action(dev, control_token, idem_key, body, now=None):
                 status, out = 403, {"error": "action_not_allowed"}
         except KeyError:
             status, out = 404, {"error": "unknown_wallet_or_strategy"}
+        except ValueError as e:                          # lab_web.LabInputError (a ValueError) carries field + hi + en
+            status, out = 400, {"error": "invalid_input:" + str(getattr(e, "field", None) or "value")[:20]}
         except Exception as e:
             status, out = 500, {"error": "failed:" + type(e).__name__}
     shown = target if (_LAB_RE.match(target) or _STRAT_RE.match(target) or _DEV_RE.match(target) or target.upper().startswith("MAIN")) else "-"

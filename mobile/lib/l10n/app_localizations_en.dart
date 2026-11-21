@@ -1244,6 +1244,262 @@ class LEn extends L {
   String gQuietRange(int start, int end) {
     return '$start:00 to $end:00 PKT';
   }
+
+  @override
+  String get zEdgeTitle => 'Edge status';
+
+  @override
+  String get zPass => 'Pass strategies';
+
+  @override
+  String zForwardDay(int day, int total) {
+    return 'Forward test: day $day/$total';
+  }
+
+  @override
+  String get zLabAfterFees => 'LAB (after fees)';
+
+  @override
+  String zVsBtc(String v) {
+    return 'vs BTC $v';
+  }
+
+  @override
+  String get zPerfTitle => 'Performance (after fees)';
+
+  @override
+  String get zToday => 'Today';
+
+  @override
+  String get zYesterday => 'Yesterday';
+
+  @override
+  String get z7d => '7 days';
+
+  @override
+  String get z15d => '15 days';
+
+  @override
+  String get z1m => '1 month';
+
+  @override
+  String get zFew => 'Too little data: not reliable';
+
+  @override
+  String get zSeparate =>
+      'MAIN, LAB and the forward test are always separate. All numbers after fees. Paper only.';
+
+  @override
+  String zTradesLine(int n, String win, String rr, String pf) {
+    return '$n trades · win $win · RR $rr · PF $pf';
+  }
+
+  @override
+  String zPrevDelta(String d) {
+    return '$d vs previous period';
+  }
+
+  @override
+  String get zPerWallet => 'Each LAB wallet';
+
+  @override
+  String get zScorecard => 'Scorecard';
+
+  @override
+  String get zScorecardSub =>
+      'Every strategy before and after fees (report only)';
+
+  @override
+  String get zScorecardNote => 'Report only: this never changes MAIN.';
+
+  @override
+  String zPassOf(int p, int t) {
+    return 'Pass: $p / $t';
+  }
+
+  @override
+  String get zDailyGroup => 'Daily allocation (S-A-vt, S43, S44)';
+
+  @override
+  String get zLibraryGroup => '42 library strategies';
+
+  @override
+  String zBeforeAfter(String b, String a) {
+    return 'before $b → after $a';
+  }
+
+  @override
+  String get zFeeKillers => 'Fee-killers';
+
+  @override
+  String get zFeeKillersSub => 'Positive before fees, negative after';
+
+  @override
+  String get zLeaderboard => 'Leaderboard';
+
+  @override
+  String get zLeaderboardSub => 'Paper trades 7 / 30 / 90 days (not advice)';
+
+  @override
+  String get zNotAdvice =>
+      'What happened in paper trading. Not a recommendation.';
+
+  @override
+  String get zHeatmap => 'Monthly heatmap';
+
+  @override
+  String get zHeatmapSub => 'Each wallet\'s month after fees, streaks';
+
+  @override
+  String zStreaks(int w, int l) {
+    return 'Longest win $w · loss $l';
+  }
+
+  @override
+  String get zAlertsTitle => 'Alerts & Errors';
+
+  @override
+  String get zAlertsSub => 'Alerts, errors, catch-ups, decay, breakers';
+
+  @override
+  String get zAll => 'All';
+
+  @override
+  String get zReplay => 'Trade replay';
+
+  @override
+  String get zEntry => 'Entry';
+
+  @override
+  String get zExit => 'Exit';
+
+  @override
+  String get zStopTarget => 'Stop / target';
+
+  @override
+  String get zWhyOpen => 'Why opened';
+
+  @override
+  String get zWhyClose => 'Why closed';
+
+  @override
+  String get zNoCandles => 'No candles from the exchange; trade details below.';
+
+  @override
+  String get zCustomLab => 'Custom LAB wallets';
+
+  @override
+  String get zCustomLabSub => 'Your own experiment wallets (paper)';
+
+  @override
+  String get zNoCustom => 'No custom LAB wallet yet.';
+
+  @override
+  String get zNewLab => 'New LAB wallet';
+
+  @override
+  String get zLabWarning =>
+      'LAB = experiment. These strategies did not pass validation. Results prove nothing. MAIN is not affected.';
+
+  @override
+  String get zName => 'Name (3-40: letters, numbers, - _)';
+
+  @override
+  String get zBalance => 'Starting balance (USD, paper, 10-10000)';
+
+  @override
+  String zPickStrategies(int n) {
+    return 'Strategies ($n chosen)';
+  }
+
+  @override
+  String get zSearch => 'Search strategies';
+
+  @override
+  String get zCreate => 'Create LAB wallet';
+
+  @override
+  String zCreateConfirm(String name, String bal, int n) {
+    return 'Create $name with $bal USD (paper) and $n strategies?';
+  }
+
+  @override
+  String get zCreated => 'LAB wallet created.';
+
+  @override
+  String get zErrName =>
+      'Name: 3-40 letters, numbers, - or _ (no spaces, not MAIN / LAB-1..5).';
+
+  @override
+  String get zErrBalance => 'Starting balance must be 10-10000 USD.';
+
+  @override
+  String get zErrStrategies => 'Pick at least 1 strategy.';
+
+  @override
+  String get zStrategiesTitle => 'Strategies in this wallet';
+
+  @override
+  String get zStActive => 'Active';
+
+  @override
+  String get zStManual => 'Manually paused';
+
+  @override
+  String get zStDecay => 'Auto-paused by decay monitor';
+
+  @override
+  String zPauseStrategy(String id) {
+    return 'Pause this strategy in $id?';
+  }
+
+  @override
+  String zResumeStrategy(String id) {
+    return 'Resume this strategy in $id?';
+  }
+
+  @override
+  String get zPauseStrategyBody =>
+      'New paper entries of this strategy stop in this wallet. Open trades close normally.';
+
+  @override
+  String zDecayResumeBody(String why) {
+    return 'The decay monitor paused it: $why. Resuming removes this pause for ALL LAB wallets. Sure?';
+  }
+
+  @override
+  String get zDone => 'Done. Recorded and sent to Telegram.';
+
+  @override
+  String get zPause => 'Pause';
+
+  @override
+  String get zResume => 'Resume';
+
+  @override
+  String get zDevices => 'Paired devices';
+
+  @override
+  String get zDevicesSub => 'Last seen; stale after 30 days';
+
+  @override
+  String zLastSeen(String when) {
+    return 'last seen $when';
+  }
+
+  @override
+  String get zStale => 'Stale';
+
+  @override
+  String get zRevoked => 'Revoked';
+
+  @override
+  String zWaking(int s, int n) {
+    return 'Server is waking up (free plan). Trying again in $s s ($n/6).';
+  }
+
+  @override
+  String get zResearchMore => 'More research';
 }
 
 /// The translations for English, as used in India (`en_IN`).
@@ -2489,4 +2745,260 @@ class LEnIn extends LEn {
   String gQuietRange(int start, int end) {
     return '$start:00 se $end:00 PKT';
   }
+
+  @override
+  String get zEdgeTitle => 'Edge ka haal';
+
+  @override
+  String get zPass => 'Pass strategies';
+
+  @override
+  String zForwardDay(int day, int total) {
+    return 'Forward test: din $day/$total';
+  }
+
+  @override
+  String get zLabAfterFees => 'LAB (fees ke baad)';
+
+  @override
+  String zVsBtc(String v) {
+    return 'BTC ke muqable $v';
+  }
+
+  @override
+  String get zPerfTitle => 'Performance (fees ke baad)';
+
+  @override
+  String get zToday => 'Aaj';
+
+  @override
+  String get zYesterday => 'Kal';
+
+  @override
+  String get z7d => '7 din';
+
+  @override
+  String get z15d => '15 din';
+
+  @override
+  String get z1m => '1 mahina';
+
+  @override
+  String get zFew => 'Data kam hai: nateeja bharosemand nahi';
+
+  @override
+  String get zSeparate =>
+      'MAIN, LAB aur forward test hamesha alag. Sab numbers fees ke baad. Sirf paper.';
+
+  @override
+  String zTradesLine(int n, String win, String rr, String pf) {
+    return '$n trades · jeet $win · RR $rr · PF $pf';
+  }
+
+  @override
+  String zPrevDelta(String d) {
+    return 'pichle period se $d';
+  }
+
+  @override
+  String get zPerWallet => 'Har LAB wallet';
+
+  @override
+  String get zScorecard => 'Scorecard';
+
+  @override
+  String get zScorecardSub =>
+      'Har strategy fees se pehle aur baad (sirf report)';
+
+  @override
+  String get zScorecardNote => 'Sirf report: ye MAIN ko kabhi nahi badalta.';
+
+  @override
+  String zPassOf(int p, int t) {
+    return 'Pass: $p / $t';
+  }
+
+  @override
+  String get zDailyGroup => 'Daily allocation (S-A-vt, S43, S44)';
+
+  @override
+  String get zLibraryGroup => '42 library strategies';
+
+  @override
+  String zBeforeAfter(String b, String a) {
+    return 'pehle $b → baad $a';
+  }
+
+  @override
+  String get zFeeKillers => 'Fee-killers';
+
+  @override
+  String get zFeeKillersSub => 'Fees se pehle plus, baad mein minus';
+
+  @override
+  String get zLeaderboard => 'Leaderboard';
+
+  @override
+  String get zLeaderboardSub => 'Paper trades 7 / 30 / 90 din (salah nahi)';
+
+  @override
+  String get zNotAdvice => 'Paper trading mein jo hua. Ye salah nahi.';
+
+  @override
+  String get zHeatmap => 'Mahina-war heatmap';
+
+  @override
+  String get zHeatmapSub => 'Har wallet ka mahina fees ke baad, streaks';
+
+  @override
+  String zStreaks(int w, int l) {
+    return 'Lambi jeet $w · haar $l';
+  }
+
+  @override
+  String get zAlertsTitle => 'Alerts aur Errors';
+
+  @override
+  String get zAlertsSub => 'Alerts, errors, catch-up, decay, breakers';
+
+  @override
+  String get zAll => 'Sab';
+
+  @override
+  String get zReplay => 'Trade replay';
+
+  @override
+  String get zEntry => 'Entry';
+
+  @override
+  String get zExit => 'Exit';
+
+  @override
+  String get zStopTarget => 'Stop / target';
+
+  @override
+  String get zWhyOpen => 'Kyun khola';
+
+  @override
+  String get zWhyClose => 'Kyun band';
+
+  @override
+  String get zNoCandles =>
+      'Exchange se candles nahi mile; trade ki details neeche.';
+
+  @override
+  String get zCustomLab => 'Custom LAB wallets';
+
+  @override
+  String get zCustomLabSub => 'Aapke apne experiment wallets (paper)';
+
+  @override
+  String get zNoCustom => 'Abhi koi custom LAB wallet nahi.';
+
+  @override
+  String get zNewLab => 'Naya LAB wallet';
+
+  @override
+  String get zLabWarning =>
+      'LAB = experiment. In strategies ne test pass nahi kiya. Is wallet ke nateeje kuch sabit nahi karte. MAIN par koi asar nahi.';
+
+  @override
+  String get zName => 'Naam (3-40: letters, numbers, - _)';
+
+  @override
+  String get zBalance => 'Starting balance (USD, paper, 10-10000)';
+
+  @override
+  String zPickStrategies(int n) {
+    return 'Strategies ($n chuni)';
+  }
+
+  @override
+  String get zSearch => 'Strategy dhoondo';
+
+  @override
+  String get zCreate => 'LAB wallet banao';
+
+  @override
+  String zCreateConfirm(String name, String bal, int n) {
+    return '$name banayein: $bal USD (paper), $n strategies?';
+  }
+
+  @override
+  String get zCreated => 'LAB wallet ban gaya.';
+
+  @override
+  String get zErrName =>
+      'Naam: 3-40 letters, numbers, - ya _ (space nahi, MAIN / LAB-1..5 nahi).';
+
+  @override
+  String get zErrBalance => 'Starting balance 10 se 10000 USD ke beech ho.';
+
+  @override
+  String get zErrStrategies => 'Kam se kam 1 strategy chuno.';
+
+  @override
+  String get zStrategiesTitle => 'Is wallet ki strategies';
+
+  @override
+  String get zStActive => 'Chal rahi';
+
+  @override
+  String get zStManual => 'Aapne roki';
+
+  @override
+  String get zStDecay => 'Decay monitor ne roki';
+
+  @override
+  String zPauseStrategy(String id) {
+    return '$id mein ye strategy rokni hai?';
+  }
+
+  @override
+  String zResumeStrategy(String id) {
+    return '$id mein ye strategy phir chalani hai?';
+  }
+
+  @override
+  String get zPauseStrategyBody =>
+      'Is wallet mein is strategy ke naye paper trades band. Khule trades normal band honge.';
+
+  @override
+  String zDecayResumeBody(String why) {
+    return 'Decay monitor ne roka tha: $why. Resume karne se ye pause SAARE LAB wallets ke liye hat jayega. Pakka?';
+  }
+
+  @override
+  String get zDone => 'Ho gaya. Record aur Telegram mein likha.';
+
+  @override
+  String get zPause => 'Roko';
+
+  @override
+  String get zResume => 'Chalao';
+
+  @override
+  String get zDevices => 'Jude hue phones';
+
+  @override
+  String get zDevicesSub => 'Aakhri baar kab dikha; 30 din baad purana';
+
+  @override
+  String zLastSeen(String when) {
+    return 'aakhri baar $when';
+  }
+
+  @override
+  String get zStale => 'Purana';
+
+  @override
+  String get zRevoked => 'Hata diya';
+
+  @override
+  String zWaking(int s, int n) {
+    return 'Server jaag raha hai (free plan). $s second mein khud dobara koshish ($n/6).';
+  }
+
+  @override
+  String get zResearchMore => 'Aur research';
 }

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +9,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/providers.dart';
 import 'app/router.dart';
 import 'core/cache.dart';
+import 'core/crash.dart';
+import 'data/grand.dart';
 import 'core/theme.dart';
 import 'features/lock/lock_screen.dart';
 import 'l10n/app_localizations.dart';
@@ -32,6 +36,26 @@ class _SindhuAppState extends ConsumerState<SindhuApp> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(prefsStateProvider.notifier).applySecure());
+    _crashHooks();
+  }
+
+  /// GGM M3: sanitised crash reports to our own server (no third party). Off when the remote flag m3_crash_reports is off.
+  void _crashHooks() {
+    final reporter = CrashReporter(ref.read(apiProvider));
+    bool on() => ref.read(flagsProvider)['m3_crash_reports'] ?? localFlags['m3_crash_reports'] ?? false;
+    final previous = FlutterError.onError;
+    FlutterError.onError = (details) {
+      previous?.call(details);
+      if (on()) reporter.report(details.exception, details.stack, kind: 'FlutterError');
+    };
+    PlatformDispatcher.instance.onError = (error, stack) {
+      if (on()) reporter.report(error, stack);
+      return true;
+    };
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final router = ref.read(routerProvider);
+      router.routerDelegate.addListener(() => reporter.screen = router.routerDelegate.currentConfiguration.uri.path);
+    });
   }
 
   @override

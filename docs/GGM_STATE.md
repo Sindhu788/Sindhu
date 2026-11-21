@@ -65,3 +65,9 @@ Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1`, push
 | B5 | pending | |
 | R3 | DONE (local) / deploy pending | research/ggm/history.py: Bitstamp + Coinbase daily for BTC ETH XRP LTC BCH ADA SOL up to 2026-11-04 (BTC from 2011-08-18), 43,424 rows in D:\sindhu_research_data\daily; docs/research/DATA_QUALITY.md: 0 non-positive, 0 after cut-off, cross-exchange disagreement 0.05-0.50 % of days (flag/drop rule); table research_candles_daily (RLS, CHECK day <= 2026-11-04) filled by the server itself (paper_trading/ggm_history_sync.py, once per day until complete) |
 | CI-1 | FIXED | CI 44721925840 failed 1 test (guard: research code may not contain the sealed table's name; history.py docstring named it) -> wording fixed; tests/test_mobile_p1.py 33 passed |
+| DEPLOY-2 | DONE | 62d4a23 live 06:58:33 UTC (21 Nov); /health 200; logs 06:58-07:19 clean (scans 0 errors; only the old coingecko fallback line); research_candles_daily filled by the server: 39,917 rows at 07:19, max day 2026-11-04; MAIN md5 8a63edc1 + cash 100 + epoch 2, tracker (<= 19 Nov) md5 5d87d9da identical |
+| M1-M7, M9, W10-app, R6-app, P1-app, T4-app | DONE (server) / CI pending (Flutter) | app fork: sindhu_web/api/mobile_ggm.py (11 GET + devices + crash), lab_custom_create control action, per-strategy pause with decay confirm, widget lines, crash reporter, offline test, Home edge + performance, scorecard/leaderboard/heatmap/alerts/replay screens; server tests 89 passed (mobile_ggm 8 new); flutter analyze 0 errors / 0 warnings; Flutter widget tests run only in CI |
+| M3 | DONE (server) | paper_trading/ggm_crash.py (sanitised twice, device hash only, 20/device/hour) + daily Telegram summary wired in ggm_jobs.tick |
+| M5 | DONE | docs/MOBILE_DECISIONS.md decisions 55-61 |
+| M8 | in progress | 1.2.0+5, docs/RELEASE_NOTES_1.2.0.md; CI release next |
+| M9 | BLOCKED | push needs the owner's Firebase setup |

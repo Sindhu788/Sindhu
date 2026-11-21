@@ -624,10 +624,35 @@ Future<void> updateHomeWidget(WidgetRef ref, J today) async {
     final p = ref.read(prefsProvider);
     final ft = ref.read(forwardTestProvider).valueOrNull?.data;
     final status = today.b('all_good') ? 'All good' : '${today.i('to_check')} to check';
-    if (p.getString('widget_status') == status && ft == null) return;
+    final lines = await widgetLines(ref);
+    if (p.getString('widget_status') == status && ft == null && lines == null) return;
     await p.setString('widget_status', status);
     if (ft != null) await p.setString('widget_days', '${ft.i('days_remaining')}');
+    if (lines != null) {
+      await p.setString('widget_edge', lines.$1);
+      await p.setString('widget_today', lines.$2);
+    }
     await p.setString('widget_updated', DateTime.now().toUtc().toIso8601String());
     await _widgetChannel.invokeMethod<void>('update');
   } catch (_) {}
+}
+
+/// GGM M2: two extra widget lines from /ggm/widget: "Day X/90 · Pass 0/45" and today's paper P&L (MAIN and LAB kept separate).
+Future<(String, String)?> widgetLines(WidgetRef ref) async {
+  try {
+    final w = J.of((await ref.read(apiProvider).get('/ggm/widget')).data);
+    return widgetText(w);
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Pure (unit-tested) text of the widget lines.
+(String, String) widgetText(J w) {
+  final t = w.o('today');
+  String m(num? v) => v == null ? '--' : '${v >= 0.005 ? '+' : (v <= -0.005 ? '-' : '')}\$${v.abs().toStringAsFixed(2)}';
+  return (
+    'Forward day ${w.i('forward_day')}/${w.i('forward_days_total', 90)} · Pass ${w.i('passing')}/${w.i('total')}',
+    'Today MAIN ${m(t.d('main_pnl'))} · LAB ${m(t.d('lab_pnl'))}',
+  );
 }

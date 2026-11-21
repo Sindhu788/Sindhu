@@ -21,6 +21,8 @@ class MoreScreen extends StatelessWidget {
       (Icons.school_outlined, l.schoolTitle, '/more/school'),
       (Icons.monitor_heart_outlined, l.healthTitle, '/more/health'),
       (Icons.notifications_outlined, l.alertsTitle, '/more/alerts'),
+      (Icons.report_gmailerrorred_outlined, l.zAlertsTitle, '/more/ggm-alerts'),
+      (Icons.devices_other, l.zDevices, '/more/devices'),
       (Icons.receipt_long_outlined, l.journalMenu, '/more/journal'),
       (Icons.summarize_outlined, l.gSummary, '/more/summary'),
       (Icons.notifications_paused_outlined, l.gAlertSettings, '/more/alert-settings'),

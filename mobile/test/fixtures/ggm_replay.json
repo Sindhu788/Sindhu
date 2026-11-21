@@ -1,0 +1,26 @@
+{
+ "ok": true,
+ "data": {
+  "id": "LW-fixture01",
+  "source": "LAB",
+  "wallet_id": "LAB-2",
+  "symbol": "ETH/USDT",
+  "timeframe": "1h",
+  "side": "long",
+  "strategy_id": "s40",
+  "entry_price": 100.05,
+  "exit_price": 109.94500000000001,
+  "opened_at": "2026-11-17T14:09:35.095577+00:00",
+  "closed_at": "2026-11-17T18:09:35.095577+00:00",
+  "stop_loss": null,
+  "take_profit": null,
+  "pnl": 0.9589113861386157,
+  "entry_reason": null,
+  "exit_reason": "take_profit",
+  "candles": [],
+  "candles_available": false,
+  "note": "Paper trade. Candles: public exchange data (OKX)."
+ },
+ "error": null,
+ "ts": "2026-11-20T14:10:10.704392+00:00"
+}

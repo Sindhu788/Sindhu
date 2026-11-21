@@ -67,6 +67,9 @@ const localFlags = <String, bool>{
   'u_search': true, 'u_favourites': true, 'u_quick_actions': true, 'u_quiet_hours': true, 'u_summary': true, 'u_changes': true,
   'u_compare': true, 'u_journal_notes': true, 'u_export': true, 'u_help': true, 'u_voice': true, 'u_weather': true,
   'k_research_hub': true, 'k_forward_dashboard': true, 'k_readiness': true, 'k_backup_status': true,
+  // GGM (Phase 4): read-only screens ON
+  'ggm_edge_card': true, 'ggm_perf_strip': true, 'ggm_scorecard': true, 't4_replay': true, 't5_leaderboard': true, 't9_heatmap': true,
+  'w8_alerts_page': true, 'm3_crash_reports': true,
 };
 
 class Flags extends StateNotifier<Map<String, bool>> {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -263,12 +265,12 @@ class AsyncBody<T> extends ConsumerWidget {
         loading: () => const Skeleton(),
         error: (e, _) {
           final err = e is AppError ? e : const AppError(ErrorKind.unknown);
-          return MessageView(
-              icon: err.kind == ErrorKind.network ? Icons.wifi_off : (err.kind == ErrorKind.warming ? Icons.hourglass_top : Icons.error_outline),
-              text: err.message(l),
-              onRetry: onRefresh);
+          // GGM W10: the free server sleeps; while it wakes (network / 5xx / warming) retry by itself with a visible countdown.
+          if (err.retryable) return WakeRetryView(error: err, onRetry: onRefresh);
+          return MessageView(icon: Icons.error_outline, text: err.message(l), onRetry: onRefresh);
         },
         data: (d) {
+          WakeRetryView.tries = 0;
           if (isEmpty != null && isEmpty!(d.data)) {
             return MessageView(icon: Icons.inbox_outlined, text: l.empty, onRetry: onRefresh);
           }
@@ -284,3 +286,83 @@ class AsyncBody<T> extends ConsumerWidget {
 }
 
 Widget gap([double h = Tok.s12]) => SizedBox(height: h);
+
+/// GGM W10: friendly "server jaag raha hai" state. Counts down 15 s and retries by itself, up to [maxTries] times, then waits for a tap.
+class WakeRetryView extends StatefulWidget {
+  const WakeRetryView({super.key, required this.error, required this.onRetry, this.seconds = 15, this.maxTries = 6});
+  final AppError error;
+  final Future<void> Function() onRetry;
+  final int seconds, maxTries;
+  static int tries = 0;
+  @override
+  State<WakeRetryView> createState() => _WakeRetryViewState();
+}
+
+class _WakeRetryViewState extends State<WakeRetryView> {
+  late int left = widget.seconds;
+  bool _stopped = false;
+  Timer? _t;
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  @override
+  void didUpdateWidget(WakeRetryView old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.error, widget.error)) _start();          // the retry failed again: count down once more
+  }
+
+  void _start() {
+    _t?.cancel();
+    left = widget.seconds;
+    WakeRetryView.tries++;
+    _stopped = WakeRetryView.tries > widget.maxTries;
+    if (_stopped) return;
+    _t = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return t.cancel();
+      if (left <= 1) {
+        t.cancel();
+        widget.onRetry();
+        return;
+      }
+      setState(() => left--);
+    });
+  }
+
+  @override
+  void dispose() {
+    _t?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return ListView(padding: const EdgeInsets.all(Tok.s24), children: [
+      const SizedBox(height: 60),
+      Icon(widget.error.kind == ErrorKind.network ? Icons.wifi_off : Icons.hourglass_top, size: 48, color: Tok.mutedOf(context)),
+      const SizedBox(height: Tok.s16),
+      Text(widget.error.message(l), textAlign: TextAlign.center, style: const TextStyle(fontSize: 16)),
+      const SizedBox(height: Tok.s8),
+      if (!_stopped)
+        Semantics(
+          liveRegion: true,
+          child: Text(l.zWaking(left, WakeRetryView.tries.clamp(1, widget.maxTries)), textAlign: TextAlign.center, style: TextStyle(color: Tok.mutedOf(context))),
+        ),
+      const SizedBox(height: Tok.s16),
+      Center(
+        child: FilledButton.icon(
+          onPressed: () {
+            WakeRetryView.tries = 0;
+            widget.onRetry();
+          },
+          icon: const Icon(Icons.refresh),
+          label: Text(l.retry),
+        ),
+      ),
+    ]);
+  }
+}

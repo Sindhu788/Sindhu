@@ -1,0 +1,95 @@
+{
+ "ok": true,
+ "data": {
+  "id": "LAB-2",
+  "kind": "auto",
+  "name": "LAB-2 \u00b7 Mid win rate",
+  "paper_only": true,
+  "rule": "40 % <= win ratio < 50 %",
+  "snapshot_id": "LABSNAP-20261119214500-9e28eb",
+  "created_at": "2026-11-19T21:45:00+00:00",
+  "status": "active",
+  "status_chip": "Active",
+  "paused_why": null,
+  "start_cash": 100.0,
+  "equity": 100.958911,
+  "pnl": 0.958911,
+  "pnl_pct": 0.9589,
+  "open_positions": 0,
+  "stats": {
+   "closed_trades": 1,
+   "win_pct": 100.0,
+   "profit_factor": null,
+   "net_pnl": 0.958911,
+   "fees": 0.020792,
+   "gross_pnl": 0.979703,
+   "fee_drag_pct_of_gross": 2.1
+  },
+  "max_drawdown_pct": -0.0,
+  "members": [
+   {
+    "strategy_id": "s4999",
+    "name": "Strategy s4999",
+    "verdict": "FAIL",
+    "backtest_win_pct": 49.99,
+    "backtest_trades": 120,
+    "paper_trades": 0,
+    "paper_pnl": 0.0,
+    "open_positions": 0,
+    "status": "active",
+    "status_text": "Active",
+    "status_reason": "",
+    "signal": "backtest-only - no live signal source"
+   },
+   {
+    "strategy_id": "s40",
+    "name": "Strategy s40",
+    "verdict": "FAIL",
+    "backtest_win_pct": 40.0,
+    "backtest_trades": 80,
+    "paper_trades": 1,
+    "paper_pnl": 0.958911,
+    "open_positions": 0,
+    "status": "active",
+    "status_text": "Active",
+    "status_reason": "",
+    "signal": "backtest-only - no live signal source"
+   }
+  ],
+  "open": [],
+  "equity_curve": [
+   {
+    "t": "2026-11-19T21:45:00+00:00",
+    "equity": 100.0
+   },
+   {
+    "t": "2026-11-17T14:09:35.095577+00:00",
+    "equity": 100.958911
+   },
+   {
+    "t": "2026-11-20T14:09:39.773455+00:00",
+    "equity": 100.958911
+   }
+  ],
+  "drawdown_curve": [
+   {
+    "t": "2026-11-19T21:45:00+00:00",
+    "dd_pct": 0.0
+   },
+   {
+    "t": "2026-11-17T14:09:35.095577+00:00",
+    "dd_pct": 0.0
+   },
+   {
+    "t": "2026-11-20T14:09:39.773455+00:00",
+    "dd_pct": 0.0
+   }
+  ],
+  "last_activity": "2026-11-17T18:09:35.095577+00:00",
+  "disclaimer_hi": "LAB = experiment. In strategies ne test pass nahi kiya. Is wallet ke nateeje kuch sabit nahi karte. MAIN par koi asar nahi.",
+  "disclaimer_en": "LAB = experiment. These strategies did not pass validation. Results here prove nothing. MAIN is not affected.",
+  "research_note": "Research only. These groups describe past backtests; they are not evidence of future edge. Most tested strategies failed robustness checks."
+ },
+ "error": null,
+ "ts": "2026-11-20T14:09:59.281941+00:00"
+}

@@ -148,6 +148,14 @@ class LabWalletDetailScreen extends ConsumerWidget {
               _PauseButton(card: c),
               gap(),
             ],
+            if (!c.empty) ...[
+              OutlinedButton.icon(
+                onPressed: () => context.go('/lab/wallets/${c.id}/strategies'),
+                icon: const Icon(Icons.tune),
+                label: Text(l.zStrategiesTitle),
+              ),
+              gap(),
+            ],
             SectionCard(
               title: l.labwMembersTitle,
               child: c.empty
