@@ -1,5 +1,13 @@
 # OWNER / MANAGER TODO (only what truly needs a person) - updated 21 Nov 2026
 
+## NX (21 Nov 2026) - sirf aap kar sakte hain
+- **NX-1 Telegram bhejna (BLOCKED):** is laptop par `TELEGRAM_BOT_TOKEN` aur `OWNER_CHAT_ID` set nahi hain, isliye book + report abhi `D:\SINDHU_HUB\_outbox` mein queue hain (kuch bhi bheja nahi gaya). Karna:
+  1. Notepad se `C:\Users\sindh\.sindhu\telegram.env` banao (folder `.sindhu` pehle banao).
+  2. Usmein do line likho: `TELEGRAM_BOT_TOKEN=<aapka bot token>` aur `OWNER_CHAT_ID=<aapki private chat id>` (chat mein kabhi mat bhejna).
+  3. PowerShell: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_m2\scripts\tg_send.py --flush` (outbox ke saare message bhej dega).
+  Sirf aapki private chat use hoti hai, koi group nahi.
+- **NX-2 Hub folder ka naam:** `D:\SINDHU` aur `D:\sindhu` Windows par ek hi folder hain (repo), isliye naya hub `D:\SINDHU_HUB` hai.
+
 ## GRAND GRAND MASTER (21 Nov 2026) - sirf aap kar sakte hain, is order mein
 1. **Keys ka USB backup** (`D:\sindhu_keys`): sab se zaroori. Is folder ko ek pen drive par copy karo; kabhi git ya cloud par mat daalo.
 2. **App 1.2.0 install karo:** signed APK `D:\sindhu_releases\1.2.0\` mein hai (SHA-256 `SHA256SUMS.txt` mein). Phone par purani app ke upar install hota hai (same signing key). Install ke baad Home par "Edge" card aur "Performance" strip dikhni chahiye.
