@@ -71,3 +71,17 @@ Mobile overflow nahi. Dark default dikha; light mode test nahi ❓.
 ## 11. QA-TEST wallets: koi nahi bana. Local test data sirf temp folder mein; QA login `.env.qa` (gitignored) mein.
 
 ## 12. Baseline vs after: MAIN md5 / tracker md5 / LAB count — NOT VERIFIED (production touch nahi hua, par proof nahi).
+
+---
+## Update 2 — Challenge Mode (wallet jaisa form: label, start $, target $), LOCAL isolated server only
+Ye "wallet" ka sabse nazdeeki feature hai. Maine khud chalaya (VERIFIED):
+- ✅ Basic: `QA-TEST-20261121-1`, $1000 → $2000 ban gaya, list mein dikha, "7 days left", "Current: $1000 (0%)", koi NaN nahi. Samjhane wala Hinglish note bhi hai ("koi guarantee nahi").
+- ✅ Letters number field mein type hi nahi hote (browser rok deta hai, min 0.01).
+- ✅ Empty, zero, negative, bahut bada number, 300-char naam, emoji/`<b>` wala naam: koi challenge nahi bana (reject hue). Exact error message maine capture nahi kiya ❓.
+- ⚠️ Target < start (start $1000, target $500) ban gaya aur "Ahead of pace" dikhaya — galat. Fix: target > start check.
+- ⚠️ Same naam (`QA-TEST-20261121-1`) do baar ban gaya (duplicate allowed). Fix: duplicate warning ya unique naam.
+- ⚠️ Max 3 challenges ke baad form chup-chaap gayab ho jaata hai; sirf upar "up to 3" likha hai, form ki jagah koi "limit reached" message nahi mila.
+- ⚠️ Page auto-refresh se form ka button DOM se hat jaata hai (click "not stable") — typing ke beech form reset ho sakta hai. Hans-click (double-click) test aur refresh-during-save ❓ clean nahi hua.
+Cleanup: app ke apne **Archive** button se 3 QA-TEST challenges archive kiye; list ab khaali (0). Kuch delete SQL nahi chali.
+Naye issues top list mein jodo: #9 target<start accepted (⚠️), #10 duplicate name (⚠️), #11 limit-reached message nahi (⚠️).
+Abhi bhi NOT VERIFIED: Practice Mode / Paper Trading forms, chart range buttons, light mode, keyboard/a11y, har button, logout/back-button, MAIN/tracker md5, Telegram.

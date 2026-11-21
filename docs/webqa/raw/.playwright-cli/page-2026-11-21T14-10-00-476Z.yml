@@ -1,0 +1,33 @@
+- generic [ref=f7e2]:
+  - banner [ref=f7e3]:
+    - button "Collapse sidebar" [ref=f7e4] [cursor=pointer]
+    - generic [ref=f7e7]:
+      - generic [ref=f7e8]: S
+      - generic [ref=f7e9]: SINDHU
+    - textbox "Search coins, strategies, lessons, reports, trades..." [ref=f7e11]
+    - generic [ref=f7e12]:
+      - generic [ref=f7e13]: CEO
+      - generic [ref=f7e14]: 7:09 PM PKT
+      - generic [ref=f7e15]: v-
+      - generic [ref=f7e16]: OK
+      - generic [ref=f7e17]: ● offline
+      - button "Notifications" [ref=f7e19] [cursor=pointer]
+      - button "Quick actions" [ref=f7e24] [cursor=pointer]
+      - button "Logs" [ref=f7e27] [cursor=pointer]
+      - button "Manager Chat" [ref=f7e31] [cursor=pointer]
+      - button "Toggle theme" [ref=f7e34] [cursor=pointer]
+      - button "Switch language" [ref=f7e38] [cursor=pointer]: EN
+  - navigation [ref=f7e39]:
+    - list [ref=f7e40]
+  - main [ref=f7e41]
+  - complementary [ref=f7e42]:
+    - generic [ref=f7e43]:
+      - generic [ref=f7e44]: Live Logs
+      - button "×" [ref=f7e45] [cursor=pointer]
+  - complementary [ref=f7e47]:
+    - generic [ref=f7e48]:
+      - generic [ref=f7e49]: Manager Chat
+      - button "×" [ref=f7e50] [cursor=pointer]
+    - generic [ref=f7e53]:
+      - textbox "Kuch bhi poochein..." [ref=f7e54]
+      - button "Send" [ref=f7e55] [cursor=pointer]
