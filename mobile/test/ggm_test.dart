@@ -75,8 +75,10 @@ void main() {
     await pumpScreen(t, const NewCustomLabScreen(), await testOverrides(adapter), size: const Size(390, 3000));
     await settle(t);
     await t.enterText(find.byType(TextField).first, 'has space');
+    await t.scrollUntilVisible(find.text('Create LAB wallet'), 400, scrollable: find.byType(Scrollable).first);   // long strategy list: the button is built lazily
     await t.tap(find.text('Create LAB wallet'));
     await settle(t, frames: 3);
+    await t.scrollUntilVisible(find.textContaining('no spaces'), -400, scrollable: find.byType(Scrollable).first);
     expect(find.textContaining('no spaces'), findsOneWidget);
     expect(adapter.requests.where((r) => r.uri.path.contains('/control/')), isEmpty);
   });

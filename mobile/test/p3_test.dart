@@ -299,7 +299,7 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     var now = DateTime.utc(2026, 11, 20, 3);
     final adapter = FakeAdapter(handler: (o) => o.uri.path.endsWith('/app_version')
-        ? Reply.ok({'latest_version': '1.2.0', 'min_supported_version': '0.1.0', 'release_notes': 'x', 'published_at': '2026-11-20'})
+        ? Reply.ok({'latest_version': '9.9.0', 'min_supported_version': '0.1.0', 'release_notes': 'x', 'published_at': '2026-11-20'})   // always newer than this build
         : null);
     final u = UpdateCheck(fakeApi(adapter), prefs, clock: () => now);
     final i = await u.check();
