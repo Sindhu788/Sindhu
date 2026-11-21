@@ -1,5 +1,0 @@
-### Error
-page.evaluate: TypeError: Cannot set properties of null (setting 'value')
-    at set (eval at evaluate (:370:30), <anonymous>:1:183)
-    at eval (eval at evaluate (:370:30), <anonymous>:1:241)
-    at async <anonymous>:381:23

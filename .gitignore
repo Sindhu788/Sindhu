@@ -35,3 +35,8 @@ Thumbs.db
 # above via data/) -- these accumulate at the repo root during manual
 # debugging and are never meant to be committed.
 *.log
+
+# WQ web QA local artifacts
+.playwright-cli/
+docs/webqa/raw/
+docs/webqa/video/
