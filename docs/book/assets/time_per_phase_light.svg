@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="Inter,Arial,sans-serif">
+<rect width="640" height="300" fill="#ffffff"/>
+<text x="46" y="22" fill="#1f2430" font-size="14" font-weight="600">Active Claude Code hours per phase</text>
+<line x1="46" x2="630" y1="254.0" y2="254.0" stroke="#d9dce3" stroke-width="1"/>
+<text x="40" y="258.0" fill="#1f2430" font-size="10" text-anchor="end">0</text>
+<line x1="46" x2="630" y1="204.5" y2="204.5" stroke="#d9dce3" stroke-width="1"/>
+<text x="40" y="208.5" fill="#1f2430" font-size="10" text-anchor="end">6</text>
+<line x1="46" x2="630" y1="155.0" y2="155.0" stroke="#d9dce3" stroke-width="1"/>
+<text x="40" y="159.0" fill="#1f2430" font-size="10" text-anchor="end">12</text>
+<line x1="46" x2="630" y1="105.5" y2="105.5" stroke="#d9dce3" stroke-width="1"/>
+<text x="40" y="109.5" fill="#1f2430" font-size="10" text-anchor="end">19</text>
+<line x1="46" x2="630" y1="56.0" y2="56.0" stroke="#d9dce3" stroke-width="1"/>
+<text x="40" y="60.0" fill="#1f2430" font-size="10" text-anchor="end">25</text>
+<rect x="56.3" y="183.7" width="47.9" height="70.3" fill="#6d28d9" rx="2"/>
+<text x="80.2" y="268" fill="#1f2430" font-size="9" text-anchor="middle">A. Jaanch aur recovery</text>
+<rect x="124.8" y="128.7" width="47.9" height="125.3" fill="#6d28d9" rx="2"/>
+<text x="148.8" y="268" fill="#1f2430" font-size="9" text-anchor="middle">B. Stabilise (Day 2-7)</text>
+<rect x="193.3" y="56.0" width="47.9" height="198.0" fill="#6d28d9" rx="2"/>
+<text x="217.2" y="268" fill="#1f2430" font-size="9" text-anchor="middle">C. Master plans</text>
+<rect x="261.8" y="210.9" width="47.9" height="43.1" fill="#6d28d9" rx="2"/>
+<text x="285.8" y="268" fill="#1f2430" font-size="9" text-anchor="middle">D. Prompts 1-4</text>
+<rect x="330.3" y="196.5" width="47.9" height="57.5" fill="#6d28d9" rx="2"/>
+<text x="354.2" y="268" fill="#1f2430" font-size="9" text-anchor="middle">E. Grand 5-11 + School</text>
+<rect x="398.8" y="230.8" width="47.9" height="23.2" fill="#6d28d9" rx="2"/>
+<text x="422.8" y="268" fill="#1f2430" font-size="9" text-anchor="middle">F. Research P12-P13</text>
+<rect x="467.3" y="154.2" width="47.9" height="99.8" fill="#6d28d9" rx="2"/>
+<text x="491.2" y="268" fill="#1f2430" font-size="9" text-anchor="middle">G. Mobile</text>
+<rect x="535.8" y="186.1" width="47.9" height="67.9" fill="#6d28d9" rx="2"/>
+<text x="559.8" y="268" fill="#1f2430" font-size="9" text-anchor="middle">H. Grand plan, demos, LAB, GGM</text>
+</svg>
