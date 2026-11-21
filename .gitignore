@@ -53,3 +53,7 @@ mobile/android/key.properties
 
 # Mobile P2: the app's Dart data layer is source code, not runtime data (the rule above would hide it from git)
 !mobile/lib/data/
+
+# GGM book: large build outputs stay on disk (D:\sindhuook and docs/book), not in git
+docs/book/*.pdf
+docs/book/build/
