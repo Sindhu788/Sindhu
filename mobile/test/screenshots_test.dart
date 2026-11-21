@@ -16,6 +16,7 @@ import 'package:sindhu/features/splash/splash_screen.dart';
 import 'package:sindhu/features/wallets/wallets_screen.dart';
 import 'package:sindhu/widgets/update_banner.dart';
 
+import 'package:sindhu/features/ggm/ggm_screens.dart';
 import 'support.dart';
 
 /// Screenshots of EVERY screen in dark + light and English + Hinglish (UI review kit, docs/UI_REVIEW.md), rendered on the CI
@@ -62,6 +63,17 @@ void main() {
     '35_help': () => const HelpScreen(),
     '36_tour': () => const TourScreen(),
     '37_backup': () => const BackupScreen(),
+    // GGM Phase 4 (v1.2.0)
+    '38_ggm_home_cards': () => const Scaffold(body: SingleChildScrollView(padding: EdgeInsets.all(16), child: Column(children: [EdgeCard(), PerfStrip()]))),
+    '39_scorecard': () => const ScorecardScreen(),
+    '40_leaderboard': () => const LeaderboardScreen(),
+    '41_heatmap': () => const HeatmapScreen(),
+    '42_alerts_errors': () => const GgmAlertsScreen(),
+    '43_trade_replay': () => const TradeReplayScreen(id: 'LW-fixture01'),
+    '44_custom_lab': () => const CustomLabScreen(),
+    '45_new_custom_lab': () => const NewCustomLabScreen(),
+    '46_lab_strategies': () => const GgmLabDetailScreen(id: 'LAB-c0ffee01'),
+    '47_devices': () => const DevicesScreen(),
   };
   for (final s in screens.entries) {
     for (final b in const [Brightness.dark, Brightness.light]) {

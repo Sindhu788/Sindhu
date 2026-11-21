@@ -8,4 +8,8 @@
         android:text="@string/widget_loading" android:textColor="#FF4ADE80" android:textSize="13sp"/>
     <TextView android:id="@+id/widget_days" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:text="" android:textColor="#FFA79CC4" android:textSize="12sp"/>
+    <TextView android:id="@+id/widget_edge" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="" android:textColor="#FFE9E4F5" android:textSize="12sp" android:maxLines="1" android:ellipsize="end"/>
+    <TextView android:id="@+id/widget_today" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="" android:textColor="#FFA79CC4" android:textSize="12sp" android:maxLines="1" android:ellipsize="end"/>
 </LinearLayout>

@@ -1,0 +1,172 @@
+{
+ "ok": true,
+ "data": {
+  "windows": {
+   "7d": [
+    {
+     "source": "LAB",
+     "strategy_id": "s40",
+     "trades": 2,
+     "win_pct": 100.0,
+     "net_pnl": 1.9178,
+     "fees": 0.0416,
+     "rr": null,
+     "pf": null,
+     "max_dd_pct": 0.0,
+     "few": true
+    },
+    {
+     "source": "LAB",
+     "strategy_id": "s2999",
+     "trades": 2,
+     "win_pct": 100.0,
+     "net_pnl": 0.7315,
+     "fees": 0.0404,
+     "rr": null,
+     "pf": null,
+     "max_dd_pct": 0.0,
+     "few": true
+    },
+    {
+     "source": "LAB",
+     "strategy_id": "s50",
+     "trades": 1,
+     "win_pct": 0.0,
+     "net_pnl": -0.8503,
+     "fees": 0.0388,
+     "rr": null,
+     "pf": 0.0,
+     "max_dd_pct": -0.85,
+     "few": true
+    }
+   ],
+   "30d": [
+    {
+     "source": "LAB",
+     "strategy_id": "s40",
+     "trades": 2,
+     "win_pct": 100.0,
+     "net_pnl": 1.9178,
+     "fees": 0.0416,
+     "rr": null,
+     "pf": null,
+     "max_dd_pct": 0.0,
+     "few": true
+    },
+    {
+     "source": "LAB",
+     "strategy_id": "s2999",
+     "trades": 2,
+     "win_pct": 100.0,
+     "net_pnl": 0.7315,
+     "fees": 0.0404,
+     "rr": null,
+     "pf": null,
+     "max_dd_pct": 0.0,
+     "few": true
+    },
+    {
+     "source": "LAB",
+     "strategy_id": "s50",
+     "trades": 1,
+     "win_pct": 0.0,
+     "net_pnl": -0.8503,
+     "fees": 0.0388,
+     "rr": null,
+     "pf": 0.0,
+     "max_dd_pct": -0.85,
+     "few": true
+    }
+   ],
+   "90d": [
+    {
+     "source": "LAB",
+     "strategy_id": "s40",
+     "trades": 2,
+     "win_pct": 100.0,
+     "net_pnl": 1.9178,
+     "fees": 0.0416,
+     "rr": null,
+     "pf": null,
+     "max_dd_pct": 0.0,
+     "few": true
+    },
+    {
+     "source": "LAB",
+     "strategy_id": "s2999",
+     "trades": 2,
+     "win_pct": 100.0,
+     "net_pnl": 0.7315,
+     "fees": 0.0404,
+     "rr": null,
+     "pf": null,
+     "max_dd_pct": 0.0,
+     "few": true
+    },
+    {
+     "source": "LAB",
+     "strategy_id": "s50",
+     "trades": 1,
+     "win_pct": 0.0,
+     "net_pnl": -0.8503,
+     "fees": 0.0388,
+     "rr": null,
+     "pf": 0.0,
+     "max_dd_pct": -0.85,
+     "few": true
+    }
+   ]
+  },
+  "names": {
+   "0113516effdb": "Donchian LWTI Volume Confluence [Manual Build]",
+   "04598eaca214": "Ichimoku 15m Indicator-Exit [Manual Build]",
+   "0897eb126593": "4-Hour Range Breakout-Retest [Manual Build]",
+   "1be394d92302": "Candlestick Pattern Reversal Strategy [Manual Build]",
+   "1e0a42397286": "OTE Liquidity Sweep Reversal [Manual Build]",
+   "1f43468bb6af": "Laxman Rekha 5-EMA Trigger-Candle Strategy [Manual Build]",
+   "2d7299c7a197": "Dumb Money Concepts -- Confirmation Entry [Manual Build]",
+   "2f6ff7755c8f": "Candle Range Theory (Loose) [Manual Build]",
+   "4334392c8c67": "Supply/Demand Zone Strategy [Manual Build]",
+   "433942cfbbe0": "Fixed Range Volume Profile -- Market Shape [Manual Build]",
+   "45040c58cf5a": "HTF-LTF FVG/OB Confluence Entry [Manual Build]",
+   "480cc42075a4": "Asian Range London Sweep [Manual Build]",
+   "52c6ab43fd4a": "Order Block Trading (Strict) [Manual Build]",
+   "594c16205e7f": "Liquidity Sweep + Engulfing Candle (Strict) [Manual Build]",
+   "59978271c6ce": "Liquidity Sweep Reversal Strategy [Manual Build]",
+   "62e44ad0fa92": "Previous High/Low Reversal [Manual Build]",
+   "6c9dddb14b67": "Kotegawa Bear Market Reversal Strategy [Manual Build]",
+   "74c3a80238d4": "Equal Highs/Lows Reversal [Manual Build]",
+   "770d68250de1": "Ichimoku 1h Trailing-SL [Manual Build]",
+   "7775cebf0fd3": "PDH/PDL Multi-Timeframe Reversal [Manual Build]",
+   "7c8a8f40ce2a": "FVG Pure + Inverse FVG (Structure) [Manual Build]",
+   "86a1e5062c20": "Ichimoku 5m Indicator-Exit [Manual Build]",
+   "86ceac60820b": "9-20 EMA SMC Hybrid [Manual Build]",
+   "872544b77a57": "Liquidity Sweep + CISD (Pure Swing Variant) [Manual Build]",
+   "87c0c79ac0cb": "Market Structure Shift Reversal [Manual Build]",
+   "8a048e8a2224": "Range Breakout Volume Confirmation [Manual Build]",
+   "8d94d5ee403f": "Ichimoku 1d Trailing-SL [Manual Build]",
+   "96f7cb9100f0": "Liquidity Sweep + Engulfing Candle (Loose) [Manual Build]",
+   "99fbf2454f8a": "SMA-Alignment Strategy (Approximate - ZIP Indicator Excluded) [Manual Build]",
+   "b36687e8401a": "Daily Liquidity Scalping Strategy [Manual Build]",
+   "bddde91aee6d": "Liquidity Sweep Multi-Confirmation [Manual Build]",
+   "beab3636067e": "Ichimoku 15m Trailing-SL [Manual Build]",
+   "c502890cdef2": "Dumb Money Concepts -- Combined Confirmation [Manual Build]",
+   "ca0777badd9f": "Ichimoku 1h Indicator-Exit [Manual Build]",
+   "d781b37694ef": "Ichimoku 1d Indicator-Exit [Manual Build]",
+   "df643d86c987": "FVG Momentum Pullback (Structure) [Manual Build]",
+   "e25028146948": "Heikin Ashi Trend Reversal [Manual Build]",
+   "e2d090ed4ff4": "Fibonacci Golden Zone Retracement [Manual Build]",
+   "e636f066f17e": "Support/Resistance + Liquidity Sweep (Fixed-RR) [Manual Build]",
+   "eba4cc77ee31": "Candle Range Theory (Strict) [Manual Build]",
+   "edb442d731aa": "FVG Pure + Inverse FVG (Fixed 1:2) [Manual Build]",
+   "f4bfea4e22e0": "SAR + SMC (CISD Entry) [Manual Build]",
+   "ST-PB4H": "ST-PB4H",
+   "ST-BR4H": "ST-BR4H"
+  },
+  "after_fees": true,
+  "few_hi": "Data kam hai - nateeja bharosemand nahi",
+  "note": "Leaderboard = what happened in paper trading. It is NOT a recommendation and changes nothing in MAIN."
+ },
+ "error": null,
+ "ts": "2026-11-20T14:09:53.867376+00:00"
+}

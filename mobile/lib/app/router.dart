@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/ggm/ggm_screens.dart';
 import '../features/home/home_screen.dart';
 import '../features/journal/journal_screen.dart';
 import '../features/lab/lab_screen.dart';
@@ -30,6 +31,7 @@ GoRouter buildRouter(Ref ref) {
       GoRoute(path: '/tour', builder: (_, __) => const TourScreen()),
       GoRoute(path: '/search', builder: (_, __) => const SearchScreen()),
       GoRoute(path: '/changes', builder: (_, __) => const ChangesScreen()),
+      GoRoute(path: '/replay/:id', builder: (_, s) => TradeReplayScreen(id: s.pathParameters['id']!)),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _Shell(shell: shell),
         branches: [
@@ -55,13 +57,22 @@ GoRouter buildRouter(Ref ref) {
               GoRoute(path: 'readiness', builder: (_, __) => const ReadinessScreen()),
               GoRoute(path: 'risk', builder: (_, __) => const RiskScreen()),
               GoRoute(path: 'ledger', builder: (_, __) => const LedgerScreen()),
+              GoRoute(path: 'scorecard', builder: (_, __) => const ScorecardScreen()),
+              GoRoute(path: 'leaderboard', builder: (_, __) => const LeaderboardScreen()),
+              GoRoute(path: 'heatmap', builder: (_, __) => const HeatmapScreen()),
               GoRoute(path: 'compare', builder: (_, s) => CompareScreen(a: s.uri.queryParameters['a'] ?? 'LAB-1', b: s.uri.queryParameters['b'] ?? 'LAB-2')),
             ]),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: '/lab', builder: (_, __) => const LabScreen(), routes: [
               GoRoute(path: 'wallets', builder: (_, __) => const LabWalletsScreen(), routes: [
-                GoRoute(path: ':id', builder: (_, s) => LabWalletDetailScreen(id: s.pathParameters['id']!)),
+                GoRoute(path: ':id', builder: (_, s) => LabWalletDetailScreen(id: s.pathParameters['id']!), routes: [
+                  GoRoute(path: 'strategies', builder: (_, s) => GgmLabDetailScreen(id: s.pathParameters['id']!)),
+                ]),
+              ]),
+              GoRoute(path: 'custom', builder: (_, __) => const CustomLabScreen(), routes: [
+                GoRoute(path: 'new', builder: (_, __) => const NewCustomLabScreen()),
+                GoRoute(path: ':id', builder: (_, s) => GgmLabDetailScreen(id: s.pathParameters['id']!)),
               ]),
             ]),
           ]),
@@ -80,6 +91,8 @@ GoRouter buildRouter(Ref ref) {
               GoRoute(path: 'help', builder: (_, __) => const HelpScreen()),
               GoRoute(path: 'alert-settings', builder: (_, __) => const AlertSettingsScreen()),
               GoRoute(path: 'backup', builder: (_, __) => const BackupScreen()),
+              GoRoute(path: 'ggm-alerts', builder: (_, __) => const GgmAlertsScreen()),
+              GoRoute(path: 'devices', builder: (_, __) => const DevicesScreen()),
             ]),
           ]),
         ],

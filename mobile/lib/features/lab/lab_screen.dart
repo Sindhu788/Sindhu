@@ -38,6 +38,18 @@ class LabScreen extends ConsumerWidget {
                 },
               ),
             ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.add_box_outlined),
+                title: Text(l.zCustomLab, style: const TextStyle(fontWeight: FontWeight.w600)),
+                subtitle: Text(l.zCustomLabSub),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  tapHaptic();
+                  context.go('/lab/custom');
+                },
+              ),
+            ),
             gap(),
             Text(l.labSub, style: TextStyle(color: Tok.mutedOf(context))),
             gap(),

@@ -661,5 +661,207 @@
         "type": "int"
       }
     }
-  }
+  },
+  "zEdgeTitle": "Edge status",
+  "zPass": "Pass strategies",
+  "zForwardDay": "Forward test: day {day}/{total}",
+  "@zForwardDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "zLabAfterFees": "LAB (after fees)",
+  "zVsBtc": "vs BTC {v}",
+  "@zVsBtc": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "zPerfTitle": "Performance (after fees)",
+  "zToday": "Today",
+  "zYesterday": "Yesterday",
+  "z7d": "7 days",
+  "z15d": "15 days",
+  "z1m": "1 month",
+  "zFew": "Too little data: not reliable",
+  "zSeparate": "MAIN, LAB and the forward test are always separate. All numbers after fees. Paper only.",
+  "zTradesLine": "{n} trades · win {win} · RR {rr} · PF {pf}",
+  "@zTradesLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "win": {
+        "type": "String"
+      },
+      "rr": {
+        "type": "String"
+      },
+      "pf": {
+        "type": "String"
+      }
+    }
+  },
+  "zPrevDelta": "{d} vs previous period",
+  "@zPrevDelta": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "zPerWallet": "Each LAB wallet",
+  "zScorecard": "Scorecard",
+  "zScorecardSub": "Every strategy before and after fees (report only)",
+  "zScorecardNote": "Report only: this never changes MAIN.",
+  "zPassOf": "Pass: {p} / {t}",
+  "@zPassOf": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      },
+      "t": {
+        "type": "int"
+      }
+    }
+  },
+  "zDailyGroup": "Daily allocation (S-A-vt, S43, S44)",
+  "zLibraryGroup": "42 library strategies",
+  "zBeforeAfter": "before {b} → after {a}",
+  "@zBeforeAfter": {
+    "placeholders": {
+      "b": {
+        "type": "String"
+      },
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "zFeeKillers": "Fee-killers",
+  "zFeeKillersSub": "Positive before fees, negative after",
+  "zLeaderboard": "Leaderboard",
+  "zLeaderboardSub": "Paper trades 7 / 30 / 90 days (not advice)",
+  "zNotAdvice": "What happened in paper trading. Not a recommendation.",
+  "zHeatmap": "Monthly heatmap",
+  "zHeatmapSub": "Each wallet's month after fees, streaks",
+  "zStreaks": "Longest win {w} · loss {l}",
+  "@zStreaks": {
+    "placeholders": {
+      "w": {
+        "type": "int"
+      },
+      "l": {
+        "type": "int"
+      }
+    }
+  },
+  "zAlertsTitle": "Alerts & Errors",
+  "zAlertsSub": "Alerts, errors, catch-ups, decay, breakers",
+  "zAll": "All",
+  "zReplay": "Trade replay",
+  "zEntry": "Entry",
+  "zExit": "Exit",
+  "zStopTarget": "Stop / target",
+  "zWhyOpen": "Why opened",
+  "zWhyClose": "Why closed",
+  "zNoCandles": "No candles from the exchange; trade details below.",
+  "zCustomLab": "Custom LAB wallets",
+  "zCustomLabSub": "Your own experiment wallets (paper)",
+  "zNoCustom": "No custom LAB wallet yet.",
+  "zNewLab": "New LAB wallet",
+  "zLabWarning": "LAB = experiment. These strategies did not pass validation. Results prove nothing. MAIN is not affected.",
+  "zName": "Name (3-40: letters, numbers, - _)",
+  "zBalance": "Starting balance (USD, paper, 10-10000)",
+  "zPickStrategies": "Strategies ({n} chosen)",
+  "@zPickStrategies": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "zSearch": "Search strategies",
+  "zCreate": "Create LAB wallet",
+  "zCreateConfirm": "Create {name} with {bal} USD (paper) and {n} strategies?",
+  "@zCreateConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "bal": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "zCreated": "LAB wallet created.",
+  "zErrName": "Name: 3-40 letters, numbers, - or _ (no spaces, not MAIN / LAB-1..5).",
+  "zErrBalance": "Starting balance must be 10-10000 USD.",
+  "zErrStrategies": "Pick at least 1 strategy.",
+  "zStrategiesTitle": "Strategies in this wallet",
+  "zStActive": "Active",
+  "zStManual": "Manually paused",
+  "zStDecay": "Auto-paused by decay monitor",
+  "zPauseStrategy": "Pause this strategy in {id}?",
+  "@zPauseStrategy": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "zResumeStrategy": "Resume this strategy in {id}?",
+  "@zResumeStrategy": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "zPauseStrategyBody": "New paper entries of this strategy stop in this wallet. Open trades close normally.",
+  "zDecayResumeBody": "The decay monitor paused it: {why}. Resuming removes this pause for ALL LAB wallets. Sure?",
+  "@zDecayResumeBody": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "zDone": "Done. Recorded and sent to Telegram.",
+  "zPause": "Pause",
+  "zResume": "Resume",
+  "zDevices": "Paired devices",
+  "zDevicesSub": "Last seen; stale after 30 days",
+  "zLastSeen": "last seen {when}",
+  "@zLastSeen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "zStale": "Stale",
+  "zRevoked": "Revoked",
+  "zWaking": "Server is waking up (free plan). Trying again in {s} s ({n}/6).",
+  "@zWaking": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "zResearchMore": "More research"
 }

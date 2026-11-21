@@ -2358,6 +2358,450 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{start}:00 to {end}:00 PKT'**
   String gQuietRange(int start, int end);
+
+  /// No description provided for @zEdgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge status'**
+  String get zEdgeTitle;
+
+  /// No description provided for @zPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass strategies'**
+  String get zPass;
+
+  /// No description provided for @zForwardDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward test: day {day}/{total}'**
+  String zForwardDay(int day, int total);
+
+  /// No description provided for @zLabAfterFees.
+  ///
+  /// In en, this message translates to:
+  /// **'LAB (after fees)'**
+  String get zLabAfterFees;
+
+  /// No description provided for @zVsBtc.
+  ///
+  /// In en, this message translates to:
+  /// **'vs BTC {v}'**
+  String zVsBtc(String v);
+
+  /// No description provided for @zPerfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance (after fees)'**
+  String get zPerfTitle;
+
+  /// No description provided for @zToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get zToday;
+
+  /// No description provided for @zYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get zYesterday;
+
+  /// No description provided for @z7d.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get z7d;
+
+  /// No description provided for @z15d.
+  ///
+  /// In en, this message translates to:
+  /// **'15 days'**
+  String get z15d;
+
+  /// No description provided for @z1m.
+  ///
+  /// In en, this message translates to:
+  /// **'1 month'**
+  String get z1m;
+
+  /// No description provided for @zFew.
+  ///
+  /// In en, this message translates to:
+  /// **'Too little data: not reliable'**
+  String get zFew;
+
+  /// No description provided for @zSeparate.
+  ///
+  /// In en, this message translates to:
+  /// **'MAIN, LAB and the forward test are always separate. All numbers after fees. Paper only.'**
+  String get zSeparate;
+
+  /// No description provided for @zTradesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} trades · win {win} · RR {rr} · PF {pf}'**
+  String zTradesLine(int n, String win, String rr, String pf);
+
+  /// No description provided for @zPrevDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'{d} vs previous period'**
+  String zPrevDelta(String d);
+
+  /// No description provided for @zPerWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Each LAB wallet'**
+  String get zPerWallet;
+
+  /// No description provided for @zScorecard.
+  ///
+  /// In en, this message translates to:
+  /// **'Scorecard'**
+  String get zScorecard;
+
+  /// No description provided for @zScorecardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every strategy before and after fees (report only)'**
+  String get zScorecardSub;
+
+  /// No description provided for @zScorecardNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Report only: this never changes MAIN.'**
+  String get zScorecardNote;
+
+  /// No description provided for @zPassOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass: {p} / {t}'**
+  String zPassOf(int p, int t);
+
+  /// No description provided for @zDailyGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily allocation (S-A-vt, S43, S44)'**
+  String get zDailyGroup;
+
+  /// No description provided for @zLibraryGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'42 library strategies'**
+  String get zLibraryGroup;
+
+  /// No description provided for @zBeforeAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'before {b} → after {a}'**
+  String zBeforeAfter(String b, String a);
+
+  /// No description provided for @zFeeKillers.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee-killers'**
+  String get zFeeKillers;
+
+  /// No description provided for @zFeeKillersSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive before fees, negative after'**
+  String get zFeeKillersSub;
+
+  /// No description provided for @zLeaderboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboard'**
+  String get zLeaderboard;
+
+  /// No description provided for @zLeaderboardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper trades 7 / 30 / 90 days (not advice)'**
+  String get zLeaderboardSub;
+
+  /// No description provided for @zNotAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened in paper trading. Not a recommendation.'**
+  String get zNotAdvice;
+
+  /// No description provided for @zHeatmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly heatmap'**
+  String get zHeatmap;
+
+  /// No description provided for @zHeatmapSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Each wallet\'s month after fees, streaks'**
+  String get zHeatmapSub;
+
+  /// No description provided for @zStreaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest win {w} · loss {l}'**
+  String zStreaks(int w, int l);
+
+  /// No description provided for @zAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts & Errors'**
+  String get zAlertsTitle;
+
+  /// No description provided for @zAlertsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts, errors, catch-ups, decay, breakers'**
+  String get zAlertsSub;
+
+  /// No description provided for @zAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get zAll;
+
+  /// No description provided for @zReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade replay'**
+  String get zReplay;
+
+  /// No description provided for @zEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get zEntry;
+
+  /// No description provided for @zExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get zExit;
+
+  /// No description provided for @zStopTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop / target'**
+  String get zStopTarget;
+
+  /// No description provided for @zWhyOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Why opened'**
+  String get zWhyOpen;
+
+  /// No description provided for @zWhyClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Why closed'**
+  String get zWhyClose;
+
+  /// No description provided for @zNoCandles.
+  ///
+  /// In en, this message translates to:
+  /// **'No candles from the exchange; trade details below.'**
+  String get zNoCandles;
+
+  /// No description provided for @zCustomLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom LAB wallets'**
+  String get zCustomLab;
+
+  /// No description provided for @zCustomLabSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own experiment wallets (paper)'**
+  String get zCustomLabSub;
+
+  /// No description provided for @zNoCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom LAB wallet yet.'**
+  String get zNoCustom;
+
+  /// No description provided for @zNewLab.
+  ///
+  /// In en, this message translates to:
+  /// **'New LAB wallet'**
+  String get zNewLab;
+
+  /// No description provided for @zLabWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'LAB = experiment. These strategies did not pass validation. Results prove nothing. MAIN is not affected.'**
+  String get zLabWarning;
+
+  /// No description provided for @zName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (3-40: letters, numbers, - _)'**
+  String get zName;
+
+  /// No description provided for @zBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting balance (USD, paper, 10-10000)'**
+  String get zBalance;
+
+  /// No description provided for @zPickStrategies.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategies ({n} chosen)'**
+  String zPickStrategies(int n);
+
+  /// No description provided for @zSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search strategies'**
+  String get zSearch;
+
+  /// No description provided for @zCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create LAB wallet'**
+  String get zCreate;
+
+  /// No description provided for @zCreateConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Create {name} with {bal} USD (paper) and {n} strategies?'**
+  String zCreateConfirm(String name, String bal, int n);
+
+  /// No description provided for @zCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'LAB wallet created.'**
+  String get zCreated;
+
+  /// No description provided for @zErrName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name: 3-40 letters, numbers, - or _ (no spaces, not MAIN / LAB-1..5).'**
+  String get zErrName;
+
+  /// No description provided for @zErrBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting balance must be 10-10000 USD.'**
+  String get zErrBalance;
+
+  /// No description provided for @zErrStrategies.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least 1 strategy.'**
+  String get zErrStrategies;
+
+  /// No description provided for @zStrategiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategies in this wallet'**
+  String get zStrategiesTitle;
+
+  /// No description provided for @zStActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get zStActive;
+
+  /// No description provided for @zStManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manually paused'**
+  String get zStManual;
+
+  /// No description provided for @zStDecay.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-paused by decay monitor'**
+  String get zStDecay;
+
+  /// No description provided for @zPauseStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause this strategy in {id}?'**
+  String zPauseStrategy(String id);
+
+  /// No description provided for @zResumeStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume this strategy in {id}?'**
+  String zResumeStrategy(String id);
+
+  /// No description provided for @zPauseStrategyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New paper entries of this strategy stop in this wallet. Open trades close normally.'**
+  String get zPauseStrategyBody;
+
+  /// No description provided for @zDecayResumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The decay monitor paused it: {why}. Resuming removes this pause for ALL LAB wallets. Sure?'**
+  String zDecayResumeBody(String why);
+
+  /// No description provided for @zDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. Recorded and sent to Telegram.'**
+  String get zDone;
+
+  /// No description provided for @zPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get zPause;
+
+  /// No description provided for @zResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get zResume;
+
+  /// No description provided for @zDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired devices'**
+  String get zDevices;
+
+  /// No description provided for @zDevicesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen; stale after 30 days'**
+  String get zDevicesSub;
+
+  /// No description provided for @zLastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'last seen {when}'**
+  String zLastSeen(String when);
+
+  /// No description provided for @zStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Stale'**
+  String get zStale;
+
+  /// No description provided for @zRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked'**
+  String get zRevoked;
+
+  /// No description provided for @zWaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Server is waking up (free plan). Trying again in {s} s ({n}/6).'**
+  String zWaking(int s, int n);
+
+  /// No description provided for @zResearchMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More research'**
+  String get zResearchMore;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

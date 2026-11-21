@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "data": {
+  "forward_day": 0,
+  "forward_days_total": 90,
+  "edge_line": "Pass strategies: 0/45 | Forward test: day 0 | LAB (after fees): +0.36%",
+  "passing": 0,
+  "total": 45,
+  "today": {
+   "main_pnl": 0,
+   "lab_pnl": 0,
+   "main_trades": 0,
+   "lab_trades": 0
+  },
+  "paper_only": true
+ },
+ "error": null,
+ "ts": "2026-11-20T14:09:56.758599+00:00"
+}

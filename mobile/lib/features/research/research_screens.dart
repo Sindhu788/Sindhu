@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/charts.dart';
 import '../../widgets/common.dart';
 import '../../widgets/grand_widgets.dart';
+import '../ggm/ggm_screens.dart';
 import 'export.dart';
 
 /// Grand plan research + risk screens (read-only). Every screen: pull to refresh, "last updated", offline cache, explain buttons.
@@ -44,6 +45,7 @@ class ResearchHubScreen extends ConsumerWidget {
               },
             ),
           ),
+        const GgmResearchLinks(),
         ResearchNote(l.gResearchOnly),
       ]),
     );

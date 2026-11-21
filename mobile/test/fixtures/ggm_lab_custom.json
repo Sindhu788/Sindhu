@@ -1,0 +1,66 @@
+{
+ "ok": true,
+ "data": {
+  "id": "LAB-c0ffee01",
+  "kind": "custom",
+  "name": "phone-lab",
+  "paper_only": true,
+  "rule": "owner-made experiment",
+  "snapshot_id": null,
+  "created_at": "2026-11-20 14:09:40",
+  "exit_profile": "none",
+  "status": "active",
+  "status_chip": "Active",
+  "paused_why": null,
+  "start_cash": 150.0,
+  "equity": 150.0,
+  "pnl": 0.0,
+  "pnl_pct": 0.0,
+  "open_positions": 0,
+  "stats": {
+   "closed_trades": 0,
+   "win_pct": null,
+   "profit_factor": null,
+   "net_pnl": 0,
+   "fees": 0,
+   "gross_pnl": 0,
+   "fee_drag_pct_of_gross": null
+  },
+  "max_drawdown_pct": -0.0,
+  "members": [
+   {
+    "strategy_id": "0113516effdb",
+    "name": "Donchian LWTI Volume Confluence [Manual Build]",
+    "verdict": "FAILED",
+    "backtest_win_pct": null,
+    "backtest_trades": null,
+    "paper_trades": 0,
+    "paper_pnl": 0.0,
+    "open_positions": 0,
+    "status": "manual",
+    "status_text": "Manually paused",
+    "status_reason": "Manually paused by fixture at 2026-11-20 14:09:40",
+    "signal": "backtest-only - no live signal source"
+   }
+  ],
+  "open": [],
+  "equity_curve": [
+   {
+    "t": "2026-11-20 14:09:40",
+    "equity": 150.0
+   }
+  ],
+  "drawdown_curve": [
+   {
+    "t": "2026-11-20 14:09:40",
+    "dd_pct": 0.0
+   }
+  ],
+  "last_activity": null,
+  "disclaimer_hi": "LAB = experiment. In strategies ne test pass nahi kiya. Is wallet ke nateeje kuch sabit nahi karte. MAIN par koi asar nahi.",
+  "disclaimer_en": "LAB = experiment. These strategies did not pass validation. Results here prove nothing. MAIN is not affected.",
+  "research_note": "Research only. These groups describe past backtests; they are not evidence of future edge. Most tested strategies failed robustness checks."
+ },
+ "error": null,
+ "ts": "2026-11-20T14:09:59.958284+00:00"
+}

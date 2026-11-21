@@ -5,10 +5,12 @@ import 'package:go_router/go_router.dart';
 import '../../app/providers.dart';
 import '../../core/theme.dart';
 import '../../data/grand.dart';
+import '../../data/ggm.dart';
 import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/brain.dart';
 import '../../widgets/common.dart';
+import '../ggm/ggm_screens.dart';
 import '../usability/usability.dart';
 
 /// Home: the animated brain panel, system state, market gate, why there are no trades (plain words), today's cards, the
@@ -54,11 +56,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ref.invalidate(healthProvider);
           ref.invalidate(todayProvider);
           ref.invalidate(regimeProvider);
+          ref.invalidate(ggmEdgeProvider);
+          ref.invalidate(ggmPerfProvider);
           await ref.refresh(homeProvider.future).then((_) {});
         },
         builder: (context, h) => [
           if (h.demo) Text(l.demo, style: TextStyle(color: Tok.warnOf(context), fontWeight: FontWeight.w700)),
           const TodayCard(),
+          if (flagOn(ref, 'ggm_edge_card')) ...[const EdgeCard(), gap()],
+          if (flagOn(ref, 'ggm_perf_strip')) ...[const PerfStrip(), gap()],
           const FavouritesRow(),
           SectionCard(
             child: Column(children: [

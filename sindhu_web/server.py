@@ -30,7 +30,7 @@ from sindhu_web.api import (
     risk_department as risk_department_api, memory_core as memory_core_api,
     dashboard_scores as dashboard_scores_api, project_meta as project_meta_api,
     time_machine as time_machine_api, timeline_compare as timeline_compare_api,
-    report_builder as report_builder_api, ops_checks as ops_checks_api, wallet as wallet_api, summary as summary_api, v2_pages as v2_pages_api, private_access_api, brain_v4 as brain_v4_api, results_v4 as results_v4_api, whatif_v5 as whatif_v5_api, wallets_v5 as wallets_v5_api, lab_web as lab_web_api, ggm as ggm_api, school_v6 as school_v6_api, school_cards_v6 as school_cards_v6_api, g2_v7 as g2_v7_api, p13_lab as p13_lab_api, mobile_v1 as mobile_v1_api, m1_ops as m1_ops_api,
+    report_builder as report_builder_api, ops_checks as ops_checks_api, wallet as wallet_api, summary as summary_api, v2_pages as v2_pages_api, private_access_api, brain_v4 as brain_v4_api, results_v4 as results_v4_api, whatif_v5 as whatif_v5_api, wallets_v5 as wallets_v5_api, lab_web as lab_web_api, ggm as ggm_api, mobile_ggm as mobile_ggm_api, school_v6 as school_v6_api, school_cards_v6 as school_cards_v6_api, g2_v7 as g2_v7_api, p13_lab as p13_lab_api, mobile_v1 as mobile_v1_api, m1_ops as m1_ops_api,
 )
 
 _STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
@@ -323,7 +323,7 @@ def create_app():
                    incidents_api.router, weekly_snapshot_api.router, infra_weekly_digest_api.router,
                    self_learning_api.router, risk_department_api.router, memory_core_api.router,
                    dashboard_scores_api.router, project_meta_api.router, time_machine_api.router,
-                   timeline_compare_api.router, report_builder_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router, private_access_api.router, brain_v4_api.router, results_v4_api.router, whatif_v5_api.router, wallets_v5_api.router, lab_web_api.router, ggm_api.router, school_v6_api.router, school_cards_v6_api.router, g2_v7_api.router, p13_lab_api.router, mobile_v1_api.router, m1_ops_api.router):
+                   timeline_compare_api.router, report_builder_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router, private_access_api.router, brain_v4_api.router, results_v4_api.router, whatif_v5_api.router, wallets_v5_api.router, lab_web_api.router, ggm_api.router, mobile_ggm_api.router, school_v6_api.router, school_cards_v6_api.router, g2_v7_api.router, p13_lab_api.router, mobile_v1_api.router, m1_ops_api.router):
         app.include_router(router)
     from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18 (same export as Cloud, behind login)
     app.include_router(_backup_v3.router)
