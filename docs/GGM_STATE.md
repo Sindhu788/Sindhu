@@ -71,3 +71,8 @@ Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1`, push
 | M5 | DONE | docs/MOBILE_DECISIONS.md decisions 55-61 |
 | M8 | in progress | 1.2.0+5, docs/RELEASE_NOTES_1.2.0.md; CI release next |
 | M9 | BLOCKED | push needs the owner's Firebase setup |
+| CI-2 | DONE | mobile CI 44879754189 failed 2 tests (test-side: lazily built button off-screen; update-check fixture "1.2.0" no longer newer than the 1.2.0 build) -> fixed; CI 44880477016 mobile green (9m49s) + 44880477027 tests green |
+| Q1-anon | PASS | publishable (anon) key REST read on ggm_preregistrations, research_candles_daily, ggm_crash_reports, wallet_positions, lab_trades -> 401 (42501) each |
+| Q1-secrets | PASS | secret-pattern scan of GGM commits (693be7a~1..HEAD) and of all history (+ lines, all branches): 0 hits |
+| Q1-deps | PASS (after fix) | pip-audit requirements-cloud: 6 advisories in urllib3 / certifi / multidict (pinned by ccxt 4.5.78) -> ccxt 4.5.93 + urllib3 2.8.0, certifi 2026.11.20, multidict 6.9.1; exchange tests 76 passed; pip-audit: no known vulnerabilities |
+| M8 | in progress | tag mobile-v1.2.0 on e887b6b pushed; signed release workflow running |
