@@ -515,3 +515,17 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .ggm-wl { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
 .ggm-wl li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: var(--fs-13); }
 @media (max-width: 640px) { .ggm-row { grid-template-columns: 1fr; } .ggm-edge-b .btn { margin-left: 0; } }
+
+/* NX N6 Chart Lab (shadow): banner, two-column grid that stacks at phone width, full-screen mode */
+.cl-banner { display: block; margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--warn, #b45309); border-radius: 8px; background: rgba(180, 83, 9, .12); font-size: var(--fs-13, 13px); }
+.cl-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3, 12px); margin: 10px 0; }
+@media (max-width: 800px) { .cl-grid { grid-template-columns: minmax(0, 1fr); } }
+.cl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--fs-13, 13px); }
+.cl-list li { overflow-wrap: anywhere; }
+.cl-wrap { height: min(62vh, 560px); }
+@media (max-width: 600px) { .cl-wrap { height: 340px; } }
+.cl-root:fullscreen, .cl-root.cl-full { background: var(--surface-1, var(--bg, #0b0f14)); overflow: auto; padding: 8px; }
+.cl-root.cl-full { position: fixed; inset: 0; z-index: 90; }
+.cl-root:fullscreen .cl-wrap, .cl-root.cl-full .cl-wrap { height: 68vh; }
+.cl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cl-bar select { max-width: 100%; }

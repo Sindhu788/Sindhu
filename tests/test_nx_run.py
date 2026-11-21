@@ -75,3 +75,15 @@ def test_prereg_hash_guard_matches_recorded():
     rec = open(R.SHAFILE, encoding="utf-8").read().split()[0]
     assert rec == R._norm_sha(R.PREREG)
     assert os.path.exists(R.PREREG)
+
+
+def test_random_timing_parallel_equals_serial():
+    from concurrent.futures import ProcessPoolExecutor
+    P = _panel(n=400)
+    mask = R.eligible(P)
+    T, reb, band = R.build(P, None, mask)["P3"]
+    serial = R.random_timing(P, T, reb, band, ("2020-06-01", "2021-01-31"), 0.0, 0.0, n=4)
+    with ProcessPoolExecutor(max_workers=2) as ex:
+        par = ex.submit(R.random_timing, P, T, reb, band, ("2020-06-01", "2021-01-31"), 0.0, 0.0, 4).result()
+    assert par == serial
+

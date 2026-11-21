@@ -284,11 +284,13 @@ def stage_main(prereg):
         res[name] = r
         print("done", name, round(st.get("sharpe", 0), 2), round(st.get("total", 0), 2), round(time.time() - t0), "s", flush=True)
     # random timing (6 registered variants) and PBO over the 15 counted series
-    for name in VARIANTS:
-        T, reb, band = defs[name]
-        s = res[name]["stats"]
-        res[name]["random_timing"] = random_timing(P, T, reb, band, MAIN_WIN, s["sharpe"], s["total"])
-        print("random", name, res[name]["random_timing"]["sharpe_pctile"], flush=True)
+    # performance only (same maths, same per-variant seed, identical numbers to a serial run - tests/test_nx_run.py): variants in parallel processes
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(max_workers=min(5, os.cpu_count() or 2)) as ex:
+        futs = {name: ex.submit(random_timing, P, *defs[name], MAIN_WIN, res[name]["stats"]["sharpe"], res[name]["stats"]["total"]) for name in VARIANTS}
+        for name in VARIANTS:
+            res[name]["random_timing"] = futs[name].result()
+            print("random", name, res[name]["random_timing"]["sharpe_pctile"], round(time.time() - t0), "s", flush=True)
     M = pd.DataFrame(mat).dropna(how="any")
     pbo = O.pbo_cscv(M.to_numpy(), n_splits=16)
     out = {"prereg": prereg, "window": MAIN_WIN, "n_trials": N_TRIALS, "benchmarks": bm, "variants": res,

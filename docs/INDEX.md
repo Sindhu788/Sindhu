@@ -32,6 +32,11 @@ pre-registrations), `book/` + `book_assets/` (the SINDHU book), `school/`, `stra
 | WEB_PAGES.md | Web page audit, groups, old -> new mapping, 360 px check |
 | research/SCORECARD.md | Strategy scorecard before / after fees, fee-killers (report only) |
 | research/DATA_QUALITY.md | Bitstamp / Coinbase daily history quality (cut-off 2026-11-04) |
+| research/RESEARCH_BRIEF_2026-11-21.md | NX research brief, what is UNVERIFIED, decisions, daily/weekly rhythm |
+| research/PROTOCOL_V2.md, PREREG_NX.md, TRIAL_COUNTER.json, DAILY_DATA_STATUS.md | NX protocol, pre-registration, trial counter (N=87), forward daily data |
+| RELIABILITY.md | Sleep/wake behaviour, external scan trigger, heartbeat, safe-stop tests, nightly encrypted backup |
+| CHART_LAB.md | Chart Lab (SHADOW) owner guide |
+| NX_PLAN.md, NX_STATE.md | NX plan and resume state |
 
 ## Research, backtests, pre-registrations
 | doc | what it is |

@@ -1,6 +1,6 @@
 # NX state (resume file)
 
-**NEXT STEP:** deploy dep-dc0qdh7b9u1s73bqhurg (commit b842d39: N4+N5) -> verify /health 200, 10 min clean logs, hashes; then N4.5 lockbox + report (when NX_RESULTS_main.json exists), then N6 Chart Lab.
+**NEXT STEP:** commit N6, push + deploy check; N4.5 lockbox + report once docs/research/NX_RESULTS_main.json exists (main run still computing stats); then N7 docs/book, N8 final.
 Hub folder is `D:\SINDHU_HUB` (not `D:\SINDHU`: Windows is case-insensitive, `D:\SINDHU` IS the repo `D:\sindhu`).
 
 Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1` (branch h1-deploy2), push `HEAD:codex/trading-intelligence`.
@@ -35,3 +35,10 @@ Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1` (bran
 | N5.3 | PARTIAL | `scripts/pc/db_backup.py` encryption round trip VERIFIED (selftest ok); live backup + scratch-schema restore drill NOT VERIFIED (no DATABASE_URL here; OWNER_TODO NX-5) |
 | N5.4 | DONE (unit level) | stale feed / exchange failure / DB outage / scan-failure streak / `_open_if_allowed` rejection tests; real outage NOT induced (NOT VERIFIED live) |
 | N5.5 | DONE | `docs/RELIABILITY.md`; daily heartbeat flag `nx_heartbeat` ON; cold-start screens checked by code reading only (NOT VERIFIED on a phone) |
+| N5 deploy | VERIFIED | commit b842d39 live (dep-dc0qdh7b9u1s73bqhurg 14:13:52 UTC), /health 200 at 14:24 and 14:3x, Render error-level logs 14:13-14:24 UTC = 0 lines, MAIN hash 8a63edc1... and tracker hash 5d87d9da... identical before and after, `/api/mobile/v1/app_version` latest 1.1.0 |
+| N6.1-N6.3 | DONE (local) | `paper_trading/chartlab.py`, `sindhu_web/api/chartlab.py` (owner only), `pages_chartlab.js` (Advanced > Research), flag `chartlab_shadow` ON / `chartlab_autoscan` OFF; reuses frozen School detectors; label "SHADOW - signals only, no trades" |
+| N6.4 | DONE | `sql/nx_chartlab.sql` + rollback: create -> RLS true, anon/authenticated grants 0, rollback drops it (tested in one transaction on the live DB, net zero) |
+| N6.5 | DONE | tests/test_chartlab.py 9 passed incl. no-repaint (600 vs 900 candles: sweep/OB/FVG/candle/regime identical, >100 annotations compared; signals keep entry/stop/target). Finding: S/R levels re-cluster as touches accumulate (3 of 26 levels differ) -> shown only as "current levels", excluded from the no-repaint claim (docs/CHART_LAB.md) |
+| N6.6 | DONE | Playwright `scripts/pc/chartlab_qa.py` 1280 and 360 px x dark and light: banner, chart canvas, 6-item checklist, no horizontal scroll, 0 page errors; scanner + shadow log clicked live on dev server (real exchange candles): 51 logged, 17 closed -> "too few (<30)" warning shown. Screenshots in D:\sindhu_releases.2.0\screenshots\chartlab_*.png |
+| N6.7 | DONE | `docs/CHART_LAB.md` (Hinglish owner guide). Not in the web demo (separate app). Real-phone check NOT VERIFIED |
+
