@@ -58,3 +58,10 @@ Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1`, push
 | L7 | DONE | scripts/pc/disk_check.ps1 (warn < 20 GB); D: 29.1 GB free |
 | L8 | DONE | docs/INDEX.md (180 docs grouped) |
 | L9 | DONE | dev_local_server.py + Playwright scripts documented as the standard safe UI test path |
+| B1 | pending | book addendum (21 Nov) |
+| B2 | pending | |
+| B3 | pending | |
+| B4 | pending | |
+| B5 | pending | |
+| R3 | DONE (local) / deploy pending | research/ggm/history.py: Bitstamp + Coinbase daily for BTC ETH XRP LTC BCH ADA SOL up to 2026-11-04 (BTC from 2011-08-18), 43,424 rows in D:\sindhu_research_data\daily; docs/research/DATA_QUALITY.md: 0 non-positive, 0 after cut-off, cross-exchange disagreement 0.05-0.50 % of days (flag/drop rule); table research_candles_daily (RLS, CHECK day <= 2026-11-04) filled by the server itself (paper_trading/ggm_history_sync.py, once per day until complete) |
+| CI-1 | FIXED | CI 44721925840 failed 1 test (guard: research code may not contain the sealed table's name; history.py docstring named it) -> wording fixed; tests/test_mobile_p1.py 33 passed |

@@ -1,6 +1,6 @@
 """GGM R3: longer daily history for the majors from two more free exchange sources (Bitstamp, Coinbase), plus data-quality checks.
 Research data only. Hard cut-off: the last day kept is CUTOFF_DAY = 2026-11-04, because everything from 2026-11-05 belongs to the sealed fresh
-data (paper_trading/m1_fresh.py) that research must not see. Nothing here reads market_candles_fresh.
+data (paper_trading/m1_fresh.py) that research must not see. Nothing here reads the sealed table.
 
 Output (local research store, never deleted): D:\\sindhu_research_data\\daily\\<exchange>\\<SYMBOL>.csv
 Upload rows to Supabase table research_candles_daily (RLS ON, no anon grants; sql/ggm.sql) with scripts/ggm_upload_history.py (prints SQL
@@ -109,6 +109,11 @@ def download():
     done = {}
     for sym in MAJORS:
         for ex, fn in (("bitstamp", bitstamp), ("coinbase", coinbase)):
+            have = load(ex, sym)
+            if have and max(have) == CUTOFF_DAY:            # resume: already complete up to the cut-off
+                done[f"{ex}:{sym}"] = f"{len(have)} days (already complete)"
+                print(ex, sym, done[f"{ex}:{sym}"], flush=True)
+                continue
             try:
                 rows = fn(sym)
             except Exception as e:
