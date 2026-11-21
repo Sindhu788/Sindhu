@@ -1,0 +1,51 @@
+name,size_mb,files,modified,newest_file,kind,class,why
+.pnpm-store,0.4,60,2026-10-11,2026-10-11,folder,NOT-SINDHU,"list only, never touch"
+agency,766.8,27941,2026-10-16,2026-11-21,git-repo,NOT-SINDHU,"list only, never touch"
+dev,17162.1,72473,2026-11-19,2026-11-21,folder,NOT-SINDHU,"tools (flutter, gh) used by SINDHU builds; never touch"
+freellmapi,460.4,40115,2026-11-08,2026-11-08,git-repo,NOT-SINDHU,"list only, never touch"
+new,0.0,0,2026-10-17,,folder,NOT-SINDHU,"list only, never touch"
+New folder (2),0.0,0,2026-11-08,,folder,NOT-SINDHU,"list only, never touch"
+node22,99.1,2032,2026-11-08,2026-10-20,folder,NOT-SINDHU,"list only, never touch"
+sindhu,36725.9,19245,2026-11-21,2026-11-21,git-repo,LIVE,main git repo (D:\SINDHU is the same folder: Windows ignores letter case)
+sindhu_backup_day4,14.9,50,2026-11-04,2026-11-04,backup,LIVE,backup referenced by scripts
+sindhu_backup_phase0,11257.1,343,2026-11-05,2026-11-06,backup,LIVE,backup referenced by scripts (kept copy of sindhu.db)
+sindhu_backup_venv_20261104,461.5,13338,2026-11-03,2026-11-03,venv+backup,LIVE,venv backup referenced by scripts
+sindhu_backups,21.2,4,2026-11-06,2026-11-06,backup,LIVE,backups referenced by scripts
+sindhu_clean,44.6,2187,2026-11-09,2026-11-16,git-worktree,REVIEW,"not classified, check by hand"
+sindhu_data,1140.4,3560,2026-11-05,2026-11-06,data,LIVE,data folder used by scripts
+sindhu_g1,49.9,2110,2026-11-17,2026-11-17,git-worktree,LIVE,worktree with 15 uncommitted files
+sindhu_g1_cache,4.8,147,2026-11-17,2026-11-17,cache,SAFE-ARCHIVE,cache of an old run (recreatable); not referenced by scripts (verify before move)
+sindhu_g1_run,1141.3,3198,2026-11-18,2026-11-18,run-output,REVIEW,run output; check references before archiving
+sindhu_g2,49.8,2103,2026-11-17,2026-11-17,git-worktree,REVIEW,"not classified, check by hand"
+sindhu_h1,81.1,3675,2026-11-21,2026-11-21,git-worktree,LIVE,deploy worktree (push goes from here)
+SINDHU_HUB,22.0,3,2026-11-21,2026-11-21,folder,LIVE,new owner hub (junctions + outbox)
+sindhu_keys,0.0,0,2026-11-20,,folder,LIVE,SIGNING KEYS - never move/copy/sync (owner: USB backup) (not walked (secret folder))
+sindhu_m1,2505.1,4961,2026-11-18,2026-11-19,git-worktree,LIVE,"mobile worktree, 2 uncommitted files"
+sindhu_m2,140.4,3762,2026-11-20,2026-11-21,git-worktree,LIVE,working worktree (this session)
+sindhu_m_run,1.4,17,2026-11-18,2026-11-18,run-output,REVIEW,run output; check references before archiving
+sindhu_merge,23.5,1514,2026-11-08,2026-11-08,git-worktree,LIVE,worktree with 66 uncommitted files
+sindhu_n1,53.7,2244,2026-11-18,2026-11-18,git-worktree,REVIEW,"not classified, check by hand"
+sindhu_older_data,27.2,190,2026-11-18,2026-11-18,data,REVIEW,"not classified, check by hand"
+sindhu_p12,54.3,2276,2026-11-18,2026-11-18,git-worktree,REVIEW,"not classified, check by hand"
+sindhu_p12_data,48.0,8939,2026-11-18,2026-11-18,data,REVIEW,"not classified, check by hand"
+sindhu_p13,54.9,2301,2026-11-18,2026-11-18,git-worktree,REVIEW,"not classified, check by hand"
+sindhu_p13_data,1.7,326,2026-11-18,2026-11-18,data,REVIEW,"not classified, check by hand"
+sindhu_p2,40.8,1870,2026-11-16,2026-11-17,git-worktree,REVIEW,"not classified, check by hand"
+sindhu_p3,48.1,2214,2026-11-16,2026-11-17,git-worktree,LIVE,"worktree, 1 commit not on deploy branch"
+sindhu_p4,47.9,1944,2026-11-17,2026-11-17,git-worktree,REVIEW,"not classified, check by hand"
+sindhu_p4_cache,4.8,147,2026-11-17,2026-11-17,cache,SAFE-ARCHIVE,cache of an old run (recreatable); not referenced by scripts (verify before move)
+sindhu_p4_dev2,0.7,14,2026-11-17,2026-11-17,folder,REVIEW,"not classified, check by hand"
+sindhu_recovery,11.3,1314,2026-11-03,2026-11-03,git-worktree,REVIEW,"not classified, check by hand"
+sindhu_releases,654.3,392,2026-11-21,2026-11-21,folder,LIVE,app releases (APK/AAB)
+sindhu_research_data,2.4,15,2026-11-21,2026-11-21,data,LIVE,research data used by scripts
+sindhu_runtime,239.1,8385,2026-11-09,2026-11-20,run-output,LIVE,runtime data + old worktree (old_c035ca3)
+sindhu_s1,52.0,2191,2026-11-17,2026-11-18,git-worktree,REVIEW,"not classified, check by hand"
+sindhu_school_run,112.3,224,2026-11-17,2026-11-18,run-output,REVIEW,run output; check references before archiving
+sindhu_school_run_smoke,4.3,6,2026-11-17,2026-11-17,run-output,REVIEW,run output; check references before archiving
+sindhu_suites,0.6,52,2026-11-18,2026-11-18,folder,REVIEW,"not classified, check by hand"
+sindhu_venv,468.1,13427,2026-11-03,2026-11-04,venv,LIVE,"older venv, scripts may reference it"
+sindhu_venv_bt,600.1,15924,2026-11-18,2026-11-18,venv,LIVE,"backtest venv, scripts may reference it"
+sindhu_venv_data,227.0,7045,2026-11-05,2026-11-05,venv+data,LIVE,data venv (pyarrow)
+sindhu_venv_stable,478.4,14346,2026-11-03,2026-11-21,venv,LIVE,"main Python venv (pytest, playwright, pypdf)"
+sindhu_wtA,46.1,2206,2026-11-16,2026-11-17,git-worktree,REVIEW,"not classified, check by hand"
+skills,0.2,25,2026-11-21,2026-11-21,folder,REVIEW,unclear; not referenced by SINDHU code

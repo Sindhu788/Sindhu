@@ -1,0 +1,28 @@
+# NX state (resume file)
+
+**NEXT STEP:** push (merge via D:\sindhu_h1) the N1-N3 commits incl. the `/app_version` revert to 1.1.0 (live still says 1.2.0), then deploy check (health 200, 10 min logs, MAIN/tracker hashes), then N4.1 (research_candles_daily).
+Hub folder is `D:\SINDHU_HUB` (not `D:\SINDHU`: Windows is case-insensitive, `D:\SINDHU` IS the repo `D:\sindhu`).
+
+Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1` (branch h1-deploy2), push `HEAD:codex/trading-intelligence`.
+
+## GGM leftovers (checked 21 Nov 2026 13:05 UTC)
+- Deploy 82207e6 live: /health 200 (curl), `/app_version` returns latest 1.2.0 (conflicts with NX N3.4; revert edited locally, needs push).
+
+## Items
+| ID | status | evidence |
+|---|---|---|
+| N1 | BLOCKED (outbox ready) | Book PDF opens: 287 pages, 21,962,009 B, mtime 2026-11-21 14:52 (pypdf). `TELEGRAM_BOT_TOKEN` / `OWNER_CHAT_ID` NOT set for this Windows user (env user/machine/process all false, no env file). Book + "what is next" message queued in `D:\SINDHU_HUB\_outbox`. Sender `scripts/tg_send.py`, `scripts/notify.py` (tests/test_tg_send.py 3 passed). Owner steps: OWNER_TODO "NX-1". Flush: `python scripts/tg_send.py --flush`. |
+| N2.1 | DONE | `docs/FOLDER_INVENTORY.csv` (50 folders, 75.5 GB walked, classes LIVE/SAFE-ARCHIVE/REVIEW/NOT-SINDHU; `sindhu_keys` not walked); script `scripts/pc/folder_inventory.py` |
+| N2.2 | DONE (deviation) | Hub `D:\SINDHU_HUB` with 1_Code..9_Archive + README.txt. Name differs from spec because `D:\SINDHU` == `D:\sindhu` (case-insensitive; would have put folders inside the git repo) |
+| N2.3 | DONE | 40 junctions (`docs/FOLDER_JUNCTIONS.csv`, `scripts/pc/hub_setup.ps1`); no LIVE folder moved |
+| N2.4 | DONE | `D:\sindhu_keys`: no junction points to it (0 found), outside every git repo (git: "outside repository"), not under OneDrive folder `C:\Users\sindh\OneDrive`, attributes plain Directory; hub `3_Keys` holds only a README note. USB backup = OWNER_TODO #1 |
+| N2.5 | DONE | 2 SAFE-ARCHIVE moves (`sindhu_m_run` 17 files, `sindhu_school_run_smoke` 6 files; no code/Task Scheduler reference, git grep) -> `D:\SINDHU_HUB\9_Archive`; `docs/FOLDER_MOVES.csv`; after-move file counts and bytes match manifest; `scripts/pc/hub_undo.ps1 -DryRun` lists 42 steps (2 moves back + 40 rmdir) without error. Earlier 19 Nov plan (21 moves inside D:\sindhu\_ORGANIZE) was already done. Caches/g1_run etc. are referenced by code, so they stay (REVIEW/LIVE) |
+| N2.6 | DONE | `docs/WORKTREES.md` (21 worktrees, 13 safe-to-close, 614 MB); close script = existing `scripts/pc/close_safe_worktrees.ps1` (not run) |
+| N2.7 | DONE | `docs/FOLDER_MAP.md`, `docs/INDEX.md` updated |
+| N2.8 | DONE | worktree uncommitted counts unchanged (sindhu 10, g1 15, m1 2, merge 66, h1 0); `git worktree list` 21 entries; `scripts/dev_local_server.py` started ("Application startup complete", safe start); tests/test_tg_send.py 3 passed; Task Scheduler "SINDHU research data refresh" still points to existing `D:\sindhu_m2\scripts\pc\refresh_market_data.ps1`. D: free 29.1 GB (B0) -> 28.8 GB (moves were same-drive renames; the 0.3 GB difference is other work such as the release download and the 22 MB outbox copy). Zero deletes of user data (one scratch CSV I had generated 2 minutes earlier, `FOLDER_INVENTORY_raw.csv`, was removed because it held bogus zero sizes; noted for honesty) |
+| N3.1 | PARTIAL | docs/book commits a808c4e/7d074dd were already live (deploy 12:01 UTC); new NX commits (N1, N2, N3) still to push + deploy check |
+| N3.2 | DONE | `scripts/pc/apk_inspect.py` (stdlib, read-only) on v0.2.0, v1.0.0, v1.1.0, v1.2.0, demo: same package `com.sindhuintelligent.sindhu` (demo `.demo`), versionCode 2/3/4/5, minSdk 24, targetSdk 36, ABIs arm64-v8a+armeabi-v7a+x86_64, v2 signing only, cert SHA-256 `92:2C:42:81:...:F3:40:DD` == recorded upload key on all, alignment 0 bad (12 .so stored, 16 KB aligned), no testOnly/debuggable/split markers, zip test ok, v1.1.0 sha256 == SHA256SUMS. Report + ranked causes: `docs/APK_INSTALL_DIAGNOSIS.md`. Signature validity itself NOT VERIFIED locally (no apksigner; CI ran it) |
+| N3.3 | SKIPPED-WITH-REASON | no cause found in the build (evidence N3.2), so no v1.2.1 release; owner steps in OWNER_TODO NX-3; if the exact phone error shows a build cause, release v1.2.1 with v1+v3 signing and an arm64-only APK |
+| N3.4 | BLOCKED-WAITING | `/app_version` reverted to 1.1.0 in code (tests/test_mobile_ggm.py 8 passed); live still 1.2.0 until the push below deploys; stays 1.1.0 until owner confirms an install |
+| N3.5 | PARTIAL | 14 web screenshots (7 pages x 1280/360 px, dark) in `D:\sindhu_releases\1.2.0\screenshots` from the local dev server (isolated DB: empty/sample states, page errors 0); app screenshots NOT VERIFIED (CI cannot produce them without an emulator job) |
+| N3.6 | DONE | `scripts/book_pdf_check.py`: 287 pages, 244 bookmarks (48 top level), 26 links all with target, secret/e-mail pattern hits 0 |

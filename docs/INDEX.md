@@ -9,6 +9,10 @@ pre-registrations), `book/` + `book_assets/` (the SINDHU book), `school/`, `stra
 | doc | what it is |
 |---|---|
 | OWNER_TODO.md | Only what truly needs the owner, most important first |
+| FOLDER_MAP.md | D: drive map: hub `D:\SINDHU_HUB`, what every folder is (NX N2) |
+| FOLDER_INVENTORY.csv / FOLDER_JUNCTIONS.csv / FOLDER_MOVES.csv | Folder sizes + classes, hub shortcuts, the 2 archive moves (UNDO: scripts/pc/hub_undo.ps1) |
+| WORKTREES.md | All git worktrees: branch, ahead/behind, uncommitted, safe-to-close |
+| NX_PLAN.md / NX_STATE.md | Next master plan (NX) and its resume file |
 | OWNER_ONE_PAGE_HINGLISH.md | One page: how to run SINDHU without Claude |
 | INSTALL_ON_PHONE.md | Install the Android app (v1.1.0) |
 | RUNBOOK.md | Symptom -> check -> fix, copy-paste |
