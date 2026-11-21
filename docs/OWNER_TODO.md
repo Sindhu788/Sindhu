@@ -542,3 +542,18 @@ Poori detail: `docs/PRIVATE_ACCESS.md`. Ek waqt mein ek step, har step ke baad R
 3. **Smart App Control (your decision, optional):** Windows now blocks Flutter's build tools on this laptop, so builds and tests run on GitHub instead. Nothing is needed unless you want local builds again; I did not change it.
 4. Still open from P1: keystore backup (D:\sindhu_keys to 2 places), OWNER_CHAT_ID, cron (docs/CRON_SETUP.md), backup Storage bucket.
 5. Supabase anon key rotation: not needed now (see docs/SECURITY_RLS.md B5).
+
+## NX-4 (21 Nov 2026) - stop depending on a sleeping server (BLOCKED: needs your accounts; details in docs/RELIABILITY.md)
+1. On Render > Environment: make sure `SINDHU_CRON_SECRET` exists (32+ random characters; see docs/CRON_SETUP.md). Never paste it in chat.
+2. **Cloudflare Workers Cron (free, primary):** dash.cloudflare.com > Workers & Pages > Create > Worker > paste a 6-line `fetch("https://<your-render-url>/internal/nx/scan-trigger",{method:"POST",headers:{"X-Sindhu-Cron":SECRET}})` handler (SECRET as an encrypted Worker variable) > Settings > Triggers > Cron `*/5 * * * *`.
+3. **Supabase backup scheduler:** follow docs/CRON_SETUP.md but call `/internal/nx/scan-trigger` (SQL editor: `select cron.schedule('sindhu-nx-scan','*/5 * * * *', $$select net.http_post(url:='https://<your-render-url>/internal/nx/scan-trigger', headers:='{"X-Sindhu-Cron":"<secret>"}'::jsonb)$$);`).
+4. **Healthchecks.io (optional watchdog):** free account > new check "SINDHU daily" (period 1 day, grace 3 h) > tell me the ping URL later; I will wire the heartbeat to it.
+5. Only AFTER 2 or 3 works: Render > Environment > `SINDHU_FLAG_NX_SCAN_TRIGGER=on`. Until then the trigger stays OFF and nothing changes.
+6. Decision for you (no rush): Render paid plan (about 7 USD/month) removes sleeping altogether. Oracle free VM is NOT recommended (accounts get reclaimed). GitHub Actions only for nightly jobs.
+
+## NX-5 (21 Nov 2026) - nightly encrypted Supabase backup on this PC (BLOCKED: needs your DB URL)
+1. Supabase > Project settings > Database > Connection string (URI, "Session pooler") > copy.
+2. In PowerShell: `notepad $env:USERPROFILE\.sindhu\db.env` and write one line `DATABASE_URL=<paste>` > save. Never paste it in chat.
+3. Test: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_m2\scripts\pc\db_backup.py backup` then `... db_backup.py drill`.
+4. Copy `%USERPROFILE%\.sindhu\backup.key` to your USB with the Android keystore (without the key a backup cannot be opened).
+5. Nightly job: `powershell -NoProfile -ExecutionPolicy Bypass -File D:\sindhu_m2\scripts\pc\register_backup_task.ps1`.

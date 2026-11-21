@@ -44,6 +44,8 @@ FLAGS = {
     "t6_ruin": True, "t7_sizer": True, "t8_benchmarks": True, "t9_heatmap": True, "t10_savt_alert": True,
     "w1_catchup": True, "w4_lab_exit_profile": True, "w5_lab_shorts": False, "w8_alerts_page": True, "w9_restore_button": True,
     "m3_crash_reports": True, "ggm_history_sync": True, "ggm_daily_forward": True,
+    # NX (21 Nov 2026): the external scan trigger changes behaviour (wakes/starts scans) so it is OFF; the daily heartbeat is a read-only message
+    "nx_scan_trigger": False, "nx_heartbeat": True,
 }
 BREAKER = {"daily_loss_pct": 5.0, "dd_half_pct": 10.0, "dd_quarter_pct": 20.0}
 CUSUM_K, CUSUM_H, CUSUM_MIN_TRADES = 0.5, 5.0, 20
