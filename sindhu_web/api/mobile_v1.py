@@ -21,7 +21,7 @@ from sindhu_web import mobile_auth as MA
 router = APIRouter()
 BASE = "/api/mobile/v1"
 APP_MIN_VERSION = "0.1.0"
-APP_LATEST_VERSION = "1.2.0"
+APP_LATEST_VERSION = "1.1.0"
 DECISION_DATE = "2027-02-15"
 PAGE_SIZE = 20
 SNAP_TTL_S = 60
@@ -643,8 +643,8 @@ async def control_action(request: Request):
 
 
 # ------------------------------------------------------------------ Mobile P3 Part E: update check (public-safe, like /meta)
-RELEASE = {"latest_version": "1.2.0", "min_supported_version": APP_MIN_VERSION, "published_at": "2026-11-21",
-           "release_notes": "LAB controls + custom LAB, Edge card, performance strip, scorecard, leaderboard, heatmap, alerts, trade replay, widget lines, crash reports."}
+RELEASE = {"latest_version": "1.1.0", "min_supported_version": APP_MIN_VERSION, "published_at": "2026-11-20",
+           "release_notes": "Research hub (integrity, S43/S44, forward test, readiness, risk), today card, weather, search, voice summary, widget."}
 
 
 @router.get(BASE + "/app_version")
