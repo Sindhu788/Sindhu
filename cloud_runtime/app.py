@@ -77,7 +77,7 @@ from sindhu_web.api import timeline_compare as timeline_compare_api
 from sindhu_web.api import report_builder as report_builder_api
 from sindhu_web.api import activity as activity_api
 from sindhu_web.api import ops_checks as ops_checks_api
-from sindhu_web.api import wallet as wallet_api, private_access_api, brain_v4 as brain_v4_api, results_v4 as results_v4_api, whatif_v5 as whatif_v5_api, wallets_v5 as wallets_v5_api, lab_web as lab_web_api, ggm as ggm_api, mobile_ggm as mobile_ggm_api, school_v6 as school_v6_api, school_cards_v6 as school_cards_v6_api, g2_v7 as g2_v7_api, p13_lab as p13_lab_api, mobile_v1 as mobile_v1_api, mobile_grand as mobile_grand_api, demo_bridge as demo_bridge_api, m1_ops as m1_ops_api
+from sindhu_web.api import wallet as wallet_api, private_access_api, brain_v4 as brain_v4_api, results_v4 as results_v4_api, whatif_v5 as whatif_v5_api, wallets_v5 as wallets_v5_api, lab_web as lab_web_api, ggm as ggm_api, mobile_ggm as mobile_ggm_api, school_v6 as school_v6_api, school_cards_v6 as school_cards_v6_api, g2_v7 as g2_v7_api, p13_lab as p13_lab_api, mobile_v1 as mobile_v1_api, mobile_grand as mobile_grand_api, demo_bridge as demo_bridge_api, m1_ops as m1_ops_api, chartlab as chartlab_api
 from sindhu_web.api import summary as summary_api
 from sindhu_web.api import v2_pages as v2_pages_api
 # 2026-09-16 audit: the CEO Control Room (this deployment's default landing
@@ -404,7 +404,7 @@ def create_app():
     for router in (paper_trading_api.router, ws.router, auth_api.router, system_api.router, strategy_lifecycle_api.router,
                    risk_department_api.router, memory_core_api.router, dashboard_scores_api.router,
                    project_meta_api.router, timeline_compare_api.router, report_builder_api.router,
-                   activity_api.router, settings_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router, private_access_api.router, brain_v4_api.router, results_v4_api.router, whatif_v5_api.router, wallets_v5_api.router, lab_web_api.router, ggm_api.router, mobile_ggm_api.router, school_v6_api.router, school_cards_v6_api.router, g2_v7_api.router, p13_lab_api.router, mobile_v1_api.router, mobile_grand_api.router, demo_bridge_api.router, m1_ops_api.router):
+                   activity_api.router, settings_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router, private_access_api.router, brain_v4_api.router, results_v4_api.router, whatif_v5_api.router, wallets_v5_api.router, lab_web_api.router, ggm_api.router, mobile_ggm_api.router, school_v6_api.router, school_cards_v6_api.router, g2_v7_api.router, p13_lab_api.router, mobile_v1_api.router, mobile_grand_api.router, demo_bridge_api.router, m1_ops_api.router, chartlab_api.router):
         app.include_router(router)
     from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18: owner-only export (behind login)
     app.include_router(_backup_v3.router)

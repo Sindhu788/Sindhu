@@ -341,7 +341,7 @@ ul, ol { margin: 0 0 6pt 14pt; padding: 0; } li { margin: 0 0 2pt; }
 ORDER = ["01_shuruaat.md", "02_safar_timeline.md", "03_sindhu_kya_hai.md", "03b_languages.md", "04_alerts_app.md", "05_backtest_backup_cloud.md",
          "06_dashboard_demo.md", "07_edge_forward.md", "08_gates_lab.md", "09_main_mobile_controls.md", "10_performance_features.md",
          "11_risk_reliability.md", "12_school_strategies.md", "13_telegram_whatif_wallets.md", "14_naakamiyan.md", "15_sach_nateeje.md",
-         "16_prompts_ka_safar.md", "17_owner_guide.md", "18_roadmap.md", "19_glossary.md"]
+         "16_prompts_ka_safar.md", "17_owner_guide.md", "17b_research_agla_daur.md", "17c_chart_lab.md", "17d_telegram_folder_map.md", "18_roadmap.md", "19_glossary.md"]
 
 
 def build_html(pages=None):

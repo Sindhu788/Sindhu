@@ -46,6 +46,8 @@ FLAGS = {
     "m3_crash_reports": True, "ggm_history_sync": True, "ggm_daily_forward": True,
     # NX (21 Nov 2026): the external scan trigger changes behaviour (wakes/starts scans) so it is OFF; the daily heartbeat is a read-only message
     "nx_scan_trigger": False, "nx_heartbeat": True,
+    # NX N6 Chart Lab: shadow log + page ON (read-only); the hourly background scan (network + memory on the free server) OFF
+    "chartlab_shadow": True, "chartlab_autoscan": False,
 }
 BREAKER = {"daily_loss_pct": 5.0, "dd_half_pct": 10.0, "dd_quarter_pct": 20.0}
 CUSUM_K, CUSUM_H, CUSUM_MIN_TRADES = 0.5, 5.0, 20

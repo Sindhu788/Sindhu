@@ -206,6 +206,8 @@ def tick(now=None, send=None):
         jobs.append(("daily_fwd", lambda: ggm_daily_fwd.maybe_start(now, send)))
         from paper_trading import nx_reliability
         jobs.append(("nx_heartbeat", lambda: nx_reliability.heartbeat_maybe(now, send)))
+        from paper_trading import chartlab
+        jobs.append(("chartlab_autoscan", lambda: chartlab.autoscan_maybe(now)))
     if G.flag("m3_crash_reports") and now.hour >= 4 and G.state_get("ggm_crash_day") != now.strftime("%Y-%m-%d"):
         from paper_trading import ggm_crash
         jobs.append(("crash_summary", lambda: (ggm_crash.daily_summary(now, send), G.state_set("ggm_crash_day", now.strftime("%Y-%m-%d")))))

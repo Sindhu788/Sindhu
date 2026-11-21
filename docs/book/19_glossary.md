@@ -67,3 +67,11 @@
 | Tokens | AI ke ginti ke tukde; is kitab mein andaza characters / 4 |
 | Walk-forward | waqt ke alag hisson mein strategy jaanchna |
 | Win % | jeete hue trades ka hissa |
+| BOS | break of structure: price pichhla swing high/low tod kar trend aage badhata hai |
+| CHOCH | change of character: trend badalne ka pehla sanket (ulta swing toota) |
+| CPCV | combinatorial purged cross-validation: data ko hisson mein baant kar kai tareeqon se test, leak roke bina |
+| Funding rate | perpetual futures mein long aur short ke beech har kuch ghante mein hone wali payment |
+| Junction | Windows ka folder-shortcut jo asli folder ko dusri jagah dikhata hai |
+| Open interest | futures ke kitne contracts abhi khule hain |
+| Repaint | indicator ka purana signal baad mein badal jana (backtest jhootha dikhata hai) |
+| Shadow mode | signal likhna lekin koi trade ya order nahi lagana |
