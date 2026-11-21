@@ -1,4 +1,16 @@
-# OWNER / MANAGER TODO (only what truly needs a person) - updated 4 Nov 2026
+# OWNER / MANAGER TODO (only what truly needs a person) - updated 21 Nov 2026
+
+## GRAND GRAND MASTER (21 Nov 2026) - sirf aap kar sakte hain, is order mein
+1. **Keys ka USB backup** (`D:\sindhu_keys`): sab se zaroori. Is folder ko ek pen drive par copy karo; kabhi git ya cloud par mat daalo.
+2. **App 1.2.0 install karo:** signed APK `D:\sindhu_releases\1.2.0\` mein hai (SHA-256 `SHA256SUMS.txt` mein). Phone par purani app ke upar install hota hai (same signing key). Install ke baad Home par "Edge" card aur "Performance" strip dikhni chahiye.
+3. **Google Drive for desktop install karo** (weekly backup `scripts/pc/weekly_backup.ps1` ke liye). Iske bina backup BLOCKED hai (exit 3).
+4. **Server ko jagaye rakhna** (docs/KEEP_AWAKE.md): ya Render paid plan (~$7/month) ya cron-job.org par free ping. Dono mein aapka account/paisa lagta hai, isliye maine nahi kiya.
+5. **Forward test ki deadline date chuno** (R7): maine 2027-08-15 suggest ki hai. Jab tak aap nahi chunte, koi deadline set nahi hai.
+6. **Firebase** (push notifications ke liye): project banao aur `google-services.json` do; iske bina app mein push BLOCKED hai.
+7. **Play Store internal testing:** $25 developer account chahiye. Steps docs mein hain; maine kuch upload nahi kiya.
+8. **Book ka cover:** `SINDHU_BOOK_COVER_FINAL.png` mujhe nahi mili. File `docs/book/` mein rakh kar `python scripts/book_build.py` chalao; tab tak placeholder cover hai.
+9. **Live LAB Playwright run** (upar WEB LAB section, point 3): sirf aapke login se ho sakta hai.
+10. Optional: `scripts/pc/close_safe_worktrees.ps1 -Apply` (13 saaf worktree band karta hai, ~0.7 GB). Default dry run hai; maine chalaya nahi.
 
 ## WEB LAB WALLETS (20 Nov 2026) - sirf jab chahein
 1. **LAB wallet banane wala form ab chalta hai.** Pehle request server tak jati thi magar galat field par 400 aata tha aur wajah sirf 7 second dikhti thi.

@@ -41,6 +41,7 @@
 | `FRESH_DATA.md` | Fresh data (sealed) |
 | `FULL_A_TO_Z_AUDIT_AND_UPDATE_REPORT.md` | SINDHU — Full A-to-Z Audit & Update Report |
 | `GGM_PLAN.md` | GGM plan (Grand Grand Master, Phases 0-7) |
+| `GGM_REPORT.md` | GGM final report (Grand Grand Master prompt, 20-21 Nov 2026) |
 | `GGM_STATE.md` | GGM state (resume file) |
 | `GO_LIVE_CRITERIA.md` | Go-live readiness criteria (shadow mode only) |
 | `GRAND2_FINAL_REPORT.md` | GRAND 9-10-11 final report (paper trading only, 18 Nov 2026) |
@@ -96,7 +97,7 @@
 | `OWNER_ALERTS_SETUP.md` | Owner alerts: get your private chat id and switch the alerts on (about 5 minutes) |
 | `OWNER_DECISIONS.md` | Owner decisions pack (prepared 4 Nov 2026 - NOTHING below has been applied) |
 | `OWNER_ONE_PAGE_HINGLISH.md` | SINDHU: Claude ke bina kaise chalao (ek page) |
-| `OWNER_TODO.md` | OWNER / MANAGER TODO (only what truly needs a person) - updated 4 Nov 2026 |
+| `OWNER_TODO.md` | OWNER / MANAGER TODO (only what truly needs a person) - updated 21 Nov 2026 |
 | `P12_DATA_REPORT.md` | P12 data report |
 | `P12_FINAL_REPORT.md` | P12 final report (paper only, no real money) |
 | `P12_PREFLIGHT.md` | P12 preflight |
