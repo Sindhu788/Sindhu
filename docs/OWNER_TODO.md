@@ -6,6 +6,7 @@
   2. Usmein do line likho: `TELEGRAM_BOT_TOKEN=<aapka bot token>` aur `OWNER_CHAT_ID=<aapki private chat id>` (chat mein kabhi mat bhejna).
   3. PowerShell: `D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu_m2\scripts\tg_send.py --flush` (outbox ke saare message bhej dega).
   Sirf aapki private chat use hoti hai, koi group nahi.
+- **NX-3 App install ("App not installed") - sirf phone par ho sakta hai:** APK files theek hain (same package, v2-signed, wahi upload-key, 3 ABI, aligned; `docs/APK_INSTALL_DIAGNOSIS.md`). Karna: (1) Settings > Apps > "SINDHU" hai to uninstall (debug/purani sideload alag signature ki ho sakti hai); (2) Xiaomi Dual apps / Second Space mein bhi dekho; (3) APK dobara copy karke Files app se kholo, "Install unknown apps" allow; (4) phir bhi fail ho to **error ka exact text/screenshot** chat mein bhejo. Install ho jaye to batao: tab `/app_version` ko 1.2.0 karunga (abhi 1.1.0, jaan-bujh kar: BLOCKED-WAITING).
 - **NX-2 Hub folder ka naam:** `D:\SINDHU` aur `D:\sindhu` Windows par ek hi folder hain (repo), isliye naya hub `D:\SINDHU_HUB` hai.
 
 ## GRAND GRAND MASTER (21 Nov 2026) - sirf aap kar sakte hain, is order mein
