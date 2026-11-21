@@ -1,0 +1,20 @@
+HTTP/1.1 200 OK
+Date: Sat, 21 Nov 2026 14:03:24 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-store
+cf-cache-status: DYNAMIC
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+referrer-policy: no-referrer
+rndr-id: f18f5cac-f28d-4a4d
+Server: cloudflare
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-render-origin-server: Render
+x-robots-tag: noindex, nofollow, noarchive, nosnippet
+CF-RAY: a5e03cd1ce3e3485-KHI
+alt-svc: h3=":443"; ma=86400
+

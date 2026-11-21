@@ -1,0 +1,12 @@
+/health 200 0.783987s
+/ 404 0.611349s
+/login 200 1.928202s
+/api/nav 401 0.694143s
+/api/home 401 0.635574s
+/api/paper-trading/status 401 0.652808s
+/api/settings 401 0.660167s
+/static/index.html 404 1.517750s
+/nonexistent 404 0.705660s
+/api/nonexistent 404 0.734748s
+/openapi.json 307 1.013670s
+/docs 307 0.629426s
