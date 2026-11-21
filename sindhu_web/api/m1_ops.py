@@ -8,6 +8,7 @@ POST /api/backup/run                        owner session: on-demand backup (als
 GET  /api/backup/restore-check              owner session: dry-run check of the latest backup (never touches live tables)
 GET|POST /internal/heartbeat                header X-Sindhu-Cron = env SINDHU_CRON_SECRET; neutral 404 when unset or wrong
 GET|POST /internal/run-daily                same secret: backfill missed tracker days, run today's record, fresh data (all idempotent)
+GET|POST /internal/nx/scan-trigger          same secret + flag nx_scan_trigger (default OFF): once per 5-min slot asks the running engine for one tick
 GET  /privacy                               public privacy policy (Google Play needs it)
 Guests and the read-only QA link never reach the admin endpoints (403)."""
 import hmac
@@ -120,6 +121,15 @@ def internal_run_daily(request: Request):
         out["fresh"] = f"error {type(e).__name__}"
     m1_watch.heartbeat("cron")
     return {"ok": True, **out}
+
+
+@router.api_route("/internal/nx/scan-trigger", methods=["GET", "POST"])
+def internal_nx_scan_trigger(request: Request):
+    """NX N5.2: slot-idempotent wake-up + one normal engine tick (flag nx_scan_trigger, default OFF). Same secret header as above."""
+    if not _cron_ok(request):
+        return _nf()
+    from paper_trading import nx_reliability
+    return JSONResponse(nx_reliability.trigger_scan(), headers={"Cache-Control": "no-store"})
 
 
 # ------------------------------------------------------------------ public privacy policy

@@ -1,7 +1,7 @@
 """NX N4.5 runner for the pre-registration docs/research/PREREG_NX.md (P1-P6). Research only: paper, no orders, MAIN/tracker untouched.
 
 Refuses to run unless the pre-registration file hash equals docs/research/PREREG_NX.sha256 AND the file is committed unchanged.
-Reads ONLY the archive folders D:\\sindhu_p12_data (2019-01 .. 2026-10-31) and D:\\sindhu_p13_data (2017-08 .. 2019-12); never market_candles_fresh.
+Reads ONLY the archive folders D:\\sindhu_p12_data (2019-01 .. 2026-10-31) and D:\\sindhu_p13_data (2017-08 .. 2019-12); never the sealed fresh-window candle table.
 Stages: main (writes docs/research/NX_RESULTS_main.json) -> lockbox (once; guard file NX_LOCKBOX_OPENED.json) -> report.
 Usage (venv with pandas+pyarrow):  python research/nx/run_nx.py main | lockbox | report | all"""
 import hashlib
