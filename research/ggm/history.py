@@ -1,6 +1,6 @@
 """GGM R3: longer daily history for the majors from two more free exchange sources (Bitstamp, Coinbase), plus data-quality checks.
 Research data only. Hard cut-off: the last day kept is CUTOFF_DAY = 2026-11-04, because everything from 2026-11-05 belongs to the sealed fresh
-data (paper_trading/m1_fresh.py) that research must not see. Nothing here reads market_candles_fresh.
+data (paper_trading/m1_fresh.py) that research must not see. Nothing here reads the sealed table.
 
 Output (local research store, never deleted): D:\\sindhu_research_data\\daily\\<exchange>\\<SYMBOL>.csv
 Upload rows to Supabase table research_candles_daily (RLS ON, no anon grants; sql/ggm.sql) with scripts/ggm_upload_history.py (prints SQL
@@ -25,14 +25,16 @@ OUTLIER_MOVE, CROSS_DIFF = 0.50, 0.03
 
 
 def _get(url, tries=4):
+    import requests                                    # Bitstamp drops urllib's default TLS client; requests works (checked 20 Nov)
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-                return json.loads(r.read().decode())
+            r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (sindhu research script)", "Accept": "application/json"}, timeout=60)
+            r.raise_for_status()
+            return r.json()
         except Exception:
             if i == tries - 1:
                 raise
-            time.sleep(2 * (i + 1))
+            time.sleep(3 * (i + 1))
 
 
 def _day(ts):
@@ -107,6 +109,11 @@ def download():
     done = {}
     for sym in MAJORS:
         for ex, fn in (("bitstamp", bitstamp), ("coinbase", coinbase)):
+            have = load(ex, sym)
+            if have and max(have) == CUTOFF_DAY:            # resume: already complete up to the cut-off
+                done[f"{ex}:{sym}"] = f"{len(have)} days (already complete)"
+                print(ex, sym, done[f"{ex}:{sym}"], flush=True)
+                continue
             try:
                 rows = fn(sym)
             except Exception as e:

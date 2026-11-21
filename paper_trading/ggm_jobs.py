@@ -199,6 +199,9 @@ def tick(now=None, send=None):
     if G.state_get("ggm_hourly") != hour:
         jobs += [("exec_quality", lambda: T.execution_check(send)), ("scan_gaps", lambda: G.flag("w1_catchup") and scan_gap_alert(now, send)),
                  ("hourly_mark", lambda: G.state_set("ggm_hourly", hour))]
+    if not os.environ.get("PYTEST_CURRENT_TEST"):
+        from paper_trading import ggm_history_sync
+        jobs.append(("history_sync", lambda: ggm_history_sync.maybe_start(now)))
     if now.day == 1 and now.hour >= 3:
         jobs.append(("scoreboard", lambda: monthly_scoreboard(now, send)))
     for name, fn in jobs:

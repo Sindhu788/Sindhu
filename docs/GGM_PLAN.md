@@ -54,3 +54,12 @@ Q1 security table; Q2 CI green (server, Flutter, Playwright); Q3 deploy + 10 min
 BK1 chapters (Hinglish, 250+ pages, handbook style, summaries + FAQ, failures, results, glossary, timeline, owner guide, roadmap, author note, appendix);
 BK2 "Prompts ka safar" chapter from transcripts/git/docs + scripts/book_update_prompts.py; BK3 cover (find SINDHU_BOOK_COVER_FINAL.png or BLOCKED);
 BK4 PDF build + QA (TOC links, >= 250 pages, images, secret scan) -> D:\sindhu\book\SINDHU_Book_v1.pdf.
+
+## Phase 7 addendum (owner, 21 Nov) - book additions
+| ID | AC | dep |
+|---|---|---|
+| B1 | Chapter "SINDHU ka safar - A se Z tak": full journey from first idea to today, every era, owner's decisions from evidence only, turning points, dark + light timeline, then-vs-now table; every date EXACT or ESTIMATED (+ method) | transcripts, git, docs |
+| B2 | Chapter "Kaunsi language kahan use hui": languages/frameworks/libraries per part with plain reasons; MEASURED files + lines per language per part (exclude generated/vendored/build/data); charts; monthly code-size growth from git | repo |
+| B3 | "Prompts ka safar" + per-prompt words, chars, lines, approx tokens (method stated), owner language vs prompt language, duration; totals, mean/median, 5 largest/smallest (titles), size-over-time and size-vs-time charts; exact vs estimated marked; no full prompt text | BK2 |
+| B4 | "Owner ne kya socha" boxes at turning points (evidence only) + "Agar dobara shuru karun to..." lessons (labelled as derived) | B1 |
+| B5 | B1 after author note, B2 after architecture chapter, B3 inside prompts chapter; TOC, glossary, timeline, book_update_prompts.py refreshes B2 + B3 weekly, BOOK_UPDATES.md; QA: TOC links, dark/light charts, secret scan 0, no other people's personal data, >= 250 pages; report in GGM_REPORT section 7 | B1-B4 |

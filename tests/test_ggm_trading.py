@@ -213,3 +213,23 @@ def test_alerts_api(client):
     assert client.get("/api/v6/ggm/alerts").status_code == 200
     assert client.get("/api/v6/ggm/backup").status_code == 200
     assert client.post("/api/v6/ggm/restore-drill", json={}, headers=h).status_code == 400
+
+
+# ------------------------------------------------------------------ R3 research history table (cut-off enforced)
+def test_history_sync_writes_until_cutoff_only(db):
+    from paper_trading import ggm_history_sync as HS
+    rows = {"2026-11-03": (1, 2, 0.5, 1.5, 10), "2026-11-04": (1, 2, 0.5, 1.6, 10), "2026-11-05": (1, 2, 0.5, 1.7, 10)}
+    out = HS.sync_once(fetchers={"bitstamp": lambda s: rows}, majors=("BTC",))
+    assert out == {"bitstamp:BTC": 2}
+    c = HS.counts()["bitstamp:BTC"]
+    assert c["n"] == 2 and c["last"] == "2026-11-04"
+    assert HS.sync_once(fetchers={"bitstamp": lambda s: rows}, majors=("BTC",)) == {"bitstamp:BTC": "complete"}
+
+
+def test_history_quality_helpers():
+    from research.ggm import history as H
+    r = {"2020-01-01": (1, 1, 1, 100, 1), "2020-01-02": (1, 1, 1, 200, 1), "2020-01-04": (1, 1, 1, 210, 1)}
+    q = H.quality(r)
+    assert q["missing_days"] == 1 and q["outlier_moves"] == ["2020-01-02"] and q["after_cutoff"] == 0
+    x = H.cross(r, {"2020-01-01": (1, 1, 1, 100, 1), "2020-01-02": (1, 1, 1, 190, 1)})
+    assert x["common_days"] == 2 and x["disagree_days"] == 1
