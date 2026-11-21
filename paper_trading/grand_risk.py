@@ -43,7 +43,7 @@ FLAGS = {
     "t1_paper_vs_live": False, "t2_exec_quality": True, "t3_shadow_real": True, "t4_replay": True, "t5_leaderboard": True,
     "t6_ruin": True, "t7_sizer": True, "t8_benchmarks": True, "t9_heatmap": True, "t10_savt_alert": True,
     "w1_catchup": True, "w4_lab_exit_profile": True, "w5_lab_shorts": False, "w8_alerts_page": True, "w9_restore_button": True,
-    "m3_crash_reports": True, "ggm_history_sync": True,
+    "m3_crash_reports": True, "ggm_history_sync": True, "ggm_daily_forward": True,
 }
 BREAKER = {"daily_loss_pct": 5.0, "dd_half_pct": 10.0, "dd_quarter_pct": 20.0}
 CUSUM_K, CUSUM_H, CUSUM_MIN_TRADES = 0.5, 5.0, 20
