@@ -1,6 +1,6 @@
 # NX state (resume file)
 
-**NEXT STEP:** commit N6, push + deploy check; N4.5 lockbox + report once docs/research/NX_RESULTS_main.json exists (main run still computing stats); then N7 docs/book, N8 final.
+**NEXT STEP:** push staged docs/test commit; N4.5 lockbox + report once docs/research/NX_RESULTS_main.json exists (main run 2 in random-timing/CPCV stats stage); then write docs/book/17b_research_agla_daur.md, rebuild book + QA, N8 full suite + docs/NX_REPORT.md + final report.
 Hub folder is `D:\SINDHU_HUB` (not `D:\SINDHU`: Windows is case-insensitive, `D:\SINDHU` IS the repo `D:\sindhu`).
 
 Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1` (branch h1-deploy2), push `HEAD:codex/trading-intelligence`.
@@ -36,6 +36,8 @@ Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1` (bran
 | N5.4 | DONE (unit level) | stale feed / exchange failure / DB outage / scan-failure streak / `_open_if_allowed` rejection tests; real outage NOT induced (NOT VERIFIED live) |
 | N5.5 | DONE | `docs/RELIABILITY.md`; daily heartbeat flag `nx_heartbeat` ON; cold-start screens checked by code reading only (NOT VERIFIED on a phone) |
 | N5 deploy | VERIFIED | commit b842d39 live (dep-dc0qdh7b9u1s73bqhurg 14:13:52 UTC), /health 200 at 14:24 and 14:3x, Render error-level logs 14:13-14:24 UTC = 0 lines, MAIN hash 8a63edc1... and tracker hash 5d87d9da... identical before and after, `/api/mobile/v1/app_version` latest 1.1.0 |
+| N6 deploy | VERIFIED | commit 4ed0fd5 live, /health 200 at 15:06 UTC, Render error-level logs 14:57-15:09 UTC = 0 lines (window closed), MAIN 8a63edc1... and tracker 5d87d9da... hashes identical, chartlab endpoints 401/404 for anonymous |
+| N8 security (evidence so far) | PARTIAL | RLS 97/97 tables, anon read denied 42501 (live), web bundle + APK scan 0 secret hits, pip-audit clean, git-history scan: 2 hits = test placeholder `postgresql://user:<PW>@host/db` in tests/test_overnight_quality.py (not real). Full PASS/FAIL table goes into docs/NX_REPORT.md |
 | N6.1-N6.3 | DONE (local) | `paper_trading/chartlab.py`, `sindhu_web/api/chartlab.py` (owner only), `pages_chartlab.js` (Advanced > Research), flag `chartlab_shadow` ON / `chartlab_autoscan` OFF; reuses frozen School detectors; label "SHADOW - signals only, no trades" |
 | N6.4 | DONE | `sql/nx_chartlab.sql` + rollback: create -> RLS true, anon/authenticated grants 0, rollback drops it (tested in one transaction on the live DB, net zero) |
 | N6.5 | DONE | tests/test_chartlab.py 9 passed incl. no-repaint (600 vs 900 candles: sweep/OB/FVG/candle/regime identical, >100 annotations compared; signals keep entry/stop/target). Finding: S/R levels re-cluster as touches accumulate (3 of 26 levels differ) -> shown only as "current levels", excluded from the no-repaint claim (docs/CHART_LAB.md) |

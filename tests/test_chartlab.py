@@ -127,3 +127,16 @@ def test_endpoints_are_owner_only_and_flag_aware(db, monkeypatch):
     assert r.status_code == 200 and r.json()["label"].startswith("SHADOW") and r.json()["tfs"] == ["1d", "4h", "1h", "15m"]
     monkeypatch.setenv("SINDHU_FLAG_CHARTLAB_SHADOW", "off")
     assert c.get("/api/chartlab/log").json()["enabled"] is False
+
+
+def test_guests_get_403_on_every_chartlab_endpoint(db, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from sindhu_web import private_access as pa
+    from sindhu_web.api import chartlab as api
+    monkeypatch.setattr(pa, "guest_from_request", lambda request: {"guest": True})
+    app = FastAPI()
+    app.include_router(api.router)
+    c = TestClient(app)
+    for path in ("/api/chartlab/meta", "/api/chartlab/view", "/api/chartlab/scan", "/api/chartlab/log"):
+        assert c.get(path).status_code == 403, path
