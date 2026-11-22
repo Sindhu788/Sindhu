@@ -1,6 +1,6 @@
 # Appendix E: API routes (developer reference)
 
-Server ke 640 routes (code se nikale). Login ke baghair sab 401; guest ko owner routes par 403.
+Server ke 644 routes (code se nikale). Login ke baghair sab 401; guest ko owner routes par 403.
 
 | method | path | file |
 |---|---|---|
@@ -92,6 +92,10 @@ Server ke 640 routes (code se nikale). Login ke baghair sab 401; guest ko owner 
 | POST | `/api/backup/run` | `sindhu_web/api/m1_ops.py` |
 | POST | `/api/backup/verify` | `sindhu_web/api/backup.py` |
 | GET | `/api/champion` | `sindhu_web/api/reports_v3.py` |
+| GET | `/api/chartlab/log` | `sindhu_web/api/chartlab.py` |
+| GET | `/api/chartlab/meta` | `sindhu_web/api/chartlab.py` |
+| GET | `/api/chartlab/scan` | `sindhu_web/api/chartlab.py` |
+| GET | `/api/chartlab/view` | `sindhu_web/api/chartlab.py` |
 | GET | `/api/compare-strategies` | `sindhu_web/api/project_status.py` |
 | GET | `/api/compare-strategies/dual-tp` | `sindhu_web/api/project_status.py` |
 | GET | `/api/concepts/family-tree` | `sindhu_web/api/concepts_usage.py` |

@@ -1,6 +1,6 @@
 # NX state (resume file)
 
-**NEXT STEP:** push staged docs/test commit; N4.5 lockbox + report once docs/research/NX_RESULTS_main.json exists (main run 2 in random-timing/CPCV stats stage); then write docs/book/17b_research_agla_daur.md, rebuild book + QA, N8 full suite + docs/NX_REPORT.md + final report.
+**NEXT STEP:** commit + push (secret-scan first) via h1; check deploy (health, 10 min logs, hashes); queue final Telegram messages + book in outbox (notify); then final chat report. Everything else in NX is DONE or owner-BLOCKED (docs/NX_REPORT.md).
 Hub folder is `D:\SINDHU_HUB` (not `D:\SINDHU`: Windows is case-insensitive, `D:\SINDHU` IS the repo `D:\sindhu`).
 
 Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1` (branch h1-deploy2), push `HEAD:codex/trading-intelligence`.
@@ -29,7 +29,12 @@ Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1` (bran
 | N4.1 | DONE | `paper_trading/ggm_daily_fwd.py` + `sql/nx_daily_fwd.sql` (RLS, rollback SQL): forward-only daily table `research_candles_daily_fwd` (day > 2026-11-04), closed days only, quality checks, stale alert; tests/test_ggm_daily_fwd.py 5 passed. `research_candles_daily` stays stale BY DESIGN (docs/research/DAILY_DATA_STATUS.md) |
 | N4.2 | DONE (reused) | existing p12/p13 archives reused; BTC dominance NOT built (no clean free history; disclosed) |
 | N4.3/N4.4 | DONE | `docs/research/PROTOCOL_V2.md`, `PREREG_NX.md` + `.sha256` committed BEFORE the run (9b63829); trial counter N=87 |
-| N4.5 | IN PROGRESS | `research/nx/run_nx.py main` running (registered, hash-checked); lockbox + report still to run once; tests/test_nx_run.py 7 passed |
+| N4.5 | DONE | run 3 main written (3907 s); lockbox opened once (NX_LOCKBOX_OPENED.json); report `docs/research/NX_RESULTS.md`, `NX_VERDICTS.json`: no variant passed 10/10 (5-6 of 10), PBO 0.63, DSR 0.20-0.52; tests/test_nx_run.py 8 passed |
+| N4.6 | DONE | `docs/research/MIN_TRACK_RECORD.md` |
+| N4.7 | BLOCKED | deadline date: OWNER_TODO NX-8 (suggest 2027-08-15) |
+| N7 | PARTIAL | chapters 17b/17c/17d + glossary; book 301 pages, 264 bookmarks, 29 links ok, secret hits 0, English cover; cover PNG BLOCKED (owner) |
+| N8 full suite | VERIFIED | 3828 passed, 5 skipped, 0 failed, 4738 s (`D:\SINDHU_HUB\9_Archive\pytest_full_n8.log`) |
+| N8 report | DONE | `docs/NX_REPORT.md` |
 | N5.1 | DONE | tests/test_nx_reliability.py (14 passed): 3-hour sleep gap logged once and never replayed, scan lock refuses overlap, late tag |
 | N5.2 | DONE (flag OFF) | `/internal/nx/scan-trigger` (secret header, neutral 404, slot-idempotent, never starts a stopped engine); flag `nx_scan_trigger` OFF; scheduler accounts = OWNER_TODO NX-4 (BLOCKED) |
 | N5.3 | PARTIAL | `scripts/pc/db_backup.py` encryption round trip VERIFIED (selftest ok); live backup + scratch-schema restore drill NOT VERIFIED (no DATABASE_URL here; OWNER_TODO NX-5) |
@@ -37,6 +42,9 @@ Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1` (bran
 | N5.5 | DONE | `docs/RELIABILITY.md`; daily heartbeat flag `nx_heartbeat` ON; cold-start screens checked by code reading only (NOT VERIFIED on a phone) |
 | N5 deploy | VERIFIED | commit b842d39 live (dep-dc0qdh7b9u1s73bqhurg 14:13:52 UTC), /health 200 at 14:24 and 14:3x, Render error-level logs 14:13-14:24 UTC = 0 lines, MAIN hash 8a63edc1... and tracker hash 5d87d9da... identical before and after, `/api/mobile/v1/app_version` latest 1.1.0 |
 | N6 deploy | VERIFIED | commit 4ed0fd5 live, /health 200 at 15:06 UTC, Render error-level logs 14:57-15:09 UTC = 0 lines (window closed), MAIN 8a63edc1... and tracker 5d87d9da... hashes identical, chartlab endpoints 401/404 for anonymous |
+| N4.5 run history | IN PROGRESS | run 1 vanished after build stage (context restart); run 2 (parallel random timing) died with the PC restart (boot time 22 Nov 08:30 local; log last written 21 Nov 19:55); run 3 started 22 Nov ~08:40 local, logs `D:\SINDHU_HUB\9_Archive\nx_main_run3.log/.err`. Nothing was lost from the repo/hub (hub folders and release files re-checked after the reboot). Same protocol, same seed, no numbers seen yet |
+| docs push deploy | VERIFIED | commit 704e7f6 live (dep-dc0r8u3bc2fs7386c7b0, 15:12 UTC), /health 200 at 15:24, Render error-level logs 15:12-15:24 UTC = 0 lines, MAIN and tracker hashes identical (8a63edc1... / 5d87d9da...) |
+| Flutter CI | NOT VERIFIED | no gh CLI / token on this PC and the repo is private, so I could not read the Actions status; no Flutter code changed in NX |
 | N8 security (evidence so far) | PARTIAL | RLS 97/97 tables, anon read denied 42501 (live), web bundle + APK scan 0 secret hits, pip-audit clean, git-history scan: 2 hits = test placeholder `postgresql://user:<PW>@host/db` in tests/test_overnight_quality.py (not real). Full PASS/FAIL table goes into docs/NX_REPORT.md |
 | N6.1-N6.3 | DONE (local) | `paper_trading/chartlab.py`, `sindhu_web/api/chartlab.py` (owner only), `pages_chartlab.js` (Advanced > Research), flag `chartlab_shadow` ON / `chartlab_autoscan` OFF; reuses frozen School detectors; label "SHADOW - signals only, no trades" |
 | N6.4 | DONE | `sql/nx_chartlab.sql` + rollback: create -> RLS true, anon/authenticated grants 0, rollback drops it (tested in one transaction on the live DB, net zero) |

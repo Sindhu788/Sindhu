@@ -1,0 +1,11 @@
+{
+ "opened": "2026-11-22 09:47:33",
+ "prereg": {
+  "sha256": "ad0782ebdb9b6ddc3b1ce6d74479fcfea1ee75aa2125fbc6eb8af7754a17899e",
+  "commit": "9b6382947fed8738aee954707cbd237b81c52166"
+ },
+ "window": [
+  "2017-08-17",
+  "2019-12-31"
+ ]
+}

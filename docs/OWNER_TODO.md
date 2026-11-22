@@ -565,3 +565,6 @@ To see who/what: Recycle Bin > right-click > Properties, or Task Scheduler / oth
 
 ## NX-7 (21 Nov 2026, ~20:15 PKT) - my mistake: I stopped one Python process that may have belonged to another session
 While cleaning up my own leftover dev servers I ran taskkill on PID 7552. I had guessed it was mine; its command line pointed into a *different* Claude project's temp folder (`...\claude\d2e01408cd...`), so it may have belonged to another Claude session on this PC (the same sessions that may explain NX-6). Its work was a Python script, nothing of SINDHU (no data, no DB writes by me). If another session/job of yours failed around 20:12 PKT, just re-run it. Rule I now follow: kill only PIDs whose command line I started myself in this session.
+
+## NX-8 (22 Nov 2026) - research deadline date (N4.7, BLOCKED)
+Pick the date when the forward-test verdict is read. I suggest **2027-08-15**. Why: the 90-day tracker (to 2027-02-15) only checks execution; a Sharpe near 1 needs about 2.7 years of record to separate from zero (docs/research/MIN_TRACK_RECORD.md). Until you choose, no deadline is set (same item as #5 above).
