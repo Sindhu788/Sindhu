@@ -109,4 +109,12 @@ def collect_warnings(now=None):
             out.append({"level": "warning", "code": "db_size", "message": f"Database is {usage['pct']}% full."})
     except Exception:
         pass
+    if cloud:
+        try:
+            from paper_trading import ggm_daily_fwd
+            w = ggm_daily_fwd.stale_warning(now if isinstance(now, __import__("datetime").datetime) else None)
+            if w:
+                out.append(w)
+        except Exception:
+            pass
     return out

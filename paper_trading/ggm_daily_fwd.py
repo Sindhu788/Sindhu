@@ -201,3 +201,65 @@ def maybe_start(now=None, send=None):
         G._send(f"Research daily data purani hai: sabse naya din {newest} ({age} din). Paper only, trading par asar nahi.", send)
         return "alerted"
     return None
+
+
+# ------------------------------------------------------------------ FD (22 Nov 2026): health flag + flagged, sealed-safe reader
+def status(now=None):
+    """Plain facts for the health page: which table is live, how old it is. Never raises."""
+    try:
+        newest, age, stale = staleness(now)
+    except Exception as e:  # DB trouble must not break a health page
+        return {"ok": None, "error": type(e).__name__}
+    return {"ok": not stale, "live_table": "research_candles_daily_fwd", "newest_day": newest, "age_days": age, "stale": stale,
+            "stale_after_days": STALE_DAYS, "sealed_table": "research_candles_daily", "sealed_table_last_day": CUTOFF_DAY,
+            "note": "research_candles_daily stops at the cut-off on purpose (sealed window); live daily closes go to research_candles_daily_fwd"}
+
+
+def stale_warning(now=None):
+    """None, or one warning dict for the owner banner (flag fd_daily_stale_warning, read-only)."""
+    if not _G().flag("fd_daily_stale_warning"):
+        return None
+    st = status(now)
+    if not st.get("stale"):
+        return None
+    return {"level": "warning", "code": "daily_data_stale",
+            "message": f"Research daily data purani hai: sabse naya din {st['newest_day']} ({st['age_days']} din). Paper only, trading par asar nahi."}
+
+
+def read_maintained(day_from=None, day_to=None, now=None):
+    """Daily candles for research WITHOUT breaking the seal.
+
+    Always returns the sealed-safe table (research_candles_daily, days <= cut-off). Rows after the cut-off (research_candles_daily_fwd) are added
+    ONLY when flag fd_read_forward_daily is ON (default OFF) AND the registered unseal check passes (env SINDHU_FRESH_UNSEAL=1 plus a
+    pre-registration whose sha256 matches docs/backtests/FRESH_UNSEAL.json; same rule as m1_fresh). No frozen config is touched; no research
+    code calls this yet (guard test). Returns {"rows": [...], "forward_included": bool, "reason": str}."""
+    G = _G()
+    try:
+        from paper_trading import ggm_history_sync
+        ggm_history_sync.ensure()                                      # sealed-safe table may not exist yet (fresh DB)
+    except Exception:
+        pass
+    where, args = [], []
+    if day_from:
+        where.append("day >= ?"); args.append(day_from)
+    if day_to:
+        where.append("day <= ?"); args.append(day_to)
+    w = (" WHERE " + " AND ".join(where)) if where else ""
+    rows = [dict(r, source="sealed_safe") for r in G._rows(
+        "SELECT exchange, symbol, day, open, high, low, close, volume FROM research_candles_daily" + w + " ORDER BY day, exchange, symbol", tuple(args))
+        if r["day"] <= CUTOFF_DAY]
+    if not G.flag("fd_read_forward_daily"):
+        return {"rows": rows, "forward_included": False, "reason": "flag fd_read_forward_daily is OFF (default): sealed-safe data only"}
+    try:
+        from paper_trading import m1_fresh
+        allowed, why = m1_fresh.unseal_status()
+    except Exception as e:
+        allowed, why = False, f"sealed: unseal check unavailable ({type(e).__name__})"
+    if not allowed:
+        return {"rows": rows, "forward_included": False, "reason": why}
+    ensure()
+    w2 = " AND ".join(["day > ?"] + [x for x in where])
+    fwd = G._rows("SELECT exchange, symbol, day, open, high, low, close, volume FROM research_candles_daily_fwd WHERE " + w2 +
+                  " ORDER BY day, exchange, symbol", tuple([CUTOFF_DAY] + args))
+    rows += [dict(r, source="forward") for r in fwd]
+    return {"rows": rows, "forward_included": True, "reason": why}

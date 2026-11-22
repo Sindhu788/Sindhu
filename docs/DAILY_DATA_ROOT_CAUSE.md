@@ -34,3 +34,15 @@ Wajah: 2026-11-05 se aage ka data **sealed fresh window** hai. Research code use
 
 ## Alag note (daily data se nahi juda)
 Render ke error-level logs (21 Nov 12:00 UTC se ab tak, 26 lines) mein **sirf** `[coingecko] top-coins fetch failed (HTTPError); using the last good list` hai, har ~30 min mein ek (suppress hoke). Ye naya nahi hai: 21 Nov 12:40 UTC se barabar chal raha hai, yani mere NX deploys se pehle ka. Non-fatal (purani list use hoti hai). Wajah NOT VERIFIED (shayad CoinGecko ki rate limit). Daily data ya sealed table se koi lena-dena nahi. Phase 3 ke deploy check mein isko "pehle se maujood" maanunga, naya error nahi.
+
+## Phase 3: kya fix kiya (22 Nov 2026) - seal ko chhue bina
+| kya | kahan | status |
+|---|---|---|
+| Stale warning: sabse naya din 2 din se purana ho to owner banner par `daily_data_stale` (Hinglish, paper only) | `paper_trading/ops_checks.py` (cloud mode) + `ggm_daily_fwd.stale_warning`, flag `fd_daily_stale_warning` ON (read-only) | tests/test_fd_daily.py: fresh = no warning, simulated stale (newest 4 din purana) = warning, flag off = chup |
+| Health page: `/api/system/health` mein `research_daily` {live_table, newest_day, age_days, stale, sealed_table_last_day, note} | `paper_trading/m1_watch.py` | test: health dikhata hai `stale: true` |
+| Roz ka Telegram alert (pehle se tha): ek baar roz, `ggm_daily_fwd.maybe_start` | wahi | tests/test_ggm_daily_fwd.py `test_stale_alert_once_per_day` |
+| Sealed-safe reader `ggm_daily_fwd.read_maintained(day_from, day_to)`: hamesha purani table (<= 2026-11-04); `_fwd` ki rows tabhi jab flag `fd_read_forward_daily` ON **aur** registered unseal (`SINDHU_FRESH_UNSEAL=1` + `docs/backtests/FRESH_UNSEAL.json` ka sahi hash) | `paper_trading/ggm_daily_fwd.py` (research code isse abhi nahi bulata; guard test pass) | flag default **OFF**; 3 tests: default sealed, flag ON par bhi sealed jab unseal nahi, flag ON + unseal = union bina overlap |
+| Backfill `research_candles_daily` mein | **nahi kiya** (jaan-boojh kar) | `_fwd` pehle se 2026-11-21 tak poora (17 din x 14 rows, gap 0, duplicate 0; key (exchange, symbol, day) hai) |
+
+Naya sabse aakhri din (live): `research_candles_daily_fwd` = 2026-11-21; `research_candles_daily` = 2026-11-04 (design).
+Koi frozen config, official verdict, MAIN wallet, tracker, `market_candles_fresh` nahi chhua.
