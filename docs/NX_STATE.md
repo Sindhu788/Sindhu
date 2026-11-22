@@ -35,6 +35,8 @@ Worktree `D:\sindhu_m2` (mobile2/main); deploy = merge into `D:\sindhu_h1` (bran
 | N7 | PARTIAL | chapters 17b/17c/17d + glossary; book 301 pages, 264 bookmarks, 29 links ok, secret hits 0, English cover; cover PNG BLOCKED (owner) |
 | N8 full suite | VERIFIED | 3828 passed, 5 skipped, 0 failed, 4738 s (`D:\SINDHU_HUB\9_Archive\pytest_full_n8.log`) |
 | N8 report | DONE | `docs/NX_REPORT.md` |
+| final deploy | VERIFIED | commit 401fe6e live 05:05 UTC (22 Nov), /health 200 at 05:16, error logs 05:03-05:16 = 0, MAIN 8a63edc1... and tracker 5d87d9da... identical. This note itself is committed locally only (docs-only; goes out with the next push) |
+| Telegram | BLOCKED (outbox) | final report + book (301 pages) queued in `D:\SINDHU_HUB\_outbox`; flush with `python scripts/tg_send.py --flush` after NX-1 |
 | N5.1 | DONE | tests/test_nx_reliability.py (14 passed): 3-hour sleep gap logged once and never replayed, scan lock refuses overlap, late tag |
 | N5.2 | DONE (flag OFF) | `/internal/nx/scan-trigger` (secret header, neutral 404, slot-idempotent, never starts a stopped engine); flag `nx_scan_trigger` OFF; scheduler accounts = OWNER_TODO NX-4 (BLOCKED) |
 | N5.3 | PARTIAL | `scripts/pc/db_backup.py` encryption round trip VERIFIED (selftest ok); live backup + scratch-schema restore drill NOT VERIFIED (no DATABASE_URL here; OWNER_TODO NX-5) |
