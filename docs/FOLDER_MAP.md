@@ -1,42 +1,40 @@
-# D: drive ka naksha (NX N2, 21 Nov 2026)
+# SINDHU folder map (FD, 22 Nov 2026)
 
-Koi file delete nahi hui. Naya hub **`D:\SINDHU_HUB`** hai (naam `D:\SINDHU` nahi: Windows par `D:\SINDHU` aur `D:\sindhu` ek hi folder hain, yaani code ka repo).
-Hub mein zyada tar "shortcut" (junction) hain; asli folder apni jagah hain, isliye worktree, venv aur Task Scheduler nahi tootte.
-Shortcut hatane ke liye sirf `rmdir "<shortcut>"` (data nahi hatata). Poora hub undo: `scripts\pc\hub_undo.ps1 -DryRun` pehle.
-Saboot: `docs/FOLDER_INVENTORY.csv` (size/date/class), `docs/FOLDER_JUNCTIONS.csv`, `docs/FOLDER_MOVES.csv`, `docs/WORKTREES.md`.
+Simple Hinglish. Pehle D: par ~49 folders + 5 text files bikhre the; ab D: ke root par **23 dikhne wale folders** hain (15 SINDHU ke, 8 SINDHU ke nahi) aur baaki 25 purane naam **chhupe shortcuts** hain. Sab kuch **ek main folder `D:\SINDHU_HUB`** mein jama hai. Kuch delete nahi hua.
 
-## Hub
-| hub folder | kya hai (shortcut -> asli folder) |
-|---|---|
-| 1_Code\main | asli repo -> `D:\sindhu` (branch codex/trading-intelligence) |
-| 1_Code\worktrees\h1_deploy | deploy worktree -> `D:\sindhu_h1` (yahin se push) |
-| 1_Code\worktrees\m2_work | kaam ka worktree -> `D:\sindhu_m2` |
-| 1_Code\worktrees\* (m1, g1, g2, n1, p12, p13, p2, p3, p4, s1, wtA, merge, clean, recovery) | purane prompts ke worktrees -> `D:\sindhu_<naam>` |
-| 2_Releases | app APK/AAB -> `D:\sindhu_releases` |
-| 3_Keys | sirf note; asli keys `D:\sindhu_keys` (kabhi nahi chhue) |
-| 4_Data | `research_data`, `data`, `p12_data`, `p13_data`, `older_data`, `runtime`, `g1_run`, `g1_cache`, `p4_cache`, `p4_dev2`, `school_run`, `suites` -> `D:\sindhu_<naam>` |
-| 5_Backups | `backups`, `backup_day4`, `backup_phase0`, `backup_venv_20261104` -> `D:\sindhu_backup*` |
-| 6_Book | `book_folder` -> `D:\sindhu\book` (PDF yahin); `cover\` = final cover PNG yahan rakho |
-| 7_Reports | `docs_m2` -> `D:\sindhu_m2\docs` (sab reports) |
-| 8_Tools | `venv_stable`, `venv_data`, `venv_old`, `venv_backtest` -> `D:\sindhu_venv*` |
-| 9_Archive | sach-much moved: `sindhu_m_run`, `sindhu_school_run_smoke` (kisi code ko nahi chahiye) |
-| _outbox | Telegram queue (token ke bina bhejna ruka hua) |
+## Sabse zaroori 3 baatein
+1. **`D:\SINDHU_HUB` ko Explorer mein delete mat karo.** Ye 21 aur 22 Nov ko delete ho chuka hai (`docs/DELETED_FOLDERS_REPORT.md`). Ab isme asli folders hain; delete hone par bade folder Recycle Bin mein samayenge bhi nahi.
+2. **`D:\sindhu_keys` (keystore) alag hai, hub mein nahi.** USB par copy karo. Iske liye jaan-boojh kar koi shortcut/junction nahi banaya.
+3. Windows mein `D:\sindhu` aur `D:\SINDHU` ek hi folder hain, isliye hub ka naam `SINDHU_HUB`.
 
-## D: ke baaki top-level folders (jagah par, chhue nahi)
-| folder | class | ek line |
+## Hub ke andar (13 folders)
+| folder | kya hai / kab kaam aata hai | asli ya shortcut |
 |---|---|---|
-| `D:\sindhu` | LIVE | asli code repo (36.7 GB: data aur kuch nested worktrees bhi) |
-| `D:\sindhu_h1`, `sindhu_m2`, `sindhu_m1`, `sindhu_g1`, `sindhu_merge`, `sindhu_p3` | LIVE | worktrees jinme kaam ya uncommitted/unpushed cheezein hain |
-| `D:\sindhu_g2`, `n1`, `p12`, `p13`, `p2`, `p4`, `s1`, `wtA`, `clean`, `recovery` | worktree (safe-to-close) | purane worktrees, sab deploy branch mein hain; band karne ki script: `scripts\pc\close_safe_worktrees.ps1` (aap chalaoge) |
-| `D:\sindhu_keys` | LIVE | signing keys. Kabhi move/copy nahi; USB backup aapka kaam |
-| `D:\sindhu_releases` | LIVE | v1.1.0 aur v1.2.0 ke APK/AAB |
-| `D:\sindhu_venv_stable`, `_data`, `_bt`, `sindhu_venv` | LIVE | Python environments (scripts inke path use karti hain) |
-| `D:\sindhu_research_data`, `sindhu_data`, `sindhu_runtime` | LIVE | data jo scripts padhti hain |
-| `D:\sindhu_g1_run` | LIVE | 1m trades ka run output; scorecard/integrity code isko padhta hai |
-| `D:\sindhu_g1_cache`, `sindhu_p4_cache`, `sindhu_p12_data`, `sindhu_p13_data`, `sindhu_older_data`, `sindhu_school_run`, `sindhu_suites`, `sindhu_p4_dev2` | REVIEW/LIVE | code ya docs inka path use karte hain, isliye jagah par |
-| `D:\sindhu_backup_phase0`, `_day4`, `_venv_20261104`, `sindhu_backups` | LIVE | backups (phase0 mein sindhu.db ki asli copy 11.2 GB) |
-| `D:\dev` | NOT-SINDHU | flutter/gh tools (build ke liye zaroori), chhua nahi |
-| `D:\node22`, `.pnpm-store`, `freellmapi`, `agency`, `new`, `New folder (2)`, `skills` | NOT-SINDHU / REVIEW | SINDHU se alag; sirf list, kabhi nahi chhua |
+| `01_Main_Code` | main repo ka rasta | shortcut `.lnk` -> `D:\sindhu` (36 GB git repo apni jagah) |
+| `02_Worktrees` | git ki alag-alag branch copies: `g2 n1 p12 p13 p2 p3 p4 recovery s1 wtA clean` | **asli** (git worktree move se aaye) |
+| | `h1_deploy`, `m2_work`, `m1_mobile`, `g1`, `merge` | shortcut (`h1` se server push hota hai, `m2` mein kaam; m1/g1/merge mein badlav pade hain, isliye apni jagah) |
+| `03_App_Releases` | APK / AAB / hashes (v1.2.0 latest) | shortcut -> `D:\sindhu_releases` |
+| `04_Keys_PRIVATE` | sirf README: keystore kahan hai | koi shortcut nahi (safety) |
+| `05_Market_Data` | candles aur research data: `data`, `older_data`, `p12_data`, `p13_data`, `research_data` | **asli** |
+| `06_Research_Runs` | research run output: `g1_run`, `school_run`, `p4_dev2`, `suites` | **asli**; `sindhu_runtime` shortcut |
+| `07_Backups` | chhote backups: `backups`, `backup_day4`, `backup_venv_20261104` | **asli**; 11 GB `backup_phase0` shortcut (apni jagah) |
+| `08_Book` | SINDHU Book PDF (301 pages), `cover\` folder (final PNG yahan rakho) | **asli** |
+| `09_Reports_and_Docs` | `run_logs` (test/research logs), `old_notes` (5 purani text files), docs ka shortcut | **asli** + shortcut |
+| `10_Python_Environments` | 4 venv ke shortcuts | shortcut (venv apni jagah: scripts unke rasta pakadte hain) |
+| `11_Caches_and_Temp` | `g1_cache`, `p4_cache` | **asli** |
+| `12_Old_Tests_and_Experiments` | purane test-run folders (`sindhu_m_run`, `sindhu_school_run_smoke`) | **asli** (Recycle Bin se wapas copy) |
+| `_outbox` | Telegram ke pending message/files (credentials aane par bhejo) | **asli** |
 
-Purana plan (19 Nov, 21 moves, `D:\sindhu\_ORGANIZE\`) pehle hi ho chuka hai: purane backups, `05_archives_old_versions`, `07_misc_to_sort` wagairah `D:\sindhu` ke andar hain.
-Saaf karne wali bachat (aap soch kar): 13 safe-to-close worktrees ~0.6 GB; duplicate `sindhu.db` copy 11 GB (`D:\sindhu_backup_phase0` aur `D:\sindhu\data\database` mein ek-ek) - kuch bhi maine delete nahi kiya.
+## D: ke root par jo ab bhi dikhta hai (aur kyun)
+* SINDHU ka: `sindhu` (main repo), `SINDHU_HUB`, `sindhu_keys` (keystore), `sindhu_releases` (APK; release script isi path par), `sindhu_runtime` (chalta runtime, 75 jagah code mein hai), `sindhu_backup_phase0` (11 GB: hub delete hone par bach jaaye), `sindhu_h1` + `sindhu_m2` (abhi kaam/push ke liye khule), `sindhu_m1`, `sindhu_g1`, `sindhu_merge` (inmein uncommitted badlav; bina commit move nahi karte), 4 venvs `sindhu_venv`, `_bt`, `_data`, `_stable` (move karne se toot jaate).
+* SINDHU ke nahi (chhua nahi): `.pnpm-store`, `agency`, `dev` (flutter, gh tools: SINDHU builds use karte hain), `freellmapi`, `new`, `New folder (2)`, `node22`, `skills`.
+* Chhupe junctions (25): `docs/FOLDER_COMPAT.md`.
+
+## Purana naam -> naya raasta (kuch dhoondhna ho to)
+`D:\sindhu_p3` -> `D:\SINDHU_HUB\02_Worktrees\p3` (aise hi baaki worktrees). `D:\sindhu_data` -> `05_Market_Data\data`. `D:\sindhu_g1_run` -> `06_Research_Runs\g1_run`. `D:\sindhu_backups` -> `07_Backups\backups`. `D:\SINDHU_HUB\9_Archive\*.log` -> `09_Reports_and_Docs\run_logs`. Poori list: `docs/FD_MOVES.csv`, `docs/FOLDER_MOVES.csv`.
+
+## Aage ke kaam (aap ke haath)
+Jab h1/m2 sessions band hon aur m1/g1/merge ke badlav commit ho jayein, in 5 worktrees ko bhi `02_Worktrees` mein laaya ja sakta hai (`scripts/fd/hub_move.ps1` mein plan list mein jod do; pehle dry run). Venvs ko hum nahi chhedte.
+
+## Wapas karna (undo)
+`powershell -File scripts\fd\hub_undo_fd.ps1` = dry run (25/25 steps valid, kuch nahi badla). Asli undo: `-Apply` (sirf aap ke kehne par).

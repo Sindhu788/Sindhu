@@ -57,6 +57,7 @@ Six variants (P1-P6), 2020-01-01 to 2026-10-31, after fees 0.15 % per side, tria
 | N5 b842d39 | 14:13 UTC | 200 | 0 | 8a63edc1... same | 5d87d9da... same |
 | N6 4ed0fd5 | 14:57 UTC | 200 | 0 (14:57-15:09) | same | same |
 | docs 704e7f6 | 15:12 UTC | 200 | 0 (15:12-15:24) | same | same |
+| results 401fe6e (22 Nov) | 05:05 UTC | 200 at 05:16 | 0 (05:03-05:16) | 8a63edc1... same | 5d87d9da... same |
 
 ## 6. Release files and book
 Release 1.2.0 (`D:\sindhu_releases\1.2.0`): APK 58,891,780 B, SHA-256 `c71552170663eb72120da93be13a964319925fa4ad91248fb3630e4bd406077e`; AAB 57,861,674 B, SHA-256 `e8cf348316d1f3601d91493d8b972500125e518c02955a4da14139714833069e`. Signing certificate SHA-256 `92:2C:42:81:...:F3:40:DD` = recorded upload key (read from the file; signature check by apksigner ran on CI, NOT VERIFIED here). Over the 49 MB Telegram limit, so Telegram gets name, size, SHA-256, path only.

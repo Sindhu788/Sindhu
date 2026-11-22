@@ -48,6 +48,8 @@ FLAGS = {
     "nx_scan_trigger": False, "nx_heartbeat": True,
     # NX N6 Chart Lab: shadow log + page ON (read-only); the hourly background scan (network + memory on the free server) OFF
     "chartlab_shadow": True, "chartlab_autoscan": False,
+    # FD (22 Nov 2026): stale-daily-data warning on the owner banner/health = read-only, ON; reading the forward daily table after an explicit unseal changes research input, so OFF
+    "fd_daily_stale_warning": True, "fd_read_forward_daily": False,
 }
 BREAKER = {"daily_loss_pct": 5.0, "dd_half_pct": 10.0, "dd_quarter_pct": 20.0}
 CUSUM_K, CUSUM_H, CUSUM_MIN_TRADES = 0.5, 5.0, 20

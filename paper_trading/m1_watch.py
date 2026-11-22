@@ -461,8 +461,16 @@ def health(now=None):
             "last_backup": ({"at": lb["created_at"], "text": pkt_text(lb["created_at"]), "ok": lb.get("ok"), "kind": lb.get("kind")} if lb else None),
             "open_alerts": open_alerts(), "last_check": {"at": chk.get("at"), "results": chk.get("results") or []},
             "deploy_commit": (os.environ.get("RENDER_GIT_COMMIT") or "")[:7] or "local", "owner_chat_note": owner_chat_note(),
-            "cron": _cron_status(now),
+            "cron": _cron_status(now), "research_daily": _research_daily(now),
             "paper_only": True}
+
+
+def _research_daily(now):
+    try:
+        from paper_trading import ggm_daily_fwd
+        return ggm_daily_fwd.status(now)
+    except Exception:
+        return None
 
 
 def _cron_status(now):

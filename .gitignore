@@ -57,3 +57,6 @@ mobile/android/key.properties
 # GGM book: large build outputs stay on disk (D:\sindhuook and docs/book), not in git
 docs/book/*.pdf
 docs/book/build/
+
+# FD raw outputs
+docs/fd/raw/
