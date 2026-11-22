@@ -568,3 +568,9 @@ While cleaning up my own leftover dev servers I ran taskkill on PID 7552. I had 
 
 ## NX-8 (22 Nov 2026) - research deadline date (N4.7, BLOCKED)
 Pick the date when the forward-test verdict is read. I suggest **2027-08-15**. Why: the 90-day tracker (to 2027-02-15) only checks execution; a Sharpe near 1 needs about 2.7 years of record to separate from zero (docs/research/MIN_TRACK_RECORD.md). Until you choose, no deadline is set (same item as #5 above).
+
+## FD-1 (22 Nov 2026) - hub folder deleted again, other sessions open (READ THIS FIRST)
+* `D:\SINDHU_HUB` was deleted on 22 Nov at 11:40:33 PKT (it is in the Recycle Bin, 69 MB). The shortcut targets (40 folders) are all fine. Details and evidence level: `docs/DELETED_FOLDERS_REPORT.md`. Please **do not delete the hub in Explorer** (it will hold real folders after the consolidation).
+* **Before I move any folder:** two other Claude sessions of this project are open (the "hermes" chat and the Web QA session). Close them, then type **continue** here. Until then I only do read-only work.
+* Decisions I took without asking (safest option): no backfill of `research_candles_daily` (sealed window; `research_candles_daily_fwd` is the live table, current to 2026-11-21); no junction to `D:\sindhu_keys` (README pointer only); venvs are not moved.
+* Reminder: copy `D:\sindhu_keys` to a USB stick first.
