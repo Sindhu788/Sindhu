@@ -84,7 +84,7 @@ Buttons: har page ke har button ko maine nahi dabaya ❓ (35 pages x ~50 buttons
 Screen-vs-API 3-number compare + charts + range buttons: **NOT VERIFIED** — local DB mein koi trade/balance nahi (sab $0), isliye chart khaali. Jo maine API se match kiya: Challenge list ke naam/count (screen = API) ✅, "Current: $1000" start ke barabar ✅.
 
 ## 8. Mobile / dark / light / speed
-Mobile 360: koi overflow nahi. Light aur dark dono saaf. Keyboard: Tab order sahi (sidebar → menu → pages), focus ring dikhta hai (sirf search box par nahi), `lang="en"`, images mein alt, inputs ke labels ✅. Offline/slow-network/rapid-click test: ❓ (browser session beech mein hang hui). Tour (6-step) har fresh load par fir aata hai (⚠️ chhota).
+Mobile 360: koi overflow nahi. Light aur dark dono saaf. Keyboard: Tab order sahi (sidebar → menu → pages), focus ring dikhta hai (sirf search box par nahi), `lang="en"`, images mein alt, inputs ke labels ✅. **Offline test (VERIFIED, 22 Nov):** network band karke page badla → screen par "Failed" aaya, par upar ka badge phir bhi "online" dikhata raha ⚠️ (jhoota bharosa; offline hone par badge badalna chahiye). **Session expiry beech page mein (VERIFIED):** cookie hata di → 6 sec tak page wahi raha, "OK / online" dikhta raha, na login par bheja, na koi message ⚠️. Slow-network throttle aur rapid-click: ❓. Tour (6-step) har fresh load par fir aata hai (⚠️ chhota).
 
 ## 9. Security basics (read-only)
 | Check | Result |
@@ -102,7 +102,7 @@ Mobile 360: koi overflow nahi. Light aur dark dono saaf. Keyboard: Tab order sah
 | Wrong-password rate limit | NOT VERIFIED |
 
 ## 10. NOT tested aur kyun
-Live par login/writing (read-only rule + test user nahi) • har button (sirf upar likhe wale) • charts/range/tooltip/zoom + numbers vs API (khaali DB) • offline/throttle/rapid-click • session expiry mid-page • Settings edit • guest/demo web • APK/Flutter (scope se bahar) • live ka teacher-navigation login ke andar.
+Live par login/writing (read-only rule + test user nahi) • har button (sirf upar likhe wale) • charts/range/tooltip/zoom + numbers vs API (khaali DB) • slow-network throttle / rapid-click • Settings edit • guest/demo web • APK/Flutter (scope se bahar) • live ka teacher-navigation login ke andar.
 
 ## 11. QA-TEST items aur cleanup
 Sirf local isolated server (temp DB) par ~12 QA-TEST challenges bane; sab app ke **Archive** se archive, active = 0. Production/Supabase par kuch nahi banaya, kuch delete nahi kiya.
@@ -117,5 +117,5 @@ Sirf local isolated server (temp DB) par ~12 QA-TEST challenges bane; sab app ke
 Method: `md5(string_agg(row::text,'|' order by id))` (wallet_positions) aur `order by day,key` (p13_shadow) — pehle se likhe baseline se milaya (ye hi formula match hua). Maine sirf SELECT chalaye. MAIN cash 100/epoch 2 alag se ❓.
 
 ## 13. Delivery
-Telegram BLOCKED (token/chat id nahi); exact steps `docs/OWNER_TODO.md` mein. Report outbox mein queue.
+Telegram BLOCKED (token/chat id nahi); exact steps `docs/OWNER_TODO.md` mein. Short summary text + report zip (5.5 KB, HTML) `D:\SINDHU_HUB\_outbox` mein queue hain (queued 22 Nov 08:42); credentials aate hi `tg_send.py --flush` se chale jaayenge. Local server ab band kar sakte ho; test data sirf temp folder mein.
 </pre></html>
