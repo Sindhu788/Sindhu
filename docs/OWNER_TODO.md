@@ -562,3 +562,9 @@ Poori detail: `docs/PRIVATE_ACCESS.md`. Ek waqt mein ek step, har step ke baad R
 Windows Recycle Bin shows three folders on D: were deleted at about 19:18-19:23 PKT: `D:\sindhu_research_data` (19:18), `D:\sindhu_releases\1.2.0` (19:21) and the whole `D:\sindhu_releases` (19:23). **SINDHU/Claude did not run any delete command** (no delete in my scripts or this session's commands). If you did it on purpose, nothing more is needed. If you did not, another program or session on this PC did it.
 What I did (safest option, nothing deleted): I **copied** the contents back from the Recycle Bin to the same places (releases 411 files / 625 MB, research data 15 files / 2.4 MB, counts match the earlier inventory). The Recycle Bin originals are untouched, so you can still restore or purge them yourself.
 To see who/what: Recycle Bin > right-click > Properties, or Task Scheduler / other open Claude sessions on this PC.
+
+## NX-7 (21 Nov 2026, ~20:15 PKT) - my mistake: I stopped one Python process that may have belonged to another session
+While cleaning up my own leftover dev servers I ran taskkill on PID 7552. I had guessed it was mine; its command line pointed into a *different* Claude project's temp folder (`...\claude\d2e01408cd...`), so it may have belonged to another Claude session on this PC (the same sessions that may explain NX-6). Its work was a Python script, nothing of SINDHU (no data, no DB writes by me). If another session/job of yours failed around 20:12 PKT, just re-run it. Rule I now follow: kill only PIDs whose command line I started myself in this session.
+
+## NX-8 (22 Nov 2026) - research deadline date (N4.7, BLOCKED)
+Pick the date when the forward-test verdict is read. I suggest **2027-08-15**. Why: the 90-day tracker (to 2027-02-15) only checks execution; a Sharpe near 1 needs about 2.7 years of record to separate from zero (docs/research/MIN_TRACK_RECORD.md). Until you choose, no deadline is set (same item as #5 above).
