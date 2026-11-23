@@ -8,6 +8,9 @@ from pathlib import Path
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
+STRUCTURE_OK = ("/api/nav",)
+
+
 def _load(name):
     p = FIXTURES / name
     if not p.exists():
@@ -30,7 +33,11 @@ class EmptyProvider:
         over = _load("overrides.json").get("endpoints", {})
         # /api/auth/* has its own real routes in app.py (guest login); never answered from fixtures
         self.table = {k: v for k, v in {**base, **over}.items() if not k.startswith("/api/auth/")}
-        bad = [k for k, v in self.table.items() if not _is_empty(v)]
+        # code constants that are not data (the page list of the app); only these keys, only from the generated file
+        for k, v in _load("empty_api.json").get("structure", {}).items():
+            if k in STRUCTURE_OK:
+                self.table[k] = v
+        bad = [k for k, v in self.table.items() if k not in STRUCTURE_OK and not _is_empty(v)]
         if bad:                                           # a fixture with data in it must never be served
             raise RuntimeError("fixtures contain data for: " + ", ".join(sorted(bad)))
 

@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "demo_mirror" / "fixtures" / "empty_api.json"
 V2 = ROOT / "sindhu_web" / "static" / "js" / "v2"
+LEGACY = ROOT / "sindhu_web" / "static" / "js"          # the old dashboard (/legacy): app.js, concepts_page.js, ...
 
 # hermetic environment BEFORE any SINDHU import (same idea as tests/conftest.py)
 TMP = tempfile.mkdtemp(prefix="sindhu_demo_fx_")
@@ -52,7 +53,7 @@ socket.getaddrinfo = _no_network
 
 def v2_paths():
     paths = set()
-    for f in V2.glob("*.js"):
+    for f in list(V2.glob("*.js")) + list(LEGACY.glob("*.js")):
         text = f.read_text(encoding="utf-8", errors="replace")
         paths |= set(re.findall(r"[\"'`](/api/[A-Za-z0-9_/\.\-]*)", text))
         # pages_ggm.js builds its paths through  const A = p => S2.api("/api/v6/ggm" + p)  ->  A("/edge")
@@ -110,8 +111,12 @@ def main():
             out[p] = shape(r.json())
         else:
             skipped[p] = r.status_code
+    # /api/nav is the page list of the app (labels, icons, groups): a constant of the code, not data, so it is kept as is
+    nav = c.get("/api/nav")
+    structure = {"/api/nav": nav.json()} if nav.status_code == 200 else {}
+    out.pop("/api/nav", None)
     doc = {"_about": "Shapes of the real API answers on an EMPTY database. Built by scripts/demo/gen_empty_fixtures.py. No real values.",
-           "endpoints": out, "skipped": skipped}
+           "endpoints": out, "structure": structure, "skipped": skipped}
     text = json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
     if "--check" in sys.argv:
         same = OUT.exists() and OUT.read_text(encoding="utf-8") == text

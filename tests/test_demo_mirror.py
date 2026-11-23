@@ -114,7 +114,10 @@ def _no_data(v):
 
 
 def test_no_data_in_any_answer(authed):
+    from demo_mirror.provider import STRUCTURE_OK
     for path in EmptyProvider().table:
+        if path in STRUCTURE_OK:
+            continue                                   # the page list: checked by test_nav_structure_is_labels_only
         assert _no_data(authed.get(path + ("x" if path.endswith("/") else "")).json()), path
 
 
@@ -252,7 +255,7 @@ def test_security_headers_and_noindex(client):
 
 
 def test_no_docs_or_internals(client):
-    for p in ("/docs", "/openapi.json", "/redoc", "/legacy", "/.env", "/demo_mirror/app.py"):
+    for p in ("/docs", "/openapi.json", "/redoc", "/.env", "/demo_mirror/app.py"):
         assert client.get(p).status_code in (404, 307), p
 
 
@@ -305,3 +308,65 @@ def test_v2_bundle_served_is_main_bundle(authed):
     for logical in (assets.BUNDLE_NAME, "css/ds.css", "css/tokens.css", "js/v2/theme.js"):
         r = authed.get(m[logical]["url"])
         assert r.status_code == 200 and r.headers["etag"] == f'"{m[logical]["hash"]}"', logical
+
+
+# ------------------------------------------------------------------ /legacy (the old dashboard, same file MAIN serves)
+def test_legacy_requires_login(client):
+    r = client.get("/legacy", follow_redirects=False)
+    assert r.status_code in (302, 307) and r.headers["location"] == "/login"
+
+
+def test_legacy_is_main_legacy_page_plus_overlay_only(authed):
+    from sindhu_web import assets
+    html = authed.get("/legacy").text
+    assert "demo/overlay.js" in html and "noindex" in html
+    stripped = html.replace('<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/demo/overlay.css">', "")
+    stripped = stripped.replace('<script src="/demo/overlay.js" defer></script>', "")
+    assert stripped == assets.legacy_response(True).body.decode("utf-8").replace(assets.build_tag(), "demo")
+
+
+def test_legacy_scripts_served_without_real_service_address(authed):
+    from sindhu_web import assets
+    html = authed.get("/legacy").text
+    urls = re.findall(r'src="(/assets/[^"]+)"', html)
+    assert any(u.endswith(".js") for u in urls)
+    served = html
+    for k, e in assets.state()[0].items():
+        if k.startswith("js/") and k.endswith(".js"):
+            r = authed.get(e["url"])
+            assert r.status_code == 200, k
+            served += r.text
+    assert "onrender.com" not in served and "sindhu-cloud" not in served
+    app_js = [e for k, e in assets.state()[0].items() if k == "js/app.js"][0]
+    assert len(authed.get(app_js["url"]).content) > 500_000          # still MAIN's real script, only the address was removed
+
+
+def test_legacy_scripts_private_when_signed_out(client):
+    from sindhu_web import assets
+    e = assets.state()[0]["js/app.js"]
+    assert client.get(e["url"]).status_code == 404
+
+
+def test_legacy_writes_still_403(authed):
+    for m in ("post", "put", "delete", "patch"):
+        assert getattr(authed, m)("/api/settings/save").status_code == 403
+
+
+def test_auth_status_expiry_is_iso_like_main(authed, clock):
+    from datetime import datetime
+    st = authed.get("/api/auth/status").json()
+    exp = datetime.fromisoformat(st["session_expires_at"])          # MAIN's UI does new Date(<iso>): a number would read as 1970
+    assert abs(exp.timestamp() - (clock.t + SESSION_SECONDS)) < 5
+
+
+def test_overlay_keeps_same_origin_socket_inert_and_blocks_external():
+    js = (ROOT / "demo_mirror" / "static" / "overlay.js").read_text(encoding="utf-8")
+    assert "external connections are blocked" in js and "location.host" in js
+
+
+def test_nav_structure_is_labels_only(authed):
+    nav = authed.get("/api/nav").json()
+    assert set(nav) == {"pages", "groups"} and all(isinstance(g, str) for g in nav["groups"])
+    for pg in nav["pages"]:
+        assert set(pg) <= {"id", "label", "enabled", "icon", "group"}
+        assert all(isinstance(v, (str, bool)) for v in pg.values())

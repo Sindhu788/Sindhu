@@ -9,7 +9,9 @@ Start:   DEMO_MODE=1 python -m uvicorn demo_mirror.main:app --host 0.0.0.0 --por
 Refuses to start when DEMO_MODE != 1 or when any real-system variable exists (names only are logged)."""
 import hashlib
 import hmac
+import re
 import secrets
+from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -63,14 +65,34 @@ def _csrf_ok(request):
     return bool(cookie) and hmac.compare_digest(cookie.encode(), header.encode())
 
 
+_REAL_HOST = re.compile(r"https?://[A-Za-z0-9.-]*onrender\.com", re.I)
+_scrub_cache = {}
+
+
 def _v2_asset(path):
-    """True for the hashed URL of a file the v2 UI needs: css, vendor (fonts, chart libraries), the two bundles. The legacy dashboard's
-    own scripts (app.js, ops_banner.js, ...) are not served: they are not part of the demo and mention real service addresses."""
+    """True for the hashed URL of a file the signed-in UI needs: css, vendor (fonts, chart libraries), the bundles and the old
+    dashboard's own scripts (/legacy). Scripts are served through _scrubbed(): any real service address in them is removed."""
     manifest = assets.state()[0]
     for logical, e in manifest.items():
         if e["url"] == path:
-            return logical.startswith(("css/", "vendor/")) or logical in (assets.BUNDLE_NAME, assets.LOGIN_BUNDLE_NAME, "js/v2/theme.js")
+            return logical.startswith(("css/", "vendor/", "js/")) or logical in (assets.BUNDLE_NAME, assets.LOGIN_BUNDLE_NAME)
     return False
+
+
+def _scrubbed(request, path):
+    """MAIN's own asset response, except that a script containing a real onrender.com address (the old dashboard's default cloud URL)
+    is served with that address removed (uncompressed; cached per content hash). Everything else goes through MAIN's serve()."""
+    e = assets.state()[1].get("/assets/" + path)
+    if e is None or not e["logical"].endswith(".js"):
+        return assets.serve(request, path)
+    key = e["hash"]
+    if key not in _scrub_cache:
+        data = e["data"] if e["data"] is not None else assets._read(e["logical"])
+        txt = data.decode("utf-8", "replace") if isinstance(data, (bytes, bytearray)) else str(data)
+        _scrub_cache[key] = _REAL_HOST.sub("", txt).encode("utf-8") if _REAL_HOST.search(txt) else None
+    if _scrub_cache[key] is None:
+        return assets.serve(request, path)
+    return Response(_scrub_cache[key], media_type=e["type"], headers={"Cache-Control": assets.IMMUTABLE, "ETag": f'"{key}-d"', "X-Content-Type-Options": "nosniff"})
 
 
 def create_app(environ=None, store=None, provider=None):
@@ -83,8 +105,8 @@ def create_app(environ=None, store=None, provider=None):
     def signed_in(request):
         return guests.session(request.cookies.get(SESSION_COOKIE))
 
-    def page(name, extra=None):
-        html = assets.render_html(name, extra).replace(assets.build_tag(), "demo")
+    def page(name, extra=None, html=None):
+        html = (html if html is not None else assets.render_html(name, extra)).replace(assets.build_tag(), "demo")
         html = html.replace("</head>", INJECT_HEAD + "</head>", 1).replace("</body>", INJECT_BODY + "</body>", 1)
         return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
 
@@ -126,7 +148,7 @@ def create_app(environ=None, store=None, provider=None):
 
     @app.get("/assets/{path:path}")
     def _assets(request: Request, path: str):
-        return assets.serve(request, path)
+        return _scrubbed(request, path)
 
     @app.get("/login")
     def login_page(request: Request):
@@ -140,6 +162,13 @@ def create_app(environ=None, store=None, provider=None):
             return RedirectResponse("/login")
         return page("app2.html")
 
+    @app.get("/legacy")
+    def legacy(request: Request):
+        """The old dashboard, exactly as MAIN serves it (same file, same renderer) + the demo banner; its data calls get empty answers."""
+        if not signed_in(request):
+            return RedirectResponse("/login")
+        return page("index.html", html=assets.legacy_response(True).body.decode("utf-8"))
+
     # ---------------------------------------------------------------- auth (same contract as MAIN's /api/auth/*)
     @app.get("/api/auth/csrf")
     def auth_csrf(request: Request):
@@ -151,7 +180,8 @@ def create_app(environ=None, store=None, provider=None):
     @app.get("/api/auth/status")
     def auth_status(request: Request):
         s = signed_in(request)
-        return {"configured": True, "logged_in": bool(s), "session_expires_at": s[1] if s else None}
+        exp = datetime.fromtimestamp(s[1], tz=timezone.utc).isoformat() if s else None      # ISO string, like MAIN (the UI parses it)
+        return {"configured": True, "logged_in": bool(s), "session_expires_at": exp}
 
     @app.post("/api/auth/login")
     async def auth_login(request: Request):
