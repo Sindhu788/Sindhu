@@ -1,0 +1,10 @@
+{
+ "_about": "Hand-written EMPTY answers for endpoints whose real code needs live market data (so the generator could not capture them offline). Reviewed against how each page reads the answer. No values.",
+ "endpoints": {
+  "/api/v2/system": {"engine": {"running": false}, "last_stages": {}, "memory_history": [], "scans": [], "build": "", "soak_report": ""},
+  "/api/school/cards": {"cards": [], "explain": ""},
+  "/api/school/chart": {"ok": false, "message": "Demo - yahan data nahi dikhta", "candles": []},
+  "/api/chartlab/view": {"ok": false, "message": "Demo - yahan data nahi dikhta", "candles": []},
+  "/api/school/teacher/task": {"ok": false}
+ }
+}

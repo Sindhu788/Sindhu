@@ -64,3 +64,12 @@ docs/book/build/
 
 # FD raw outputs
 docs/fd/raw/
+
+# Master env system (demo-mirror task): the ONLY file with real values is .env.master; the template .env.example is the one allowed exception
+.env.master
+.env*
+!.env.example
+*.key
+*.pem
+sindhu_keys/
+**/sindhu_keys/**
