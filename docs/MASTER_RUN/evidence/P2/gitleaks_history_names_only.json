@@ -1,0 +1,302 @@
+[
+{
+"RuleID": "jwt",
+"File": "tests/test_notify_telegram.py",
+"StartLine": 57,
+"Commit": "6294501b2a56b90416fa5d3928e423352d2716fc"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_book_tools.py",
+"StartLine": 21,
+"Commit": "ba74fc0717fa938cc41b0b17774a44502f8022b3"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/demo_web_e2e/test_e2e.py",
+"StartLine": 170,
+"Commit": "038b4133702f6c5d92ac8737488f56a4c7ed7af8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/demo_web_e2e/lh_login.py",
+"StartLine": 10,
+"Commit": "cddb76d993ee0e550b9f02884ee7cfa25f679d5d"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_demo_web.py",
+"StartLine": 77,
+"Commit": "cddb76d993ee0e550b9f02884ee7cfa25f679d5d"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_qa_access.py",
+"StartLine": 97,
+"Commit": "5a026fc4be47641cd02ab71127474f69fac22a68"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_chart_v4.py",
+"StartLine": 27,
+"Commit": "1606e423673e59cc741e149ad3824562e078b2df"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_chart_v4.py",
+"StartLine": 34,
+"Commit": "1606e423673e59cc741e149ad3824562e078b2df"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_daily_hinglish_report_v4.py",
+"StartLine": 165,
+"Commit": "65950c0dc17e2dd21961291ed0a6953fb87c062c"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_daily_hinglish_report_v4.py",
+"StartLine": 166,
+"Commit": "65950c0dc17e2dd21961291ed0a6953fb87c062c"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 262,
+"Commit": "2d58c0112793656fcdcabbdde3d56b7cfb61ec8a"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 263,
+"Commit": "2d58c0112793656fcdcabbdde3d56b7cfb61ec8a"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 65,
+"Commit": "99d8d950c6ea72d2865b1ad3759ba3cab66dc557"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 115,
+"Commit": "99d8d950c6ea72d2865b1ad3759ba3cab66dc557"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 126,
+"Commit": "99d8d950c6ea72d2865b1ad3759ba3cab66dc557"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 127,
+"Commit": "99d8d950c6ea72d2865b1ad3759ba3cab66dc557"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 134,
+"Commit": "99d8d950c6ea72d2865b1ad3759ba3cab66dc557"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 137,
+"Commit": "99d8d950c6ea72d2865b1ad3759ba3cab66dc557"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 186,
+"Commit": "99d8d950c6ea72d2865b1ad3759ba3cab66dc557"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 187,
+"Commit": "99d8d950c6ea72d2865b1ad3759ba3cab66dc557"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 246,
+"Commit": "99d8d950c6ea72d2865b1ad3759ba3cab66dc557"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 255,
+"Commit": "99d8d950c6ea72d2865b1ad3759ba3cab66dc557"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 257,
+"Commit": "99d8d950c6ea72d2865b1ad3759ba3cab66dc557"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 246,
+"Commit": "065c663a8485b6fe12ebfcbe912e27013ee717fd"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 255,
+"Commit": "065c663a8485b6fe12ebfcbe912e27013ee717fd"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 257,
+"Commit": "065c663a8485b6fe12ebfcbe912e27013ee717fd"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 65,
+"Commit": "506a7aaea2882b5c980bf6139545c0d6a0c8a3c1"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 115,
+"Commit": "506a7aaea2882b5c980bf6139545c0d6a0c8a3c1"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 126,
+"Commit": "506a7aaea2882b5c980bf6139545c0d6a0c8a3c1"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 127,
+"Commit": "506a7aaea2882b5c980bf6139545c0d6a0c8a3c1"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 134,
+"Commit": "506a7aaea2882b5c980bf6139545c0d6a0c8a3c1"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 137,
+"Commit": "506a7aaea2882b5c980bf6139545c0d6a0c8a3c1"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 186,
+"Commit": "506a7aaea2882b5c980bf6139545c0d6a0c8a3c1"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 187,
+"Commit": "506a7aaea2882b5c980bf6139545c0d6a0c8a3c1"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 35,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 36,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 41,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 43,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 67,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 68,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 73,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 75,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 83,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 86,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 91,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 105,
+"Commit": "703fff133c24e06b5371b2ba19763c877cfb3bc8"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_dashboard_password.py",
+"StartLine": 29,
+"Commit": "759cb5b6e6e5dcc7bb05e319d2ada5850052f7c2"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_dashboard_password.py",
+"StartLine": 31,
+"Commit": "759cb5b6e6e5dcc7bb05e319d2ada5850052f7c2"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_dashboard_password.py",
+"StartLine": 35,
+"Commit": "759cb5b6e6e5dcc7bb05e319d2ada5850052f7c2"
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_dashboard_password.py",
+"StartLine": 38,
+"Commit": "759cb5b6e6e5dcc7bb05e319d2ada5850052f7c2"
+}
+]
