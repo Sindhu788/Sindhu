@@ -69,3 +69,6 @@ docs/fd/raw/
 *.pem
 sindhu_keys/
 **/sindhu_keys/**
+
+# Render paste files (secrets): never commit
+render_*_env_paste.txt
