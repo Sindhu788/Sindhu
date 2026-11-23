@@ -1,0 +1,23 @@
+[
+ {
+  "idea": "E1",
+  "config_hash": "66b18d63537159fd",
+  "opened_at_utc": "2026-11-17 21:10:16",
+  "attempt": 1,
+  "verdict": "FAIL"
+ },
+ {
+  "idea": "E2",
+  "config_hash": "66b18d63537159fd",
+  "opened_at_utc": "2026-11-17 21:10:51",
+  "attempt": 1,
+  "verdict": "FAIL"
+ },
+ {
+  "idea": "E3",
+  "config_hash": "66b18d63537159fd",
+  "opened_at_utc": "2026-11-17 21:11:36",
+  "attempt": 1,
+  "verdict": "PASS"
+ }
+]

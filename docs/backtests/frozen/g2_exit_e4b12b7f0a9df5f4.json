@@ -1,0 +1,98 @@
+{
+ "experiment": "g2 exit study",
+ "dataset_sha": "e5ba118904606b2e",
+ "rules": {
+  "a_min_rr_target": {
+   "min_rr": 2.0,
+   "min_target": true
+  },
+  "b_partial_50_at_1R": {
+   "partial_tp": {
+    "at_r": 1.0,
+    "fraction": 0.5
+   }
+  },
+  "c_breakeven_at_1R": {
+   "breakeven": {
+    "at_r": 1.0
+   }
+  },
+  "d_trail_atr_after_1R": {
+   "trail_atr": {
+    "after_r": 1.0,
+    "mult": 2.0
+   }
+  },
+  "e_time_stop_6_bars": {
+   "time_stop": {
+    "bars": 6,
+    "min_progress_r": 0.5
+   }
+  },
+  "f_cooldown_6_bars": {
+   "cooldown": {
+    "bars": 6
+   }
+  }
+ },
+ "combos": [
+  "a_min_rr_target",
+  "b_partial_50_at_1R",
+  "c_breakeven_at_1R",
+  "d_trail_atr_after_1R",
+  "e_time_stop_6_bars",
+  "f_cooldown_6_bars",
+  "a_min_rr_target+b_partial_50_at_1R",
+  "a_min_rr_target+c_breakeven_at_1R",
+  "a_min_rr_target+d_trail_atr_after_1R",
+  "a_min_rr_target+e_time_stop_6_bars",
+  "a_min_rr_target+f_cooldown_6_bars",
+  "b_partial_50_at_1R+d_trail_atr_after_1R",
+  "b_partial_50_at_1R+e_time_stop_6_bars",
+  "b_partial_50_at_1R+f_cooldown_6_bars",
+  "c_breakeven_at_1R+d_trail_atr_after_1R",
+  "c_breakeven_at_1R+e_time_stop_6_bars",
+  "c_breakeven_at_1R+f_cooldown_6_bars",
+  "d_trail_atr_after_1R+e_time_stop_6_bars",
+  "d_trail_atr_after_1R+f_cooldown_6_bars",
+  "e_time_stop_6_bars+f_cooldown_6_bars",
+  "a_min_rr_target+b_partial_50_at_1R+d_trail_atr_after_1R",
+  "a_min_rr_target+b_partial_50_at_1R+e_time_stop_6_bars",
+  "a_min_rr_target+b_partial_50_at_1R+f_cooldown_6_bars",
+  "a_min_rr_target+c_breakeven_at_1R+d_trail_atr_after_1R",
+  "a_min_rr_target+c_breakeven_at_1R+e_time_stop_6_bars",
+  "a_min_rr_target+c_breakeven_at_1R+f_cooldown_6_bars",
+  "a_min_rr_target+d_trail_atr_after_1R+e_time_stop_6_bars",
+  "a_min_rr_target+d_trail_atr_after_1R+f_cooldown_6_bars",
+  "a_min_rr_target+e_time_stop_6_bars+f_cooldown_6_bars",
+  "b_partial_50_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars",
+  "b_partial_50_at_1R+d_trail_atr_after_1R+f_cooldown_6_bars",
+  "b_partial_50_at_1R+e_time_stop_6_bars+f_cooldown_6_bars",
+  "c_breakeven_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars",
+  "c_breakeven_at_1R+d_trail_atr_after_1R+f_cooldown_6_bars",
+  "c_breakeven_at_1R+e_time_stop_6_bars+f_cooldown_6_bars",
+  "d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars",
+  "a_min_rr_target+b_partial_50_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars",
+  "a_min_rr_target+b_partial_50_at_1R+d_trail_atr_after_1R+f_cooldown_6_bars",
+  "a_min_rr_target+b_partial_50_at_1R+e_time_stop_6_bars+f_cooldown_6_bars",
+  "a_min_rr_target+c_breakeven_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars",
+  "a_min_rr_target+c_breakeven_at_1R+d_trail_atr_after_1R+f_cooldown_6_bars",
+  "a_min_rr_target+c_breakeven_at_1R+e_time_stop_6_bars+f_cooldown_6_bars",
+  "a_min_rr_target+d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars",
+  "b_partial_50_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars",
+  "c_breakeven_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars",
+  "a_min_rr_target+b_partial_50_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars",
+  "a_min_rr_target+c_breakeven_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars"
+ ],
+ "keep_fraction": 0.6,
+ "selection": "highest design expectancy R among combos keeping >= 60 % of baseline trades; ties -> fewer rules",
+ "design": "entries 2025-11-03..2026-07-31",
+ "lockbox": "entries 2026-08-01..2026-11-04, baseline vs best combo only, once",
+ "costs": "0.10 % fee + 0.05 % slippage per fill",
+ "engine_version": 2,
+ "worst_case": "stop first inside a candle; moved stops active from the next candle; strict_ordering sensitivity (same-candle retrace = stopped) reported for single rules",
+ "note": "engine v1 (strict ordering as the default) was run once on the design period only, before any lockbox look; it counted the entry candle as retracing to breakeven (artifact), so v2 is the primary and v1 is kept as the strict sensitivity",
+ "config_hash": "e4b12b7f0a9df5f4",
+ "frozen_at_utc": "2026-11-17 13:20:19",
+ "code_commit": "4fda315c48c22e837b1bb970e15ae458b120663c"
+}

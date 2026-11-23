@@ -1,0 +1,2207 @@
+{
+ "config_hash": "e4b12b7f0a9df5f4",
+ "dataset_sha": "e5ba118904606b2e",
+ "design_trades": 396,
+ "baseline": {
+  "trades": 396,
+  "win_pct": 32.6,
+  "profit_factor": 0.859,
+  "expectancy_r": -0.0914,
+  "max_drawdown_r": 49.82,
+  "avg_win_r": 1.713,
+  "avg_loss_r": -0.963,
+  "stopped": 251,
+  "net_r": -36.21
+ },
+ "rows": {
+  "baseline": {
+   "rules": {},
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "stopped_trades_saved": 0,
+    "winners_or_timeouts_cut": 0,
+    "unchanged": 396,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "stopped_trades_saved": 0,
+    "winners_or_timeouts_cut": 0,
+    "unchanged": 396,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "b_partial_50_at_1R": {
+   "rules": {
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 48.2,
+     "profit_factor": 0.76,
+     "expectancy_r": -0.1208,
+     "max_drawdown_r": 53.36,
+     "avg_win_r": 0.794,
+     "avg_loss_r": -0.973,
+     "stopped": 198,
+     "net_r": -47.83
+    },
+    "stopped_trades_saved": 53,
+    "winners_or_timeouts_cut": 113,
+    "unchanged": 204,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "c_breakeven_at_1R": {
+   "rules": {
+    "breakeven": {
+     "at_r": 1.0
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 22.5,
+     "profit_factor": 0.742,
+     "expectancy_r": -0.1369,
+     "max_drawdown_r": 60.78,
+     "avg_win_r": 1.751,
+     "avg_loss_r": -0.684,
+     "stopped": 198,
+     "net_r": -54.21
+    },
+    "stopped_trades_saved": 53,
+    "winners_or_timeouts_cut": 40,
+    "unchanged": 292,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "d_trail_atr_after_1R": {
+   "rules": {
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.778,
+     "expectancy_r": -0.1342,
+     "max_drawdown_r": 58.53,
+     "avg_win_r": 1.44,
+     "avg_loss_r": -0.895,
+     "stopped": 214,
+     "net_r": -53.15
+    },
+    "stopped_trades_saved": 37,
+    "winners_or_timeouts_cut": 28,
+    "unchanged": 314,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "e_time_stop_6_bars": {
+   "rules": {
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 29.0,
+     "profit_factor": 0.801,
+     "expectancy_r": -0.1204,
+     "max_drawdown_r": 52.79,
+     "avg_win_r": 1.67,
+     "avg_loss_r": -0.853,
+     "stopped": 210,
+     "net_r": -47.67
+    },
+    "stopped_trades_saved": 41,
+    "winners_or_timeouts_cut": 25,
+    "unchanged": 322,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "f_cooldown_6_bars": {
+   "rules": {
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 33.0,
+     "profit_factor": 0.879,
+     "expectancy_r": -0.0783,
+     "max_drawdown_r": 51.45,
+     "avg_win_r": 1.717,
+     "avg_loss_r": -0.962,
+     "stopped": 240,
+     "net_r": -29.89
+    },
+    "stopped_trades_saved": 0,
+    "winners_or_timeouts_cut": 0,
+    "unchanged": 382,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+b_partial_50_at_1R": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 48.2,
+     "profit_factor": 0.76,
+     "expectancy_r": -0.1208,
+     "max_drawdown_r": 53.36,
+     "avg_win_r": 0.794,
+     "avg_loss_r": -0.973,
+     "stopped": 198,
+     "net_r": -47.83
+    },
+    "stopped_trades_saved": 53,
+    "winners_or_timeouts_cut": 113,
+    "unchanged": 204,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+c_breakeven_at_1R": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "breakeven": {
+     "at_r": 1.0
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 22.5,
+     "profit_factor": 0.742,
+     "expectancy_r": -0.1369,
+     "max_drawdown_r": 60.78,
+     "avg_win_r": 1.751,
+     "avg_loss_r": -0.684,
+     "stopped": 198,
+     "net_r": -54.21
+    },
+    "stopped_trades_saved": 53,
+    "winners_or_timeouts_cut": 40,
+    "unchanged": 292,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+d_trail_atr_after_1R": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.778,
+     "expectancy_r": -0.1342,
+     "max_drawdown_r": 58.53,
+     "avg_win_r": 1.44,
+     "avg_loss_r": -0.895,
+     "stopped": 214,
+     "net_r": -53.15
+    },
+    "stopped_trades_saved": 37,
+    "winners_or_timeouts_cut": 28,
+    "unchanged": 314,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+e_time_stop_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 29.0,
+     "profit_factor": 0.801,
+     "expectancy_r": -0.1204,
+     "max_drawdown_r": 52.79,
+     "avg_win_r": 1.67,
+     "avg_loss_r": -0.853,
+     "stopped": 210,
+     "net_r": -47.67
+    },
+    "stopped_trades_saved": 41,
+    "winners_or_timeouts_cut": 25,
+    "unchanged": 322,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 33.0,
+     "profit_factor": 0.879,
+     "expectancy_r": -0.0783,
+     "max_drawdown_r": 51.45,
+     "avg_win_r": 1.717,
+     "avg_loss_r": -0.962,
+     "stopped": 240,
+     "net_r": -29.89
+    },
+    "stopped_trades_saved": 0,
+    "winners_or_timeouts_cut": 0,
+    "unchanged": 382,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "b_partial_50_at_1R+d_trail_atr_after_1R": {
+   "rules": {
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 48.5,
+     "profit_factor": 0.765,
+     "expectancy_r": -0.1183,
+     "max_drawdown_r": 51.83,
+     "avg_win_r": 0.795,
+     "avg_loss_r": -0.977,
+     "stopped": 198,
+     "net_r": -46.83
+    },
+    "stopped_trades_saved": 53,
+    "winners_or_timeouts_cut": 114,
+    "unchanged": 204,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "b_partial_50_at_1R+e_time_stop_6_bars": {
+   "rules": {
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 42.2,
+     "profit_factor": 0.677,
+     "expectancy_r": -0.1541,
+     "max_drawdown_r": 65.21,
+     "avg_win_r": 0.766,
+     "avg_loss_r": -0.825,
+     "stopped": 162,
+     "net_r": -61.02
+    },
+    "stopped_trades_saved": 89,
+    "winners_or_timeouts_cut": 124,
+    "unchanged": 163,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "b_partial_50_at_1R+f_cooldown_6_bars": {
+   "rules": {
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 48.2,
+     "profit_factor": 0.762,
+     "expectancy_r": -0.1197,
+     "max_drawdown_r": 51.28,
+     "avg_win_r": 0.798,
+     "avg_loss_r": -0.972,
+     "stopped": 191,
+     "net_r": -45.71
+    },
+    "stopped_trades_saved": 49,
+    "winners_or_timeouts_cut": 110,
+    "unchanged": 197,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "c_breakeven_at_1R+d_trail_atr_after_1R": {
+   "rules": {
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 27.8,
+     "profit_factor": 0.749,
+     "expectancy_r": -0.1318,
+     "max_drawdown_r": 57.63,
+     "avg_win_r": 1.416,
+     "avg_loss_r": -0.727,
+     "stopped": 198,
+     "net_r": -52.21
+    },
+    "stopped_trades_saved": 53,
+    "winners_or_timeouts_cut": 44,
+    "unchanged": 281,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "c_breakeven_at_1R+e_time_stop_6_bars": {
+   "rules": {
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 20.5,
+     "profit_factor": 0.678,
+     "expectancy_r": -0.1611,
+     "max_drawdown_r": 68.38,
+     "avg_win_r": 1.662,
+     "avg_loss_r": -0.63,
+     "stopped": 162,
+     "net_r": -63.8
+    },
+    "stopped_trades_saved": 89,
+    "winners_or_timeouts_cut": 59,
+    "unchanged": 233,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "c_breakeven_at_1R+f_cooldown_6_bars": {
+   "rules": {
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 22.8,
+     "profit_factor": 0.749,
+     "expectancy_r": -0.1332,
+     "max_drawdown_r": 59.6,
+     "avg_win_r": 1.745,
+     "avg_loss_r": -0.687,
+     "stopped": 191,
+     "net_r": -50.89
+    },
+    "stopped_trades_saved": 49,
+    "winners_or_timeouts_cut": 39,
+    "unchanged": 283,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "d_trail_atr_after_1R+e_time_stop_6_bars": {
+   "rules": {
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 28.8,
+     "profit_factor": 0.713,
+     "expectancy_r": -0.1629,
+     "max_drawdown_r": 68.03,
+     "avg_win_r": 1.409,
+     "avg_loss_r": -0.798,
+     "stopped": 177,
+     "net_r": -64.52
+    },
+    "stopped_trades_saved": 74,
+    "winners_or_timeouts_cut": 48,
+    "unchanged": 255,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "d_trail_atr_after_1R+f_cooldown_6_bars": {
+   "rules": {
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 33.2,
+     "profit_factor": 0.793,
+     "expectancy_r": -0.1241,
+     "max_drawdown_r": 58.19,
+     "avg_win_r": 1.431,
+     "avg_loss_r": -0.899,
+     "stopped": 207,
+     "net_r": -47.4
+    },
+    "stopped_trades_saved": 33,
+    "winners_or_timeouts_cut": 27,
+    "unchanged": 305,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 29.2,
+     "profit_factor": 0.809,
+     "expectancy_r": -0.1154,
+     "max_drawdown_r": 49.31,
+     "avg_win_r": 1.673,
+     "avg_loss_r": -0.854,
+     "stopped": 203,
+     "net_r": -44.19
+    },
+    "stopped_trades_saved": 38,
+    "winners_or_timeouts_cut": 25,
+    "unchanged": 312,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+b_partial_50_at_1R+d_trail_atr_after_1R": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 48.5,
+     "profit_factor": 0.765,
+     "expectancy_r": -0.1183,
+     "max_drawdown_r": 51.83,
+     "avg_win_r": 0.795,
+     "avg_loss_r": -0.977,
+     "stopped": 198,
+     "net_r": -46.83
+    },
+    "stopped_trades_saved": 53,
+    "winners_or_timeouts_cut": 114,
+    "unchanged": 204,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+b_partial_50_at_1R+e_time_stop_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 42.2,
+     "profit_factor": 0.677,
+     "expectancy_r": -0.1541,
+     "max_drawdown_r": 65.21,
+     "avg_win_r": 0.766,
+     "avg_loss_r": -0.825,
+     "stopped": 162,
+     "net_r": -61.02
+    },
+    "stopped_trades_saved": 89,
+    "winners_or_timeouts_cut": 124,
+    "unchanged": 163,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+b_partial_50_at_1R+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 48.2,
+     "profit_factor": 0.762,
+     "expectancy_r": -0.1197,
+     "max_drawdown_r": 51.28,
+     "avg_win_r": 0.798,
+     "avg_loss_r": -0.972,
+     "stopped": 191,
+     "net_r": -45.71
+    },
+    "stopped_trades_saved": 49,
+    "winners_or_timeouts_cut": 110,
+    "unchanged": 197,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+c_breakeven_at_1R+d_trail_atr_after_1R": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 27.8,
+     "profit_factor": 0.749,
+     "expectancy_r": -0.1318,
+     "max_drawdown_r": 57.63,
+     "avg_win_r": 1.416,
+     "avg_loss_r": -0.727,
+     "stopped": 198,
+     "net_r": -52.21
+    },
+    "stopped_trades_saved": 53,
+    "winners_or_timeouts_cut": 44,
+    "unchanged": 281,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+c_breakeven_at_1R+e_time_stop_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 20.5,
+     "profit_factor": 0.678,
+     "expectancy_r": -0.1611,
+     "max_drawdown_r": 68.38,
+     "avg_win_r": 1.662,
+     "avg_loss_r": -0.63,
+     "stopped": 162,
+     "net_r": -63.8
+    },
+    "stopped_trades_saved": 89,
+    "winners_or_timeouts_cut": 59,
+    "unchanged": 233,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+c_breakeven_at_1R+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 22.8,
+     "profit_factor": 0.749,
+     "expectancy_r": -0.1332,
+     "max_drawdown_r": 59.6,
+     "avg_win_r": 1.745,
+     "avg_loss_r": -0.687,
+     "stopped": 191,
+     "net_r": -50.89
+    },
+    "stopped_trades_saved": 49,
+    "winners_or_timeouts_cut": 39,
+    "unchanged": 283,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+d_trail_atr_after_1R+e_time_stop_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 28.8,
+     "profit_factor": 0.713,
+     "expectancy_r": -0.1629,
+     "max_drawdown_r": 68.03,
+     "avg_win_r": 1.409,
+     "avg_loss_r": -0.798,
+     "stopped": 177,
+     "net_r": -64.52
+    },
+    "stopped_trades_saved": 74,
+    "winners_or_timeouts_cut": 48,
+    "unchanged": 255,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+d_trail_atr_after_1R+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 33.2,
+     "profit_factor": 0.793,
+     "expectancy_r": -0.1241,
+     "max_drawdown_r": 58.19,
+     "avg_win_r": 1.431,
+     "avg_loss_r": -0.899,
+     "stopped": 207,
+     "net_r": -47.4
+    },
+    "stopped_trades_saved": 33,
+    "winners_or_timeouts_cut": 27,
+    "unchanged": 305,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 29.2,
+     "profit_factor": 0.809,
+     "expectancy_r": -0.1154,
+     "max_drawdown_r": 49.31,
+     "avg_win_r": 1.673,
+     "avg_loss_r": -0.854,
+     "stopped": 203,
+     "net_r": -44.19
+    },
+    "stopped_trades_saved": 38,
+    "winners_or_timeouts_cut": 25,
+    "unchanged": 312,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  },
+  "b_partial_50_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars": {
+   "rules": {
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 42.4,
+     "profit_factor": 0.681,
+     "expectancy_r": -0.1521,
+     "max_drawdown_r": 63.9,
+     "avg_win_r": 0.766,
+     "avg_loss_r": -0.829,
+     "stopped": 162,
+     "net_r": -60.24
+    },
+    "stopped_trades_saved": 89,
+    "winners_or_timeouts_cut": 123,
+    "unchanged": 163,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "b_partial_50_at_1R+d_trail_atr_after_1R+f_cooldown_6_bars": {
+   "rules": {
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 48.4,
+     "profit_factor": 0.768,
+     "expectancy_r": -0.117,
+     "max_drawdown_r": 50.09,
+     "avg_win_r": 0.798,
+     "avg_loss_r": -0.977,
+     "stopped": 191,
+     "net_r": -44.71
+    },
+    "stopped_trades_saved": 49,
+    "winners_or_timeouts_cut": 111,
+    "unchanged": 197,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "b_partial_50_at_1R+e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 42.0,
+     "profit_factor": 0.672,
+     "expectancy_r": -0.1576,
+     "max_drawdown_r": 64.53,
+     "avg_win_r": 0.767,
+     "avg_loss_r": -0.828,
+     "stopped": 158,
+     "net_r": -60.34
+    },
+    "stopped_trades_saved": 83,
+    "winners_or_timeouts_cut": 121,
+    "unchanged": 159,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  },
+  "c_breakeven_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars": {
+   "rules": {
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 25.0,
+     "profit_factor": 0.683,
+     "expectancy_r": -0.1572,
+     "max_drawdown_r": 66.32,
+     "avg_win_r": 1.356,
+     "avg_loss_r": -0.662,
+     "stopped": 162,
+     "net_r": -62.24
+    },
+    "stopped_trades_saved": 89,
+    "winners_or_timeouts_cut": 61,
+    "unchanged": 226,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "c_breakeven_at_1R+d_trail_atr_after_1R+f_cooldown_6_bars": {
+   "rules": {
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 28.3,
+     "profit_factor": 0.756,
+     "expectancy_r": -0.128,
+     "max_drawdown_r": 57.1,
+     "avg_win_r": 1.405,
+     "avg_loss_r": -0.732,
+     "stopped": 191,
+     "net_r": -48.88
+    },
+    "stopped_trades_saved": 49,
+    "winners_or_timeouts_cut": 43,
+    "unchanged": 272,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "c_breakeven_at_1R+e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 20.6,
+     "profit_factor": 0.677,
+     "expectancy_r": -0.1629,
+     "max_drawdown_r": 68.43,
+     "avg_win_r": 1.654,
+     "avg_loss_r": -0.635,
+     "stopped": 158,
+     "net_r": -62.38
+    },
+    "stopped_trades_saved": 83,
+    "winners_or_timeouts_cut": 58,
+    "unchanged": 227,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  },
+  "d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 29.2,
+     "profit_factor": 0.72,
+     "expectancy_r": -0.1594,
+     "max_drawdown_r": 64.57,
+     "avg_win_r": 1.399,
+     "avg_loss_r": -0.803,
+     "stopped": 173,
+     "net_r": -61.06
+    },
+    "stopped_trades_saved": 68,
+    "winners_or_timeouts_cut": 47,
+    "unchanged": 249,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+b_partial_50_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 42.4,
+     "profit_factor": 0.681,
+     "expectancy_r": -0.1521,
+     "max_drawdown_r": 63.9,
+     "avg_win_r": 0.766,
+     "avg_loss_r": -0.829,
+     "stopped": 162,
+     "net_r": -60.24
+    },
+    "stopped_trades_saved": 89,
+    "winners_or_timeouts_cut": 123,
+    "unchanged": 163,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+b_partial_50_at_1R+d_trail_atr_after_1R+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 48.4,
+     "profit_factor": 0.768,
+     "expectancy_r": -0.117,
+     "max_drawdown_r": 50.09,
+     "avg_win_r": 0.798,
+     "avg_loss_r": -0.977,
+     "stopped": 191,
+     "net_r": -44.71
+    },
+    "stopped_trades_saved": 49,
+    "winners_or_timeouts_cut": 111,
+    "unchanged": 197,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+b_partial_50_at_1R+e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 42.0,
+     "profit_factor": 0.672,
+     "expectancy_r": -0.1576,
+     "max_drawdown_r": 64.53,
+     "avg_win_r": 0.767,
+     "avg_loss_r": -0.828,
+     "stopped": 158,
+     "net_r": -60.34
+    },
+    "stopped_trades_saved": 83,
+    "winners_or_timeouts_cut": 121,
+    "unchanged": 159,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+c_breakeven_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 396,
+     "win_pct": 25.0,
+     "profit_factor": 0.683,
+     "expectancy_r": -0.1572,
+     "max_drawdown_r": 66.32,
+     "avg_win_r": 1.356,
+     "avg_loss_r": -0.662,
+     "stopped": 162,
+     "net_r": -62.24
+    },
+    "stopped_trades_saved": 89,
+    "winners_or_timeouts_cut": 61,
+    "unchanged": 226,
+    "dropped_by_filters": 0,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+c_breakeven_at_1R+d_trail_atr_after_1R+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 382,
+     "win_pct": 28.3,
+     "profit_factor": 0.756,
+     "expectancy_r": -0.128,
+     "max_drawdown_r": 57.1,
+     "avg_win_r": 1.405,
+     "avg_loss_r": -0.732,
+     "stopped": 191,
+     "net_r": -48.88
+    },
+    "stopped_trades_saved": 49,
+    "winners_or_timeouts_cut": 43,
+    "unchanged": 272,
+    "dropped_by_filters": 14,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+c_breakeven_at_1R+e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 20.6,
+     "profit_factor": 0.677,
+     "expectancy_r": -0.1629,
+     "max_drawdown_r": 68.43,
+     "avg_win_r": 1.654,
+     "avg_loss_r": -0.635,
+     "stopped": 158,
+     "net_r": -62.38
+    },
+    "stopped_trades_saved": 83,
+    "winners_or_timeouts_cut": 58,
+    "unchanged": 227,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 29.2,
+     "profit_factor": 0.72,
+     "expectancy_r": -0.1594,
+     "max_drawdown_r": 64.57,
+     "avg_win_r": 1.399,
+     "avg_loss_r": -0.803,
+     "stopped": 173,
+     "net_r": -61.06
+    },
+    "stopped_trades_saved": 68,
+    "winners_or_timeouts_cut": 47,
+    "unchanged": 249,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  },
+  "b_partial_50_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 42.3,
+     "profit_factor": 0.676,
+     "expectancy_r": -0.1555,
+     "max_drawdown_r": 63.22,
+     "avg_win_r": 0.767,
+     "avg_loss_r": -0.832,
+     "stopped": 158,
+     "net_r": -59.56
+    },
+    "stopped_trades_saved": 83,
+    "winners_or_timeouts_cut": 120,
+    "unchanged": 159,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  },
+  "c_breakeven_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 25.3,
+     "profit_factor": 0.682,
+     "expectancy_r": -0.1588,
+     "max_drawdown_r": 65.96,
+     "avg_win_r": 1.343,
+     "avg_loss_r": -0.668,
+     "stopped": 158,
+     "net_r": -60.83
+    },
+    "stopped_trades_saved": 83,
+    "winners_or_timeouts_cut": 60,
+    "unchanged": 220,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+b_partial_50_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "partial_tp": {
+     "at_r": 1.0,
+     "fraction": 0.5
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 42.3,
+     "profit_factor": 0.676,
+     "expectancy_r": -0.1555,
+     "max_drawdown_r": 63.22,
+     "avg_win_r": 0.767,
+     "avg_loss_r": -0.832,
+     "stopped": 158,
+     "net_r": -59.56
+    },
+    "stopped_trades_saved": 83,
+    "winners_or_timeouts_cut": 120,
+    "unchanged": 159,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  },
+  "a_min_rr_target+c_breakeven_at_1R+d_trail_atr_after_1R+e_time_stop_6_bars+f_cooldown_6_bars": {
+   "rules": {
+    "min_rr": 2.0,
+    "min_target": true,
+    "breakeven": {
+     "at_r": 1.0
+    },
+    "trail_atr": {
+     "after_r": 1.0,
+     "mult": 2.0
+    },
+    "time_stop": {
+     "bars": 6,
+     "min_progress_r": 0.5
+    },
+    "cooldown": {
+     "bars": 6
+    }
+   },
+   "result": {
+    "before": {
+     "trades": 396,
+     "win_pct": 32.6,
+     "profit_factor": 0.859,
+     "expectancy_r": -0.0914,
+     "max_drawdown_r": 49.82,
+     "avg_win_r": 1.713,
+     "avg_loss_r": -0.963,
+     "stopped": 251,
+     "net_r": -36.21
+    },
+    "after": {
+     "trades": 383,
+     "win_pct": 25.3,
+     "profit_factor": 0.682,
+     "expectancy_r": -0.1588,
+     "max_drawdown_r": 65.96,
+     "avg_win_r": 1.343,
+     "avg_loss_r": -0.668,
+     "stopped": 158,
+     "net_r": -60.83
+    },
+    "stopped_trades_saved": 83,
+    "winners_or_timeouts_cut": 60,
+    "unchanged": 220,
+    "dropped_by_filters": 13,
+    "original_stopped": 251
+   }
+  }
+ },
+ "strict_ordering_singles": {
+  "a_min_rr_target": {
+   "before": {
+    "trades": 396,
+    "win_pct": 32.6,
+    "profit_factor": 0.859,
+    "expectancy_r": -0.0914,
+    "max_drawdown_r": 49.82,
+    "avg_win_r": 1.713,
+    "avg_loss_r": -0.963,
+    "stopped": 251,
+    "net_r": -36.21
+   },
+   "after": {
+    "trades": 396,
+    "win_pct": 32.6,
+    "profit_factor": 0.859,
+    "expectancy_r": -0.0914,
+    "max_drawdown_r": 49.82,
+    "avg_win_r": 1.713,
+    "avg_loss_r": -0.963,
+    "stopped": 251,
+    "net_r": -36.21
+   },
+   "stopped_trades_saved": 0,
+   "winners_or_timeouts_cut": 0,
+   "unchanged": 396,
+   "dropped_by_filters": 0,
+   "original_stopped": 251
+  },
+  "b_partial_50_at_1R": {
+   "before": {
+    "trades": 396,
+    "win_pct": 32.6,
+    "profit_factor": 0.859,
+    "expectancy_r": -0.0914,
+    "max_drawdown_r": 49.82,
+    "avg_win_r": 1.713,
+    "avg_loss_r": -0.963,
+    "stopped": 251,
+    "net_r": -36.21
+   },
+   "after": {
+    "trades": 396,
+    "win_pct": 48.0,
+    "profit_factor": 0.588,
+    "expectancy_r": -0.2074,
+    "max_drawdown_r": 87.66,
+    "avg_win_r": 0.618,
+    "avg_loss_r": -0.969,
+    "stopped": 198,
+    "net_r": -82.13
+   },
+   "stopped_trades_saved": 53,
+   "winners_or_timeouts_cut": 113,
+   "unchanged": 204,
+   "dropped_by_filters": 0,
+   "original_stopped": 251
+  },
+  "c_breakeven_at_1R": {
+   "before": {
+    "trades": 396,
+    "win_pct": 32.6,
+    "profit_factor": 0.859,
+    "expectancy_r": -0.0914,
+    "max_drawdown_r": 49.82,
+    "avg_win_r": 1.713,
+    "avg_loss_r": -0.963,
+    "stopped": 251,
+    "net_r": -36.21
+   },
+   "after": {
+    "trades": 396,
+    "win_pct": 14.4,
+    "profit_factor": 0.428,
+    "expectancy_r": -0.3101,
+    "max_drawdown_r": 129.25,
+    "avg_win_r": 1.615,
+    "avg_loss_r": -0.634,
+    "stopped": 198,
+    "net_r": -122.81
+   },
+   "stopped_trades_saved": 53,
+   "winners_or_timeouts_cut": 72,
+   "unchanged": 260,
+   "dropped_by_filters": 0,
+   "original_stopped": 251
+  },
+  "d_trail_atr_after_1R": {
+   "before": {
+    "trades": 396,
+    "win_pct": 32.6,
+    "profit_factor": 0.859,
+    "expectancy_r": -0.0914,
+    "max_drawdown_r": 49.82,
+    "avg_win_r": 1.713,
+    "avg_loss_r": -0.963,
+    "stopped": 251,
+    "net_r": -36.21
+   },
+   "after": {
+    "trades": 396,
+    "win_pct": 32.6,
+    "profit_factor": 0.778,
+    "expectancy_r": -0.1342,
+    "max_drawdown_r": 58.53,
+    "avg_win_r": 1.44,
+    "avg_loss_r": -0.895,
+    "stopped": 214,
+    "net_r": -53.15
+   },
+   "stopped_trades_saved": 37,
+   "winners_or_timeouts_cut": 28,
+   "unchanged": 314,
+   "dropped_by_filters": 0,
+   "original_stopped": 251
+  },
+  "e_time_stop_6_bars": {
+   "before": {
+    "trades": 396,
+    "win_pct": 32.6,
+    "profit_factor": 0.859,
+    "expectancy_r": -0.0914,
+    "max_drawdown_r": 49.82,
+    "avg_win_r": 1.713,
+    "avg_loss_r": -0.963,
+    "stopped": 251,
+    "net_r": -36.21
+   },
+   "after": {
+    "trades": 396,
+    "win_pct": 29.0,
+    "profit_factor": 0.801,
+    "expectancy_r": -0.1204,
+    "max_drawdown_r": 52.79,
+    "avg_win_r": 1.67,
+    "avg_loss_r": -0.853,
+    "stopped": 210,
+    "net_r": -47.67
+   },
+   "stopped_trades_saved": 41,
+   "winners_or_timeouts_cut": 25,
+   "unchanged": 322,
+   "dropped_by_filters": 0,
+   "original_stopped": 251
+  },
+  "f_cooldown_6_bars": {
+   "before": {
+    "trades": 396,
+    "win_pct": 32.6,
+    "profit_factor": 0.859,
+    "expectancy_r": -0.0914,
+    "max_drawdown_r": 49.82,
+    "avg_win_r": 1.713,
+    "avg_loss_r": -0.963,
+    "stopped": 251,
+    "net_r": -36.21
+   },
+   "after": {
+    "trades": 382,
+    "win_pct": 33.0,
+    "profit_factor": 0.879,
+    "expectancy_r": -0.0783,
+    "max_drawdown_r": 51.45,
+    "avg_win_r": 1.717,
+    "avg_loss_r": -0.962,
+    "stopped": 240,
+    "net_r": -29.89
+   },
+   "stopped_trades_saved": 0,
+   "winners_or_timeouts_cut": 0,
+   "unchanged": 382,
+   "dropped_by_filters": 14,
+   "original_stopped": 251
+  }
+ },
+ "best_combination": "f_cooldown_6_bars",
+ "best_rules": {
+  "cooldown": {
+   "bars": 6
+  }
+ }
+}

@@ -23,7 +23,7 @@ def isolated_config(tmp_path, monkeypatch):
 
 
 def _configure_bot(chat_id="12345"):
-    telegram_bot.save_settings(bot_token="test-token", channel_id=chat_id)
+    telegram_bot.save_settings(bot_token="test-token", channel_id=chat_id, personal_chat_id=chat_id)   # A15: owner chat
 
 
 def _update(text, chat_id="12345", update_id=1):
@@ -94,7 +94,7 @@ def test_pause_stops_a_running_engine_and_persists_the_choice(test_db):
     with patch("paper_trading.engine.engine.is_running", return_value=True), \
          patch("paper_trading.engine.engine.stop", return_value=True) as mock_stop, \
          patch.object(telegram_commands, "_reply"):
-        result = telegram_commands.handle_update(_update("/pause"))
+        result = telegram_commands.handle_update(_update("/pause confirm"))
     assert result == "Engine stopped."
     mock_stop.assert_called_once()
     assert pt_config.load()["engine_enabled"] is False
@@ -103,7 +103,7 @@ def test_pause_stops_a_running_engine_and_persists_the_choice(test_db):
 def test_pause_when_already_stopped_says_so_without_erroring(test_db):
     _configure_bot()
     with patch.object(telegram_commands, "_reply"):
-        result = telegram_commands.handle_update(_update("/pause"))
+        result = telegram_commands.handle_update(_update("/pause confirm"))
     assert result == "Engine is already stopped."
 
 
@@ -111,7 +111,7 @@ def test_resume_is_blocked_by_an_active_kill_switch_with_a_clear_message(test_db
     _configure_bot()
     kill_switch.activate(reason="test", close_positions=False)
     with patch.object(telegram_commands, "_reply"):
-        result = telegram_commands.handle_update(_update("/resume"))
+        result = telegram_commands.handle_update(_update("/resume confirm"))
     assert "Could not resume" in result
     assert "kill switch" in result.lower() or "Kill switch" in result
     assert pt_config.load()["engine_enabled"] is False
@@ -123,7 +123,7 @@ def test_resume_and_pause_are_recorded_in_the_permanent_audit_trail(test_db):
     with patch("paper_trading.engine.engine.start", return_value=True), \
          patch("paper_trading.engine.engine.is_running", return_value=False), \
          patch.object(telegram_commands, "_reply"):
-        telegram_commands.handle_update(_update("/resume"))
+        telegram_commands.handle_update(_update("/resume confirm"))
 
     audit = storage.list_audit_trail(entity="paper_trading")
     assert any("Telegram /resume" in r["message"] for r in audit)
@@ -156,3 +156,23 @@ def test_poll_once_does_nothing_without_a_bot_token(test_db):
         count = telegram_commands.poll_once()
     assert count == 0
     mock_get.assert_not_called()
+
+
+def test_public_group_is_no_longer_authorized_only_the_owner_chat(test_db, monkeypatch):
+    """Master plan A15 (P36): commands only from the owner's private chat; a public group member cannot /pause."""
+    monkeypatch.delenv("OWNER_CHAT_ID", raising=False)
+    telegram_bot.save_settings(bot_token="test-token", channel_id="-100777", personal_chat_id="")
+    assert telegram_commands.handle_update(_update("/pause", chat_id="-100777")) is None
+    monkeypatch.setenv("OWNER_CHAT_ID", "99887766")
+    assert telegram_commands.handle_update(_update("/status", chat_id="-100777")) is None
+    assert telegram_commands._is_authorized("99887766") is True
+
+
+@pytest.fixture(autouse=True)
+def _g2_confirm_primed():
+    """GRAND2 E: /pause and /resume need a confirm step; these older tests act as if the owner already asked."""
+    import time
+    from paper_trading import telegram_g2_commands as T
+    T._PENDING["pause"] = T._PENDING["resume"] = time.time()
+    yield
+    T._PENDING.clear()

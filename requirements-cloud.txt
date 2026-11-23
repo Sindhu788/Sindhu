@@ -30,7 +30,12 @@ pydantic==2.13.5
 uvicorn[standard]==0.53.0
 pandas==3.0.5
 numpy==2.5.3
-ccxt==4.5.78
+# GGM Q1 (21 Nov 2026): pip-audit found urllib3 2.7.0 (3 advisories), certifi 2026.6.17, multidict 6.7.1 - all pinned by ccxt 4.5.78.
+# ccxt 4.5.93 (same 4.5 line) allows the fixed versions; exchange tests 76 passed locally; live scans checked after deploy.
+ccxt==4.5.93
+urllib3==2.8.0
+certifi==2026.11.20
+multidict==6.9.1
 requests==2.34.2
 PySocks==1.7.1
 psycopg2-binary==2.9.13
@@ -43,3 +48,6 @@ python-multipart==0.0.32
 # the only genuinely missing dependency by tracing cloud_runtime.app's real
 # import graph in a fresh subprocess and diffing against this file.
 psutil==7.2.2
+pillow==13.0.0
+# web demo guests: password hashes (bcrypt cost 12)
+bcrypt==4.2.1

@@ -1,0 +1,124 @@
+{
+ "ok": true,
+ "data": {
+  "rows": [
+   {
+    "id": "MAIN_WALLET",
+    "label": "MAIN (epoch 2)",
+    "months": {},
+    "streaks": {
+     "current": 0,
+     "longest_win": 0,
+     "longest_loss": 0
+    },
+    "trades": 0
+   },
+   {
+    "id": "LAB-1",
+    "label": "LAB-1 \u00b7 High win rate",
+    "months": {
+     "2026-11": {
+      "ret_pct": -0.85,
+      "pnl": -0.8503,
+      "trades": 1,
+      "few": true
+     }
+    },
+    "streaks": {
+     "current": -1,
+     "longest_win": 0,
+     "longest_loss": 1
+    },
+    "trades": 1
+   },
+   {
+    "id": "LAB-2",
+    "label": "LAB-2 \u00b7 Mid win rate",
+    "months": {
+     "2026-11": {
+      "ret_pct": 0.959,
+      "pnl": 0.9589,
+      "trades": 1,
+      "few": true
+     }
+    },
+    "streaks": {
+     "current": 1,
+     "longest_win": 1,
+     "longest_loss": 0
+    },
+    "trades": 1
+   },
+   {
+    "id": "LAB-3",
+    "label": "LAB-3 \u00b7 Low-mid win rate",
+    "months": {},
+    "streaks": {
+     "current": 0,
+     "longest_win": 0,
+     "longest_loss": 0
+    },
+    "trades": 0
+   },
+   {
+    "id": "LAB-4",
+    "label": "LAB-4 \u00b7 Low win rate",
+    "months": {
+     "2026-11": {
+      "ret_pct": 0.366,
+      "pnl": 0.3657,
+      "trades": 1,
+      "few": true
+     }
+    },
+    "streaks": {
+     "current": 1,
+     "longest_win": 1,
+     "longest_loss": 0
+    },
+    "trades": 1
+   },
+   {
+    "id": "LAB-5",
+    "label": "LAB-5 \u00b7 Backtest profitable",
+    "months": {
+     "2026-11": {
+      "ret_pct": 1.325,
+      "pnl": 1.3247,
+      "trades": 2,
+      "few": true
+     }
+    },
+    "streaks": {
+     "current": 2,
+     "longest_win": 2,
+     "longest_loss": 0
+    },
+    "trades": 2
+   },
+   {
+    "id": "LAB-c0ffee01",
+    "label": "phone-lab",
+    "months": {},
+    "streaks": {
+     "current": 0,
+     "longest_win": 0,
+     "longest_loss": 0
+    },
+    "trades": 0
+   },
+   {
+    "id": "SAVT",
+    "label": "Forward test (S-A-vt)",
+    "months": {},
+    "streaks": null,
+    "trades": null
+   }
+  ],
+  "after_fees": true,
+  "few_hi": "Data kam hai - nateeja bharosemand nahi",
+  "paper_only": true
+ },
+ "error": null,
+ "ts": "2026-11-20T14:09:54.242389+00:00"
+}

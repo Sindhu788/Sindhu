@@ -1,0 +1,1108 @@
+{
+ "ok": true,
+ "data": {
+  "generated_utc": "2026-11-20 09:58",
+  "note": "Report only. This scorecard never changes MAIN eligibility, an official verdict, a frozen config or LAB membership. A strategy can reach MAIN only through a new pre-registered test.",
+  "fee_rule": "per side max(engine cost, 0.10 % + 0.05 %)",
+  "passing": 0,
+  "total": 45,
+  "daily": [
+   {
+    "strategy_id": "P12-SA-vt",
+    "name": "S-A-vt (forward test)",
+    "timeframe": "1d",
+    "verdict": "ROBUST",
+    "window": "2018-03-06..2026-10-31",
+    "before_total_pct": 1692.62,
+    "after": {
+     "trades": 1555,
+     "rebalances": 369,
+     "win_pct": 52.73,
+     "total_pct": 1472.16,
+     "avg_rr": 1.162,
+     "pf": 1.297,
+     "max_dd_pct": -35.78,
+     "sharpe": 1.21,
+     "vs_btc_pct": 897.76,
+     "dsr": 0.8775
+    },
+    "fees_pct_of_capital": 220.46
+   },
+   {
+    "strategy_id": "GP-S43",
+    "name": "S43",
+    "timeframe": "1d",
+    "verdict": "FAIL",
+    "window": "2019-08-01..2026-10-30",
+    "before_total_pct": 135.21,
+    "after": {
+     "trades": 1533,
+     "rebalances": 170,
+     "win_pct": 52.58,
+     "total_pct": 68.21,
+     "avg_rr": 0.985,
+     "pf": 1.092,
+     "max_dd_pct": -73.76,
+     "sharpe": 0.441,
+     "vs_btc_pct": -598.15,
+     "dsr": 0.1495
+    },
+    "fees_pct_of_capital": 67.01
+   },
+   {
+    "strategy_id": "GP-S44",
+    "name": "S44",
+    "timeframe": "1d",
+    "verdict": "FAIL",
+    "window": "2019-08-01..2026-10-30",
+    "before_total_pct": 53.46,
+    "after": {
+     "trades": 250,
+     "rebalances": 96,
+     "win_pct": 54.8,
+     "total_pct": 35.73,
+     "avg_rr": 1.081,
+     "pf": 1.311,
+     "max_dd_pct": -11.43,
+     "sharpe": 0.484,
+     "vs_btc_pct": -630.63,
+     "dsr": 0.1793
+    },
+    "fees_pct_of_capital": 17.73
+   }
+  ],
+  "library": [
+   {
+    "strategy_id": "beab3636067e",
+    "name": "Ichimoku 15m Trailing-SL [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "INCONCLUSIVE",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 5.59,
+    "after": {
+     "trades": 574,
+     "rebalances": null,
+     "win_pct": 8.19,
+     "total_pct": 3.21,
+     "avg_rr": 15.308,
+     "pf": 1.365,
+     "max_dd_pct": -10.92,
+     "sharpe": 0.265,
+     "vs_btc_pct": 32.63,
+     "dsr": 0.007
+    },
+    "fees_pct_of_capital": 2.29
+   },
+   {
+    "strategy_id": "d781b37694ef",
+    "name": "Ichimoku 1d Indicator-Exit [Manual Build]",
+    "timeframe": "1d",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 3.05,
+    "after": {
+     "trades": 695,
+     "rebalances": null,
+     "win_pct": 30.22,
+     "total_pct": 1.07,
+     "avg_rr": 2.587,
+     "pf": 1.12,
+     "max_dd_pct": -2.36,
+     "sharpe": 0.648,
+     "vs_btc_pct": 30.49,
+     "dsr": 0.0327
+    },
+    "fees_pct_of_capital": 1.94
+   },
+   {
+    "strategy_id": "770d68250de1",
+    "name": "Ichimoku 1h Trailing-SL [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "INCONCLUSIVE",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 1.11,
+    "after": {
+     "trades": 337,
+     "rebalances": null,
+     "win_pct": 13.35,
+     "total_pct": 0.19,
+     "avg_rr": 6.906,
+     "pf": 1.064,
+     "max_dd_pct": -6.22,
+     "sharpe": 0.06,
+     "vs_btc_pct": 29.6,
+     "dsr": 0.0079
+    },
+    "fees_pct_of_capital": 0.92
+   },
+   {
+    "strategy_id": "8d94d5ee403f",
+    "name": "Ichimoku 1d Trailing-SL [Manual Build]",
+    "timeframe": "1d",
+    "verdict": "INCONCLUSIVE",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -0.02,
+    "after": {
+     "trades": 165,
+     "rebalances": null,
+     "win_pct": 17.58,
+     "total_pct": -0.44,
+     "avg_rr": 4.036,
+     "pf": 0.861,
+     "max_dd_pct": -2.83,
+     "sharpe": -0.164,
+     "vs_btc_pct": 28.97,
+     "dsr": 0.0088
+    },
+    "fees_pct_of_capital": 0.42
+   },
+   {
+    "strategy_id": "f4bfea4e22e0",
+    "name": "SAR + SMC (CISD Entry) [Manual Build]",
+    "timeframe": "5m",
+    "verdict": "INCONCLUSIVE",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -0.06,
+    "after": {
+     "trades": 319,
+     "rebalances": null,
+     "win_pct": 38.24,
+     "total_pct": -2.3,
+     "avg_rr": 0.636,
+     "pf": 0.394,
+     "max_dd_pct": -2.3,
+     "sharpe": -5.707,
+     "vs_btc_pct": 27.11,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 2.26
+   },
+   {
+    "strategy_id": "4334392c8c67",
+    "name": "Supply/Demand Zone Strategy [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 0.17,
+    "after": {
+     "trades": 618,
+     "rebalances": null,
+     "win_pct": 23.14,
+     "total_pct": -3.11,
+     "avg_rr": 2.422,
+     "pf": 0.729,
+     "max_dd_pct": -3.65,
+     "sharpe": -2.962,
+     "vs_btc_pct": 26.3,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 3.32
+   },
+   {
+    "strategy_id": "99fbf2454f8a",
+    "name": "SMA-Alignment Strategy (Approximate - ZIP Indicator Excluded) [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 1.09,
+    "after": {
+     "trades": 2660,
+     "rebalances": null,
+     "win_pct": 35.9,
+     "total_pct": -6.9,
+     "avg_rr": 1.42,
+     "pf": 0.795,
+     "max_dd_pct": -7.73,
+     "sharpe": -2.396,
+     "vs_btc_pct": 22.51,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 8.24
+   },
+   {
+    "strategy_id": "e25028146948",
+    "name": "Heikin Ashi Trend Reversal [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 3.36,
+    "after": {
+     "trades": 1657,
+     "rebalances": null,
+     "win_pct": 27.7,
+     "total_pct": -8.07,
+     "avg_rr": 1.866,
+     "pf": 0.715,
+     "max_dd_pct": -8.2,
+     "sharpe": -4.664,
+     "vs_btc_pct": 21.34,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 11.73
+   },
+   {
+    "strategy_id": "2d7299c7a197",
+    "name": "Dumb Money Concepts -- Confirmation Entry [Manual Build]",
+    "timeframe": "4h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 0.01,
+    "after": {
+     "trades": 2025,
+     "rebalances": null,
+     "win_pct": 17.78,
+     "total_pct": -9.25,
+     "avg_rr": 3.474,
+     "pf": 0.751,
+     "max_dd_pct": -10.99,
+     "sharpe": -2.517,
+     "vs_btc_pct": 20.16,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 9.71
+   },
+   {
+    "strategy_id": "c502890cdef2",
+    "name": "Dumb Money Concepts -- Combined Confirmation [Manual Build]",
+    "timeframe": "4h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -3.1,
+    "after": {
+     "trades": 1764,
+     "rebalances": null,
+     "win_pct": 15.99,
+     "total_pct": -11.21,
+     "avg_rr": 3.451,
+     "pf": 0.657,
+     "max_dd_pct": -11.36,
+     "sharpe": -3.397,
+     "vs_btc_pct": 18.2,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 8.73
+   },
+   {
+    "strategy_id": "86ceac60820b",
+    "name": "9-20 EMA SMC Hybrid [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 1.9,
+    "after": {
+     "trades": 2296,
+     "rebalances": null,
+     "win_pct": 34.58,
+     "total_pct": -11.72,
+     "avg_rr": 1.27,
+     "pf": 0.671,
+     "max_dd_pct": -11.83,
+     "sharpe": -5.601,
+     "vs_btc_pct": 17.7,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 14.33
+   },
+   {
+    "strategy_id": "480cc42075a4",
+    "name": "Asian Range London Sweep [Manual Build]",
+    "timeframe": "5m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -1.04,
+    "after": {
+     "trades": 3339,
+     "rebalances": null,
+     "win_pct": 32.82,
+     "total_pct": -13.79,
+     "avg_rr": 1.476,
+     "pf": 0.721,
+     "max_dd_pct": -14.06,
+     "sharpe": -5.306,
+     "vs_btc_pct": 15.62,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 13.79
+   },
+   {
+    "strategy_id": "8a048e8a2224",
+    "name": "Range Breakout Volume Confirmation [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -1.32,
+    "after": {
+     "trades": 3692,
+     "rebalances": null,
+     "win_pct": 41.85,
+     "total_pct": -14.73,
+     "avg_rr": 0.821,
+     "pf": 0.591,
+     "max_dd_pct": -18.84,
+     "sharpe": -2.548,
+     "vs_btc_pct": 14.68,
+     "dsr": 0.0067
+    },
+    "fees_pct_of_capital": 14.59
+   },
+   {
+    "strategy_id": "52c6ab43fd4a",
+    "name": "Order Block Trading (Strict) [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -1.92,
+    "after": {
+     "trades": 4882,
+     "rebalances": null,
+     "win_pct": 40.99,
+     "total_pct": -17.53,
+     "avg_rr": 0.951,
+     "pf": 0.661,
+     "max_dd_pct": -20.19,
+     "sharpe": -4.324,
+     "vs_btc_pct": 11.89,
+     "dsr": 0.0005
+    },
+    "fees_pct_of_capital": 17.33
+   },
+   {
+    "strategy_id": "eba4cc77ee31",
+    "name": "Candle Range Theory (Strict) [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 0.89,
+    "after": {
+     "trades": 3614,
+     "rebalances": null,
+     "win_pct": 33.65,
+     "total_pct": -19.77,
+     "avg_rr": 1.201,
+     "pf": 0.609,
+     "max_dd_pct": -20.16,
+     "sharpe": -8.507,
+     "vs_btc_pct": 9.64,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 22.9
+   },
+   {
+    "strategy_id": "6c9dddb14b67",
+    "name": "Kotegawa Bear Market Reversal Strategy [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -10.81,
+    "after": {
+     "trades": 4960,
+     "rebalances": null,
+     "win_pct": 22.36,
+     "total_pct": -20.55,
+     "avg_rr": 2.552,
+     "pf": 0.735,
+     "max_dd_pct": -20.76,
+     "sharpe": -2.507,
+     "vs_btc_pct": 8.87,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 11.52
+   },
+   {
+    "strategy_id": "0113516effdb",
+    "name": "Donchian LWTI Volume Confluence [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -4.34,
+    "after": {
+     "trades": 6749,
+     "rebalances": null,
+     "win_pct": 52.08,
+     "total_pct": -20.95,
+     "avg_rr": 0.468,
+     "pf": 0.508,
+     "max_dd_pct": -24.6,
+     "sharpe": -4.475,
+     "vs_btc_pct": 8.46,
+     "dsr": 0.0084
+    },
+    "fees_pct_of_capital": 19.07
+   },
+   {
+    "strategy_id": "45040c58cf5a",
+    "name": "HTF-LTF FVG/OB Confluence Entry [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 0.39,
+    "after": {
+     "trades": 14193,
+     "rebalances": null,
+     "win_pct": 47.11,
+     "total_pct": -32.09,
+     "avg_rr": 0.663,
+     "pf": 0.591,
+     "max_dd_pct": -38.93,
+     "sharpe": -3.147,
+     "vs_btc_pct": -2.68,
+     "dsr": 0.0106
+    },
+    "fees_pct_of_capital": 39.06
+   },
+   {
+    "strategy_id": "87c0c79ac0cb",
+    "name": "Market Structure Shift Reversal [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -6.67,
+    "after": {
+     "trades": 11742,
+     "rebalances": null,
+     "win_pct": 47.79,
+     "total_pct": -32.32,
+     "avg_rr": 0.699,
+     "pf": 0.64,
+     "max_dd_pct": -35.0,
+     "sharpe": -7.334,
+     "vs_btc_pct": -2.9,
+     "dsr": 0.0031
+    },
+    "fees_pct_of_capital": 32.1
+   },
+   {
+    "strategy_id": "e636f066f17e",
+    "name": "Support/Resistance + Liquidity Sweep (Fixed-RR) [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -3.11,
+    "after": {
+     "trades": 8399,
+     "rebalances": null,
+     "win_pct": 42.79,
+     "total_pct": -34.26,
+     "avg_rr": 0.818,
+     "pf": 0.612,
+     "max_dd_pct": -35.19,
+     "sharpe": -7.741,
+     "vs_btc_pct": -4.84,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 38.73
+   },
+   {
+    "strategy_id": "bddde91aee6d",
+    "name": "Liquidity Sweep Multi-Confirmation [Manual Build]",
+    "timeframe": "5m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -6.17,
+    "after": {
+     "trades": 9267,
+     "rebalances": null,
+     "win_pct": 20.85,
+     "total_pct": -37.42,
+     "avg_rr": 2.498,
+     "pf": 0.658,
+     "max_dd_pct": -40.06,
+     "sharpe": -6.1,
+     "vs_btc_pct": -8.01,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 40.46
+   },
+   {
+    "strategy_id": "df643d86c987",
+    "name": "FVG Momentum Pullback (Structure) [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 2.32,
+    "after": {
+     "trades": 10518,
+     "rebalances": null,
+     "win_pct": 30.72,
+     "total_pct": -40.77,
+     "avg_rr": 1.278,
+     "pf": 0.567,
+     "max_dd_pct": -42.35,
+     "sharpe": -10.244,
+     "vs_btc_pct": -11.36,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 54.62
+   },
+   {
+    "strategy_id": "74c3a80238d4",
+    "name": "Equal Highs/Lows Reversal [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -3.19,
+    "after": {
+     "trades": 19915,
+     "rebalances": null,
+     "win_pct": 43.64,
+     "total_pct": -41.4,
+     "avg_rr": 0.755,
+     "pf": 0.585,
+     "max_dd_pct": -45.78,
+     "sharpe": -5.384,
+     "vs_btc_pct": -11.99,
+     "dsr": 0.0066
+    },
+    "fees_pct_of_capital": 50.12
+   },
+   {
+    "strategy_id": "872544b77a57",
+    "name": "Liquidity Sweep + CISD (Pure Swing Variant) [Manual Build]",
+    "timeframe": "5m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -1.59,
+    "after": {
+     "trades": 11090,
+     "rebalances": null,
+     "win_pct": 38.33,
+     "total_pct": -41.54,
+     "avg_rr": 0.946,
+     "pf": 0.588,
+     "max_dd_pct": -41.76,
+     "sharpe": -15.055,
+     "vs_btc_pct": -12.12,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 52.02
+   },
+   {
+    "strategy_id": "7775cebf0fd3",
+    "name": "PDH/PDL Multi-Timeframe Reversal [Manual Build]",
+    "timeframe": "5m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 0.68,
+    "after": {
+     "trades": 10593,
+     "rebalances": null,
+     "win_pct": 25.04,
+     "total_pct": -42.36,
+     "avg_rr": 1.933,
+     "pf": 0.645,
+     "max_dd_pct": -42.67,
+     "sharpe": -9.237,
+     "vs_btc_pct": -12.95,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 55.72
+   },
+   {
+    "strategy_id": "0897eb126593",
+    "name": "4-Hour Range Breakout-Retest [Manual Build]",
+    "timeframe": "5m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -5.31,
+    "after": {
+     "trades": 14818,
+     "rebalances": null,
+     "win_pct": 32.51,
+     "total_pct": -43.71,
+     "avg_rr": 1.517,
+     "pf": 0.731,
+     "max_dd_pct": -43.4,
+     "sharpe": -8.325,
+     "vs_btc_pct": -14.29,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 51.94
+   },
+   {
+    "strategy_id": "1f43468bb6af",
+    "name": "Laxman Rekha 5-EMA Trigger-Candle Strategy [Manual Build]",
+    "timeframe": "5m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -1.05,
+    "after": {
+     "trades": 16356,
+     "rebalances": null,
+     "win_pct": 24.83,
+     "total_pct": -45.14,
+     "avg_rr": 2.282,
+     "pf": 0.754,
+     "max_dd_pct": -44.74,
+     "sharpe": -8.228,
+     "vs_btc_pct": -15.72,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 58.87
+   },
+   {
+    "strategy_id": "62e44ad0fa92",
+    "name": "Previous High/Low Reversal [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -8.11,
+    "after": {
+     "trades": 18128,
+     "rebalances": null,
+     "win_pct": 40.69,
+     "total_pct": -45.97,
+     "avg_rr": 0.895,
+     "pf": 0.614,
+     "max_dd_pct": -47.83,
+     "sharpe": -8.332,
+     "vs_btc_pct": -16.56,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 52.98
+   },
+   {
+    "strategy_id": "ca0777badd9f",
+    "name": "Ichimoku 1h Indicator-Exit [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -1.22,
+    "after": {
+     "trades": 16290,
+     "rebalances": null,
+     "win_pct": 25.11,
+     "total_pct": -46.01,
+     "avg_rr": 1.791,
+     "pf": 0.601,
+     "max_dd_pct": -46.01,
+     "sharpe": -7.46,
+     "vs_btc_pct": -16.59,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 60.3
+   },
+   {
+    "strategy_id": "7c8a8f40ce2a",
+    "name": "FVG Pure + Inverse FVG (Structure) [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 5.55,
+    "after": {
+     "trades": 20651,
+     "rebalances": null,
+     "win_pct": 34.1,
+     "total_pct": -49.09,
+     "avg_rr": 1.058,
+     "pf": 0.547,
+     "max_dd_pct": -52.89,
+     "sharpe": -6.93,
+     "vs_btc_pct": -19.68,
+     "dsr": 0.0052
+    },
+    "fees_pct_of_capital": 72.82
+   },
+   {
+    "strategy_id": "e2d090ed4ff4",
+    "name": "Fibonacci Golden Zone Retracement [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 4.2,
+    "after": {
+     "trades": 21151,
+     "rebalances": null,
+     "win_pct": 35.52,
+     "total_pct": -49.75,
+     "avg_rr": 1.185,
+     "pf": 0.653,
+     "max_dd_pct": -50.88,
+     "sharpe": -12.8,
+     "vs_btc_pct": -20.33,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 72.83
+   },
+   {
+    "strategy_id": "1e0a42397286",
+    "name": "OTE Liquidity Sweep Reversal [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 3.42,
+    "after": {
+     "trades": 16810,
+     "rebalances": null,
+     "win_pct": 23.12,
+     "total_pct": -51.7,
+     "avg_rr": 2.086,
+     "pf": 0.627,
+     "max_dd_pct": -51.73,
+     "sharpe": -10.393,
+     "vs_btc_pct": -22.28,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 76.01
+   },
+   {
+    "strategy_id": "59978271c6ce",
+    "name": "Liquidity Sweep Reversal Strategy [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 0.62,
+    "after": {
+     "trades": 27531,
+     "rebalances": null,
+     "win_pct": 45.82,
+     "total_pct": -52.41,
+     "avg_rr": 0.818,
+     "pf": 0.691,
+     "max_dd_pct": -53.65,
+     "sharpe": -8.272,
+     "vs_btc_pct": -23.0,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 74.75
+   },
+   {
+    "strategy_id": "2f6ff7755c8f",
+    "name": "Candle Range Theory (Loose) [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 7.29,
+    "after": {
+     "trades": 21933,
+     "rebalances": null,
+     "win_pct": 34.21,
+     "total_pct": -53.71,
+     "avg_rr": 1.225,
+     "pf": 0.637,
+     "max_dd_pct": -53.68,
+     "sharpe": -17.808,
+     "vs_btc_pct": -24.3,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 83.97
+   },
+   {
+    "strategy_id": "594c16205e7f",
+    "name": "Liquidity Sweep + Engulfing Candle (Strict) [Manual Build]",
+    "timeframe": "5m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -3.7,
+    "after": {
+     "trades": 22015,
+     "rebalances": null,
+     "win_pct": 31.79,
+     "total_pct": -54.15,
+     "avg_rr": 1.367,
+     "pf": 0.637,
+     "max_dd_pct": -54.28,
+     "sharpe": -12.098,
+     "vs_btc_pct": -24.73,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 74.03
+   },
+   {
+    "strategy_id": "433942cfbbe0",
+    "name": "Fixed Range Volume Profile -- Market Shape [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -4.99,
+    "after": {
+     "trades": 24601,
+     "rebalances": null,
+     "win_pct": 37.71,
+     "total_pct": -54.3,
+     "avg_rr": 0.967,
+     "pf": 0.585,
+     "max_dd_pct": -54.95,
+     "sharpe": -14.293,
+     "vs_btc_pct": -24.88,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 73.03
+   },
+   {
+    "strategy_id": "1be394d92302",
+    "name": "Candlestick Pattern Reversal Strategy [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -12.33,
+    "after": {
+     "trades": 21195,
+     "rebalances": null,
+     "win_pct": 40.43,
+     "total_pct": -54.71,
+     "avg_rr": 0.873,
+     "pf": 0.593,
+     "max_dd_pct": -55.03,
+     "sharpe": -14.063,
+     "vs_btc_pct": -25.3,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 65.92
+   },
+   {
+    "strategy_id": "edb442d731aa",
+    "name": "FVG Pure + Inverse FVG (Fixed 1:2) [Manual Build]",
+    "timeframe": "1h",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 2.16,
+    "after": {
+     "trades": 23099,
+     "rebalances": null,
+     "win_pct": 31.68,
+     "total_pct": -55.68,
+     "avg_rr": 1.261,
+     "pf": 0.585,
+     "max_dd_pct": -55.56,
+     "sharpe": -18.945,
+     "vs_btc_pct": -26.26,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 83.39
+   },
+   {
+    "strategy_id": "b36687e8401a",
+    "name": "Daily Liquidity Scalping Strategy [Manual Build]",
+    "timeframe": "1m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -4.94,
+    "after": {
+     "trades": 49964,
+     "rebalances": null,
+     "win_pct": 45.2,
+     "total_pct": -57.33,
+     "avg_rr": 0.854,
+     "pf": 0.705,
+     "max_dd_pct": -57.43,
+     "sharpe": -6.157,
+     "vs_btc_pct": -27.92,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 79.65
+   },
+   {
+    "strategy_id": "96f7cb9100f0",
+    "name": "Liquidity Sweep + Engulfing Candle (Loose) [Manual Build]",
+    "timeframe": "5m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -8.46,
+    "after": {
+     "trades": 33459,
+     "rebalances": null,
+     "win_pct": 32.48,
+     "total_pct": -59.34,
+     "avg_rr": 1.332,
+     "pf": 0.641,
+     "max_dd_pct": -59.45,
+     "sharpe": -8.499,
+     "vs_btc_pct": -29.93,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 80.83
+   },
+   {
+    "strategy_id": "04598eaca214",
+    "name": "Ichimoku 15m Indicator-Exit [Manual Build]",
+    "timeframe": "15m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": 6.24,
+    "after": {
+     "trades": 59399,
+     "rebalances": null,
+     "win_pct": 20.8,
+     "total_pct": -62.31,
+     "avg_rr": 1.931,
+     "pf": 0.507,
+     "max_dd_pct": -62.12,
+     "sharpe": -9.643,
+     "vs_btc_pct": -32.9,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 103.34
+   },
+   {
+    "strategy_id": "86a1e5062c20",
+    "name": "Ichimoku 5m Indicator-Exit [Manual Build]",
+    "timeframe": "5m",
+    "verdict": "FAIL",
+    "window": "2025-11-01..2026-11-04",
+    "before_total_pct": -6.8,
+    "after": {
+     "trades": 165290,
+     "rebalances": null,
+     "win_pct": 15.87,
+     "total_pct": -63.57,
+     "avg_rr": 1.893,
+     "pf": 0.357,
+     "max_dd_pct": -62.76,
+     "sharpe": -7.31,
+     "vs_btc_pct": -34.16,
+     "dsr": 0.0
+    },
+    "fees_pct_of_capital": 92.99
+   }
+  ],
+  "fee_killers": [
+   {
+    "strategy_id": "04598eaca214",
+    "name": "Ichimoku 15m Indicator-Exit [Manual Build]",
+    "timeframe": "15m",
+    "before_pct": 6.24,
+    "after_pct": -62.31,
+    "fees_pct": 103.34,
+    "fees_x_gross": 16.6
+   },
+   {
+    "strategy_id": "2f6ff7755c8f",
+    "name": "Candle Range Theory (Loose) [Manual Build]",
+    "timeframe": "1h",
+    "before_pct": 7.29,
+    "after_pct": -53.71,
+    "fees_pct": 83.97,
+    "fees_x_gross": 11.5
+   },
+   {
+    "strategy_id": "edb442d731aa",
+    "name": "FVG Pure + Inverse FVG (Fixed 1:2) [Manual Build]",
+    "timeframe": "1h",
+    "before_pct": 2.16,
+    "after_pct": -55.68,
+    "fees_pct": 83.39,
+    "fees_x_gross": 38.6
+   },
+   {
+    "strategy_id": "1e0a42397286",
+    "name": "OTE Liquidity Sweep Reversal [Manual Build]",
+    "timeframe": "15m",
+    "before_pct": 3.42,
+    "after_pct": -51.7,
+    "fees_pct": 76.01,
+    "fees_x_gross": 22.2
+   },
+   {
+    "strategy_id": "7c8a8f40ce2a",
+    "name": "FVG Pure + Inverse FVG (Structure) [Manual Build]",
+    "timeframe": "1h",
+    "before_pct": 5.55,
+    "after_pct": -49.09,
+    "fees_pct": 72.82,
+    "fees_x_gross": 13.1
+   },
+   {
+    "strategy_id": "e2d090ed4ff4",
+    "name": "Fibonacci Golden Zone Retracement [Manual Build]",
+    "timeframe": "1h",
+    "before_pct": 4.2,
+    "after_pct": -49.75,
+    "fees_pct": 72.83,
+    "fees_x_gross": 17.3
+   },
+   {
+    "strategy_id": "59978271c6ce",
+    "name": "Liquidity Sweep Reversal Strategy [Manual Build]",
+    "timeframe": "15m",
+    "before_pct": 0.62,
+    "after_pct": -52.41,
+    "fees_pct": 74.75,
+    "fees_x_gross": 120.6
+   },
+   {
+    "strategy_id": "df643d86c987",
+    "name": "FVG Momentum Pullback (Structure) [Manual Build]",
+    "timeframe": "1h",
+    "before_pct": 2.32,
+    "after_pct": -40.77,
+    "fees_pct": 54.62,
+    "fees_x_gross": 23.5
+   },
+   {
+    "strategy_id": "7775cebf0fd3",
+    "name": "PDH/PDL Multi-Timeframe Reversal [Manual Build]",
+    "timeframe": "5m",
+    "before_pct": 0.68,
+    "after_pct": -42.36,
+    "fees_pct": 55.72,
+    "fees_x_gross": 81.9
+   },
+   {
+    "strategy_id": "45040c58cf5a",
+    "name": "HTF-LTF FVG/OB Confluence Entry [Manual Build]",
+    "timeframe": "15m",
+    "before_pct": 0.39,
+    "after_pct": -32.09,
+    "fees_pct": 39.06,
+    "fees_x_gross": 100.2
+   },
+   {
+    "strategy_id": "eba4cc77ee31",
+    "name": "Candle Range Theory (Strict) [Manual Build]",
+    "timeframe": "1h",
+    "before_pct": 0.89,
+    "after_pct": -19.77,
+    "fees_pct": 22.9,
+    "fees_x_gross": 25.7
+   },
+   {
+    "strategy_id": "86ceac60820b",
+    "name": "9-20 EMA SMC Hybrid [Manual Build]",
+    "timeframe": "15m",
+    "before_pct": 1.9,
+    "after_pct": -11.72,
+    "fees_pct": 14.33,
+    "fees_x_gross": 7.5
+   },
+   {
+    "strategy_id": "e25028146948",
+    "name": "Heikin Ashi Trend Reversal [Manual Build]",
+    "timeframe": "15m",
+    "before_pct": 3.36,
+    "after_pct": -8.07,
+    "fees_pct": 11.73,
+    "fees_x_gross": 3.5
+   },
+   {
+    "strategy_id": "2d7299c7a197",
+    "name": "Dumb Money Concepts -- Confirmation Entry [Manual Build]",
+    "timeframe": "4h",
+    "before_pct": 0.01,
+    "after_pct": -9.25,
+    "fees_pct": 9.71,
+    "fees_x_gross": 971.0
+   },
+   {
+    "strategy_id": "99fbf2454f8a",
+    "name": "SMA-Alignment Strategy (Approximate - ZIP Indicator Excluded) [Manual Build]",
+    "timeframe": "1h",
+    "before_pct": 1.09,
+    "after_pct": -6.9,
+    "fees_pct": 8.24,
+    "fees_x_gross": 7.6
+   },
+   {
+    "strategy_id": "4334392c8c67",
+    "name": "Supply/Demand Zone Strategy [Manual Build]",
+    "timeframe": "1h",
+    "before_pct": 0.17,
+    "after_pct": -3.11,
+    "fees_pct": 3.32,
+    "fees_x_gross": 19.5
+   }
+  ],
+  "paper_only": true
+ },
+ "error": null,
+ "ts": "2026-11-20T14:09:53.483288+00:00"
+}

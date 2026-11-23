@@ -1,0 +1,893 @@
+{
+ "counts_verdict": {
+  "FAIL": 40,
+  "INCONCLUSIVE": 4
+ },
+ "counts_status": {
+  "shadow": 2,
+  "inactive": 41,
+  "active": 1
+ },
+ "counts_class": {
+  "NOT VALIDATED": 2,
+  "FAILED": 36,
+  "INSUFFICIENT_DATA": 5,
+  "FRAGILE": 1
+ },
+ "rows": [
+  {
+   "short": "ST1",
+   "id": "ST-PB4H",
+   "name": "ST-PB4H",
+   "tf": "4h",
+   "class": "NOT VALIDATED",
+   "status": "shadow",
+   "wallet_eligible": false,
+   "reasons": [
+    "shadow mode: signals are journaled only (needs lockbox PASS + forward test before MAIN_WALLET)",
+    "validation class NOT VALIDATED is not allowed in MAIN_WALLET"
+   ],
+   "verdict": "FAIL",
+   "why": "390 trades, PF 0.91, expectancy -0.119 R, random-entry percentile 3.3",
+   "hash": "1bf48afeef73d1d6",
+   "lockbox_trades": 390,
+   "lockbox_pf": 0.91,
+   "lockbox_attempts": 1,
+   "partial": null
+  },
+  {
+   "short": "ST2",
+   "id": "ST-BR4H",
+   "name": "ST-BR4H",
+   "tf": "4h",
+   "class": "NOT VALIDATED",
+   "status": "shadow",
+   "wallet_eligible": false,
+   "reasons": [
+    "shadow mode: signals are journaled only (needs lockbox PASS + forward test before MAIN_WALLET)",
+    "validation class NOT VALIDATED is not allowed in MAIN_WALLET"
+   ],
+   "verdict": "FAIL",
+   "why": "271 trades, PF 1.049, expectancy 0.032 R, random-entry percentile 77.7",
+   "hash": "9875d7efff20a09f",
+   "lockbox_trades": 271,
+   "lockbox_pf": 1.049,
+   "lockbox_attempts": 1,
+   "partial": null
+  },
+  {
+   "short": "ST3",
+   "id": "0897eb126593",
+   "name": "4-Hour Range Breakout-Retest [Manual Build]",
+   "tf": "5m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 5m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "1998 trades, PF 0.757, expectancy -0.215 R, beats 7.7 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "f93482f7414d702b",
+   "lockbox_trades": 1998,
+   "lockbox_pf": 0.757,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST4",
+   "id": "86ceac60820b",
+   "name": "9-20 EMA SMC Hybrid [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "284 trades, PF 0.838, expectancy -0.1276 R, beats 92.2 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "31d1d0eafed22af4",
+   "lockbox_trades": 284,
+   "lockbox_pf": 0.838,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST5",
+   "id": "480cc42075a4",
+   "name": "Asian Range London Sweep [Manual Build]",
+   "tf": "5m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 5m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "459 trades, PF 0.656, expectancy -0.2763 R, beats 15.1 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "489f10580c774f08",
+   "lockbox_trades": 459,
+   "lockbox_pf": 0.656,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST6",
+   "id": "2f6ff7755c8f",
+   "name": "Candle Range Theory (Loose) [Manual Build]",
+   "tf": "1h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "3076 trades, PF 0.729, expectancy -0.2613 R, beats 99.8 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "55ca5144ef8a4615",
+   "lockbox_trades": 3076,
+   "lockbox_pf": 0.729,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST7",
+   "id": "eba4cc77ee31",
+   "name": "Candle Range Theory (Strict) [Manual Build]",
+   "tf": "1h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "461 trades, PF 0.69, expectancy -0.2568 R, beats 87.4 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "940287270266a22c",
+   "lockbox_trades": 461,
+   "lockbox_pf": 0.69,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST8",
+   "id": "1be394d92302",
+   "name": "Candlestick Pattern Reversal Strategy [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "2283 trades, PF 0.637, expectancy -0.2528 R, beats 22.7 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "f7bb786cbb293e5a",
+   "lockbox_trades": 2283,
+   "lockbox_pf": 0.637,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST9",
+   "id": "b36687e8401a",
+   "name": "Daily Liquidity Scalping Strategy [Manual Build]",
+   "tf": "1m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "6384 trades, PF 0.701, expectancy 0.2149 R, beats 100.0 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "c4eafdeedea74a3d",
+   "lockbox_trades": 6384,
+   "lockbox_pf": 0.701,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST10",
+   "id": "0113516effdb",
+   "name": "Donchian LWTI Volume Confluence [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "1517 trades, PF 0.648, expectancy -0.1351 R, beats 26.7 % of random entries",
+   "hash": "7213914a6ddcabde",
+   "lockbox_trades": 1517,
+   "lockbox_pf": 0.648,
+   "lockbox_attempts": 0,
+   "partial": false
+  },
+  {
+   "short": "ST11",
+   "id": "c502890cdef2",
+   "name": "Dumb Money Concepts -- Combined Confirmation [Manual Build]",
+   "tf": "4h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation"
+   ],
+   "verdict": "FAIL",
+   "why": "285 trades, PF 0.743, expectancy -0.2649 R, beats 22.9 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "6e630799c8db63e8",
+   "lockbox_trades": 285,
+   "lockbox_pf": 0.743,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST12",
+   "id": "2d7299c7a197",
+   "name": "Dumb Money Concepts -- Confirmation Entry [Manual Build]",
+   "tf": "4h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation"
+   ],
+   "verdict": "FAIL",
+   "why": "311 trades, PF 0.879, expectancy -0.1182 R, beats 56.0 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "729abc6de1825b9e",
+   "lockbox_trades": 311,
+   "lockbox_pf": 0.879,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST13",
+   "id": "74c3a80238d4",
+   "name": "Equal Highs/Lows Reversal [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "2271 trades, PF 0.709, expectancy -0.1266 R, beats 85.1 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "52964dacd61f3fbc",
+   "lockbox_trades": 2271,
+   "lockbox_pf": 0.709,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST14",
+   "id": "e2d090ed4ff4",
+   "name": "Fibonacci Golden Zone Retracement [Manual Build]",
+   "tf": "1h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "2721 trades, PF 0.735, expectancy -0.2562 R, beats 31.9 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "c9d42bd3c3e97edf",
+   "lockbox_trades": 2721,
+   "lockbox_pf": 0.735,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST15",
+   "id": "433942cfbbe0",
+   "name": "Fixed Range Volume Profile -- Market Shape [Manual Build]",
+   "tf": "1h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "3294 trades, PF 0.682, expectancy -0.2705 R, beats 89.8 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "6fa07ef835f50e39",
+   "lockbox_trades": 3294,
+   "lockbox_pf": 0.682,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST16",
+   "id": "df643d86c987",
+   "name": "FVG Momentum Pullback (Structure) [Manual Build]",
+   "tf": "1h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "1330 trades, PF 0.526, expectancy -0.3867 R, beats 36.0 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "1e2b2abfbbb152b7",
+   "lockbox_trades": 1330,
+   "lockbox_pf": 0.526,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST17",
+   "id": "edb442d731aa",
+   "name": "FVG Pure + Inverse FVG (Fixed 1:2) [Manual Build]",
+   "tf": "1h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "2890 trades, PF 0.612, expectancy -0.3549 R, beats 61.7 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "8b1b890f20e03a94",
+   "lockbox_trades": 2890,
+   "lockbox_pf": 0.612,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST18",
+   "id": "7c8a8f40ce2a",
+   "name": "FVG Pure + Inverse FVG (Structure) [Manual Build]",
+   "tf": "1h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "2874 trades, PF 0.537, expectancy -0.3262 R, beats 94.8 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "05045a9d780c3c5a",
+   "lockbox_trades": 2874,
+   "lockbox_pf": 0.537,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST19",
+   "id": "e25028146948",
+   "name": "Heikin Ashi Trend Reversal [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "232 trades, PF 0.555, expectancy -0.4272 R, beats 34.0 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "da979f6da9bf3680",
+   "lockbox_trades": 232,
+   "lockbox_pf": 0.555,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST20",
+   "id": "45040c58cf5a",
+   "name": "HTF-LTF FVG/OB Confluence Entry [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "792 trades, PF 0.936, expectancy 0.0887 R, beats 86.9 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "12c1583c611021f1",
+   "lockbox_trades": 792,
+   "lockbox_pf": 0.936,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST21",
+   "id": "04598eaca214",
+   "name": "Ichimoku 15m Indicator-Exit [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "9953 trades, PF 0.496, expectancy -0.2651 R, beats 82.7 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "1d09845f47e248c4",
+   "lockbox_trades": 9953,
+   "lockbox_pf": 0.496,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST22",
+   "id": "beab3636067e",
+   "name": "Ichimoku 15m Trailing-SL [Manual Build]",
+   "tf": "15m",
+   "class": "INSUFFICIENT_DATA",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "validation class INSUFFICIENT_DATA is not allowed in MAIN_WALLET",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "why": "sampling too small: 44 lockbox trades (minimum 50)",
+   "hash": "37c85345a15e5c98",
+   "lockbox_trades": 44,
+   "lockbox_pf": 2.401,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST23",
+   "id": "d781b37694ef",
+   "name": "Ichimoku 1d Indicator-Exit [Manual Build]",
+   "tf": "1d",
+   "class": "FRAGILE",
+   "status": "active",
+   "wallet_eligible": true,
+   "reasons": [],
+   "verdict": "FAIL",
+   "why": "97 trades, PF 1.174, expectancy 0.1055 R, beats 37.7 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "c853589f2385cfab",
+   "lockbox_trades": 97,
+   "lockbox_pf": 1.174,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST24",
+   "id": "8d94d5ee403f",
+   "name": "Ichimoku 1d Trailing-SL [Manual Build]",
+   "tf": "1d",
+   "class": "INSUFFICIENT_DATA",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "validation class INSUFFICIENT_DATA is not allowed in MAIN_WALLET"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "why": "sampling too small: 20 lockbox trades (minimum 50)",
+   "hash": "1686b8fdf02c95b0",
+   "lockbox_trades": 20,
+   "lockbox_pf": 0.858,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST25",
+   "id": "ca0777badd9f",
+   "name": "Ichimoku 1h Indicator-Exit [Manual Build]",
+   "tf": "1h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "2029 trades, PF 0.741, expectancy -0.1741 R, beats 100.0 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "cd909b8d769b3f0b",
+   "lockbox_trades": 2029,
+   "lockbox_pf": 0.741,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST26",
+   "id": "770d68250de1",
+   "name": "Ichimoku 1h Trailing-SL [Manual Build]",
+   "tf": "1h",
+   "class": "INSUFFICIENT_DATA",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "validation class INSUFFICIENT_DATA is not allowed in MAIN_WALLET",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "why": "sampling too small: 18 lockbox trades (minimum 50)",
+   "hash": "6f718f771df75e28",
+   "lockbox_trades": 18,
+   "lockbox_pf": 3.3,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST27",
+   "id": "86a1e5062c20",
+   "name": "Ichimoku 5m Indicator-Exit [Manual Build]",
+   "tf": "5m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 5m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "23198 trades, PF 0.276, expectancy -0.3389 R, beats 7.6 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "d0aa66f52c9fdd29",
+   "lockbox_trades": 23198,
+   "lockbox_pf": 0.276,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST28",
+   "id": "6c9dddb14b67",
+   "name": "Kotegawa Bear Market Reversal Strategy [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "340 trades, PF 0.985, expectancy -0.0113 R, beats 2.7 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "b12089f12835d6f6",
+   "lockbox_trades": 340,
+   "lockbox_pf": 0.985,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST29",
+   "id": "1f43468bb6af",
+   "name": "Laxman Rekha 5-EMA Trigger-Candle Strategy [Manual Build]",
+   "tf": "5m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 5m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "2227 trades, PF 0.761, expectancy -0.1877 R, beats 54.3 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "273d77696161d4be",
+   "lockbox_trades": 2227,
+   "lockbox_pf": 0.761,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST30",
+   "id": "872544b77a57",
+   "name": "Liquidity Sweep + CISD (Pure Swing Variant) [Manual Build]",
+   "tf": "5m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 5m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "1517 trades, PF 0.657, expectancy -0.2634 R, beats 66.9 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "9c74b01bd0a7858d",
+   "lockbox_trades": 1517,
+   "lockbox_pf": 0.657,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST31",
+   "id": "96f7cb9100f0",
+   "name": "Liquidity Sweep + Engulfing Candle (Loose) [Manual Build]",
+   "tf": "5m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 5m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "4765 trades, PF 0.665, expectancy -0.2996 R, beats 18.1 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "290e280a30041196",
+   "lockbox_trades": 4765,
+   "lockbox_pf": 0.665,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST32",
+   "id": "594c16205e7f",
+   "name": "Liquidity Sweep + Engulfing Candle (Strict) [Manual Build]",
+   "tf": "5m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 5m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "3028 trades, PF 0.74, expectancy -0.2661 R, beats 82.5 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "8f4eb57b108522ce",
+   "lockbox_trades": 3028,
+   "lockbox_pf": 0.74,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST33",
+   "id": "bddde91aee6d",
+   "name": "Liquidity Sweep Multi-Confirmation [Manual Build]",
+   "tf": "5m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 5m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "1340 trades, PF 0.533, expectancy -0.4496 R, beats 0.3 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "ec48d954fd9609df",
+   "lockbox_trades": 1340,
+   "lockbox_pf": 0.533,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST34",
+   "id": "59978271c6ce",
+   "name": "Liquidity Sweep Reversal Strategy [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "3024 trades, PF 0.765, expectancy -0.1535 R, beats 77.8 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "80b6d02396d8d6a3",
+   "lockbox_trades": 3024,
+   "lockbox_pf": 0.765,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST35",
+   "id": "87c0c79ac0cb",
+   "name": "Market Structure Shift Reversal [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "1691 trades, PF 0.661, expectancy -0.1827 R, beats 60.7 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "33705d54808e8bf4",
+   "lockbox_trades": 1691,
+   "lockbox_pf": 0.661,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST36",
+   "id": "52c6ab43fd4a",
+   "name": "Order Block Trading (Strict) [Manual Build]",
+   "tf": "1h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "657 trades, PF 0.722, expectancy -0.1622 R, beats 55.8 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "a1e041edd6fe4e0a",
+   "lockbox_trades": 657,
+   "lockbox_pf": 0.722,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST37",
+   "id": "1e0a42397286",
+   "name": "OTE Liquidity Sweep Reversal [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "2280 trades, PF 0.552, expectancy -0.4332 R, beats 8.7 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "cfd0a02f86887b07",
+   "lockbox_trades": 2280,
+   "lockbox_pf": 0.552,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST38",
+   "id": "7775cebf0fd3",
+   "name": "PDH/PDL Multi-Timeframe Reversal [Manual Build]",
+   "tf": "5m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 5m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "1410 trades, PF 0.722, expectancy -0.2807 R, beats 87.1 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "b6c5eb66fc7a620c",
+   "lockbox_trades": 1410,
+   "lockbox_pf": 0.722,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST39",
+   "id": "62e44ad0fa92",
+   "name": "Previous High/Low Reversal [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "1945 trades, PF 0.783, expectancy -0.1788 R, beats 87.6 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "b797061082338bf7",
+   "lockbox_trades": 1945,
+   "lockbox_pf": 0.783,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST40",
+   "id": "8a048e8a2224",
+   "name": "Range Breakout Volume Confirmation [Manual Build]",
+   "tf": "15m",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 15m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "275 trades, PF 0.987, expectancy -0.0436 R, beats 74.4 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "98115db816188ae9",
+   "lockbox_trades": 275,
+   "lockbox_pf": 0.987,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST41",
+   "id": "f4bfea4e22e0",
+   "name": "SAR + SMC (CISD Entry) [Manual Build]",
+   "tf": "5m",
+   "class": "INSUFFICIENT_DATA",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "validation class INSUFFICIENT_DATA is not allowed in MAIN_WALLET",
+    "timeframe 5m is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "why": "sampling too small: 28 lockbox trades (minimum 50)",
+   "hash": "c79cbc4077aafde7",
+   "lockbox_trades": 28,
+   "lockbox_pf": 0.713,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST42",
+   "id": "99fbf2454f8a",
+   "name": "SMA-Alignment Strategy (Approximate - ZIP Indicator Excluded) [Manual Build]",
+   "tf": "1h",
+   "class": "INSUFFICIENT_DATA",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "validation class INSUFFICIENT_DATA is not allowed in MAIN_WALLET",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "704 trades, PF 0.89, expectancy -0.0684 R, beats 92.8 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "eb288ff7addb0770",
+   "lockbox_trades": 704,
+   "lockbox_pf": 0.89,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST43",
+   "id": "4334392c8c67",
+   "name": "Supply/Demand Zone Strategy [Manual Build]",
+   "tf": "1h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "79 trades, PF 0.501, expectancy -0.4976 R, beats 15.4 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "d6c10d508ec7fc93",
+   "lockbox_trades": 79,
+   "lockbox_pf": 0.501,
+   "lockbox_attempts": 0,
+   "partial": true
+  },
+  {
+   "short": "ST44",
+   "id": "e636f066f17e",
+   "name": "Support/Resistance + Liquidity Sweep (Fixed-RR) [Manual Build]",
+   "tf": "1h",
+   "class": "FAILED",
+   "status": "inactive",
+   "wallet_eligible": false,
+   "reasons": [
+    "FAILED validation",
+    "timeframe 1h is not allowed in MAIN_WALLET (only 4h, 1d)"
+   ],
+   "verdict": "FAIL",
+   "why": "993 trades, PF 0.676, expectancy -0.225 R, beats 36.6 % of random entries [PARTIAL: not every coin finished]",
+   "hash": "e75de5fc5503dbb9",
+   "lockbox_trades": 993,
+   "lockbox_pf": 0.676,
+   "lockbox_attempts": 0,
+   "partial": true
+  }
+ ]
+}

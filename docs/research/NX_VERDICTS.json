@@ -1,0 +1,98 @@
+{
+ "P1": {
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=87)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 trades (or rebalances)": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (n/a for continuous P3)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 2x costs": true,
+   "10 lockbox net>0": false
+  },
+  "passed": 5,
+  "all_pass": false
+ },
+ "P2": {
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": true,
+   "2 DSR>=0.95 (N=87)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 trades (or rebalances)": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (n/a for continuous P3)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 2x costs": true,
+   "10 lockbox net>0": false
+  },
+  "passed": 6,
+  "all_pass": false
+ },
+ "P3": {
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=87)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 trades (or rebalances)": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (n/a for continuous P3)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 2x costs": true,
+   "10 lockbox net>0": true
+  },
+  "passed": 6,
+  "all_pass": false
+ },
+ "P4": {
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": true,
+   "2 DSR>=0.95 (N=87)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 trades (or rebalances)": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (n/a for continuous P3)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 2x costs": true,
+   "10 lockbox net>0": false
+  },
+  "passed": 6,
+  "all_pass": false
+ },
+ "P5": {
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=87)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 trades (or rebalances)": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (n/a for continuous P3)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 2x costs": true,
+   "10 lockbox net>0": false
+  },
+  "passed": 5,
+  "all_pass": false
+ },
+ "P6": {
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=87)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 trades (or rebalances)": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (n/a for continuous P3)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 2x costs": true,
+   "10 lockbox net>0": true
+  },
+  "passed": 6,
+  "all_pass": false
+ }
+}

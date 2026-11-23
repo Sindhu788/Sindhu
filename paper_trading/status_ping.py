@@ -31,6 +31,7 @@ from datetime import datetime, timezone
 
 from data_engine import config as base_config
 from data_engine.logging_setup import log as default_log
+from paper_trading import timefmt
 
 _STATE_FILE = "status_ping_state.json"
 _STATE_DEFAULTS = {"last_sent_at": None}
@@ -83,12 +84,12 @@ def build_status_message():
     if not running:
         lines.append("Paper Trading is currently OFF.")
     elif stuck:
-        lines.append(f"Paper Trading looks STUCK -- no tick recorded since {last_tick_at}.")
+        lines.append(f"Paper Trading looks STUCK -- no tick recorded since {timefmt.fmt_datetime(last_tick_at)}.")
     else:
         lines.append("Paper Trading is running normally.")
     lines.append(f"Balance: {status['balance']:.2f}")
     lines.append(f"Open trades: {status['open_trades']}")
-    lines.append(f"Last tick: {last_tick_at or 'never'}")
+    lines.append(f"Last tick: {timefmt.fmt_datetime(last_tick_at) if last_tick_at else 'never'}")   # master plan V4 T1: UTC + PKT
     return "\n".join(lines), (not running or stuck)
 
 
@@ -134,7 +135,7 @@ def _loop():
                 else:
                     default_log(f"[status-ping] send failed: {result}")
         except Exception as e:
-            default_log(f"[status-ping] check failed: {e!r}")
+            from paper_trading import log_dedup as _ld; _ld.maybe_log(default_log, "status-ping", e, f"[status-ping] check failed: {e!r}")
         _stop_flag.wait(_CHECK_INTERVAL_SECONDS)
 
 

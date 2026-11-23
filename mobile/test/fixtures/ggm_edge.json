@@ -1,0 +1,27 @@
+{
+ "ok": true,
+ "data": {
+  "passing": 0,
+  "total": 45,
+  "text_hi": "Pass strategies: 0/45",
+  "forward_day": 0,
+  "forward_days_total": 90,
+  "forward_decision_date": "2027-02-15",
+  "forward_return_pct": null,
+  "forward_btc_pct": null,
+  "lab_after_fees_pct": 0.36,
+  "lab_after_fees_usd": 1.799,
+  "custom_lab": {
+   "equity": 150.0,
+   "start": 150.0,
+   "pnl": 0.0,
+   "pct": 0.0
+  },
+  "scorecard_generated": "2026-11-20 09:58",
+  "paper_only": true,
+  "line": "Pass strategies: 0/45 | Forward test: day 0 | LAB (after fees): +0.36%",
+  "note": "MAIN, LAB and the forward test are separate; this card never blends them."
+ },
+ "error": null,
+ "ts": "2026-11-20T14:09:52.573749+00:00"
+}

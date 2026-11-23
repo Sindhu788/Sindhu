@@ -19,7 +19,7 @@ services:
     # `import data_engine`/`import cloud_runtime` fails with
     # ModuleNotFoundError. `python -m` does add it. Confirmed by
     # reproducing the exact failure locally before this fix.
-    startCommand: python -m uvicorn cloud_runtime.app:app --host 0.0.0.0 --port $PORT
+    startCommand: python -m uvicorn cloud_runtime.app:app --host 0.0.0.0 --port $PORT --no-server-header
     healthCheckPath: /health
     envVars:
       # Non-secret behavior flags -- safe to commit, so a fresh Blueprint

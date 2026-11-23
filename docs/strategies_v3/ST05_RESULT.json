@@ -1,0 +1,631 @@
+{
+ "spec_id": "ST05",
+ "class": "INSUFFICIENT_DATA",
+ "chosen": {
+  "period": 10,
+  "multiplier": 3
+ },
+ "chosen_k": 1,
+ "per_combo": {
+  "0": {
+   "params": {
+    "period": 10,
+    "multiplier": 2
+   },
+   "n": 102,
+   "pf": 0.8020030927005147,
+   "random_pct_pf": 51.7,
+   "random_pct_return": 51.5,
+   "p": 0.483
+  },
+  "1": {
+   "params": {
+    "period": 10,
+    "multiplier": 3
+   },
+   "n": 44,
+   "pf": 1.045843717476365,
+   "random_pct_pf": 73.5,
+   "random_pct_return": 74.0,
+   "p": 0.265
+  },
+  "2": {
+   "params": {
+    "period": 14,
+    "multiplier": 2
+   },
+   "n": 97,
+   "pf": 0.8887152860886434,
+   "random_pct_pf": 63.3,
+   "random_pct_return": 63.7,
+   "p": 0.367
+  },
+  "3": {
+   "params": {
+    "period": 14,
+    "multiplier": 3
+   },
+   "n": 52,
+   "pf": 0.7286752164426059,
+   "random_pct_pf": 43.4,
+   "random_pct_return": 40.0,
+   "p": 0.5660000000000001
+  }
+ },
+ "walk_forward": {
+  "windows": [
+   {
+    "train": [
+     1761955200000,
+     1772323200000
+    ],
+    "test": [
+     1774382400000,
+     1777593600000
+    ],
+    "chosen": {
+     "period": 10,
+     "multiplier": 2
+    },
+    "is_pf": 0.18116429018872163,
+    "is_n": 17,
+    "oos_pf": 1.26999142468591,
+    "oos_n": 33,
+    "oos_net_return": 0.1825380833481659
+   },
+   {
+    "train": [
+     1767225600000,
+     1777593600000
+    ],
+    "test": [
+     1779652800000,
+     1782864000000
+    ],
+    "chosen": {
+     "period": 10,
+     "multiplier": 3
+    },
+    "is_pf": 0.9983572874765234,
+    "is_n": 21,
+    "oos_pf": 1.1904576923762722,
+    "oos_n": 7,
+    "oos_net_return": 0.10054078531874333
+   }
+  ],
+  "oos_trades": [
+   {
+    "entry_i": 1063,
+    "entry_price": 638.27,
+    "entry_time": 1777262400000,
+    "exit_i": 1064,
+    "exit_price": 625.87,
+    "exit_time": 1777276800000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 627.6117746429844,
+    "symbol": "BNBUSDT",
+    "net": -0.0223648264892522
+   },
+   {
+    "entry_i": 948,
+    "entry_price": 71924.22,
+    "entry_time": 1775606400000,
+    "exit_i": 973,
+    "exit_price": 71593.18,
+    "exit_time": 1775966400000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 68540.95974384507,
+    "symbol": "BTCUSDT",
+    "net": -0.007584341592028143
+   },
+   {
+    "entry_i": 983,
+    "entry_price": 73322.0,
+    "entry_time": 1776110400000,
+    "exit_i": 1016,
+    "exit_price": 75252.33,
+    "exit_time": 1776585600000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 70746.62862870742,
+    "symbol": "BTCUSDT",
+    "net": 0.0232523817993584
+   },
+   {
+    "entry_i": 1025,
+    "entry_price": 76296.97,
+    "entry_time": 1776715200000,
+    "exit_i": 1066,
+    "exit_price": 76793.1,
+    "exit_time": 1777305600000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 73907.44802303867,
+    "symbol": "BTCUSDT",
+    "net": 0.003487631964584459
+   },
+   {
+    "entry_i": 1075,
+    "entry_price": 0.10137,
+    "entry_time": 1777435200000,
+    "exit_i": 1078,
+    "exit_price": 0.10339,
+    "exit_time": 1777478400000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 0.0974500508560241,
+    "symbol": "DOGEUSDT",
+    "net": 0.016871801895656846
+   },
+   {
+    "entry_i": 948,
+    "entry_price": 2240.01,
+    "entry_time": 1775606400000,
+    "exit_i": 973,
+    "exit_price": 2213.7,
+    "exit_time": 1775966400000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 2095.576739269741,
+    "symbol": "ETHUSDT",
+    "net": -0.014705806344657124
+   },
+   {
+    "entry_i": 983,
+    "entry_price": 2262.33,
+    "entry_time": 1776110400000,
+    "exit_i": 1013,
+    "exit_price": 2348.59,
+    "exit_time": 1776542400000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 2159.341431216961,
+    "symbol": "ETHUSDT",
+    "net": 0.035019109867155285
+   },
+   {
+    "entry_i": 1033,
+    "entry_price": 2363.63,
+    "entry_time": 1776830400000,
+    "exit_i": 1041,
+    "exit_price": 2328.96,
+    "exit_time": 1776945600000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 2266.196782076197,
+    "symbol": "ETHUSDT",
+    "net": -0.017619684712469663
+   },
+   {
+    "entry_i": 1061,
+    "entry_price": 2367.4,
+    "entry_time": 1777233600000,
+    "exit_i": 1064,
+    "exit_price": 2316.0,
+    "exit_time": 1777276800000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 2313.3798516383717,
+    "symbol": "ETHUSDT",
+    "net": -0.02464205187530011
+   },
+   {
+    "entry_i": 1077,
+    "entry_price": 2331.74,
+    "entry_time": 1777464000000,
+    "exit_i": 1078,
+    "exit_price": 2272.5,
+    "exit_time": 1777478400000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 2272.3696774358414,
+    "symbol": "ETHUSDT",
+    "net": -0.02832532317771308
+   },
+   {
+    "entry_i": 948,
+    "entry_price": 9.29,
+    "entry_time": 1775606400000,
+    "exit_i": 955,
+    "exit_price": 8.75,
+    "exit_time": 1775707200000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 8.640080748632323,
+    "symbol": "LINKUSDT",
+    "net": -0.06094840516405131
+   },
+   {
+    "entry_i": 1033,
+    "entry_price": 9.51,
+    "entry_time": 1776830400000,
+    "exit_i": 1039,
+    "exit_price": 9.18,
+    "exit_time": 1776916800000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 9.125238234902781,
+    "symbol": "LINKUSDT",
+    "net": -0.03759187716847434
+   },
+   {
+    "entry_i": 1060,
+    "entry_price": 9.5,
+    "entry_time": 1777219200000,
+    "exit_i": 1066,
+    "exit_price": 9.18,
+    "exit_time": 1777305600000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 9.26302431355928,
+    "symbol": "LINKUSDT",
+    "net": -0.03657881598654644
+   },
+   {
+    "entry_i": 1076,
+    "entry_price": 56.02,
+    "entry_time": 1777449600000,
+    "exit_i": 1078,
+    "exit_price": 55.21,
+    "exit_time": 1777478400000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 54.99407404868359,
+    "symbol": "LTCUSDT",
+    "net": -0.0174113160854934
+   },
+   {
+    "entry_i": 948,
+    "entry_price": 1.309,
+    "entry_time": 1775606400000,
+    "exit_i": 973,
+    "exit_price": 1.343,
+    "exit_time": 1775966400000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 1.239330179940028,
+    "symbol": "NEARUSDT",
+    "net": 0.022900713864268507
+   },
+   {
+    "entry_i": 983,
+    "entry_price": 1.407,
+    "entry_time": 1776110400000,
+    "exit_i": 992,
+    "exit_price": 1.344,
+    "exit_time": 1776240000000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 1.3245552240932286,
+    "symbol": "NEARUSDT",
+    "net": -0.04763749897541758
+   },
+   {
+    "entry_i": 997,
+    "entry_price": 1.429,
+    "entry_time": 1776312000000,
+    "exit_i": 1013,
+    "exit_price": 1.358,
+    "exit_time": 1776542400000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 1.354764899688307,
+    "symbol": "NEARUSDT",
+    "net": -0.05253176917618663
+   },
+   {
+    "entry_i": 1033,
+    "entry_price": 1.405,
+    "entry_time": 1776830400000,
+    "exit_i": 1064,
+    "exit_price": 1.37,
+    "exit_time": 1777276800000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 1.3334500794889375,
+    "symbol": "NEARUSDT",
+    "net": -0.02783191760402104
+   },
+   {
+    "entry_i": 948,
+    "entry_price": 3.71e-06,
+    "entry_time": 1775606400000,
+    "exit_i": 956,
+    "exit_price": 3.46e-06,
+    "exit_time": 1775721600000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 3.406133687317493e-06,
+    "symbol": "PEPEUSDT",
+    "net": -0.0701790979299245
+   },
+   {
+    "entry_i": 984,
+    "entry_price": 3.75e-06,
+    "entry_time": 1776124800000,
+    "exit_i": 1014,
+    "exit_price": 3.78e-06,
+    "exit_time": 1776556800000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 3.4576380793294034e-06,
+    "symbol": "PEPEUSDT",
+    "net": 0.0049805292061906314
+   },
+   {
+    "entry_i": 1035,
+    "entry_price": 3.94e-06,
+    "entry_time": 1776859200000,
+    "exit_i": 1078,
+    "exit_price": 3.81e-06,
+    "exit_time": 1777478400000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 3.719068257077772e-06,
+    "symbol": "PEPEUSDT",
+    "net": -0.03589159408095988
+   },
+   {
+    "entry_i": 910,
+    "entry_price": 324.0,
+    "entry_time": 1775059200000,
+    "exit_i": 915,
+    "exit_price": 295.8,
+    "exit_time": 1775131200000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 299.7659609272374,
+    "symbol": "TAOUSDT",
+    "net": -0.08977182374586257
+   },
+   {
+    "entry_i": 936,
+    "entry_price": 310.2,
+    "entry_time": 1775433600000,
+    "exit_i": 955,
+    "exit_price": 323.0,
+    "exit_time": 1775707200000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 294.12416501938253,
+    "symbol": "TAOUSDT",
+    "net": 0.038144588404305235
+   },
+   {
+    "entry_i": 869,
+    "entry_price": 0.3148,
+    "entry_time": 1774468800000,
+    "exit_i": 875,
+    "exit_price": 0.3093,
+    "exit_time": 1774555200000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 0.3070538657985791,
+    "symbol": "TRXUSDT",
+    "net": -0.020414581431537626
+   },
+   {
+    "entry_i": 878,
+    "entry_price": 0.3165,
+    "entry_time": 1774598400000,
+    "exit_i": 903,
+    "exit_price": 0.3153,
+    "exit_time": 1774958400000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 0.30770028796927584,
+    "symbol": "TRXUSDT",
+    "net": -0.006775618562677277
+   },
+   {
+    "entry_i": 929,
+    "entry_price": 0.3176,
+    "entry_time": 1775332800000,
+    "exit_i": 941,
+    "exit_price": 0.3161,
+    "exit_time": 1775505600000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 0.31431242017843036,
+    "symbol": "TRXUSDT",
+    "net": -0.007704281109821576
+   },
+   {
+    "entry_i": 951,
+    "entry_price": 0.3178,
+    "entry_time": 1775649600000,
+    "exit_i": 964,
+    "exit_price": 0.318,
+    "exit_time": 1775836800000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 0.31397780846679113,
+    "symbol": "TRXUSDT",
+    "net": -0.002368065271507569
+   },
+   {
+    "entry_i": 974,
+    "entry_price": 0.3202,
+    "entry_time": 1775980800000,
+    "exit_i": 1020,
+    "exit_price": 0.329,
+    "exit_time": 1776643200000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 0.31757279936736416,
+    "symbol": "TRXUSDT",
+    "net": 0.024404991513354624
+   },
+   {
+    "entry_i": 1032,
+    "entry_price": 0.3331,
+    "entry_time": 1776816000000,
+    "exit_i": 1040,
+    "exit_price": 0.3281,
+    "exit_time": 1776931200000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 0.32823559910084943,
+    "symbol": "TRXUSDT",
+    "net": -0.01796105001908721
+   },
+   {
+    "entry_i": 1083,
+    "entry_price": 0.3256,
+    "entry_time": 1777550400000,
+    "exit_i": 1220,
+    "exit_price": 0.3607,
+    "exit_time": 1779523200000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 0.3227754930450832,
+    "symbol": "TRXUSDT",
+    "net": 0.10448255749054569
+   },
+   {
+    "entry_i": 1034,
+    "entry_price": 1.4545,
+    "entry_time": 1776844800000,
+    "exit_i": 1039,
+    "exit_price": 1.4162,
+    "exit_time": 1776916800000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 1.4094716401085572,
+    "symbol": "XRPUSDT",
+    "net": -0.029248701715388403
+   },
+   {
+    "entry_i": 1029,
+    "entry_price": 331.89,
+    "entry_time": 1776772800000,
+    "exit_i": 1070,
+    "exit_price": 337.21,
+    "exit_time": 1777363200000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 305.0521622336404,
+    "symbol": "ZECUSDT",
+    "net": 0.01298588439616033
+   },
+   {
+    "entry_i": 1085,
+    "entry_price": 349.78,
+    "entry_time": 1777579200000,
+    "exit_i": 1150,
+    "exit_price": 551.54,
+    "exit_time": 1778515200000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 327.787809133785,
+    "symbol": "ZECUSDT",
+    "net": 0.5720963411649636
+   },
+   {
+    "entry_i": 1277,
+    "entry_price": 2.615,
+    "entry_time": 1780344000000,
+    "exit_i": 1292,
+    "exit_price": 2.403,
+    "exit_time": 1780560000000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 2.176072505683397,
+    "symbol": "NEARUSDT",
+    "net": -0.08382340447264103
+   },
+   {
+    "entry_i": 1357,
+    "entry_price": 2.319,
+    "entry_time": 1781496000000,
+    "exit_i": 1374,
+    "exit_price": 2.181,
+    "exit_time": 1781740800000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 2.0230649517625117,
+    "symbol": "NEARUSDT",
+    "net": -0.062325657697154035
+   },
+   {
+    "entry_i": 1239,
+    "entry_price": 287.3,
+    "entry_time": 1779796800000,
+    "exit_i": 1249,
+    "exit_price": 258.8,
+    "exit_time": 1779940800000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 261.0905551854819,
+    "symbol": "TAOUSDT",
+    "net": -0.10189779723036396
+   },
+   {
+    "entry_i": 1229,
+    "entry_price": 0.3676,
+    "entry_time": 1779652800000,
+    "exit_i": 1250,
+    "exit_price": 0.3608,
+    "exit_time": 1779955200000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 0.3603701437035717,
+    "symbol": "TRXUSDT",
+    "net": -0.021438462545572246
+   },
+   {
+    "entry_i": 1264,
+    "entry_price": 0.3499,
+    "entry_time": 1780156800000,
+    "exit_i": 1407,
+    "exit_price": 0.5715,
+    "exit_time": 1782216000000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 0.2624607261747546,
+    "symbol": "WLDUSDT",
+    "net": 0.6284311743302453
+   },
+   {
+    "entry_i": 1229,
+    "entry_price": 669.9,
+    "entry_time": 1779652800000,
+    "exit_i": 1241,
+    "exit_price": 584.11,
+    "exit_time": 1779825600000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 589.1120488511609,
+    "symbol": "ZECUSDT",
+    "net": -0.13067578062671625
+   },
+   {
+    "entry_i": 1283,
+    "entry_price": 598.84,
+    "entry_time": 1780430400000,
+    "exit_i": 1295,
+    "exit_price": 523.92,
+    "exit_time": 1780603200000,
+    "reason_exit": "supertrend_flip",
+    "stop_price": 514.0106153984188,
+    "symbol": "ZECUSDT",
+    "net": -0.12772928643905446
+   }
+  ],
+  "is_pf_mean": 0.5897607888326225,
+  "oos_pf": 1.2351194721314358,
+  "oos_n": 40,
+  "overfit": false,
+  "verdict_line": "walk-forward: 2 windows, OOS trades 40, IS PF 0.59, OOS PF 1.24"
+ },
+ "compare": {
+  "strategy": {
+   "n": 44,
+   "profit_factor": 1.045843717476365,
+   "total_return": 0.08954755636575062,
+   "compounded_return": -0.29674811611893415,
+   "win_rate": 0.2727272727272727,
+   "mean_return": 0.0020351717355852413
+  },
+  "buy_and_hold": {
+   "total_return": -0.4544082863941362,
+   "max_drawdown": 0.5291642973008155,
+   "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "ZECUSDT",
+    "BNBUSDT",
+    "DOGEUSDT",
+    "SUIUSDT",
+    "TRXUSDT",
+    "ASTERUSDT",
+    "ADAUSDT",
+    "TAOUSDT",
+    "PEPEUSDT",
+    "NEARUSDT",
+    "LINKUSDT",
+    "WLDUSDT",
+    "AVAXUSDT",
+    "LTCUSDT",
+    "DASHUSDT",
+    "UNIUSDT"
+   ],
+   "n_bars": 1494,
+   "rebalance": null,
+   "n_rebalances": 0,
+   "rebalance_cost": 0.0,
+   "cost_per_side": 0.0015
+  },
+  "random_entry": null,
+  "beats_buy_and_hold": null,
+  "beats_random": null,
+  "verdict": "INSUFFICIENT_DATA",
+  "reason": "44 trades < 100 required for a verdict"
+ },
+ "fdr_pass": false
+}

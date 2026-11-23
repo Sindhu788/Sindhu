@@ -169,7 +169,7 @@ def test_cloud_nav_only_lists_pages_this_runner_actually_mounts(cloud_app):
     in the cloud sidebar with no way to notice except a user clicking it."""
     page_ids = {p["id"] for p in cloud_app._CLOUD_NAV_PAGES}
     assert page_ids == {"paper_trading", "telegram_dashboard", "strategy_overview", "signal_tracker",
-                         "challenge_mode", "self_learning", "risk_department", "memory_core", "how_to_trade"}
+                         "challenge_mode", "self_learning", "risk_department", "memory_core", }
     for group in (p["group"] for p in cloud_app._CLOUD_NAV_PAGES):
         assert group in cloud_app._CLOUD_NAV_GROUPS
 
@@ -206,8 +206,6 @@ def test_app_mounts_exactly_the_expected_routers(cloud_app):
     # hour) that this router was simply never mounted here even though
     # its tables already exist in this runner's own Postgres schema.
     assert "/api/activity" in route_paths
-    assert "/api/intelligence/analyze" in route_paths
-    assert "/how-to-trade" in route_paths
     assert "/api/audit-trail" in route_paths
     # A page this runner does NOT serve must not have leaked in via some
     # other import path.
@@ -234,10 +232,14 @@ def test_health_endpoint_exists_and_is_trivial(cloud_app):
     still surfacing the two flags most likely to explain "why can't I
     reach the dashboard" (see the endpoint's own docstring for the real
     incident that motivated exposing these)."""
+    # Login V3 (changed on purpose): /health is public, so it says only {"status": "ok"}; the diagnostic flags moved to
+    # /health/details, which needs a session. Both are still checked here.
     route = next(r for r in cloud_app.app.routes if getattr(r, "path", None) == "/health")
-    body = route.endpoint()
+    assert _call(route.endpoint) == {"status": "ok"}
+    details = next(r for r in cloud_app.app.routes if getattr(r, "path", None) == "/health/details")
+    body = _call(details.endpoint)
     assert body["status"] == "ok"
-    assert set(body) == {"status", "cloud_mode", "live_candles_only", "db_backend", "started_at"}
+    assert {"cloud_mode", "live_candles_only", "db_backend", "started_at", "version", "commit", "engine_running"} <= set(body)
     assert isinstance(body["cloud_mode"], bool)
     assert isinstance(body["live_candles_only"], bool)
     assert body["db_backend"] in ("postgres", "local_file (ephemeral on most hosts)")
@@ -251,13 +253,14 @@ def test_health_endpoint_reports_db_backend_honestly(cloud_app, monkeypatch):
     db_backend.IS_POSTGRES flag, not a cached/assumed value, in both
     directions."""
     from data_engine import db_backend
-    route = next(r for r in cloud_app.app.routes if getattr(r, "path", None) == "/health")
+    # Login V3: db_backend is reported by /health/details (behind login) instead of the public /health
+    route = next(r for r in cloud_app.app.routes if getattr(r, "path", None) == "/health/details")
 
     monkeypatch.setattr(db_backend, "IS_POSTGRES", False)
-    assert route.endpoint()["db_backend"] == "local_file (ephemeral on most hosts)"
+    assert _call(route.endpoint)["db_backend"] == "local_file (ephemeral on most hosts)"
 
     monkeypatch.setattr(db_backend, "IS_POSTGRES", True)
-    assert route.endpoint()["db_backend"] == "postgres"
+    assert _call(route.endpoint)["db_backend"] == "postgres"
 
 
 def test_health_endpoint_is_exempt_from_the_login_gate():
@@ -316,11 +319,28 @@ def test_index_html_response_defaults_to_paper_trading_not_home(cloud_app, tmp_p
         raw_html = f.read()
     assert "<body>" in raw_html  # sanity: the substitution target really exists
 
-    index_route = next(r for r in cloud_app.app.routes if getattr(r, "path", None) == "/")
+    # Master plan V2 PG1 (changed on purpose): "/" is now the new app (its default page is Home = MAIN_WALLET); the old dashboard
+    # (index.html) moved to /legacy, where Cloud still lands on #wallet, now via data-default-hash (the CSP allows no inline script).
+    index_route = next(r for r in cloud_app.app.routes if getattr(r, "path", None) == "/legacy")
     from starlette.requests import Request as StarletteRequest
 
     class _FakeRequest:
         cookies = {}
 
     response = index_route.endpoint(_FakeRequest())
-    assert b"location.hash='#paper_trading'" in response.body
+    # Master plan C2: the Cloud landing page is now the MAIN_WALLET home (#wallet), still never #home; its only data call is the
+    # cached /api/summary, which IS mounted on Cloud.
+    assert b'data-default-hash="wallet"' in response.body and b"legacy_boot." in response.body
+    from fastapi.testclient import TestClient
+    from sindhu_web import security, auth
+    monkeypatch.setattr(security, "_is_lan_client", lambda h: True)
+    monkeypatch.setattr(auth, "is_valid_session", lambda t: True)
+    assert TestClient(cloud_app.app).get("/api/summary").status_code == 200
+
+
+def _call(endpoint):
+    """/health is an async def (it must not need a free worker thread); tests call it the way the server does."""
+    import asyncio
+    import inspect
+    r = endpoint()
+    return asyncio.run(r) if inspect.isawaitable(r) else r

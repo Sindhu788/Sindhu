@@ -57,6 +57,15 @@ def promote_candidates():
         key = (p["strategy_id"], p["symbol"], p["market_state"], p["session"])
         if result["status"] not in ("reliable_good", "reliable_bad"):
             continue
+        # Master plan V3 L2 (stricter only): besides the Wilson gate above, the lesson must pass learning_v3.lesson_gate (>= 30 trades and
+        # an effect outside the baseline's 95 % bootstrap interval = SUGGESTION) AND carry a stored owner approval. Otherwise nothing is
+        # promoted (an unapproved row promoted before is deactivated by the loop below).
+        try:
+            from paper_trading import learning_wiring
+            if not learning_wiring.lesson_allowed(p["strategy_id"], p["symbol"], p["market_state"], p["session"]):
+                continue
+        except Exception:
+            continue
         still_reliable.add(key)
 
         influence = "boost" if result["status"] == "reliable_good" else "avoid"

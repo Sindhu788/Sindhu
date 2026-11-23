@@ -109,6 +109,117 @@ def _normalize_params(params):
     return tuple(_normalize_param(p) for p in params)
 
 
+# ------------------------------------------------------------------ cheap usage counters (Day 8)
+# In-memory only (no database writes): how many statements the process ran, how long they took, how many connections it checked out and how long that took.
+# A scan logs the delta at its end so the next Cloud scans show how much of the warm-scan time is the database (docs/SCAN_PROFILE.md section 15).
+import threading as _stat_threading
+import time as _stat_time
+
+DB_STATS = {"queries": 0, "query_seconds": 0.0, "commits": 0, "commit_seconds": 0.0, "checkouts": 0, "checkout_seconds": 0.0}
+_db_stats_lock = _stat_threading.Lock()
+
+
+_tl_stats = _stat_threading.local()     # master plan V2 R5: the same counters for the CURRENT thread only (the scan thread)
+_SQL_TOP = {}                            # statement shape -> [count, seconds]; bounded, scan thread only while a scope is active
+_SQL_TOP_MAX = 300
+
+
+def _db_note(kind, seconds, sql=None):
+    try:
+        with _db_stats_lock:
+            if kind == "query":
+                DB_STATS["queries"] += 1; DB_STATS["query_seconds"] += seconds
+            elif kind == "commit":
+                DB_STATS["commits"] += 1; DB_STATS["commit_seconds"] += seconds
+            else:
+                DB_STATS["checkouts"] += 1; DB_STATS["checkout_seconds"] += seconds
+        mine = getattr(_tl_stats, "stats", None)
+        if mine is not None:
+            k = "queries" if kind == "query" else "commits" if kind == "commit" else "checkouts"
+            mine[k] += 1
+            mine[k[:-1] + "_seconds" if k != "queries" else "query_seconds"] += seconds
+            if kind == "query" and sql:
+                shape = " ".join(str(sql).split())[:70]
+                with _db_stats_lock:
+                    row = _SQL_TOP.get(shape)
+                    if row is None and len(_SQL_TOP) < _SQL_TOP_MAX:
+                        row = _SQL_TOP[shape] = [0, 0.0]
+                    if row is not None:
+                        row[0] += 1; row[1] += seconds
+    except Exception:
+        pass
+
+
+def thread_scope_begin():
+    """Start counting this thread's statements/commits/checkouts (and statement shapes) from zero."""
+    _tl_stats.stats = {"queries": 0, "query_seconds": 0.0, "commits": 0, "commit_seconds": 0.0, "checkouts": 0, "checkout_seconds": 0.0}
+    with _db_stats_lock:
+        _SQL_TOP.clear()
+
+
+def thread_scope_end(top=8):
+    """(this thread's counters, top statement shapes by time) and stop counting."""
+    mine = getattr(_tl_stats, "stats", None) or {}
+    _tl_stats.stats = None
+    with _db_stats_lock:
+        rows = sorted(_SQL_TOP.items(), key=lambda kv: -kv[1][1])[:top]
+        _SQL_TOP.clear()
+    return dict(mine), [(shape, n, round(s, 1)) for shape, (n, s) in rows]
+
+
+_latency = {"at": None, "samples": 0, "p50_ms": None, "p95_ms": None, "min_ms": None, "max_ms": None, "error": None}
+
+
+def probe_latency(n=20):
+    """Master plan V2 R5 (N2): n x `SELECT 1` round trips on ONE pooled connection (no table touched). Postgres only."""
+    if not IS_POSTGRES:
+        return None
+    times, err = [], None
+    conn = None
+    try:
+        conn = get_postgres_conn()
+        raw = conn._conn
+        for _ in range(n):
+            t0 = _stat_time.perf_counter()
+            cur = raw.cursor()
+            cur.execute("SELECT 1")
+            cur.fetchone()
+            times.append((_stat_time.perf_counter() - t0) * 1000)
+        raw.rollback()
+    except Exception as e:
+        err = type(e).__name__
+    finally:
+        if conn is not None:
+            try:
+                conn.close()
+            except Exception:
+                pass
+    times.sort()
+    res = {"at": _time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime()), "samples": len(times), "error": err,
+           "p50_ms": round(times[len(times) // 2], 1) if times else None,
+           "p95_ms": round(times[min(len(times) - 1, int(len(times) * 0.95))], 1) if times else None,
+           "min_ms": round(times[0], 1) if times else None, "max_ms": round(times[-1], 1) if times else None}
+    _latency.update(res)
+    return res
+
+
+def latency_state():
+    return dict(_latency)
+
+
+def db_stats_snapshot():
+    with _db_stats_lock:
+        return dict(DB_STATS)
+
+
+def db_stats_summary(before, now=None):
+    """One log fragment: statements, seconds, commits and connection checkouts since `before` (a db_stats_snapshot())."""
+    now = now or db_stats_snapshot()
+    d = {k: now[k] - before.get(k, 0) for k in now}
+    return (f"db: {d['queries']} statements {d['query_seconds']:.1f}s, {d['commits']} commits {d['commit_seconds']:.1f}s, "
+            f"{d['checkouts']} connection checkouts {d['checkout_seconds']:.1f}s (all threads)")
+
+
 class _PGConnection:
     """Wraps a psycopg2 connection to look enough like sqlite3.Connection
     for storage.py's existing call patterns: .execute(sql, params),
@@ -120,12 +231,20 @@ class _PGConnection:
 
     def execute(self, sql, params=()):
         cur = self._conn.cursor()
-        cur.execute(_translate_placeholders(sql), _normalize_params(params))
+        t0 = _stat_time.perf_counter()
+        try:
+            cur.execute(_translate_placeholders(sql), _normalize_params(params))
+        finally:
+            _db_note("query", _stat_time.perf_counter() - t0, sql)
         return _PGCursorResult(cur)
 
     def executemany(self, sql, seq_of_params):
         cur = self._conn.cursor()
-        cur.executemany(_translate_placeholders(sql), [_normalize_params(p) for p in seq_of_params])
+        t0 = _stat_time.perf_counter()
+        try:
+            cur.executemany(_translate_placeholders(sql), [_normalize_params(p) for p in seq_of_params])
+        finally:
+            _db_note("query", _stat_time.perf_counter() - t0, sql)
         return _PGCursorResult(cur)
 
     def executescript(self, sql):
@@ -140,13 +259,200 @@ class _PGConnection:
         return _PGCursorResult(cur)
 
     def commit(self):
-        self._conn.commit()
+        t0 = _stat_time.perf_counter()
+        try:
+            self._conn.commit()
+        finally:
+            _db_note("commit", _stat_time.perf_counter() - t0)
 
     def rollback(self):
         self._conn.rollback()
 
     def close(self):
-        self._conn.close()
+        """Hand the connection back to the pool (or really close it when the pool is full / disabled / the connection is broken)."""
+        _pool_release(self._conn)
+
+
+# ------------------------------------------------------------------ connection pool (Day 4)
+# Profiled: one cold scan opened 3,310 separate database connections (every storage.get_conn() call opened and closed one). Against
+# Neon each new connection costs a TCP + TLS + auth round trip, which on the 0.15-CPU free plan is a large part of the 15-minute scan.
+# The pool keeps a few idle connections and reuses them. A connection is used by ONE caller at a time, rolled back when returned (so
+# nothing leaks between callers), checked with SELECT 1 if it sat idle for more than 30 s, and dropped when broken or older than 4 min
+# (Neon suspends idle computes). SINDHU_PG_POOL=0 switches the pool off (every call opens and closes a connection, as before).
+import threading as _threading
+import time as _time
+
+_POOL_MAX_IDLE = 4
+_POOL_MAX_AGE_S = 240
+_POOL_CHECK_AFTER_S = 30
+_pool_lock = _threading.Lock()
+_pool_idle = []                      # list of (raw_conn, created_at, idle_since)
+_pool_stats = {"opened": 0, "reused": 0, "dropped": 0}
+_CREATED = {}
+
+
+def _pool_enabled():
+    return os.environ.get("SINDHU_PG_POOL", "1") != "0"
+
+
+def pool_stats():
+    with _pool_lock:
+        return dict(_pool_stats, idle=len(_pool_idle))
+
+
+def _pool_close_all():
+    with _pool_lock:
+        items = list(_pool_idle)
+        _pool_idle.clear()
+    for raw, _c, _i in items:
+        try:
+            raw.close()
+        except Exception:
+            pass
+
+
+def _pool_release(raw):
+    created = _CREATED.pop(id(raw), _time.monotonic())
+    try:
+        broken = bool(getattr(raw, "closed", 0))
+        if not broken:
+            raw.rollback()               # a finished transaction is a no-op; an aborted one is reset
+    except Exception:
+        broken = True
+    now = _time.monotonic()
+    keep = _pool_enabled() and not broken and (now - created) < _POOL_MAX_AGE_S
+    if keep:
+        with _pool_lock:
+            if len(_pool_idle) < _POOL_MAX_IDLE:
+                _pool_idle.append((raw, created, now))
+                return
+    with _pool_lock:
+        _pool_stats["dropped"] += 1
+    try:
+        raw.close()
+    except Exception:
+        pass
+
+
+# ------------------------------------------------------------------ connect: keepalives, one retry, fail-fast breaker (master plan A6)
+# Render log 5 Nov 20:07-21:07: about 60 errors an hour, every one a NEW connection failing ("SSL SYSCALL error: EOF detected" /
+# "timeout expired"), while the same database answered the laptop in 2.7 s. Each failed connect could block its caller for 10 s per
+# address (three addresses). Now: TCP keepalives on every connection (a silently dropped connection is noticed in ~1 min instead of
+# waiting forever), ONE quick retry of the connect (connecting is always safe to repeat), and after 3 failed connects in a row the
+# breaker OPENS: callers fail immediately with DatabaseUnavailable for 30 s, doubling up to 300 s, then one caller probes again.
+# Outcome for callers is the same as before (an exception they already handle), only sooner and without tying up threads.
+_KEEPALIVE_KW = {"keepalives": 1, "keepalives_idle": 30, "keepalives_interval": 10, "keepalives_count": 3}
+_BREAKER_AFTER = 3
+_BREAKER_BASE_S = 30.0
+_BREAKER_CAP_S = 300.0
+_breaker = {"failures": 0, "open_until": 0.0, "opens": 0, "last_error": None}
+
+
+class DatabaseUnavailable(Exception):
+    """Raised without a network attempt while the connect breaker is open."""
+
+
+def _is_connect_failure(exc):
+    """A network/database availability failure (psycopg2.OperationalError, socket/timeout errors), not a bug in our code."""
+    return isinstance(exc, (OSError, TimeoutError)) or "OperationalError" in type(exc).__name__ or type(exc).__name__ == "InterfaceError"
+
+
+def reset_breaker():
+    """Tests and manual recovery: forget past connect failures."""
+    with _pool_lock:
+        _breaker.update({"failures": 0, "open_until": 0.0, "opens": 0, "last_error": None})
+
+
+def _raw_connect():
+    import psycopg2
+    return psycopg2.connect(os.environ["DATABASE_URL"], connect_timeout=10, **_KEEPALIVE_KW)
+
+
+def breaker_state():
+    with _pool_lock:
+        left = max(0.0, _breaker["open_until"] - _time.monotonic())
+        return {"open": left > 0, "seconds_left": round(left), "consecutive_failures": _breaker["failures"], "opens": _breaker["opens"],
+                "last_error": _breaker["last_error"]}
+
+
+def _breaker_log(msg):
+    try:
+        print(msg, flush=True)
+    except Exception:
+        pass
+
+
+def _connect_with_breaker(sleep=_time.sleep):
+    with _pool_lock:
+        left = _breaker["open_until"] - _time.monotonic()
+    if left > 0:
+        raise DatabaseUnavailable(f"database unavailable: connect breaker open for {left:.0f}s more ({_breaker['last_error']})")
+    last = None
+    for attempt in (1, 2):
+        try:
+            raw = _raw_connect()
+        except Exception as e:                       # psycopg2.OperationalError and friends
+            if not _is_connect_failure(e):
+                raise                                # a programming error must surface, never trip the breaker
+            last = e
+            if attempt == 1:
+                sleep(1.0)
+            continue
+        with _pool_lock:
+            was_open = _breaker["opens"] > 0 and _breaker["failures"] >= _BREAKER_AFTER
+            _breaker["failures"] = 0
+        if was_open:
+            _breaker_log("[db] database reachable again: connect breaker closed")
+        return raw
+    msg = str(last).strip().splitlines()[0][:160] if str(last).strip() else type(last).__name__
+    with _pool_lock:
+        _breaker["failures"] += 1
+        _breaker["last_error"] = f"{type(last).__name__}: {msg}"
+        opened = None
+        if _breaker["failures"] >= _BREAKER_AFTER:
+            step = _breaker["failures"] - _BREAKER_AFTER
+            opened = min(_BREAKER_CAP_S, _BREAKER_BASE_S * (2 ** step))
+            _breaker["open_until"] = _time.monotonic() + opened
+            _breaker["opens"] += 1
+    if opened is not None:
+        _breaker_log(f"[db] {_breaker['failures']} failed connects in a row: connect breaker OPEN for {opened:.0f}s (last: {_breaker['last_error']})")
+    raise last
+
+
+def _pool_checkout():
+    if _pool_enabled():
+        while True:
+            with _pool_lock:
+                item = _pool_idle.pop() if _pool_idle else None
+            if item is None:
+                break
+            raw, created, idle_since = item
+            now = _time.monotonic()
+            try:
+                if getattr(raw, "closed", 0) or now - created > _POOL_MAX_AGE_S:
+                    raise RuntimeError("stale")
+                if now - idle_since > _POOL_CHECK_AFTER_S:
+                    cur = raw.cursor()
+                    cur.execute("SELECT 1")
+                    cur.fetchone()
+                    raw.rollback()
+            except Exception:
+                with _pool_lock:
+                    _pool_stats["dropped"] += 1
+                try:
+                    raw.close()
+                except Exception:
+                    pass
+                continue
+            _CREATED[id(raw)] = created
+            with _pool_lock:
+                _pool_stats["reused"] += 1
+            return raw
+    raw = _connect_with_breaker()
+    _CREATED[id(raw)] = _time.monotonic()
+    with _pool_lock:
+        _pool_stats["opened"] += 1
+    return raw
 
 
 def get_postgres_conn():
@@ -167,10 +473,11 @@ def get_postgres_conn():
     to bypass all other checks. Failing fast after 10s means a genuinely
     unreachable database surfaces as a clear, loggable connection error
     instead of an indefinite, silent hang."""
-    import psycopg2
-
-    raw = psycopg2.connect(os.environ["DATABASE_URL"], connect_timeout=10)
-    return _PGConnection(raw)
+    t0 = _stat_time.perf_counter()
+    try:
+        return _PGConnection(_pool_checkout())
+    finally:
+        _db_note("checkout", _stat_time.perf_counter() - t0)
 
 
 # --------------------------------------------------------------- schema
@@ -390,6 +697,16 @@ CREATE TABLE IF NOT EXISTS paper_alerts (
     created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_paper_alerts_created ON paper_alerts(created_at DESC);
+
+-- Master plan V3 L1/L2: mistake tags per closed losing trade, lesson suggestions and owner approvals (paper_trading/learning_wiring.py).
+CREATE TABLE IF NOT EXISTS learning_records (
+    id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL,
+    ref TEXT,
+    strategy_id TEXT,
+    payload TEXT,
+    created_at TEXT
+);
 
 CREATE TABLE IF NOT EXISTS confluence_score_log (
     id SERIAL PRIMARY KEY,
@@ -801,6 +1118,23 @@ CREATE TABLE IF NOT EXISTS user_goals (
     created_at TEXT NOT NULL,
     achieved_at TEXT
 );
+
+-- Master plan V3 X17: append-only log of configuration changes. A change
+-- that LOOSENS a limit is only written after an explicit confirm; stricter
+-- or neutral changes are logged without one. Values are stored already
+-- redacted (see paper_trading/config_log.py). No update/delete function exists.
+CREATE TABLE IF NOT EXISTS config_change_log (
+    id SERIAL PRIMARY KEY,
+    setting_key TEXT NOT NULL,
+    old_value TEXT,
+    new_value TEXT,
+    direction TEXT NOT NULL,
+    confirmed INTEGER NOT NULL DEFAULT 0,
+    actor TEXT,
+    reason TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_config_change_log_created ON config_change_log(created_at DESC);
 """
 
 

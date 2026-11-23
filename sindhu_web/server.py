@@ -30,7 +30,7 @@ from sindhu_web.api import (
     risk_department as risk_department_api, memory_core as memory_core_api,
     dashboard_scores as dashboard_scores_api, project_meta as project_meta_api,
     time_machine as time_machine_api, timeline_compare as timeline_compare_api,
-    report_builder as report_builder_api, intelligence as intelligence_api,
+    report_builder as report_builder_api, ops_checks as ops_checks_api, wallet as wallet_api, summary as summary_api, v2_pages as v2_pages_api, private_access_api, brain_v4 as brain_v4_api, results_v4 as results_v4_api, whatif_v5 as whatif_v5_api, wallets_v5 as wallets_v5_api, lab_web as lab_web_api, ggm as ggm_api, mobile_ggm as mobile_ggm_api, school_v6 as school_v6_api, school_cards_v6 as school_cards_v6_api, g2_v7 as g2_v7_api, p13_lab as p13_lab_api, mobile_v1 as mobile_v1_api, m1_ops as m1_ops_api, chartlab as chartlab_api,
 )
 
 _STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
@@ -144,10 +144,10 @@ def _warm_caches():
 
 @asynccontextmanager
 async def _lifespan(app: FastAPI):
-    if os.environ.get('SINDHU_SAFE_START')=='1':
-        with storage.get_conn() as conn:
-            conn.execute('SELECT 1').fetchone()
-        log('[server] Safe startup: database connected; background trading and delivery remain disabled.')
+    if os.environ.get("SINDHU_SAFE_START") == "1":
+        # Pages and manual backtests only: no schedulers, no paper engine, no Telegram polling or reports.
+        storage.init_db()
+        log("[server] Safe startup: database ready; background trading, schedulers and delivery remain disabled.")
         yield
         return
     storage.init_db()
@@ -212,6 +212,8 @@ async def _lifespan(app: FastAPI):
     start_daily_report_scheduler_thread()
     from paper_trading.telegram_commands import start_command_polling_thread
     start_command_polling_thread()
+    from paper_trading import self_check as _self_check
+    _self_check.start_background_self_check()      # master plan A17
     from paper_trading.strategy_sync import start_offline_queue_scheduler_thread
     start_offline_queue_scheduler_thread()
     from backtest_engine.result_plausibility import start_plausibility_sweep_thread
@@ -224,8 +226,8 @@ async def _lifespan(app: FastAPI):
     # read fresh on every send -- nothing to restart there, only logged
     # here for visibility. Paper Trading's in-memory running flag does
     # NOT survive a restart on its own, so it needs an explicit resume.
-    from paper_trading.engine import resume_engine_on_startup
-    resume_engine_on_startup()
+    from paper_trading import engine_autoresume   # master plan V4 O1: same rules + kill-switch order check + background retry
+    engine_autoresume.resume_on_startup()
     from paper_trading import telegram_bot as _telegram_bot
     _tg_enabled = _telegram_bot.load_settings().get("master_send_enabled", True)
     log(f"[telegram] Sending is currently {'ON' if _tg_enabled else 'OFF'} "
@@ -266,6 +268,8 @@ async def _lifespan(app: FastAPI):
 
 def create_app():
     app = FastAPI(title="SINDHU Dashboard API", lifespan=_lifespan)
+    from starlette.middleware.gzip import GZipMiddleware   # master plan C6
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
 
     app.add_middleware(
         CORSMiddleware,
@@ -277,6 +281,16 @@ def create_app():
     @app.middleware("http")
     async def _token_guard(request: Request, call_next):
         return await token_guard_middleware(request, call_next)
+
+    @app.middleware("http")
+    async def _private_access(request: Request, call_next):         # Prompt 2: entry link, access code, guest role (outside the token guard)
+        from sindhu_web import private_access
+        return await private_access.middleware(request, call_next)
+
+    @app.middleware("http")
+    async def _security_headers(request: Request, call_next):     # master plan V2 LG4 (CSP etc. on every HTML page)
+        from sindhu_web.security import security_headers_middleware
+        return await security_headers_middleware(request, call_next)
 
     # Grand Master Prompt, Phase 3.11: API Monitor -- total/failed request
     # counts + average response time for this app's own API, in-memory
@@ -292,6 +306,9 @@ def create_app():
     @app.exception_handler(Exception)
     async def _unhandled_exception_handler(request: Request, exc: Exception):
         log(f"API ERROR on {request.method} {request.url.path}: {exc!r}")
+        from sindhu_web import assets as _err_assets      # master plan V2 PG9: HTML pages get the error page, never a traceback
+        if _err_assets.wants_html(request):
+            return _err_assets.error_page(500)
         return JSONResponse({"detail": "internal error", "error": repr(exc)}, status_code=500)
 
     for router in (home.router, market.router, data.router, backtesting.router,
@@ -306,8 +323,14 @@ def create_app():
                    incidents_api.router, weekly_snapshot_api.router, infra_weekly_digest_api.router,
                    self_learning_api.router, risk_department_api.router, memory_core_api.router,
                    dashboard_scores_api.router, project_meta_api.router, time_machine_api.router,
-                   timeline_compare_api.router, report_builder_api.router, intelligence_api.router):
+                   timeline_compare_api.router, report_builder_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router, private_access_api.router, brain_v4_api.router, results_v4_api.router, whatif_v5_api.router, wallets_v5_api.router, lab_web_api.router, ggm_api.router, mobile_ggm_api.router, school_v6_api.router, school_cards_v6_api.router, g2_v7_api.router, p13_lab_api.router, mobile_v1_api.router, m1_ops_api.router, chartlab_api.router):
         app.include_router(router)
+    from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18 (same export as Cloud, behind login)
+    app.include_router(_backup_v3.router)
+    from sindhu_web.api import strategy_corr_api as _strategy_corr_api   # master plan V3 X08
+    app.include_router(_strategy_corr_api.router)
+    from sindhu_web.api import reports_v3 as _reports_v3                 # master plan V3 X20/X16/X11 reports + safety tiles (behind login)
+    app.include_router(_reports_v3.router)
 
     @app.get("/api/token")
     def get_token():
@@ -324,31 +347,14 @@ def create_app():
         session_token = request.cookies.get(auth.SESSION_COOKIE)
         if auth.is_valid_session(session_token):
             return RedirectResponse(url="/")
-        return FileResponse(os.path.join(_STATIC_DIR, "login.html"))
+        from sindhu_web import assets as _login_assets      # master plan V2 LG1: hashed asset URLs + build tag
+        return _login_assets.html_response("login.html")
 
-    @app.get("/")
-    def index(request: Request):
-        session_token = request.cookies.get(auth.SESSION_COOKIE)
-        if not auth.is_valid_session(session_token):
-            return RedirectResponse(url="/login")
-        # Cache-bust app.js/app.css with each file's own mtime so a browser
-        # (or an automated CDP session) can never serve a stale script/style
-        # after a deploy -- every real change gets a genuinely new URL
-        # instead of relying on the browser to notice the file changed.
-        index_path = os.path.join(_STATIC_DIR, "index.html")
-        with open(index_path, "r", encoding="utf-8") as f:
-            html = f.read()
-        js_path = os.path.join(_STATIC_DIR, "js", "app.js")
-        css_path = os.path.join(_STATIC_DIR, "css", "app.css")
-        js_v = int(os.path.getmtime(js_path)) if os.path.exists(js_path) else 0
-        css_v = int(os.path.getmtime(css_path)) if os.path.exists(css_path) else 0
-        html = html.replace('/static/js/app.js"', f'/static/js/app.js?v={js_v}"')
-        html = html.replace('/static/css/app.css"', f'/static/css/app.css?v={css_v}"')
-        # The root document itself must never be cached -- a cached "/" means
-        # a browser (or an automated CDP session reusing one tab across many
-        # restarts) keeps re-using an old <script src> reference forever,
-        # even after the cache-busted URL above changes on the server.
-        return HTMLResponse(html, headers={"Cache-Control": "no-store, no-cache, must-revalidate", "Pragma": "no-cache"})
+    # Master plan V2 DS3/PG1: "/" is the new app (static/app2.html), "/legacy" the old dashboard (static/index.html), and
+    # /assets/... the fingerprinted, pre-compressed files (sindhu_web/assets.py).
+    from sindhu_web import assets as _assets
+    _assets.register(app)
+    _assets.register_pages(app, cloud=False)
 
     return app
 
@@ -356,9 +362,26 @@ def create_app():
 app = create_app()
 
 
-@app.get('/health')
-def health():
-    return {'status':'ok','safe_start':os.environ.get('SINDHU_SAFE_START')=='1'}
+
+
+@app.api_route("/health", methods=["GET", "HEAD"])   # Master plan A1/P6: HEAD too
+def health(request: Request):
+    """Login v3: public, so it says only {"status": "ok"}. Exception: a request from THIS computer (loopback) also gets safe_start,
+    because the local supervisor (D:/sindhu_runtime/supervise_local.py) kills the app if safe mode is ever off."""
+    out = {"status": "ok"}
+    host = request.client.host if request.client else ""
+    if host in ("127.0.0.1", "::1", "::ffff:127.0.0.1", "localhost"):
+        out["safe_start"] = os.environ.get("SINDHU_SAFE_START") == "1"
+    return out
+
+
+@app.get("/health/details")
+def health_details():
+    """Needs a session since login v3. Master plan A17: config validation, self-check, config hash and safe summary (no secrets)."""
+    from paper_trading import self_check
+    return {"status": "ok", "safe_start": os.environ.get("SINDHU_SAFE_START") == "1", **self_check.details()}
+
+
 
 
 def _dual_stack_socket(port):
@@ -401,6 +424,18 @@ def _dual_stack_socket(port):
         return sock
 
 
+def _port_in_use(port):
+    """True when something already accepts connections on 127.0.0.1:port."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(1)
+    try:
+        return s.connect_ex(("127.0.0.1", int(port))) == 0
+    except OSError:
+        return False
+    finally:
+        s.close()
+
+
 def run(host="0.0.0.0", port=None, open_browser=None):
     """port/open_browser default from the environment when not passed, so
     the same entrypoint works unchanged on a cloud host (which injects
@@ -420,6 +455,9 @@ def run(host="0.0.0.0", port=None, open_browser=None):
             webbrowser.open(f"http://127.0.0.1:{port}")
         threading.Thread(target=_open, daemon=True).start()
 
+    if _port_in_use(port):               # master plan V3 S7: a second web_main.py on the same port used to start and fight the first
+        print(f"SINDHU is already running on port {port} (another web_main.py). Not starting a second copy.", flush=True)
+        return
     sock = _dual_stack_socket(port)
-    config = uvicorn.Config(app, log_level="info")
+    config = uvicorn.Config(app, log_level="info", server_header=False)   # login v3: no "server: uvicorn" header
     uvicorn.Server(config).run(sockets=[sock])

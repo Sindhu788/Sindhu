@@ -2,6 +2,7 @@ import json
 import sqlite3
 import os
 import statistics
+import threading
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
@@ -1290,6 +1291,23 @@ CREATE TABLE IF NOT EXISTS user_goals (
     created_at TEXT NOT NULL,
     achieved_at TEXT
 );
+
+-- Master plan V3 X17: append-only log of configuration changes. A change
+-- that LOOSENS a limit is only written after an explicit confirm; stricter
+-- or neutral changes are logged without one. Values are stored already
+-- redacted (see paper_trading/config_log.py). No update/delete function exists.
+CREATE TABLE IF NOT EXISTS config_change_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    setting_key TEXT NOT NULL,
+    old_value TEXT,
+    new_value TEXT,
+    direction TEXT NOT NULL,
+    confirmed INTEGER NOT NULL DEFAULT 0,
+    actor TEXT,
+    reason TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_config_change_log_created ON config_change_log(created_at DESC);
 """
 
 _COMPILED_DOCUMENT_V6_COLUMNS = {
@@ -1763,6 +1781,38 @@ def _migrate_trade_history_columns(conn):
 # inside its mutation loop), and never let a partially-drained queue stay
 # stuck -- see EvolutionEngine._tick()'s early resource check and
 # Governor.clear_queue().
+_scope = threading.local()
+
+
+@contextmanager
+def connection_scope():
+    """Reuse ONE SQLite connection for every get_conn() call made inside the block
+    (same thread). For read-heavy endpoints that loop over many rows and call small
+    storage helpers (N+1 pattern): opening/closing the connection costs ~40 ms each on
+    an 11 GB database. The block commits once at the end; use it for reads. No effect
+    on Postgres (the cloud backend pools per call)."""
+    if db_backend.IS_POSTGRES or getattr(_scope, "conn", None) is not None:
+        yield
+        return
+    with get_conn() as conn:
+        _scope.conn, _scope.path = conn, DB_PATH
+        try:
+            yield
+        finally:
+            _scope.conn = None
+
+
+def in_connection_scope(fn):
+    """Decorator form of connection_scope() for read-only request handlers."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        with connection_scope():
+            return fn(*args, **kwargs)
+    return wrapper
+
+
 @contextmanager
 def get_conn():
     # Lightweight cloud runner support: when DATABASE_URL is set, every
@@ -1779,6 +1829,11 @@ def get_conn():
             conn.commit()
         finally:
             conn.close()
+        return
+
+    shared = getattr(_scope, "conn", None)
+    if shared is not None and getattr(_scope, "path", None) == DB_PATH:
+        yield shared
         return
 
     ensure_folders()
@@ -1985,6 +2040,8 @@ def _migrate_backtest_fk_constraints(conn):
 
 
 def init_db():
+    _excursion_seen.clear() if "_excursion_seen" in globals() else None     # V3 S6: a (re)initialised database starts with no known ranges
+    _psc_invalidate() if "_psc_invalidate" in globals() else None             # V3 S6: ... and no cached strategy-config list
     if db_backend.IS_POSTGRES:
         # A fresh Postgres database is created with its FINAL curated shape
         # directly (see db_backend.POSTGRES_SCHEMA's own docstring) -- none
@@ -2075,6 +2132,11 @@ def insert_klines(exchange, symbol, rows):
     """rows: iterable of raw OHLCV kline arrays
     (open_time, open, high, low, close, volume, close_time, quote_volume, trades)."""
     if not rows:
+        return 0
+    if db_backend.IS_POSTGRES:
+        # Candles never belong in the small hosted Postgres (live candles are fetched, not stored).
+        from data_engine.logging_setup import log as _log
+        _log("[storage] insert_klines ignored: candles are never written to the Postgres database")
         return 0
     with get_conn() as conn:
         conn.executemany(
@@ -3211,7 +3273,26 @@ def open_paper_position(pos):
         )
 
 
+# Master plan V3 S6: the last range written per open position, so a tick inside it needs no UPDATE (36-41 no-op writes per Cloud
+# scan, each its own commit). Only this process writes these columns; a restart starts empty and simply writes once.
+_excursion_seen = {}
+_excursion_lock = threading.Lock()
+
+
 def update_position_excursion(position_id, tick_low, tick_high):
+    try:
+        lo, hi = float(tick_low), float(tick_high)
+        with _excursion_lock:
+            seen = _excursion_seen.get(position_id)
+            if seen is not None and seen[0] <= lo and hi <= seen[1]:
+                return
+            _excursion_seen[position_id] = (min(lo, seen[0]) if seen else lo, max(hi, seen[1]) if seen else hi)
+    except (TypeError, ValueError):
+        pass
+    return _update_position_excursion_db(position_id, tick_low, tick_high)
+
+
+def _update_position_excursion_db(position_id, tick_low, tick_high):
     """Grand Feature Expansion, Phase 3 Feature 8: widens (never narrows)
     this position's lowest/highest-price-seen range with one tick's
     high/low. Called every tick for every OPEN position, whether or not
@@ -3294,6 +3375,18 @@ def close_paper_position(position_id, exit_price, exit_time, pnl, pnl_pct, exit_
                      updated_at = excluded.updated_at""",
                 (_account_state_key(book_key), pnl, 1 if pnl > 0 else 0, closed_at),
             )
+    # Master plan V3 L1: store mistake tags for a losing research trade (outside the transaction above; fail-soft, never raises).
+    try:
+        if pnl is not None and pnl < 0:
+            from paper_trading import learning_wiring
+            row = get_paper_position(position_id) or {}
+            learning_wiring.record_close_tags(
+                "research", position_id,
+                {"entry": row.get("entry_price"), "exit": exit_price, "stop": row.get("stop_loss"), "target": row.get("take_profit"),
+                 "pnl": pnl, "exit_reason": exit_reason, "regime": row.get("market_state")},
+                strategy_id=row.get("strategy_id"), lowest=row.get("lowest_price_seen"), highest=row.get("highest_price_seen"))
+    except Exception:
+        pass
 
 
 def import_closed_paper_position(pos):
@@ -4149,12 +4242,45 @@ def get_cloud_setting(key):
     that pattern normally uses. Returns None if the key has never been
     saved (caller merges over its own defaults, same contract as
     data_engine.config.load_or_seed)."""
-    with get_conn() as conn:
-        row = conn.execute("SELECT value_json FROM cloud_settings WHERE key=?", (key,)).fetchone()
-    return json.loads(row[0]) if row else None
+    # Master plan V2 R5: this read ran ~3,700 times per Cloud scan (about 390 s of statements plus as many commits, ~105 ms each
+    # Oregon -> Neon Ohio). The raw JSON is now kept in memory for _CLOUD_SETTING_TTL_S; this process's own saves update it at
+    # once, so only a write by ANOTHER process can be seen up to 10 s late. Every call still returns a fresh object.
+    now = _cs_time.monotonic()
+    with _cs_lock:
+        hit = _cs_cache.get(key)
+    if hit is not None and now - hit[0] < _CLOUD_SETTING_TTL_S:
+        raw = hit[1]
+    else:
+        with get_conn() as conn:
+            row = conn.execute("SELECT value_json FROM cloud_settings WHERE key=?", (key,)).fetchone()
+        raw = row[0] if row else None
+        with _cs_lock:
+            _cs_cache[key] = (now, raw)
+    return json.loads(raw) if raw is not None else None
+
+
+import threading as _cs_threading
+import time as _cs_time
+
+_CLOUD_SETTING_TTL_S = 10.0
+_cs_cache = {}
+_cs_lock = _cs_threading.Lock()
+
+
+def clear_cloud_setting_cache():
+    with _cs_lock:
+        _cs_cache.clear()
 
 
 def save_cloud_setting(key, data, now_iso):
+    with _cs_lock:
+        _cs_cache.pop(key, None)
+    _save_cloud_setting_db(key, data, now_iso)
+    with _cs_lock:
+        _cs_cache[key] = (_cs_time.monotonic(), json.dumps(data))
+
+
+def _save_cloud_setting_db(key, data, now_iso):
     with get_conn() as conn:
         conn.execute(
             """INSERT INTO cloud_settings (key, value_json, updated_at)
@@ -4182,6 +4308,25 @@ def list_cloud_settings_by_prefix(prefix):
 
 
 def get_paper_strategy_config(strategy_id):
+    """Master plan V4 A6: served from the same 10 s strategy-config cache as list_paper_strategy_configs() (every writer clears
+    it), instead of one `SELECT strategy_id, enabled ...` round trip per call (~41 per Cloud scan). Same result shape."""
+    try:
+        cfg = _psc_map().get(strategy_id)
+    except Exception:
+        return _get_paper_strategy_config_db(strategy_id)
+    if cfg is None:
+        return {"strategy_id": strategy_id, "enabled": False, "priority": 5,
+                "supported_coins": [], "supported_market_types": [],
+                "risk_pct_override": None, "max_open_trades_override": None,
+                "htf_confluence_filter_enabled": None, "volume_spike_filter_enabled": None,
+                "trailing_stop_enabled": None}
+    out = dict(cfg)
+    out["supported_coins"] = list(cfg.get("supported_coins") or [])
+    out["supported_market_types"] = list(cfg.get("supported_market_types") or [])
+    return out
+
+
+def _get_paper_strategy_config_db(strategy_id):
     with get_conn() as conn:
         row = conn.execute(
             "SELECT strategy_id, enabled, priority, supported_coins_json, supported_market_types_json, updated_at, "
@@ -4214,7 +4359,41 @@ def get_paper_strategy_config(strategy_id):
     }
 
 
+# Master plan V3 S6: list_paper_strategy_configs() ran 41-90 times per Cloud scan (once per coin and more, ~43 ms each on Supabase).
+# The table changes only through the writers below, and every one of them calls _psc_invalidate(); readers get a fresh copy.
+_PSC_TTL_S = 10.0
+_psc_cache = {"at": 0.0, "val": None}
+_psc_lock = threading.Lock()
+
+
+def _psc_invalidate():
+    with _psc_lock:
+        _psc_cache.update(at=0.0, val=None)
+        _psp_cache.update(at=0.0, val=None)
+
+
+# Master plan V4 A6: is_strategy_paused() ran once per approved candidate (part of open_risk_db, x31-x86 per Cloud scan). Same table,
+# same writers (set_strategy_paused is one of the wrapped writers below), so it shares the 10 s cache and its invalidation.
+_psp_cache = {"at": 0.0, "val": None}
+
+
+def _psc_map():
+    """The cached {strategy_id: config} map itself (callers must not mutate it; they copy what they hand out)."""
+    with _psc_lock:
+        if _psc_cache["val"] is not None and _cs_time.monotonic() - _psc_cache["at"] < _PSC_TTL_S:
+            return _psc_cache["val"]
+    val = _list_paper_strategy_configs_db()
+    with _psc_lock:
+        _psc_cache.update(at=_cs_time.monotonic(), val=val)
+    return val
+
+
 def list_paper_strategy_configs():
+    import copy
+    return copy.deepcopy(_psc_map())
+
+
+def _list_paper_strategy_configs_db():
     with get_conn() as conn:
         rows = conn.execute(
             "SELECT strategy_id, enabled, priority, supported_coins_json, supported_market_types_json, updated_at, "
@@ -4416,11 +4595,15 @@ def get_recent_paper_alert(alert_type, strategy_id, since_iso):
     """Most recent alert of this type/strategy at or after since_iso, or None
     -- used to avoid re-flagging the same condition on every single poll."""
     with get_conn() as conn:
-        row = conn.execute(
-            "SELECT id FROM paper_alerts WHERE alert_type=? AND strategy_id IS ? AND created_at >= ? "
-            "ORDER BY created_at DESC LIMIT 1",
-            (alert_type, strategy_id, since_iso),
-        ).fetchone()
+        # Prompt 4 B1: "IS <value>" is only valid for NULL; on Postgres "IS 'abc'" is a syntax error (hourly sweep error). Use = for a value.
+        if strategy_id is None:
+            row = conn.execute(
+                "SELECT id FROM paper_alerts WHERE alert_type=? AND strategy_id IS NULL AND created_at >= ? "
+                "ORDER BY created_at DESC LIMIT 1", (alert_type, since_iso)).fetchone()
+        else:
+            row = conn.execute(
+                "SELECT id FROM paper_alerts WHERE alert_type=? AND strategy_id = ? AND created_at >= ? "
+                "ORDER BY created_at DESC LIMIT 1", (alert_type, strategy_id, since_iso)).fetchone()
     return row is not None
 
 
@@ -5775,6 +5958,24 @@ def set_strategy_paused(strategy_id, paused, reason, now_iso):
 
 
 def is_strategy_paused(strategy_id):
+    try:
+        with _psc_lock:
+            val = _psp_cache["val"] if _cs_time.monotonic() - _psp_cache["at"] < _PSC_TTL_S else None
+        if val is None:
+            with get_conn() as conn:
+                rows = conn.execute("SELECT strategy_id, paused, paused_reason, paused_at FROM paper_strategy_config").fetchall()
+            val = {r[0]: (r[1], r[2], r[3]) for r in rows}
+            with _psc_lock:
+                _psp_cache.update(at=_cs_time.monotonic(), val=val)
+        row = val.get(strategy_id)
+    except Exception:
+        return _is_strategy_paused_db(strategy_id)
+    if not row or not row[0]:
+        return False, None, None
+    return True, row[1], row[2]
+
+
+def _is_strategy_paused_db(strategy_id):
     with get_conn() as conn:
         row = conn.execute(
             "SELECT paused, paused_reason, paused_at FROM paper_strategy_config WHERE strategy_id=?",
@@ -5900,6 +6101,31 @@ def count_server_restarts(deployment=None):
         params.append(deployment)
     with get_conn() as conn:
         return conn.execute(query, params).fetchone()[0]
+
+
+def record_config_change(setting_key, old_value, new_value, direction, confirmed, actor, reason, now_iso):
+    """Master plan V3 X17: append-only. Values must already be redacted by the caller."""
+    with get_conn() as conn:
+        conn.execute(
+            "INSERT INTO config_change_log (setting_key, old_value, new_value, direction, confirmed, actor, reason, created_at)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (setting_key, old_value, new_value, direction, 1 if confirmed else 0, actor, reason, now_iso),
+        )
+
+
+def list_config_changes(limit=100, setting_key=None):
+    query = ("SELECT id, setting_key, old_value, new_value, direction, confirmed, actor, reason, created_at"
+             " FROM config_change_log")
+    params = []
+    if setting_key:
+        query += " WHERE setting_key = ?"
+        params.append(setting_key)
+    query += " ORDER BY id DESC LIMIT ?"
+    params.append(limit)
+    with get_conn() as conn:
+        rows = conn.execute(query, params).fetchall()
+    keys = ("id", "setting_key", "old_value", "new_value", "direction", "confirmed", "actor", "reason", "created_at")
+    return [dict(zip(keys, r)) for r in rows]
 
 
 def set_coin_priority(symbol, priority, reason, now_iso):
@@ -7409,3 +7635,21 @@ def external_channel_coin_breakdown(channel_id):
             (channel_id,),
         ).fetchall()
     return [{"symbol": r[0], "trades": r[1], "total_pnl": r[2] or 0.0} for r in rows]
+
+
+# Master plan V3 S6: every writer of paper_strategy_config clears the read cache above (after the write, also when it fails).
+def _invalidates_psc(fn):
+    import functools
+
+    @functools.wraps(fn)
+    def wrapper(*a, **k):
+        try:
+            return fn(*a, **k)
+        finally:
+            _psc_invalidate()
+    return wrapper
+
+
+for _name in ['save_paper_strategy_config', 'enable_paper_strategy_configs_batch', 'delete_paper_strategy_config', 'set_strategy_risk_overrides', 'set_strategy_signal_filter_overrides', 'set_strategy_paused', 'set_strategy_capital_multiplier']:
+    globals()[_name] = _invalidates_psc(globals()[_name])
+del _name

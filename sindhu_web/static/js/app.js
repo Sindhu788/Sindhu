@@ -131,14 +131,24 @@
 
   async function ensureToken() {
     if (apiToken) return apiToken;
-    const res = await fetch("/api/token");
-    const data = await res.json();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    let data;
+    try {
+      const res = await fetch("/api/token", { signal: controller.signal });
+      if (!res.ok) throw new Error(`Login/token request failed (HTTP ${res.status}). Sign in again.`);
+      data = await res.json();
+      if (!data.token) throw new Error("Authenticated request token unavailable. Sign in again.");
+    } catch (e) {
+      if (e.name === "AbortError") throw new Error("Login/token request timed out. Retry after the service wakes.");
+      throw e;
+    } finally { clearTimeout(timer); }
     apiToken = data.token;
     localStorage.setItem("sindhu_token", apiToken);
     return apiToken;
   }
 
-  async function apiGet(path, timeoutMs = 15000, _retried = false) {
+  async function apiGet(path, timeoutMs = 40000, _retried = false) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -223,6 +233,11 @@
     return res.json();
   }
   const apiPost = (path, body, timeoutMs) => apiSend("POST", path, body, timeoutMs);
+  // apiSend throws Error(JSON text of the response body); show just the human sentence ({"error": ...} or FastAPI's {"detail": ...}).
+  function plainApiError(e) {
+    const m = String((e && e.message) || e);
+    try { const j = JSON.parse(m); return String(j.error || j.detail || m); } catch (x) { return m; }
+  }
   const apiDelete = (path) => apiSend("DELETE", path);
 
   async function apiUpload(path, formData, timeoutMs = 180000, _retried = false) {
@@ -617,6 +632,7 @@
     const proto = location.protocol === "https:" ? "wss" : "ws";
     const ws = new WebSocket(`${proto}://${location.host}/ws/logs?device_id=${encodeURIComponent(getDeviceId())}`);
     ws.onopen = () => {
+      window.__wsRetry = 1;
       connStatus.textContent = "● online"; connStatus.className = "conn-status conn-online";
       flushPending();
     };
@@ -630,8 +646,10 @@
         });
         return; // do not auto-reconnect -- the newer tab is now the live session
       }
-      connStatus.textContent = "● offline"; connStatus.className = "conn-status conn-offline";
-      setTimeout(connectWs, 2000);
+      connStatus.textContent = "● server waking up, retrying..."; connStatus.className = "conn-status conn-offline";
+      // Backoff 2 s -> 4 -> 8 -> ... capped at 30 s (a sleeping free-plan server needs ~30-60 s to wake).
+      window.__wsRetry = Math.min((window.__wsRetry || 1) * 2, 30);
+      setTimeout(connectWs, window.__wsRetry * 1000);
     };
     ws.onerror = () => ws.close();
     ws.onmessage = (event) => {
@@ -1032,7 +1050,7 @@
     healthPill.className = `pill ${h.system_health === "OK" ? "pill-completed" : "pill-error"}`;
   }
   refreshTopbarStatus();
-  setInterval(refreshTopbarStatus, 20000);
+  setInterval(refreshTopbarStatus, 30000);  // Lite: non-critical poll, 30 s
 
   // Investigation Batch 2026-09-17, item 1.7: Session-Expiry Warning -- a
   // login session (sindhu_web/auth.py's 30-day SESSION_LIFETIME_DAYS)
@@ -1109,7 +1127,7 @@
       <span class="esb-item">${runningLabel}</span>
       <span class="esb-item esb-muted">${en ? "Last heartbeat" : "Aakhri Dhadkan"}: ${_fmtClock(s.last_tick_at)}</span>
       <span class="esb-item esb-muted">${en ? "Today" : "Aaj"}: ${s.trades_today || 0} ${en ? "trades" : "trades"}</span>
-      <span class="esb-item esb-muted">${en ? "Today" : "Aaj"}: ${s.signals_sent_today || 0} ${en ? "signals sent" : "signals sent"}</span>
+      <span class="esb-item esb-muted">${en ? "Today" : "Aaj"}: ${s.signals_sent_today || 0} ${en ? "Telegram deliveries (all types)" : "Telegram deliveries (sab qisam)"}</span>
       ${badgesHtml}`;
     banner.style.display = "flex";
     document.documentElement.style.setProperty("--banner-h", "30px");
@@ -1139,7 +1157,7 @@
     }
   }
   refreshNotifications(false);
-  setInterval(() => refreshNotifications(false), 20000);
+  setInterval(() => refreshNotifications(false), 45000);  // Lite: non-critical poll, 45 s
   onGlobalLive((msg) => { if (msg.channel === "sync" || msg.channel === "job") refreshNotifications(false); });
 
   const notifBtn = document.getElementById("notifBtn");
@@ -1271,7 +1289,7 @@
   // hamburger drawer. Rendered from the same /api/nav payload as the
   // sidebar (single source of truth for what's enabled), just filtered to
   // this fixed shortlist. Labels are shortened to fit a 5-tab bar.
-  const BOTTOM_NAV_IDS = ["home", "backtesting", "paper_trading", "strategies", "ceo"];
+  const BOTTOM_NAV_IDS = ["wallet", "paper_trading", "strategies", "backtesting", "settings"];   // master plan C2: five sections
   const BOTTOM_NAV_SHORT_LABELS = {
     home: "Home", backtesting: "Backtest", paper_trading: "Paper",
     strategies: "Strategies", ceo: "CEO",
@@ -1295,10 +1313,19 @@
     // SPA, not routed through PAGES{}. Keeps concepts.html untouched while
     // still making it reachable by a single click from the sidebar.
     const navHref = p => p.external_url ? p.external_url : `#${p.id}`;
+    // Master plan C2: five main sections first (Home = MAIN_WALLET, Trades, Strategies, Backtests, Settings); every other page stays
+    // reachable below them under its old group, nothing is removed.
+    if (!pages.find(p => p.id === "wallet")) pages.unshift({ id: "wallet", label: "Home", icon: "wallet", group: "Main" });
+    _navPagesById = Object.fromEntries(pages.map(p => [p.id, p]));
+    const mainIds = MAIN_SECTIONS.map(m => m[0]).filter(id => _navPagesById[id]);
+    const mainHtml = `<li class="nav-group-label">Main</li>` + mainIds.map(id => {
+      const p = _navPagesById[id]; const lbl = (MAIN_SECTIONS.find(m => m[0] === id) || [id, p.label])[1];
+      return `<li><a href="#${id}" data-id="${id}" title="${esc(lbl)}"><svg viewBox="0 0 24 24">${NAV_ICONS[p.icon] || NAV_ICONS.dashboard}</svg><span class="nav-label">${esc(lbl)}</span></a></li>`;
+    }).join("");
     if (groups && groups.length) {
       const byGroup = {};
       pages.forEach(p => { (byGroup[p.group] = byGroup[p.group] || []).push(p); });
-      list.innerHTML = groups.filter(g => byGroup[g]).map(g => `
+      list.innerHTML = mainHtml + groups.filter(g => byGroup[g] && g !== "Main").map(g => `
         <li class="nav-group-label">${esc(g)}</li>
         ${byGroup[g].map(p => `
           <li><a href="${navHref(p)}" data-id="${p.id}" title="${esc(p.label)}">
@@ -1319,7 +1346,7 @@
       bottom.innerHTML = BOTTOM_NAV_IDS.filter(id => byId[id]).map(id => `
         <a href="#${id}" data-id="${id}" title="${esc(byId[id].label)}">
           <svg viewBox="0 0 24 24">${NAV_ICONS[byId[id].icon] || NAV_ICONS.dashboard}</svg>
-          <span>${esc(BOTTOM_NAV_SHORT_LABELS[id] || byId[id].label)}</span>
+          <span>${esc((MAIN_SECTIONS.find(m => m[0] === id) || [])[1] || BOTTOM_NAV_SHORT_LABELS[id] || byId[id].label)}</span>
         </a>`).join("");
     }
   }
@@ -2752,6 +2779,7 @@
   }
 
   const PAGES = {
+    wallet: renderWalletHome,            // master plan C2: MAIN_WALLET home
     home: renderHome, market: renderMarket, data: renderData,
     backtesting: renderBacktesting, reports: renderReports, settings: renderSettings,
     knowledge: renderKnowledge, strategies: renderStrategies,
@@ -2801,7 +2829,7 @@
     // orchestrator/control-room view) is now the default landing page
     // instead of the plain Dashboard -- "Dashboard" (#home) is still one
     // click away under CEO / Orchestrator in the sidebar, unchanged.
-    const id = (location.hash || "#ceo").slice(1);
+    const id = (location.hash || "#wallet").slice(1);   // master plan C2: MAIN_WALLET home is the landing page
     setActiveNav(id);
     clearLiveListeners();
     if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
@@ -4535,6 +4563,8 @@
       document.querySelectorAll(".strat-versions").forEach(btn => btn.onclick = async () => {
         const strategyId = btn.dataset.id;
         const v = await apiGet(`/api/backtesting/strategies/${strategyId}/versions`).catch(() => ({ versions: [] }));
+        // The page may have been left while the (slow, queued) request was running: the panel is gone then.
+        if (!document.getElementById("versionHistoryTitle") || !document.getElementById("versionHistoryBody")) return;
         document.getElementById("versionHistoryTitle").textContent = `Version History -- ${btn.dataset.name}`;
         const versions = v.versions || [];
         const currentVersion = versions.length ? Math.max(...versions.map(ver => ver.version)) : null;
@@ -7724,8 +7754,8 @@
               ? "This feature is not available on the cloud dashboard. Discovering brand-new strategies requires running real backtests against the full historical price database, which (by design, to keep the free cloud server light) only exists on your local computer -- the same reason the Evolution Engine and Backtesting pages also aren't on this cloud dashboard."
               : "Yeh feature cloud dashboard par available nahi hai. Naye strategies discover karne ke liye asli backtests chalane padte hain, jo poori historical price database maangte hain -- yeh database (jaanbujh kar, free cloud server ko halka rakhne ke liye) sirf aapke local computer par maujood hai. Isi wajah se Evolution Engine aur Backtesting pages bhi is cloud dashboard par nahi hain."}</p>
             <p class="muted" style="font-size:12.5px;">${en
-              ? "Open the SINDHU app on your own computer (E:\\\\sindhu) to see live Self-Learning status, past discovery cycles, and to click \"Run Discovery Cycle Now.\""
-              : "Live Self-Learning status, purane discovery cycles dekhne aur \"Run Discovery Cycle Now\" dabane ke liye apne computer par (E:\\\\sindhu) SINDHU app kholein."}</p>
+              ? "Open the local SINDHU Main dashboard to see Self-Learning status, past discovery cycles, and Run Discovery Cycle Now."
+              : "Self-Learning status aur purane discovery cycles dekhne ke liye local SINDHU Main dashboard kholein."}</p>
           </div>`;
         return;
       }
@@ -7812,6 +7842,20 @@
   // embedded inside the Paper Trading page (loadChallenge() above), which
   // is left completely untouched for backward compatibility.
   let challengeExpandedId = null;
+
+  function challengeDialog(title, message, initialDays, onSave) {
+    const overlay=document.createElement("div");
+    overlay.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:10000;display:grid;place-items:center;padding:20px";
+    overlay.innerHTML=`<form role="dialog" aria-modal="true" aria-labelledby="challenge-dialog-title" class="card" style="width:min(440px,100%);background:var(--bg-elevated,#17232f)"><h2 id="challenge-dialog-title">${esc(title)}</h2><p>${esc(message)}</p>${initialDays==null ? "" : `<label for="challenge-dialog-value">Total days</label><input id="challenge-dialog-value" type="number" min="1" max="3650" step="1" required value="${esc(initialDays)}">`}<p id="challenge-dialog-error" role="alert"></p><div class="btn-row"><button class="btn" id="challenge-dialog-save" type="submit">${initialDays==null ? "Archive" : "Save deadline"}</button><button class="btn-ghost" id="challenge-dialog-cancel" type="button">Cancel</button></div></form>`;
+    document.body.append(overlay);
+    overlay.querySelector("#challenge-dialog-cancel").onclick=()=>overlay.remove();
+    overlay.querySelector("form").onsubmit=async e=>{
+      e.preventDefault();const save=overlay.querySelector("#challenge-dialog-save");save.disabled=true;
+      try{await onSave(initialDays==null ? null : Number(overlay.querySelector("#challenge-dialog-value").value));overlay.remove();}
+      catch(error){overlay.querySelector("#challenge-dialog-error").textContent=error.message;save.disabled=false;}
+    };
+    (overlay.querySelector("input")||overlay.querySelector("#challenge-dialog-cancel")).focus();
+  }
 
   function challengeDifficultyPill(difficulty, en) {
     const cls = { "Easy": "pill-bullish", "Moderate": "pill-neutral", "Hard": "pill-bearish",
@@ -7926,19 +7970,16 @@
         };
       });
       content.querySelectorAll(".ch-archive").forEach(btn => {
-        btn.onclick = async () => {
-          if (!confirm(en ? "Archive this challenge? It stops being tracked but its history is never deleted." : "Yeh challenge archive karna hai? Track hona band ho jayega lekin history kabhi delete nahi hoti.")) return;
+        btn.onclick = () => challengeDialog("Archive challenge", "Stop tracking this target; its history is preserved.", null, async () => {
           await apiPost(`/api/paper-trading/challenges/${btn.dataset.id}/archive`);
-          render();
-        };
+          await render();
+        });
       });
       content.querySelectorAll(".ch-extend").forEach(btn => {
-        btn.onclick = async () => {
-          const newDays = prompt(en ? "New total number of days:" : "Nayi total din ki tadaad:", btn.dataset.days);
-          if (!newDays) return;
-          await apiSend("POST", `/api/paper-trading/challenges/${btn.dataset.id}/extend`, { new_days: Number(newDays) });
-          render();
-        };
+        btn.onclick = () => challengeDialog("Extend deadline", "Change the total challenge duration in days.", btn.dataset.days, async newDays => {
+          await apiSend("POST", `/api/paper-trading/challenges/${btn.dataset.id}/extend`, { new_days: newDays });
+          await render();
+        });
       });
 
       const timeframeSelect = document.getElementById("chmTimeframe");
@@ -8017,7 +8058,7 @@
         ${challengeDifficultyPill(a.difficulty, en)}
         ${a.give_up_point && a.give_up_point.implausible ? `<span class="pill pill-bearish">${en ? "Mathematically implausible" : "Riyazi Tor Par Namumkin"}</span>` : ""}
       </div>
-      ${a.give_up_point && a.give_up_point.implausible ? `<p class="muted" style="font-size:12.5px;">${esc(a.give_up_point.reason)}</p>` : ""}
+      ${a.give_up_point && a.give_up_point.reason ? `<p class="muted" style="font-size:12.5px;">${esc(a.give_up_point.reason)}</p>` : ""}
       <div style="font-size:12.5px;margin-bottom:8px;">
         ${caseHtml(en ? "Best case" : "Best Case", bwl.best_case)}
         ${caseHtml(en ? "Likely case" : "Likely Case", bwl.likely_case)}
@@ -8878,10 +8919,14 @@
               <td>${fmtRate(s.telegram_win_rate)} <span class="muted">(${s.telegram_closed_trades})</span></td>
               <td>${s.backtest_vs_paper_diverges
                 ? `<span class="pill pill-bearish" title="${en ? "An alert is also raised on the Alerts page once this is detected." : "Alerts page par bhi alert ban jaata hai jab yeh detect hota hai."}">${en ? "Diverges" : "Farq Hai"}</span>`
-                : `<span class="pill pill-bullish">${en ? "In line" : "Theek Match"}</span>`}</td>
+                : s.backtest_win_rate == null || s.paper_win_rate == null || s.paper_closed_trades < table.min_sample_size
+                  ? `<span class="pill">${en ? "Insufficient evidence" : "Saboot na-kaafi"}</span>`
+                  : `<span class="pill pill-bullish">${en ? "In line" : "Theek Match"}</span>`}</td>
               <td>${s.diverges
                 ? `<span class="pill pill-bearish">${en ? "Diverges" : "Farq Hai"}</span>`
-                : `<span class="pill pill-bullish">${en ? "In line" : "Theek Match"}</span>`}</td>
+                : s.paper_win_rate == null || s.telegram_win_rate == null || s.paper_closed_trades < table.min_sample_size || s.telegram_closed_trades < table.min_sample_size
+                  ? `<span class="pill">${en ? "Insufficient evidence" : "Saboot na-kaafi"}</span>`
+                  : `<span class="pill pill-bullish">${en ? "In line" : "Theek Match"}</span>`}</td>
             </tr>`).join("") || `<tr><td colspan="6">${en ? "No strategies with closed trades yet." : "Abhi tak koi strategy ka trade band nahi hua."}</td></tr>`}
           </tbody>
         </table></div>`;
@@ -9061,6 +9106,7 @@
   // already re-renders on every real "paper" channel tick event.
   let _scanCycleTimer = null;
   function scanIndicatorHtml(status) {
+    if (status.account_mode === "shared_wallet") return `<div class="card scan-indicator"><b>Shared paper scanner: ${esc(status.scanner_state)}</b><p>Last completed scan: ${esc(status.last_tick_at || "Awaiting first verified cycle")}. Entries ${status.entries_paused ? "paused" : "enabled"}. Real orders: 0.</p></div>`;
     if (!status.running) return "";
     const coins = (status.last_summary && status.last_summary.shortlisted) || [];
     const en = getLang() === "en";
@@ -9115,8 +9161,25 @@
     `).join("")}</div>`;
   }
 
+  function sharedAccountHtml(s) {
+    // Recovery: the Codex shared $100 wallet card was removed with its backend; nothing to show.
+    return "";
+    /* eslint-disable no-unreachable */
+    if (!s) return `<section class="card" id="shared-account"><b>Fresh shared $100 paper account</b><p role="status">Shared account unavailable. Archived strategy balances below are separate.</p><a href="/how-to-trade">Shared account controls</a></section>`;
+    const metric = (name, v) => `<div><b>${esc(name)}</b><br>${esc(v == null ? "N/A" : typeof v === "number" ? v.toFixed(2) : String(v))}</div>`;
+    const totals = (label, m) => `<h3>${esc(label)}</h3><div class="stat-grid">${Object.entries(m).map(([k,v])=>metric(k,v)).join("")}</div>`;
+    const d=s.daily_utc||{}, life=s.lifetime||{}, scan=s.last_scan;
+    return `<section class="card" id="shared-account"><h2>Fresh shared $100 paper account</h2><p>One cash wallet across participating strategies. ${s.paused ? "Entries PAUSED" : "Virtual entries enabled"}. No real-money orders.</p><p>Session ${esc(s.session_id)} · started ${esc(s.created_at)}</p>
+      ${totals("Session cumulative",{"Starting cash":s.initial_balance,"Cash":s.cash,"Equity":s.equity,"Open positions":s.open_positions,"Closed trades":s.closed_trades,"Wins":s.wins,"Losses":s.losses,"Win rate %":s.win_rate_pct,"Realized PnL":s.realized_pnl,"Unrealized PnL":s.unrealized_pnl,"Profit factor":s.profit_factor,"Average realized R":s.realized_average_r,"Max drawdown %":s.max_drawdown_pct,"Scans completed":life.scans_completed,"Candidates":life.candidates,"Accepted":life.accepted,"Rejected":life.rejected,"Private deliveries":life.delivery_success,"Delivery failures":life.delivery_failure})}
+      ${totals("Today · UTC",{"Starting equity":d.starting_equity,"Current equity":d.current_equity,"Realized PnL":d.realized_pnl,"Net PnL":d.net_pnl,"Closed trades":d.closed_trades,"Wins":d.wins,"Losses":d.losses,"Scans completed":d.scans_completed,"Candidates":d.candidates,"Accepted":d.accepted,"Rejected":d.rejected,"NO_TRADE":d.no_trade,"Private deliveries":d.delivery_success,"Delivery failures":d.delivery_failure})}
+      <p>Last recorded scan: ${esc(scan ? scan[0]+" · "+(scan[1].success ? "completed" : "feed/evaluation blocked") : "N/A")}. Local scanner: ${esc(s.scanner?.state||"unavailable")}. Cloud worker and local worker are separate processes.</p>
+      <p>Assumed per-side costs: fee 10 bps, slippage 5 bps, spread 3 bps. Rejections: ${esc(Object.entries(d.rejection_reasons||{}).map(([k,v])=>k+": "+v).join("; ")||"None today")}</p><a href="/how-to-trade">Shared account controls and learning</a></section>`;
+  }
+
   async function renderPaperTrading() {
     const myToken = activeRouteToken;
+    let sharedSnapshot = null;
+    const loadShared = async () => { sharedSnapshot = null; }; // shared wallet endpoint was removed (recovery)
     let activePtTab = "overview";
     // Unsaved Engine Settings edits ({inputId: raw value}) -- kept outside
     // render() so the 30s auto-refresh can't wipe a half-finished edit.
@@ -9137,6 +9200,8 @@
     // Regression guard: tests/frontend_harness/check_pages_render.mjs
     // (real execution of every page, run via tests/test_frontend_pages_render.py).
     const render = async () => {
+      await loadShared();
+      if (isStaleRoute(myToken)) return;
       // Fix, 2026-09-13 (Priority 6): this used to be ONE Promise.all firing
       // all ~34 calls simultaneously. Each apiGet() call's own 15s abort
       // timer starts the instant it's created, not when the browser/server
@@ -9222,8 +9287,8 @@
              coinBlacklistRes, riskPctRecsRes, dupExposureRes, cloudSyncStatusRes, patternSharingRes] = await Promise.all([
         apiGet("/api/paper-trading/strategy-performance").catch(() => null),
         apiGet("/api/paper-trading/lesson-performance").catch(() => ({ performance: [] })),
-        apiGet("/api/backtesting/strategies").catch(() => ({ strategies: [] })),
-        apiGet("/api/knowledge/lessons?status=active").catch(() => ({ lessons: [] })),
+        Promise.resolve({ strategies: [] }),  // catalog endpoint was removed with the Codex cleanup (was a 404 on every load)
+        Promise.resolve({ lessons: [] }),
         apiGet("/api/paper-trading/session-stats").catch(() => ({ sessions: [] })),
         apiGet("/api/paper-trading/hour-of-day-stats").catch(() => ({ hours: [] })),
         apiGet("/api/paper-trading/lesson-candidates").catch(() => ({ candidates: [] })),
@@ -9285,13 +9350,19 @@
       // mid-request (frequent on the free tier) -- previously that
       // rendered confidently wrong numbers ($NaN balance, a "Stopped"
       // pill contradicting the topbar's separately-timed, correctly
-      // successful poll). "running" is only ever absent from a real
-      // status response when the fallback was used, so it's a reliable
-      // signal to show an honest "reconnecting" state instead of guessing.
-      const statusUnavailable = !("running" in status);
+      // successful poll). The fallback includes running=false, so check its
+      // explicit outage marker and require a valid balance before rendering.
+      const statusUnavailable = status._unavailable === true || typeof status.running !== "boolean" || !Number.isFinite(Number(status.balance));
+      const scanControlsBlocked = statusUnavailable || status.safe_start === true || killSwitch._unavailable || acctDrawdown._unavailable;
       const analyticsUnavailable = !("closed_trades" in allTimeSummary);
+      const sharedMode = status.account_mode === "shared_wallet";
+      const heroUnavailable = sharedMode ? statusUnavailable : analyticsUnavailable;
+      const heroPnl = sharedMode ? Number(status.realized_pnl || 0) : allTimeSummary.total_pnl;
+      const heroWinRate = sharedMode ? (status.win_rate_pct == null ? "N/A" : `${Number(status.win_rate_pct).toFixed(1)}%`) : `${Number(allTimeSummary.win_rate).toFixed(1)}%`;
       content.innerHTML = `
-        <div class="section-title">${t("Paper Trading")}</div>
+        ${sharedAccountHtml(sharedSnapshot)}
+        <div class="section-title">${sharedMode ? "Paper Trading · one shared $100 wallet" : "Archived / legacy strategy books"}</div>
+        <p class="muted">${sharedMode ? "Combined Balance and Start/Stop below use the single shared paper wallet. Historical results are preserved separately." : "Legacy balances and controls below belong to the old independent books; they are not the fresh shared $100 wallet."}</p>
         ${ptTabBarHtml(activePtTab)}
         <div class="pt-tab-panel" data-pt-tab="overview">
         ${statusUnavailable ? `<div class="card" style="border-color:var(--yellow,#c9a227);margin-bottom:10px;">
@@ -9306,20 +9377,21 @@
              competing with it as 4 more full-size cards. -->
         <div class="grid">
           ${card("Combined Balance", statusUnavailable ? "--" : `$${Number(status.balance).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2})}`)}
-          ${cardClass("Realized PnL (All-Time)", analyticsUnavailable ? "--" : `${allTimeSummary.total_pnl >= 0 ? "+" : ""}$${allTimeSummary.total_pnl.toFixed(2)}`, analyticsUnavailable ? "" : (allTimeSummary.total_pnl > 0 ? "positive" : allTimeSummary.total_pnl < 0 ? "negative" : ""))}
-          ${card("Win Rate (All-Time)", analyticsUnavailable ? "--" : `${allTimeSummary.win_rate.toFixed(1)}%`)}
+          ${cardClass(sharedMode ? "Realized PnL (Session)" : "Realized PnL (All-Time)", heroUnavailable ? "--" : `${heroPnl >= 0 ? "+" : ""}$${heroPnl.toFixed(2)}`, heroUnavailable ? "" : (heroPnl > 0 ? "positive" : heroPnl < 0 ? "negative" : ""))}
+          ${card(sharedMode ? "Win Rate (Session)" : "Win Rate (All-Time)", heroUnavailable ? "--" : heroWinRate)}
           ${card("Open Positions", statusUnavailable ? "--" : fmtNum(status.open_trades))}
         </div>
         <div class="muted" style="font-size:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:2px;">
           <span>${statusUnavailable ? "<span class=\"pill pill-pending\">Unknown</span>" : (status.running ? "<span class=\"pill pill-completed\">Running</span>" : "<span class=\"pill pill-muted\">Stopped</span>")}</span>
           <span>${statusUnavailable ? "<span class=\"pill pill-pending\">Unknown</span>" : (status.dry_run ? "<span class=\"pill pill-pending\">Dry Run</span>" : "<span class=\"pill pill-bullish\">Live Paper Trading</span>")}</span>
-          <span>${t("Closed Trades (All-Time)")}: ${analyticsUnavailable ? "--" : fmtNum(allTimeSummary.closed_trades)}</span>
+          <span>${sharedMode ? "Closed Trades (Session)" : t("Closed Trades (All-Time)")}: ${heroUnavailable ? "--" : fmtNum(sharedMode ? status.closed_trades : allTimeSummary.closed_trades)}</span>
           <span>${t("Queue (shortlisted coins)")}: ${statusUnavailable ? "--" : fmtNum(status.queue)}</span>
         </div>
-        <div class="muted" style="font-size:12px;margin-top:4px;">Each strategy runs its own independent book -- balance/PnL/open positions are never merged between strategies. See the breakdown below.</div>
+        <div class="muted" style="font-size:12px;margin-top:4px;">${sharedMode ? "All participating paper strategies share $100 total. Archived strategy books below do not add money to this wallet." : "Each strategy runs its own independent book -- balance/PnL/open positions are never merged between strategies. See the breakdown below."}</div>
 
         ${scanIndicatorHtml(status)}
         <div id="ptSignalMatchDetail" class="card" style="display:none;margin-bottom:16px;"></div>
+        ${sharedMode ? '<div class="section-title">Archived / historical results</div>' : ""}
 
         ${(alertsRes.alerts || []).length ? `
         <div class="section-title">${t("Alerts")}</div>
@@ -9684,15 +9756,15 @@
           </div>
         </div>` : ""}
         <div class="btn-row">
-          <button class="btn" id="ptStart" ${status.running || killSwitch.active ? "disabled" : ""}>${t("Start Engine")}</button>
+          <button class="btn" id="ptStart" ${scanControlsBlocked || status.running || killSwitch.active ? "disabled" : ""}>${t("Start Engine")}</button>
           <button class="btn-ghost" id="ptStop" ${status.running ? "" : "disabled"}>${t("Stop Engine")}</button>
-          <button class="btn-ghost" id="ptRunTick">${t("Run One Tick Now")}</button>
+          <button class="btn-ghost" id="ptRunTick" ${scanControlsBlocked || sharedMode ? "disabled" : ""}>${t("Run One Tick Now")}</button>
           <input id="ptScanCoinSymbol" placeholder="e.g. BTCUSDT" style="width:120px;">
-          <button class="btn-ghost" id="ptScanCoin">Scan This Coin Now</button>
+          <button class="btn-ghost" id="ptScanCoin" ${scanControlsBlocked || sharedMode ? "disabled" : ""}>Scan This Coin Now</button>
           <label style="display:flex;align-items:center;gap:6px;width:auto;">
-            <input type="checkbox" id="ptDryRun" ${settings.dry_run ? "checked" : ""} style="width:auto;"> Dry Run Mode
+            <input type="checkbox" id="ptDryRun" ${settings.dry_run ? "checked" : ""} ${settings._unavailable ? "disabled" : ""} style="width:auto;"> Dry Run Mode
           </label>
-          <button class="btn-ghost" id="ptResetBalance" style="border-color:var(--red,#c0392b);color:var(--red,#c0392b);">${t("Reset Balance")}</button>
+          <button class="btn-ghost" id="ptResetBalance" ${sharedMode ? 'disabled title="Shared ledger is preserved; historical books are not reset."' : ""} style="border-color:var(--red,#c0392b);color:var(--red,#c0392b);">${t("Reset Balance")}</button>
           ${!killSwitch.active ? `<button class="btn" id="ptKillSwitchActivate" style="background:var(--red,#c0392b);border-color:var(--red,#c0392b);color:#fff;">🛑 EMERGENCY STOP</button>` : ""}
           <span id="ptStatusMsg" class="muted"></span>
         </div>
@@ -11167,6 +11239,10 @@
       };
     }
 
+    content.innerHTML = sharedAccountHtml(null) + `<p role="status">Loading archived analytics; fresh account loads first.</p>`;
+    await loadShared();
+    if (isStaleRoute(myToken)) return;
+    content.innerHTML = sharedAccountHtml(sharedSnapshot) + `<p role="status">Loading archived analytics; shared account above is independent.</p>`;
     await render();
     // Master Task 3, Phase 0.8d: a real-time WebSocket event (onLive below)
     // already re-renders the instant a trade opens/closes, but this page
@@ -11373,6 +11449,7 @@
           <select id="tgGroupFilter">
             <option value="all">All groups</option>
             <option value="profitable">Profitable group only</option>
+            <option value="profitable_challenge">Profitable + Challenge groups only</option>
             <option value="losing">Losing group only</option>
             <option value="challenge">Challenge group only</option>
           </select>
@@ -11395,8 +11472,10 @@
         <p class="muted" style="font-size:11.5px;margin:-6px 0 0;">Grand Master Batch, Phase 4 Item 8: this is now also the BACKUP alert channel for whenever Telegram itself is genuinely unreachable (network-blocked, not just a withheld/gated signal) -- you'll still get a push here even when nothing can reach Telegram. What you need to provide: nothing to sign up for -- just pick any topic name above (an arbitrary string only you know) and install the free ntfy app (Android/iOS) subscribed to that same name.</p>
         <div class="btn-row">
           <button class="btn" id="btnSavePrivateAlerts">Save</button>
+          <button class="btn-ghost" id="btnTestOwnerAlert" title="Sends ONE short message to your private chat (max one every 5 minutes). Only you can trigger this.">Send test alert to my chat</button>
           <span id="tgPersonalStatus" class="muted"></span>
         </div>
+        <p class="muted" style="font-size:11.5px;margin:4px 0 0;">Digits only (5-16), e.g. 123456789. Not the bot token, not a @username. Step-by-step: docs/OWNER_ALERTS_SETUP.md.</p>
         <div class="btn-row" style="margin-top:6px;">
           <button class="btn-ghost" id="btnSendWeeklyReportNow">Send Weekly Report Now</button>
           <button class="btn-ghost" id="btnSendMonthlyReportNow">Send Monthly Report Now</button>
@@ -11499,9 +11578,10 @@
         apiGet("/api/system/restart-analytics").catch(() => null),
         apiGet("/api/system/api-monitor").catch(() => null),
       ]);
+      if (!document.getElementById("healthRestartCount")) return;  // page was left while the request was queued
       if (restarts) {
-        document.getElementById("healthRestartCount").textContent = restarts.restart_count;
-        document.getElementById("healthLastRestart").textContent = (restarts.last_restart_at || "-").replace("T", " ").slice(0, 19);
+        (document.getElementById("healthRestartCount") || {}).textContent = restarts.restart_count;
+        (document.getElementById("healthLastRestart") || {}).textContent = (restarts.last_restart_at || "-").replace("T", " ").slice(0, 19);
       }
       if (apiStats) {
         document.getElementById("healthApiRequests").textContent =
@@ -11648,7 +11728,7 @@
       } catch (e) { listEl.innerHTML = `<p class="muted">Couldn't load: ${esc(e.message)}</p>`; }
     }
     async function loadSyncBandwidth() {
-      const el = document.getElementById("syncBandwidthStats");
+      const el = document.getElementById("syncBandwidthStats") || {};  // page may have been left while loading
       try {
         const b = await apiGet("/api/paper-trading/strategy-sync/bandwidth");
         el.textContent = `${b.push_count} successful push(es), ${b.total_bytes_sent.toLocaleString()} bytes sent in total (avg ${b.average_bytes_per_push} bytes/push).`;
@@ -11864,7 +11944,7 @@
       ]);
       const overrides = s.strategy_channel_overrides || {};
       const strategies = stratsRes.strategies || [];
-      const box = document.getElementById("tgChannelOverridesBox");
+      const box = document.getElementById("tgChannelOverridesBox") || {};  // page may have been left while loading
       box.innerHTML = `<table>
         <thead><tr><th>Strategy</th><th>Channel ID</th><th></th></tr></thead>
         <tbody>${strategies.map(st => `
@@ -11919,7 +11999,7 @@
     };
     async function loadTelegramLog() {
       const r = await apiGet("/api/paper-trading/telegram/log").catch(() => ({ messages: [] }));
-      document.getElementById("tgLogBody").innerHTML = r.messages.map(m => `
+      (document.getElementById("tgLogBody") || {}).innerHTML = r.messages.map(m => `
         <tr>
           <td>${esc((m.sent_at||"").slice(0,19))}</td>
           <td>${esc(m.trigger_type)}</td>
@@ -11959,17 +12039,36 @@
     };
     document.getElementById("btnSavePrivateAlerts").onclick = async () => {
       const status = document.getElementById("tgPersonalStatus");
+      const chatIdValue = document.getElementById("tgPersonalChatId").value.trim();
+      if (chatIdValue && !/^-?\d{5,16}$/.test(chatIdValue)) {
+        status.textContent = /:/.test(chatIdValue) ? "That looks like a bot token. Enter your numeric chat id instead."
+          : "Enter the numeric chat id (digits only, 5-16 digits, e.g. 123456789).";
+        document.getElementById("tgPersonalChatId").classList.add("input-invalid");
+        return;
+      }
+      document.getElementById("tgPersonalChatId").classList.remove("input-invalid");
       status.textContent = "Saving...";
       try {
         await apiPost("/api/paper-trading/telegram/settings", {
-          personal_chat_id: document.getElementById("tgPersonalChatId").value.trim(),
+          personal_chat_id: chatIdValue,
         });
         await apiPost("/api/paper-trading/settings", {
           ntfy_topic: document.getElementById("ntfyTopic").value.trim(),
         });
         status.textContent = "Saved.";
       } catch (e) {
-        status.textContent = `Failed: ${e.message}`;
+        status.textContent = `Failed: ${plainApiError(e)}`;
+      }
+    };
+    document.getElementById("btnTestOwnerAlert").onclick = async () => {
+      // Owner-triggered only. One short message to the PRIVATE chat; the server enforces the 5-minute cooldown.
+      const status = document.getElementById("tgPersonalStatus");
+      status.textContent = "Sending test alert...";
+      try {
+        const r = await apiPost("/api/ops/test-owner-alert", {}, 60000);
+        status.textContent = r && r.ok ? "Test alert sent - check your private Telegram chat." : `Failed: ${(r && r.error) || "unknown error"}`;
+      } catch (e) {
+        status.textContent = `Failed: ${plainApiError(e)}`;
       }
     };
     document.getElementById("btnSendWeeklyReportNow").onclick = async () => {
@@ -13233,7 +13332,7 @@
     const myToken = activeRouteToken;
     const [d, tripHistory] = await Promise.all([
       apiGet("/api/risk-department").catch(() => null),
-      apiGet("/api/safety-gate-trip-history?limit=20").catch(() => ({ events: [] })),
+      apiGet("/api/safety-gate-trip-history?limit=20").catch(() => ({ events: [], _unavailable: true })),
     ]);
     if (isStaleRoute(myToken)) return;
     if (!d) { content.innerHTML = `<div class="card"><b>Failed to load Risk data.</b></div>`; return; }
@@ -13269,7 +13368,7 @@
       <div class="card" style="margin-bottom:14px;">
         <b>Safety Gate Trip History</b>
         <p class="muted" style="margin:4px 0 8px;">Grand Master Batch, Phase 4 Item 18: every real time the Kill Switch, account-wide Drawdown Protection, or a per-strategy Drawdown Protection pause has tripped or been resumed, permanent and in one place -- with the real plain-language reason recorded at the time.</p>
-        ${tripHistory.events.length === 0 ? `<p class="muted">No safety gate has ever tripped.</p>` : `
+        ${tripHistory._unavailable ? `<p class="muted">Safety gate history unavailable.</p>` : tripHistory.events.length === 0 ? `<p class="muted">No recorded safety gate trips in the available history.</p>` : `
           <table><thead><tr><th>When</th><th>Gate</th><th>Event</th><th>Reason</th></tr></thead><tbody>
             ${tripHistory.events.map(e => `<tr>
               <td>${esc(fmtPKTFull(e.created_at))}</td>
@@ -13296,7 +13395,7 @@
 
       <div class="card" style="margin-bottom:14px;">
         <b>Incomplete Lock</b>
-        <div class="muted" style="margin-top:6px;">${d.incomplete_lock.locked_count} of ${d.incomplete_lock.total_active_strategies} active strategies are currently locked (incomplete extraction) -- cannot be tested/traded until resolved on the Clarification page.</div>
+        <div class="muted" style="margin-top:6px;">${d.incomplete_lock.status === "UNAVAILABLE" ? "UNAVAILABLE — extraction metadata could not be read. Lock state is unknown; this does not permit trading." : `${d.incomplete_lock.locked_count} of ${d.incomplete_lock.total_active_strategies} active strategies are currently locked (incomplete extraction) -- cannot be tested/traded until resolved on the Clarification page.`}</div>
       </div>
 
       <div class="card" style="margin-bottom:14px;">
@@ -13310,7 +13409,7 @@
       <div class="card">
         <b>Evolution Gate (100-trade) &amp; Governor</b>
         <div class="muted" style="margin-top:6px;">
-          Judged after <b>${evo.trade_threshold_for_judgement}</b> completed trades. Recent comparisons checked: ${evo.recent_comparisons_checked}, rollbacks: ${evo.recent_rollbacks}.
+          Judged after <b>${evo.trade_threshold_for_judgement}</b> completed trades. ${evo.status === "UNAVAILABLE" ? "Local evolution history UNAVAILABLE on this deployment." : `Recent comparisons checked: ${evo.recent_comparisons_checked}, rollbacks: ${evo.recent_rollbacks}.`}
           ${gov
             ? `<br>Governor -- CPU ${gov.cpu_percent}% (limit ${gov.cpu_limit_percent}%), RAM ${gov.ram_percent}% (limit ${gov.ram_limit_percent}%), queue ${gov.queue_size}/${gov.max_queue_size}.`
             : `<br><i>Evolution Engine / Governor only runs on the local app, not this cloud deployment.</i>`}
@@ -14510,12 +14609,131 @@
     } catch (e) { /* never let a diagnostics beacon break page load */ }
   }
 
+  // ------------------------------------------------------------ master plan Part C (C2/C4/C5 + A16 kill switch)
+  // MAIN_WALLET home from ONE cached call (/api/summary), a permanent paper-trading banner, and an in-page confirm modal.
+  const MAIN_SECTIONS = [["wallet", "Home"], ["paper_trading", "Trades"], ["strategies", "Strategies"], ["backtesting", "Backtests"], ["settings", "Settings"]];
+  let _summaryCache = null;
+  function _money(v) { return (v === null || v === undefined || isNaN(v)) ? "--" : (v < 0 ? "-$" : "$") + Math.abs(Number(v)).toFixed(2); }
+  function _ago(iso) {
+    if (!iso) return "--";
+    const s = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 1000));
+    return s < 90 ? `${s} sec pehle` : s < 5400 ? `${Math.round(s / 60)} min pehle` : `${Math.round(s / 3600)} ghante pehle`;
+  }
+  async function _getSummary(force) {
+    try { _summaryCache = await apiGet("/api/summary" + (force ? "?refresh=true" : ""), 20000); }
+    catch (e) { if (!_summaryCache) throw e; }
+    return _summaryCache;
+  }
+  function confirmModal(title, text, okLabel, danger) {
+    return new Promise(resolve => {
+      const bg = document.createElement("div");
+      bg.className = "pp-modal-bg";
+      bg.innerHTML = `<div class="pp-modal" role="dialog" aria-modal="true" aria-labelledby="ppmT"><h3 id="ppmT">${esc(title)}</h3>
+        <div>${esc(text)}</div><div class="row"><button data-a="no">Cancel</button>
+        <button data-a="yes" class="${danger ? "danger" : ""}">${esc(okLabel)}</button></div></div>`;
+      const done = v => { bg.remove(); document.removeEventListener("keydown", onKey); resolve(v); };
+      const onKey = e => { if (e.key === "Escape") done(false); };
+      bg.addEventListener("click", e => { if (e.target === bg) done(false); const a = e.target.dataset && e.target.dataset.a; if (a) done(a === "yes"); });
+      document.addEventListener("keydown", onKey);
+      document.body.appendChild(bg);
+      bg.querySelector('[data-a="no"]').focus();
+    });
+  }
+  async function _toggleKillSwitch(active) {
+    const ok = active
+      ? await confirmModal("Resume trading?", "New paper entries will be allowed again. Every safety gate still applies.", "Resume", false)
+      : await confirmModal("Stop all new entries?", "Kill switch: no new paper trade will be opened until you resume. Open positions keep their stop-loss and target.", "Stop new entries", true);
+    if (!ok) return;
+    try {
+      await apiPost(active ? "/api/paper-trading/kill-switch/deactivate" : "/api/paper-trading/kill-switch/activate",
+        active ? {} : { reason: "Dashboard kill-switch button", close_positions: false });
+    } catch (e) { alertBanner("Kill switch could not be changed: " + e.message); }
+    await refreshBanner(true);
+  }
+  function alertBanner(msg) {
+    const b = document.getElementById("ppBanner"); if (!b) return;
+    const m = b.querySelector(".pp-msg"); if (m) m.textContent = msg;
+  }
+  async function refreshBanner(force) {
+    const b = document.getElementById("ppBanner"); if (!b) return;
+    let s = null;
+    try { s = await _getSummary(force); } catch (e) { b.querySelector(".pp-msg").textContent = "Cloud so raha hai ya slow hai -- 1 min mein dobara koshish"; return; }
+    const ks = s.kill_switch || {};
+    const c = (s.system || {}).candles;
+    const dot = b.querySelector(".pp-dot");
+    dot.className = "pp-dot " + (c && c.series ? (c.stale ? "stale" : "fresh") : "");
+    dot.title = c && c.series ? `${c.fresh} fresh / ${c.stale} stale data series` : "data freshness: not measured here";
+    b.querySelector(".pp-fresh").textContent = c && c.series ? (c.stale ? `Data purana: ${c.stale} series` : "Data taaza") : "Data: --";
+    b.querySelector(".pp-ks").innerHTML = ks.active ? `<span class="badge-txt bad">KILL SWITCH ON</span>` : `<span class="badge-txt good">Trading allowed</span>`;
+    const btn = b.querySelector("button.pp-kill");
+    btn.textContent = ks.active ? "Resume" : "Kill switch";
+    btn.className = "pp-kill " + (ks.active ? "" : "danger");
+    btn.onclick = () => _toggleKillSwitch(!!ks.active);
+    b.querySelector(".pp-msg").textContent = "Updated " + _ago(s.generated_at);
+  }
+  function startBanner() {
+    if (document.getElementById("ppBanner")) return;
+    const b = document.createElement("div");
+    b.id = "ppBanner";
+    b.setAttribute("role", "status");
+    b.innerHTML = `<span class="pp-tag">PAPER TRADING &mdash; real paisa nahi</span><span class="pp-ks"></span>
+      <span><span class="pp-dot"></span> <span class="pp-fresh">Data: --</span></span><span class="pp-spacer"></span>
+      <span class="pp-msg muted"></span><button class="pp-kill danger" type="button">Kill switch</button>`;
+    document.body.insertBefore(b, document.body.firstChild);
+    refreshBanner(false);
+    setInterval(() => { if (!document.hidden) refreshBanner(false); }, 60000);
+  }
+  function _skeletonCards() {
+    return `<div class="wh-grid">${[1, 2, 3, 4].map(() => `<div class="wh-card"><div class="skel" style="width:40%;height:14px"></div><div class="skel" style="margin-top:10px"></div></div>`).join("")}</div>`;
+  }
+  async function renderWalletHome() {
+    const token = activeRouteToken;
+    content.innerHTML = `<div class="page-head"><h1>MAIN_WALLET</h1><p class="muted">One shared $100 paper account, like a real person's account. Research books are on the Strategies page.</p></div>${_skeletonCards()}`;
+    const draw = async (force) => {
+      let s;
+      try { s = await _getSummary(force); } catch (e) {
+        if (isStaleRoute(token)) return;
+        content.innerHTML = `<div class="card wh-empty">Cloud so raha hai ya jawab nahi de raha, 1 min mein jaagega. <button class="btn" id="whRetry">Dobara try karo</button></div>`;
+        document.getElementById("whRetry").onclick = () => draw(true); return;
+      }
+      if (isStaleRoute(token)) return;
+      const w = s.wallet || {}, e = s.engine || {}, sys = s.system || {};
+      const dayCls = (w.day_pnl || 0) > 0 ? "pos" : (w.day_pnl || 0) < 0 ? "neg" : "";
+      const c = sys.candles;
+      const health = !e.running ? `<span class="badge-txt bad">Engine stopped</span>` : `<span class="badge-txt good">Engine running</span>`;
+      const ev = (w.last_events || []);
+      content.innerHTML = `
+        <div class="page-head"><h1>MAIN_WALLET</h1><p class="muted">One shared $100 paper account. Updated ${esc(_ago(s.generated_at))}${s.cached ? " (cached)" : ""}.</p></div>
+        <div class="wh-grid">
+          <div class="wh-card"><div class="lbl">Balance (equity)</div><div class="val">${_money(w.equity)}</div><div class="sub">Cash ${_money(w.cash)} &middot; start $100.00 &middot; <span class="badge-txt info">PAPER</span></div></div>
+          <div class="wh-card"><div class="lbl">Today's P&amp;L (UTC)</div><div class="val ${dayCls}">${_money(w.day_pnl)}</div><div class="sub">${w.entries_blocked_today ? '<span class="badge-txt bad">Daily loss limit hit: no new entries today</span>' : "Daily loss limit 5%"}</div></div>
+          <div class="wh-card"><div class="lbl">Open trades</div><div class="val">${w.open_positions ?? "--"}</div><div class="sub">of max 4 &middot; ${w.closed_trades ?? 0} closed, realized ${_money(w.realized_pnl)}</div></div>
+          <div class="wh-card"><div class="lbl">System health</div><div class="val" style="font-size:18px">${health}</div>
+            <div class="sub">${e.scan_in_progress ? `Scan ${esc(e.scan_index)}/${esc(e.scan_total)} chal raha hai` : "Scan idle"} &middot; ${c && c.series ? (c.stale ? `<span class="badge-txt bad">Data purana: ${c.stale}</span>` : '<span class="badge-txt good">Data taaza</span>') : "data: --"} &middot; trading: ${esc(sys.trading || "--")}</div></div>
+        </div>
+        <div class="card" style="margin-top:16px"><h3>Last 5 wallet events</h3>
+          ${ev.length ? `<div style="overflow-x:auto"><table class="wh-table"><thead><tr><th>Time</th><th>Event</th><th>Coin</th><th>Strategy</th><th class="num">Amount</th><th>Reason</th></tr></thead><tbody>
+            ${ev.map(x => `<tr><td>${esc(_ago(x.created_at))}</td><td><span class="badge-txt ${x.event === "entry" ? "good" : x.event === "reject" ? "warn" : "info"}">${esc(x.event)}</span></td>
+              <td>${esc(x.symbol || "")}</td><td>${esc(x.strategy_name || "")}</td><td class="num">${x.notional ? _money(x.notional) : ""}</td><td>${esc(x.reason || "")}</td></tr>`).join("")}
+          </tbody></table></div>` : `<div class="wh-empty">Abhi koi wallet event nahi. Jab koi strategy saare safety gates paar karegi, wallet yahan faisla likhega.</div>`}
+        </div>`;
+    };
+    await draw(false);
+    autoRefresh(() => { if (!document.hidden) draw(false); }, 60);
+  }
+
   // ------------------------------------------------------------ init
   (async function init() {
-    await ensureToken();
-    await renderNav();
-    connectWs();
-    reportClientDiagnostics();
-    route();
+    try {
+      await ensureToken();
+      await renderNav();
+      startBanner();                     // master plan C2: permanent paper-trading banner
+      connectWs();
+      reportClientDiagnostics();
+      await route();
+    } catch (e) {
+      content.innerHTML = `<div class="card" role="alert"><b>Dashboard could not start</b><p>${esc(e.message)}</p><button class="btn" id="bootstrap-retry">Retry dashboard</button> <a href="/login">Sign in</a></div>`;
+      document.getElementById("bootstrap-retry").onclick = () => location.reload();
+    }
   })();
 })();

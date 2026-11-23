@@ -1,0 +1,82 @@
+{
+ "spec_id": "ST06",
+ "class": "INSUFFICIENT_DATA",
+ "chosen": {
+  "v_target": 0.3
+ },
+ "chosen_k": 0,
+ "per_combo": {
+  "0": {
+   "params": {
+    "v_target": 0.3
+   },
+   "n": 0,
+   "pf": null,
+   "p": null
+  },
+  "1": {
+   "params": {
+    "v_target": 0.4
+   },
+   "n": 0,
+   "pf": null,
+   "p": null
+  },
+  "2": {
+   "params": {
+    "v_target": 0.5
+   },
+   "n": 0,
+   "pf": null,
+   "p": null
+  }
+ },
+ "walk_forward": {
+  "windows": [
+   {
+    "train": [
+     1761955200000,
+     1772323200000
+    ],
+    "test": [
+     1772323200000,
+     1777593600000
+    ],
+    "chosen": {
+     "v_target": 0.3
+    },
+    "is_pf": null,
+    "is_n": 0,
+    "oos_pf": null,
+    "oos_n": 0,
+    "oos_net_return": 0.0
+   },
+   {
+    "train": [
+     1767225600000,
+     1777593600000
+    ],
+    "test": [
+     1777593600000,
+     1782864000000
+    ],
+    "chosen": {
+     "v_target": 0.3
+    },
+    "is_pf": null,
+    "is_n": 0,
+    "oos_pf": null,
+    "oos_n": 0,
+    "oos_net_return": 0.0
+   }
+  ],
+  "oos_trades": [],
+  "is_pf_mean": null,
+  "oos_pf": null,
+  "oos_n": 0,
+  "overfit": false,
+  "verdict_line": "walk-forward: 2 windows, OOS trades 0, IS PF None, OOS PF None"
+ },
+ "compare": {},
+ "fdr_pass": false
+}
