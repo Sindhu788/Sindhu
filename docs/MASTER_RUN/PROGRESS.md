@@ -1,0 +1,15 @@
+# MASTER RUN V5 - progress
+
+PROGRESS: 2% | P0 preflight | started 2026-11-24
+
+| Phase | Status | Note |
+|---|---|---|
+| P0 | in progress | baseline.json written, baseline suite running (evidence/P0/baseline_suite.log) |
+| P1 | pending | Ops Telegram credentials missing -> outbox mode |
+| P2 | pending | input: origin codex/demo-mirror e2be0dc |
+| P3-P15 | pending | |
+
+Facts found in P0 (evidence: baseline.json):
+- research_candles_daily max(day) = 2026-11-04 on 2026-11-24: still stale (P3 part B).
+- MAIN_WALLET: 1 wallet row, 0 positions, 361 journal rows (hashes in baseline.json).
+- Missing tools: gitleaks, flutter, java, adb, apksigner, manim, vectorbt, quantstats, yt-dlp, edge-tts.

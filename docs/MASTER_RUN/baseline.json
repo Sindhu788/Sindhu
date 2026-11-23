@@ -1,0 +1,42 @@
+{
+  "taken_at": "2026-11-24",
+  "base_branch": "codex/trading-intelligence",
+  "base_commit": "97d554b",
+  "origin_trading_intelligence": "97ad7a418befa1e5a98685a9ce663ea225350385",
+  "origin_demo_mirror": "e2be0dc40ef93d66bf7215d73a81c1431832621b",
+  "note_origin_vs_local": "origin/codex/trading-intelligence is 97ad7a4 (deployed); local branch tip is 97d554b (docs-only WQ-2 commits, not pushed).",
+  "main_wallet": {
+    "wallet_rows": 1,
+    "wallet_row_md5": "0c4d636367e92e608f4168128ff4a0e7",
+    "open_or_closed_positions": 0,
+    "positions_md5": "d41d8cd98f00b204e9800998ecf8427e",
+    "journal_rows": 361,
+    "journal_md5": "0c07dab038ba120b4c0ac77db65e9018",
+    "method": "read-only SELECT via md5(string_agg(row::text order by row::text)); journal can grow when the scanner logs a new reject, so a changed journal md5 with unchanged wallet/positions md5 is NOT a wallet change (record journal row count too)."
+  },
+  "daily_data": {
+    "table": "research_candles_daily",
+    "rows": 43424,
+    "max_day": "2026-11-04",
+    "status": "STALE (20 days old on 2026-11-24); root cause belongs to P3 part B"
+  },
+  "sa_vt_forward_test": "runs to 2027-02-15; day number/last-run time UNVERIFIED in P0 (scheduler read deferred to P3 part B read-only SELECT)",
+  "md5_baselined_files": "UNVERIFIED: the file list of the earlier md5 baseline (GGM_STATE.md / NX_STATE.md) lives on another branch; see docs/OWNER_TODO.md line 4",
+  "test_baseline": {
+    "earlier_run": "3835 passed, 5 skipped, 0 failed (22 Nov, commit 97ad7a4)",
+    "this_run": "see evidence/P0/baseline_suite.log (running, started 2026-11-24)"
+  },
+  "tools": {
+    "present": ["git", "python 3.13 (venv D:\\sindhu_venv_stable)", "node", "npm", "ffmpeg", "ffprobe", "playwright (python, in venv)", "pytest", "bcrypt"],
+    "missing": ["flutter", "java", "adb", "apksigner", "gitleaks", "manim", "blender", "detect-secrets", "vectorbt", "quantstats", "yt-dlp", "edge-tts"]
+  },
+  "disk_D": {"size_gb": 100, "used_gb": 74, "free_gb": 27},
+  "env_master": {
+    "path": "D:\\sindhu\\.env.master",
+    "acl": "Sindhu\\sindhu:(R,W) only",
+    "filled_names": ["DEMO_GUEST1_PASSWORD..DEMO_GUEST5_PASSWORD", "DEMO_GUEST_HASHES", "DEMO_SESSION_SECRET"],
+    "empty_names": ["DASHBOARD_PASSWORD", "SINDHU_CRON_SECRET", "SINDHU_ENTRY_CODE", "SINDHU_ENTRY_TOKEN", "SINDHU_MONITOR_USER", "SINDHU_MONITOR_PASSWORD", "SINDHU_CLOUD_URL", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "DATABASE_URL", "SINDHU_NEON_FILE", "RENDER_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHANNEL_ID", "OWNER_CHAT_ID", "GITHUB_TOKEN", "GROQ_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY", "DEMO_GUEST_DISABLED", "SINDHU_KEEPALIVE_URL", "HEALTHCHECKS_PING_URL", "CLOUDFLARE_API_TOKEN", "SINDHU_FCM_PROJECT_ID", "LAB_E2E_USER", "LAB_E2E_PASS", "SINDHU_TG_ENV_FILE"],
+    "not_present_at_all": ["TELEGRAM_OPS_BOT_TOKEN", "TELEGRAM_OPS_CHAT_ID", "PROMO_TELEGRAM_LINK"]
+  },
+  "keep_awake": "powercfg /requests needs admin: UNVERIFIED. Use the app keep-awake setting instead (owner item)."
+}
