@@ -1,0 +1,12 @@
+USB BACKUP (aap khud karo, Claude ye copy nahi karta)
+
+1. Ek USB pen drive lagao (sirf apni, offline rakhne wali).
+2. Ye 2 cheezein USB par copy karo:
+     D:\sindhu\.env.master        (saare passwords/keys ek jagah)
+     D:\sindhu_keys\              (poora folder: keystore wagera)
+3. Copy ke baad USB ko nikalo aur ghar mein alag jagah rakho. Cloud, WhatsApp, Telegram, Drive par mat daalo.
+4. Check: USB par file kholne ki zaroorat nahi; bas file size dono jagah barabar honi chahiye.
+5. Har baar jab guest passwords rotate karo (python scripts\demo\guests_cli.py rotate) ya koi key badlo, USB wali .env.master dobara copy karo.
+
+Dhyan: .env.master mein asli secrets hain. Agar ye file kisi ko chali jaye to Render, Supabase, Telegram ke keys badal do
+(SECRETS_INDEX.md mein likha hai kahan se badalte hain).

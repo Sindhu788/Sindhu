@@ -1,0 +1,2690 @@
+{
+ "_about": "Shapes of the real API answers on an EMPTY database. Built by scripts/demo/gen_empty_fixtures.py. No real values.",
+ "endpoints": {
+  "/api/champion": {
+   "message": "",
+   "note": "",
+   "ok": false,
+   "pairs": []
+  },
+  "/api/chartlab/log": {
+   "enabled": false,
+   "label": "",
+   "ok": false,
+   "paper_only": false,
+   "rows": [],
+   "summary": {
+    "avg_r": null,
+    "closed": 0,
+    "logged": 0,
+    "net_of_costs": false,
+    "note": "",
+    "open": 0,
+    "too_few": false,
+    "waits": 0,
+    "warning": "",
+    "win_pct": null
+   }
+  },
+  "/api/chartlab/meta": {
+   "coins": [],
+   "enabled": false,
+   "label": "",
+   "library": "",
+   "ok": false,
+   "paper_only": false,
+   "scan_coins": [],
+   "scan_tfs": [],
+   "tfs": []
+  },
+  "/api/chartlab/scan": {
+   "age_s": null,
+   "data": null,
+   "enabled": false,
+   "ok": false,
+   "paper_only": false,
+   "running": false
+  },
+  "/api/drift-report": {
+   "ok": false,
+   "period_days": 0,
+   "strategies": {},
+   "summary": ""
+  },
+  "/api/edge-report": {
+   "disclaimer": "",
+   "ok": false,
+   "strategies": {
+    "__SYSTEM__": {
+     "buy_hold": "",
+     "capacity": "",
+     "cost_sensitivity": "",
+     "lockbox": "",
+     "max_drawdown_pct": null,
+     "n": 0,
+     "n_tests_register": "",
+     "period_ms": null,
+     "profit_factor": null,
+     "profit_factor_ci": null,
+     "status": "",
+     "v1_percentile": "",
+     "validation_class": "",
+     "walk_forward": "",
+     "win_rate": null,
+     "win_rate_ci": null,
+     "worst_loss": null
+    }
+   }
+  },
+  "/api/g2/ai/report": {
+   "day": "",
+   "sent": false,
+   "source": "",
+   "text": ""
+  },
+  "/api/g2/ai/scoreboard": {
+   "agree_with_school": 0,
+   "analyses": 0,
+   "hit_rate": null,
+   "hits": 0,
+   "paper_only": false,
+   "proven_edge": false,
+   "random_hit_rate": null,
+   "resolved": 0,
+   "rows": [],
+   "verdict": ""
+  },
+  "/api/g2/ai/status": {
+   "calls_today": 0,
+   "configured": false,
+   "daily_cap": 0,
+   "note": "",
+   "paper_only": false,
+   "provider": null,
+   "vision": false
+  },
+  "/api/g2/coins": {
+   "allowlist": [],
+   "coins": [],
+   "note": "",
+   "paper_only": false
+  },
+  "/api/g2/marks": {
+   "marks": []
+  },
+  "/api/g2/probation": {
+   "auto_effect": false,
+   "paper_only": false,
+   "rows": [],
+   "rule": "",
+   "steps": []
+  },
+  "/api/g2/realmoney": {
+   "conditions": [],
+   "green": 0,
+   "main": {
+    "closed_trades": 0,
+    "days": 0,
+    "dd_pct": 0,
+    "epoch": 0,
+    "pf": null,
+    "pnl": 0
+   },
+   "paper_only": false,
+   "plain": "",
+   "ready": false,
+   "total": 0
+  },
+  "/api/g2/whynot": {
+   "by_gate": {},
+   "note": "",
+   "paper_only": false,
+   "rows": []
+  },
+  "/api/guest-links": {
+   "links": [],
+   "notices": [],
+   "options": {
+    "max_uses_cap": 0,
+    "ttl": []
+   },
+   "status": {
+    "entry_code_set": false,
+    "entry_token_set": false,
+    "warnings": []
+   }
+  },
+  "/api/mobile/admin/devices": {
+   "audit": [],
+   "demo_mode": false,
+   "devices": []
+  },
+  "/api/p13/lab": {
+   "constraints": {
+    "band": 0,
+    "fee": 0,
+    "lot_step": {
+     "BTC": 0,
+     "ETH": 0
+    },
+    "min_notional": 0,
+    "slippage": 0
+   },
+   "frozen": {
+    "hash": "",
+    "id": "",
+    "lookback": 0,
+    "vol_target": 0
+   },
+   "p12_baselines": {
+    "BTC_buy_hold": {
+     "cagr": 0,
+     "calmar": 0,
+     "ci_cagr": [],
+     "ci_sharpe_diff": [],
+     "cost_drag_per_year": 0,
+     "days": 0,
+     "exposure": 0,
+     "maxdd": 0,
+     "per_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0
+     },
+     "regime": {
+      "bear": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "bull": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "sideways": {
+       "ann_return": 0,
+       "days": 0
+      }
+     },
+     "sharpe": 0,
+     "sortino": 0,
+     "total": 0,
+     "trade_days": 0,
+     "turnover_per_year": 0,
+     "vol": 0,
+     "worst_month": 0
+    },
+    "Cash": {
+     "cagr": 0,
+     "maxdd": 0,
+     "sharpe": 0
+    },
+    "EW_top20_monthly": {
+     "cagr": 0,
+     "calmar": 0,
+     "ci_cagr": [],
+     "ci_sharpe_diff": [],
+     "cost_drag_per_year": 0,
+     "days": 0,
+     "exposure": 0,
+     "maxdd": 0,
+     "per_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0
+     },
+     "regime": {
+      "bear": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "bull": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "sideways": {
+       "ann_return": 0,
+       "days": 0
+      }
+     },
+     "sharpe": 0,
+     "sortino": 0,
+     "total": 0,
+     "trade_days": 0,
+     "turnover_per_year": 0,
+     "vol": 0,
+     "worst_month": 0
+    }
+   },
+   "p12_lockbox": {
+    "P12-SA": {
+     "cagr": 0,
+     "calmar": 0,
+     "ci_cagr": [],
+     "ci_sharpe_diff": [],
+     "cost_drag_per_year": 0,
+     "days": 0,
+     "exposure": 0,
+     "maxdd": 0,
+     "per_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0
+     },
+     "regime": {
+      "bear": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "bull": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "sideways": {
+       "ann_return": 0,
+       "days": 0
+      }
+     },
+     "sharpe": 0,
+     "sortino": 0,
+     "total": 0,
+     "trade_days": 0,
+     "turnover_per_year": 0,
+     "vol": 0,
+     "worst_month": 0
+    },
+    "P12-SA-vt": {
+     "cagr": 0,
+     "calmar": 0,
+     "ci_cagr": [],
+     "ci_sharpe_diff": [],
+     "cost_drag_per_year": 0,
+     "days": 0,
+     "exposure": 0,
+     "maxdd": 0,
+     "per_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0
+     },
+     "regime": {
+      "bear": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "bull": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "sideways": {
+       "ann_return": 0,
+       "days": 0
+      }
+     },
+     "sharpe": 0,
+     "sortino": 0,
+     "total": 0,
+     "trade_days": 0,
+     "turnover_per_year": 0,
+     "vol": 0,
+     "worst_month": 0
+    },
+    "P12-SB": {
+     "cagr": 0,
+     "calmar": 0,
+     "ci_cagr": [],
+     "ci_sharpe_diff": [],
+     "cost_drag_per_year": 0,
+     "days": 0,
+     "exposure": 0,
+     "maxdd": 0,
+     "per_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0
+     },
+     "regime": {
+      "bear": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "bull": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "sideways": {
+       "ann_return": 0,
+       "days": 0
+      }
+     },
+     "sharpe": 0,
+     "sortino": 0,
+     "total": 0,
+     "trade_days": 0,
+     "turnover_per_year": 0,
+     "vol": 0,
+     "worst_month": 0
+    },
+    "P12-SB-iv": {
+     "cagr": 0,
+     "calmar": 0,
+     "ci_cagr": [],
+     "ci_sharpe_diff": [],
+     "cost_drag_per_year": 0,
+     "days": 0,
+     "exposure": 0,
+     "maxdd": 0,
+     "per_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0
+     },
+     "regime": {
+      "bear": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "bull": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "sideways": {
+       "ann_return": 0,
+       "days": 0
+      }
+     },
+     "sharpe": 0,
+     "sortino": 0,
+     "total": 0,
+     "trade_days": 0,
+     "turnover_per_year": 0,
+     "vol": 0,
+     "worst_month": 0
+    },
+    "P12-SC": {
+     "cagr": 0,
+     "calmar": 0,
+     "ci_cagr": [],
+     "ci_sharpe_diff": [],
+     "cost_drag_per_year": 0,
+     "days": 0,
+     "exposure": 0,
+     "maxdd": 0,
+     "per_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0
+     },
+     "regime": {
+      "bear": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "bull": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "sideways": {
+       "ann_return": 0,
+       "days": 0
+      }
+     },
+     "sharpe": 0,
+     "sortino": 0,
+     "total": 0,
+     "trade_days": 0,
+     "turnover_per_year": 0,
+     "vol": 0,
+     "worst_month": 0
+    },
+    "P12-SC-nf": {
+     "cagr": 0,
+     "calmar": 0,
+     "ci_cagr": [],
+     "ci_sharpe_diff": [],
+     "cost_drag_per_year": 0,
+     "days": 0,
+     "exposure": 0,
+     "maxdd": 0,
+     "per_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0
+     },
+     "regime": {
+      "bear": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "bull": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "sideways": {
+       "ann_return": 0,
+       "days": 0
+      }
+     },
+     "sharpe": 0,
+     "sortino": 0,
+     "total": 0,
+     "trade_days": 0,
+     "turnover_per_year": 0,
+     "vol": 0,
+     "worst_month": 0
+    },
+    "P12-SD": {
+     "cagr": 0,
+     "calmar": 0,
+     "ci_cagr": [],
+     "ci_sharpe_diff": [],
+     "cost_drag_per_year": 0,
+     "days": 0,
+     "exposure": 0,
+     "maxdd": 0,
+     "per_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0
+     },
+     "regime": {
+      "bear": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "bull": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "sideways": {
+       "ann_return": 0,
+       "days": 0
+      }
+     },
+     "sharpe": 0,
+     "sortino": 0,
+     "total": 0,
+     "trade_days": 0,
+     "turnover_per_year": 0,
+     "vol": 0,
+     "worst_month": 0
+    },
+    "P12-SD-top3": {
+     "cagr": 0,
+     "calmar": 0,
+     "ci_cagr": [],
+     "ci_sharpe_diff": [],
+     "cost_drag_per_year": 0,
+     "days": 0,
+     "exposure": 0,
+     "maxdd": 0,
+     "per_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0
+     },
+     "regime": {
+      "bear": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "bull": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "sideways": {
+       "ann_return": 0,
+       "days": 0
+      }
+     },
+     "sharpe": 0,
+     "sortino": 0,
+     "total": 0,
+     "trade_days": 0,
+     "turnover_per_year": 0,
+     "vol": 0,
+     "worst_month": 0
+    },
+    "P12-SE": {
+     "cagr": 0,
+     "calmar": 0,
+     "ci_cagr": [],
+     "ci_sharpe_diff": [],
+     "cost_drag_per_year": 0,
+     "days": 0,
+     "exposure": 0,
+     "maxdd": 0,
+     "per_year": {
+      "2020": 0,
+      "2021": 0,
+      "2022": 0,
+      "2023": 0
+     },
+     "regime": {
+      "bear": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "bull": {
+       "ann_return": 0,
+       "days": 0
+      },
+      "sideways": {
+       "ann_return": 0,
+       "days": 0
+      }
+     },
+     "sharpe": 0,
+     "sortino": 0,
+     "total": 0,
+     "trade_days": 0,
+     "turnover_per_year": 0,
+     "vol": 0,
+     "worst_month": 0
+    }
+   },
+   "p12_verdicts": {
+    "P12-SA": "",
+    "P12-SA-vt": "",
+    "P12-SB": "",
+    "P12-SB-iv": "",
+    "P12-SC": "",
+    "P12-SC-nf": "",
+    "P12-SD": "",
+    "P12-SD-top3": "",
+    "P12-SE": ""
+   },
+   "p13": {
+    "criteria": [],
+    "mission_text": "",
+    "note": "",
+    "verdict": ""
+   },
+   "paper_only": false,
+   "tracker": {}
+  },
+  "/api/paper-trading/decisions": {
+   "decisions": []
+  },
+  "/api/paper-trading/kill-switch/status": {
+   "activated_at": null,
+   "activated_by": null,
+   "activation_count": 0,
+   "active": false,
+   "close_positions": false,
+   "deactivated_at": null,
+   "deactivated_by": null,
+   "reason": null
+  },
+  "/api/paper-trading/positions": {
+   "positions": []
+  },
+  "/api/paper-trading/settings": {
+   "account_drawdown_pause_pct_threshold": 0,
+   "coin_filter_mode": "",
+   "coin_filter_top_n": 0,
+   "commission_pct": 0,
+   "cooldown_minutes": 0,
+   "cooling_off_hours": 0,
+   "cooling_off_loss_streak": 0,
+   "daily_goal_pct": 0,
+   "drawdown_pause_pct_threshold": 0,
+   "drawdown_pause_streak_threshold": 0,
+   "dry_run": false,
+   "engine_enabled": false,
+   "ensemble_voting_min_agreeing_strategies": 0,
+   "initial_balance": 0,
+   "lesson_default_rr": 0,
+   "lesson_default_sl_pct": 0,
+   "lesson_default_timeframe": "",
+   "lookback_days": 0,
+   "max_open_positions_per_coin": 0,
+   "max_open_trades": 0,
+   "max_portfolio_risk_pct_per_coin": 0,
+   "ntfy_topic": "",
+   "opposite_signal_policy": "",
+   "priority_rule": "",
+   "profit_lock_enabled": false,
+   "profit_lock_trail_pct": 0,
+   "profit_lock_trigger_r": 0,
+   "risk_pct_default": 0,
+   "tick_interval_seconds": 0,
+   "time_filter_block_end_utc": "",
+   "time_filter_block_start_utc": "",
+   "time_filter_enabled": false
+  },
+  "/api/paper-trading/strategy-overview": {
+   "strategies": []
+  },
+  "/api/paper-trading/telegram/settings": {
+   "additional_channel_ids": [],
+   "auto_send_enabled": false,
+   "auto_send_high_confidence_only": false,
+   "auto_send_min_confluence_count": 0,
+   "auto_send_min_confluence_ratio": 0,
+   "channel_group_filter": "",
+   "channel_id": "",
+   "language": "",
+   "live_stats_message": null,
+   "master_send_enabled": false,
+   "min_confidence_pct_to_send": 0,
+   "min_tp_distance_filter_enabled": false,
+   "min_tp_distance_pct_default": 0,
+   "min_tp_distance_pct_intraday": 0,
+   "min_tp_distance_pct_scalping": 0,
+   "min_tp_distance_pct_swing": 0,
+   "personal_chat_id": "",
+   "proxy_configured": false,
+   "proxy_enabled": false,
+   "quiet_mode_active": false,
+   "quiet_mode_until": null,
+   "rate_limit_per_hour": 0,
+   "send_close_followups": false,
+   "signal_freshness_minutes": 0,
+   "signal_price_drift_pct": 0,
+   "silent_hours_enabled": false,
+   "silent_hours_end_utc": "",
+   "silent_hours_start_utc": "",
+   "snoozed_strategies": {},
+   "strategy_channel_overrides": {},
+   "token_configured": false
+  },
+  "/api/paper-trading/trades": {
+   "trades": []
+  },
+  "/api/qa-links": {
+   "links": [],
+   "options": [],
+   "uses": []
+  },
+  "/api/safety-status": {
+   "ok": false,
+   "tiles": []
+  },
+  "/api/school/cards": {
+   "cards": [],
+   "explain": "",
+   "paper_only": false
+  },
+  "/api/school/exams": {
+   "exams": [],
+   "explain": "",
+   "paper_only": false
+  },
+  "/api/school/meta": {
+   "classes": [],
+   "coins": [],
+   "config_hash": "",
+   "config_version": 0,
+   "data_note": "",
+   "explain": {
+    "lessons": {
+     "candle": {
+      "how": "",
+      "mistakes": "",
+      "what": "",
+      "why_fail": ""
+     },
+     "fvg": {
+      "how": "",
+      "mistakes": "",
+      "what": "",
+      "why_fail": ""
+     },
+     "ob": {
+      "how": "",
+      "mistakes": "",
+      "what": "",
+      "why_fail": ""
+     },
+     "regime": {
+      "how": "",
+      "mistakes": "",
+      "what": "",
+      "why_fail": ""
+     },
+     "sr": {
+      "how": "",
+      "mistakes": "",
+      "what": "",
+      "why_fail": ""
+     },
+     "sweep": {
+      "how": "",
+      "mistakes": "",
+      "what": "",
+      "why_fail": ""
+     }
+    },
+    "pages": {
+     "cards": "",
+     "chart": "",
+     "concepts": "",
+     "exams": "",
+     "home": "",
+     "mistakes": "",
+     "teacher": ""
+    },
+    "terms": {
+     "buyhold": "",
+     "confirmed_at": "",
+     "expectancy": "",
+     "fvg": "",
+     "inconclusive": "",
+     "lab": "",
+     "licence": "",
+     "ob": "",
+     "pattern": "",
+     "pf": "",
+     "random": "",
+     "regime": "",
+     "replay": "",
+     "rr": "",
+     "shadow": "",
+     "sr": "",
+     "sweep": "",
+     "swing": "",
+     "wait": ""
+    }
+   },
+   "max_candles": 0,
+   "paper_only": false,
+   "timeframes": []
+  },
+  "/api/school/mistakes": {
+   "explain": "",
+   "paper_only": false,
+   "rule": "",
+   "top3_overall": [],
+   "units": {
+    "candle@1h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "candle@4h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "combo@1h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "combo@4h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "fvg@1h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "fvg@4h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "ob@1h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "ob@4h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "regime@1h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "regime@4h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "sr@1h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "sr@4h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "sweep@1h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    },
+    "sweep@4h": {
+     "all": [],
+     "baseline": {
+      "avg_rr_realised": 0,
+      "expectancy_r": 0,
+      "max_drawdown_r": 0,
+      "net_r": 0,
+      "profit_factor": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "losers": 0,
+     "period": "",
+     "top3": [],
+     "unit": "",
+     "week": ""
+    }
+   }
+  },
+  "/api/school/overview": {
+   "exams_done": 0,
+   "explain": "",
+   "ladder": [],
+   "licences": 0,
+   "next_exam": "",
+   "paper_only": false,
+   "today_lesson": {
+    "concept": "",
+    "lesson": {
+     "how": "",
+     "mistakes": "",
+     "what": "",
+     "why_fail": ""
+    },
+    "term": ""
+   },
+   "total_units": 0,
+   "units": []
+  },
+  "/api/school/practice": {
+   "paper_only": false,
+   "practice": []
+  },
+  "/api/school/teacher/summary": {
+   "agreement": {},
+   "disagree_with": [],
+   "explain": "",
+   "paper_only": false,
+   "rule": "",
+   "total_marks": 0
+  },
+  "/api/settings/account": {
+   "audit": [],
+   "env_recovery_configured": false,
+   "has_account": false,
+   "hash_scheme": "",
+   "lockout": {
+    "locked": false,
+    "tries_left": 0,
+    "wait_s": 0
+   },
+   "logins": [],
+   "rules": {
+    "min_length": 0,
+    "min_score": 0,
+    "username_pattern": ""
+   },
+   "session_idle_hours": 0,
+   "username": ""
+  },
+  "/api/strategies/correlation": {
+   "generated_at": "",
+   "min_trades": 0,
+   "ok": false,
+   "strategies": [],
+   "threshold": 0,
+   "windows": {
+    "30": {
+     "matrix": {},
+     "min_overlap_days": 0,
+     "same_bet": []
+    },
+    "90": {
+     "matrix": {},
+     "min_overlap_days": 0,
+     "same_bet": []
+    }
+   }
+  },
+  "/api/summary": {
+   "age_s": 0,
+   "cached": false,
+   "engine": {
+    "last_summary": {
+     "closed": 0,
+     "opened": 0,
+     "rejected": 0,
+     "shortlisted": []
+    },
+    "last_tick_at": null,
+    "last_tick_seconds": null,
+    "next_tick_at": null,
+    "running": false,
+    "scan_in_progress": false,
+    "scan_index": 0,
+    "scan_total": 0
+   },
+   "generated_at": "",
+   "kill_switch": {
+    "activated_at": null,
+    "activated_by": null,
+    "activation_count": 0,
+    "active": false,
+    "close_positions": false,
+    "deactivated_at": null,
+    "deactivated_by": null,
+    "reason": null
+   },
+   "paper_only": false,
+   "system": {
+    "candles": null,
+    "db_breaker": {
+     "consecutive_failures": 0,
+     "open": false,
+     "opens": 0,
+     "seconds_left": 0
+    },
+    "self_check_ok": null,
+    "trading": ""
+   },
+   "wallet": {
+    "cash": 0,
+    "closed_trades": 0,
+    "created_at": "",
+    "day_pnl": 0,
+    "day_start_equity": 0,
+    "entries_blocked_today": false,
+    "epoch": 0,
+    "epoch_started_at": "",
+    "equity": 0,
+    "idle": {
+     "idle": false,
+     "reason": "",
+     "state": ""
+    },
+    "label": "",
+    "last_events": [],
+    "open_positions": 0,
+    "paper_only": false,
+    "paused_strategies": {},
+    "realized_pnl": 0,
+    "rules": {
+     "auto_pause_dd_contribution_pct": 0,
+     "auto_pause_min_trades": 0,
+     "auto_pause_pf_below": 0,
+     "daily_loss_limit_pct": 0,
+     "dd_recover_margin_pct": 0,
+     "duplicate_window_min": 0,
+     "fee_pct": 0,
+     "long_only": false,
+     "max_open_positions": 0,
+     "max_position_pct": 0,
+     "min_notional_usd": 0,
+     "risk_per_trade_pct": 0,
+     "same_coin_cap": 0,
+     "shock_breadth_move_pct": 0,
+     "shock_breadth_share": 0,
+     "shock_btc_move_pct": 0,
+     "shock_cooldown_min": 0,
+     "slippage_pct": 0,
+     "x01_expiry_s": 0,
+     "x01_max_drift_pct": 0
+    },
+    "start_balance": 0,
+    "wallet": "",
+    "wallet_paused": null
+   }
+  },
+  "/api/v2/benchmark": {
+   "preregistration": "",
+   "source": "",
+   "tests_in_fdr": 0,
+   "units": []
+  },
+  "/api/v2/settings-schema": {
+   "danger_fields": [],
+   "paper": {
+    "coin_filter_top_n": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "cooldown_minutes": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "cooling_off_hours": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": 0,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "cooling_off_loss_streak": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "daily_goal_pct": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "ensemble_voting_min_agreeing_strategies": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "initial_balance": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "lesson_default_rr": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "lesson_default_sl_pct": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": 0,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "lookback_days": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "max_open_positions_per_coin": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "max_open_trades": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "max_portfolio_risk_pct_per_coin": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": 0,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "profit_lock_trail_pct": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": 0,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "profit_lock_trigger_r": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "risk_pct_default": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": 0,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    },
+    "tick_interval_seconds": {
+     "help": "",
+     "kind": "",
+     "label": "",
+     "max": null,
+     "min": 0,
+     "min_inclusive": false,
+     "unit": ""
+    }
+   },
+   "wallet": {
+    "daily_loss_limit_pct": {
+     "danger_up": false,
+     "help": "",
+     "label": "",
+     "max": 0,
+     "min": 0,
+     "step": 0,
+     "unit": ""
+    },
+    "max_open_positions": {
+     "danger_up": false,
+     "help": "",
+     "int": false,
+     "label": "",
+     "max": 0,
+     "min": 0,
+     "step": 0,
+     "unit": ""
+    },
+    "max_position_pct": {
+     "danger_up": false,
+     "help": "",
+     "label": "",
+     "max": 0,
+     "min": 0,
+     "step": 0,
+     "unit": ""
+    },
+    "risk_per_trade_pct": {
+     "danger_up": false,
+     "help": "",
+     "label": "",
+     "max": 0,
+     "min": 0,
+     "step": 0,
+     "unit": ""
+    }
+   },
+   "wallet_values": {
+    "daily_loss_limit_pct": 0,
+    "max_open_positions": 0,
+    "max_position_pct": 0,
+    "risk_per_trade_pct": 0
+   }
+  },
+  "/api/v2/system": {
+   "build": "",
+   "engine": {
+    "last_tick_at": null,
+    "last_tick_seconds": null,
+    "progress": {
+     "current_symbol": null,
+     "in_progress": false,
+     "index": 0,
+     "total": 0
+    },
+    "running": false
+   },
+   "generated_at": "",
+   "last_stages": null,
+   "memory_history": [],
+   "scans": [],
+   "soak_report": ""
+  },
+  "/api/v2/validation": {
+   "benchmark_v2": [],
+   "classes": {
+    "0113516effdb": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "04598eaca214": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "0897eb126593": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "1be394d92302": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "1e0a42397286": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "1f43468bb6af": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "2d7299c7a197": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "2f6ff7755c8f": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "4334392c8c67": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "433942cfbbe0": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "45040c58cf5a": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "480cc42075a4": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "52c6ab43fd4a": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "594c16205e7f": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "59978271c6ce": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "62e44ad0fa92": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "6c9dddb14b67": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "74c3a80238d4": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "770d68250de1": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "7775cebf0fd3": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "7c8a8f40ce2a": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "86a1e5062c20": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "86ceac60820b": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "872544b77a57": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "87c0c79ac0cb": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "8a048e8a2224": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "8d94d5ee403f": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "96f7cb9100f0": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "99fbf2454f8a": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "b36687e8401a": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "bddde91aee6d": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "beab3636067e": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "c502890cdef2": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "ca0777badd9f": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "d781b37694ef": {
+     "class": "",
+     "class_reason": "",
+     "entry_tf": "",
+     "name": "",
+     "previous_class": ""
+    },
+    "df643d86c987": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "e25028146948": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "e2d090ed4ff4": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "e636f066f17e": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "eba4cc77ee31": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "edb442d731aa": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    },
+    "f4bfea4e22e0": {
+     "class": "",
+     "entry_tf": "",
+     "name": ""
+    }
+   }
+  },
+  "/api/v4/aaj": {
+   "best_strategy": null,
+   "cached": false,
+   "candles": null,
+   "config_error": false,
+   "daily_limit_hit": false,
+   "engine_running": false,
+   "equity": 0,
+   "errors": null,
+   "generated_at": "",
+   "issues": [],
+   "kill_switch_active": false,
+   "last_scan_at": null,
+   "mission_met": false,
+   "mission_pct": 0,
+   "mission_target_usd": 0,
+   "owner_chat_set": false,
+   "paper_only": false,
+   "pkt_day": "",
+   "pnl_note": "",
+   "pnl_pct": 0,
+   "pnl_usd": 0,
+   "report_time": "",
+   "scans": null,
+   "send_allowed": false,
+   "signals": 0,
+   "trades_closed": 0,
+   "trades_opened": 0,
+   "wallet_state": {
+    "idle": false,
+    "reason": "",
+    "state": ""
+   },
+   "window_end": "",
+   "window_start": ""
+  },
+  "/api/v4/brain": {
+   "as_of": "",
+   "cached": false,
+   "feed": [],
+   "light": {
+    "color": "",
+    "reason": ""
+   },
+   "mood": "",
+   "paper_only": false,
+   "sentence": "",
+   "state": "",
+   "strategies": {
+    "active": 0,
+    "paused": 0,
+    "shadow": 0,
+    "shadow_new": []
+   },
+   "vitals": {
+    "build": "",
+    "coins_scanned": null,
+    "db_size_mb": null,
+    "engine_running": false,
+    "last_scan": null,
+    "last_scan_raw": null,
+    "memory_mb": 0,
+    "scan_duration_s": null,
+    "scan_errors": null
+   },
+   "wallet": {
+    "cash": 0,
+    "day_pnl": 0,
+    "epoch": 0,
+    "epoch_started": "",
+    "equity": 0,
+    "open_positions": 0,
+    "state_reason": ""
+   }
+  },
+  "/api/v4/chart/btc": {
+   "generated_at": "",
+   "hours": 0,
+   "markers": [],
+   "note": "",
+   "open_trades": [],
+   "paper_only": false,
+   "scan": {
+    "rows": [],
+    "status": "",
+    "ts": null,
+    "vote": ""
+   },
+   "source": "",
+   "symbol": ""
+  },
+  "/api/v4/confidence-display": {
+   "known_auc": 0,
+   "required_auc": 0,
+   "stored_oos_auc": null,
+   "text": "",
+   "visible": false
+  },
+  "/api/v4/daily-reports": {
+   "mission_target_usd": 0,
+   "ok": false,
+   "owner_chat_set": false,
+   "report_time": "",
+   "reports": [],
+   "send_allowed": false
+  },
+  "/api/v4/daily-reports/preview": {
+   "data": {
+    "best_strategy": null,
+    "candles": null,
+    "config_error": false,
+    "daily_limit_hit": false,
+    "engine_running": false,
+    "equity": 0,
+    "errors": null,
+    "generated_at": "",
+    "issues": [],
+    "kill_switch_active": false,
+    "last_scan_at": null,
+    "mission_met": false,
+    "mission_pct": 0,
+    "mission_target_usd": 0,
+    "paper_only": false,
+    "pkt_day": "",
+    "pnl_note": "",
+    "pnl_pct": 0,
+    "pnl_usd": 0,
+    "scans": null,
+    "signals": 0,
+    "trades_closed": 0,
+    "trades_opened": 0,
+    "wallet_state": {
+     "idle": false,
+     "reason": "",
+     "state": ""
+    },
+    "window_end": "",
+    "window_start": ""
+   },
+   "mission_target_usd": 0,
+   "ok": false,
+   "owner_chat_set": false,
+   "report_time": "",
+   "saved": false,
+   "send_allowed": false,
+   "sent": false,
+   "text": ""
+  },
+  "/api/v4/mission": {
+   "btc_buy_hold": {
+    "status": "",
+    "why": ""
+   },
+   "day_utc": "",
+   "history": {
+    "avg_per_day": 0,
+    "best_day": {
+     "day": "",
+     "hit": false,
+     "pnl": 0
+    },
+    "days": [],
+    "days_hit": 0,
+    "days_missed": 0,
+    "month_total": 0,
+    "week_total": 0,
+    "worst_day": {
+     "day": "",
+     "hit": false,
+     "pnl": 0
+    }
+   },
+   "label": "",
+   "paper_only": false,
+   "rules": [],
+   "target_usd": 0,
+   "today": {
+    "day_start_equity": 0,
+    "equity": 0,
+    "net_usd": 0,
+    "pct_of_wallet": 0,
+    "progress_pct": 0,
+    "target_reached": false
+   },
+   "trades_today": [],
+   "truth": ""
+  },
+  "/api/v4/results": {
+   "change_log": [],
+   "edge": {
+    "E1": {
+     "beats_random_pct": 0,
+     "buy_and_hold_pct": 0,
+     "by_fee_level": {
+      "0.04": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "0.075": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "0.1": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      }
+     },
+     "by_regime": {
+      "bear": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "bull": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "sideways": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      }
+     },
+     "config_hash": "",
+     "design": {
+      "exp_r": 0,
+      "pf": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "design_by_regime": {
+      "bear": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "bull": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "sideways": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      }
+     },
+     "less_history_coins": 0,
+     "overall": {
+      "exp_r": 0,
+      "pf": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "random": {
+      "mean_exp_r": 0,
+      "p95_exp_r": 0
+     },
+     "regime_verdict": {
+      "bear": "",
+      "bull": "",
+      "sideways": ""
+     },
+     "verdict": ""
+    },
+    "E2": {
+     "beats_random_pct": 0,
+     "buy_and_hold_pct": 0,
+     "by_fee_level": {
+      "0.04": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "0.075": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "0.1": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      }
+     },
+     "by_regime": {
+      "bear": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "bull": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "sideways": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      }
+     },
+     "config_hash": "",
+     "design": {
+      "exp_r": 0,
+      "pf": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "design_by_regime": {
+      "bear": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "bull": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "sideways": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      }
+     },
+     "less_history_coins": 0,
+     "overall": {
+      "exp_r": 0,
+      "pf": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "random": {
+      "mean_exp_r": 0,
+      "p95_exp_r": 0
+     },
+     "regime_verdict": {
+      "bear": "",
+      "bull": "",
+      "sideways": ""
+     },
+     "verdict": ""
+    },
+    "E3": {
+     "beats_random_pct": 0,
+     "buy_and_hold_pct": 0,
+     "by_fee_level": {
+      "0.04": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "0.075": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "0.1": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      }
+     },
+     "by_regime": {
+      "bear": {
+       "exp_r": 0,
+       "pf": null,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "bull": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "sideways": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      }
+     },
+     "config_hash": "",
+     "design": {
+      "exp_r": 0,
+      "pf": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "design_by_regime": {
+      "bear": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "bull": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      },
+      "sideways": {
+       "exp_r": 0,
+       "pf": 0,
+       "trades": 0,
+       "win_pct": 0
+      }
+     },
+     "less_history_coins": 0,
+     "overall": {
+      "exp_r": 0,
+      "pf": 0,
+      "trades": 0,
+      "win_pct": 0
+     },
+     "random": {
+      "mean_exp_r": 0,
+      "p95_exp_r": 0
+     },
+     "regime_verdict": {
+      "bear": "",
+      "bull": "",
+      "sideways": ""
+     },
+     "verdict": ""
+    }
+   },
+   "lockbox_register": [],
+   "main_cash": {
+    "active": 0,
+    "eligible_strategies": 0,
+    "idle_state": "",
+    "verdicts": {
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    },
+    "why": []
+   },
+   "market_gate": {
+    "reason": "",
+    "state": ""
+   },
+   "min_lockbox_trades": 0,
+   "not_testable": [],
+   "paper_only": false,
+   "strategies": [],
+   "summary": {
+    "bottom": [],
+    "counts": {
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    },
+    "learned": [],
+    "sized": 0,
+    "top": []
+   }
+  },
+  "/api/v5/exit-profiles": {
+   "main_allowed": [],
+   "profiles": {
+    "breakeven_at_1R": {
+     "breakeven": {
+      "at_r": 0
+     }
+    },
+    "cooldown_6_bars": {
+     "cooldown": {
+      "bars": 0
+     }
+    },
+    "min_net_rr_2": {
+     "min_rr": 0,
+     "min_target": false
+    },
+    "none": {},
+    "partial_50_at_1R": {
+     "partial_tp": {
+      "at_r": 0,
+      "fraction": 0
+     }
+    },
+    "time_stop_6_bars": {
+     "time_stop": {
+      "bars": 0,
+      "min_progress_r": 0
+     }
+    },
+    "trail_atr_after_1R": {
+     "trail_atr": {
+      "after_r": 0,
+      "mult": 0
+     }
+    }
+   }
+  },
+  "/api/v5/lab/overview": {
+   "auto": [],
+   "count": 0,
+   "counts": {
+    "auto": 0,
+    "custom": 0,
+    "custom_archived": 0,
+    "main": 0
+   },
+   "custom": [],
+   "disclaimer_en": "",
+   "disclaimer_hi": "",
+   "main": {
+    "cash": 0,
+    "closed_trades": 0,
+    "equity": 0,
+    "exit_profile": "",
+    "explain_en": "",
+    "explain_hi": "",
+    "id": "",
+    "label": "",
+    "name": "",
+    "open_positions": 0,
+    "pnl": 0,
+    "start_balance": 0,
+    "state": "",
+    "state_reason": "",
+    "status": "",
+    "strategies": null,
+    "strategies_note": "",
+    "type": ""
+   },
+   "max_custom": 0,
+   "paper_only": false,
+   "research_note": "",
+   "snapshot_id": null
+  },
+  "/api/v5/lab/strategies": {
+   "note": "",
+   "strategies": []
+  },
+  "/api/v5/wallets": {
+   "count": 0,
+   "lab": [],
+   "main": [],
+   "note": "",
+   "paper_only": false
+  },
+  "/api/v5/whatif/options": {
+   "coins": [],
+   "dataset": {
+    "built_with": "",
+    "note": "",
+    "split_utc": "",
+    "strategies": {
+     "ST-BR4H": {
+      "data_version": "",
+      "frozen_hash": "",
+      "params": {
+       "lookback": 0,
+       "window": 0
+      },
+      "trades": 0
+     },
+     "ST-PB4H": {
+      "data_version": "",
+      "frozen_hash": "",
+      "params": {
+       "dist": 0,
+       "rsi_hi": 0,
+       "rsi_lo": 0
+      },
+      "trades": 0
+     }
+    }
+   },
+   "explain": {
+    "avg_loss_r": "",
+    "avg_win_r": "",
+    "cut": "",
+    "dropped": "",
+    "expectancy_r": "",
+    "max_drawdown_r": "",
+    "net_r": "",
+    "profit_factor": "",
+    "saved": "",
+    "stopped": "",
+    "trades": "",
+    "win_pct": ""
+   },
+   "paper_only": false,
+   "periods": [],
+   "profiles": {
+    "breakeven_at_1R": {
+     "breakeven": {
+      "at_r": 0
+     }
+    },
+    "cooldown_6_bars": {
+     "cooldown": {
+      "bars": 0
+     }
+    },
+    "min_net_rr_2": {
+     "min_rr": 0,
+     "min_target": false
+    },
+    "none": {},
+    "partial_50_at_1R": {
+     "partial_tp": {
+      "at_r": 0,
+      "fraction": 0
+     }
+    },
+    "time_stop_6_bars": {
+     "time_stop": {
+      "bars": 0,
+      "min_progress_r": 0
+     }
+    },
+    "trail_atr_after_1R": {
+     "trail_atr": {
+      "after_r": 0,
+      "mult": 0
+     }
+    }
+   },
+   "rules": [],
+   "strategies": [],
+   "trades": {
+    "design": 0,
+    "lockbox": 0
+   }
+  },
+  "/api/v5/whatif/runs": {
+   "runs": []
+  },
+  "/api/v6/ggm/alerts": {
+   "counts": {},
+   "items": [],
+   "kinds": {
+    "alert": {
+     "en": "",
+     "hi": ""
+    },
+    "breaker": {
+     "en": "",
+     "hi": ""
+    },
+    "data_quality": {
+     "en": "",
+     "hi": ""
+    },
+    "decay": {
+     "en": "",
+     "hi": ""
+    },
+    "execution": {
+     "en": "",
+     "hi": ""
+    },
+    "heartbeat": {
+     "en": "",
+     "hi": ""
+    },
+    "job_error": {
+     "en": "",
+     "hi": ""
+    },
+    "scan_gap": {
+     "en": "",
+     "hi": ""
+    },
+    "tracker_backfill": {
+     "en": "",
+     "hi": ""
+    }
+   },
+   "paper_only": false
+  },
+  "/api/v6/ggm/backup": {
+   "drill_method": "",
+   "last_backup": null,
+   "last_drill": null,
+   "schedule": ""
+  },
+  "/api/v6/ggm/edge": {
+   "custom_lab": {
+    "equity": 0,
+    "pct": null,
+    "pnl": 0,
+    "start": 0
+   },
+   "forward_btc_pct": null,
+   "forward_day": 0,
+   "forward_days_total": 0,
+   "forward_decision_date": "",
+   "forward_return_pct": null,
+   "lab_after_fees_pct": 0,
+   "lab_after_fees_usd": 0,
+   "line": "",
+   "note": "",
+   "paper_only": false,
+   "passing": 0,
+   "scorecard_generated": "",
+   "text_hi": "",
+   "total": 0
+  },
+  "/api/v6/ggm/execution": {
+   "alert": false,
+   "avg_deviation_pp_last20": null,
+   "note": "",
+   "rows": [],
+   "tolerance_pp": 0
+  },
+  "/api/v6/ggm/heatmap": {
+   "after_fees": false,
+   "few_hi": "",
+   "paper_only": false,
+   "rows": []
+  },
+  "/api/v6/ggm/leaderboard": {
+   "after_fees": false,
+   "few_hi": "",
+   "names": {
+    "0113516effdb": "",
+    "04598eaca214": "",
+    "0897eb126593": "",
+    "1be394d92302": "",
+    "1e0a42397286": "",
+    "1f43468bb6af": "",
+    "2d7299c7a197": "",
+    "2f6ff7755c8f": "",
+    "4334392c8c67": "",
+    "433942cfbbe0": "",
+    "45040c58cf5a": "",
+    "480cc42075a4": "",
+    "52c6ab43fd4a": "",
+    "594c16205e7f": "",
+    "59978271c6ce": "",
+    "62e44ad0fa92": "",
+    "6c9dddb14b67": "",
+    "74c3a80238d4": "",
+    "770d68250de1": "",
+    "7775cebf0fd3": "",
+    "7c8a8f40ce2a": "",
+    "86a1e5062c20": "",
+    "86ceac60820b": "",
+    "872544b77a57": "",
+    "87c0c79ac0cb": "",
+    "8a048e8a2224": "",
+    "8d94d5ee403f": "",
+    "96f7cb9100f0": "",
+    "99fbf2454f8a": "",
+    "ST-BR4H": "",
+    "ST-PB4H": "",
+    "b36687e8401a": "",
+    "bddde91aee6d": "",
+    "beab3636067e": "",
+    "c502890cdef2": "",
+    "ca0777badd9f": "",
+    "d781b37694ef": "",
+    "df643d86c987": "",
+    "e25028146948": "",
+    "e2d090ed4ff4": "",
+    "e636f066f17e": "",
+    "eba4cc77ee31": "",
+    "edb442d731aa": "",
+    "f4bfea4e22e0": ""
+   },
+   "note": "",
+   "windows": {
+    "30d": [],
+    "7d": [],
+    "90d": []
+   }
+  },
+  "/api/v6/ggm/paper-vs-live": {
+   "enabled": false,
+   "mode": "",
+   "note": "",
+   "rows": [],
+   "status": ""
+  },
+  "/api/v6/ggm/performance": {
+   "after_fees": false,
+   "btc_available": false,
+   "few_en": "",
+   "few_hi": "",
+   "few_threshold": 0,
+   "generated_utc": "",
+   "paper_only": false,
+   "periods": [],
+   "rows": []
+  },
+  "/api/v6/ggm/prereg": {
+   "defaults": {
+    "costs": "",
+    "data_window": "",
+    "pass_criteria": "",
+    "timeframe": "",
+    "universe": ""
+   },
+   "items": [],
+   "standard_bar": ""
+  },
+  "/api/v6/ggm/ruin": {
+   "median_final_x": 0,
+   "median_max_dd_pct": 0,
+   "n_trades": 0,
+   "note": "",
+   "p5_final_x": 0,
+   "p_dd50_pct": 0,
+   "paths": 0,
+   "risk_pct": 0,
+   "source": "",
+   "worst5_max_dd_pct": 0
+  },
+  "/api/v6/ggm/scoreboard": {
+   "current_month_so_far": {
+    "decisions": [],
+    "forward_btc_pct": null,
+    "forward_day": 0,
+    "forward_month_pct": null,
+    "forward_return_pct": null,
+    "generated_utc": "",
+    "lab_after_fees_total_pct": 0,
+    "lab_month": [],
+    "main_month": {
+     "ret_pct": null,
+     "trades": 0
+    },
+    "month": "",
+    "paper_only": false,
+    "passing": 0,
+    "preregistrations": [],
+    "text": "",
+    "total": 0
+   },
+   "saved": {}
+  },
+  "/api/v6/ggm/scorecard": {
+   "by_timeframe": {
+    "15m": {
+     "avg_fees_pct": 0,
+     "fee_killed": 0,
+     "positive_after": 0,
+     "positive_before": 0,
+     "strategies": 0
+    },
+    "1d": {
+     "avg_fees_pct": 0,
+     "fee_killed": 0,
+     "positive_after": 0,
+     "positive_before": 0,
+     "strategies": 0
+    },
+    "1h": {
+     "avg_fees_pct": 0,
+     "fee_killed": 0,
+     "positive_after": 0,
+     "positive_before": 0,
+     "strategies": 0
+    },
+    "1m": {
+     "avg_fees_pct": 0,
+     "fee_killed": 0,
+     "positive_after": 0,
+     "positive_before": 0,
+     "strategies": 0
+    },
+    "4h": {
+     "avg_fees_pct": 0,
+     "fee_killed": 0,
+     "positive_after": 0,
+     "positive_before": 0,
+     "strategies": 0
+    },
+    "5m": {
+     "avg_fees_pct": 0,
+     "fee_killed": 0,
+     "positive_after": 0,
+     "positive_before": 0,
+     "strategies": 0
+    }
+   },
+   "daily": [],
+   "fee_killers": [],
+   "fee_rule": "",
+   "generated_utc": "",
+   "library": [],
+   "note": "",
+   "passing": 0,
+   "total": 0
+  },
+  "/api/v6/ggm/shadow-real": {
+   "assumption": "",
+   "if_real_total": 0,
+   "note": "",
+   "paper_total": 0,
+   "rows": []
+  },
+  "/api/wallet": {
+   "cash": 0,
+   "closed_trades": 0,
+   "created_at": "",
+   "day_pnl": 0,
+   "day_start_equity": 0,
+   "entries_blocked_today": false,
+   "epoch": 0,
+   "epoch_info": {
+    "archived_epoch1_trades": 0,
+    "epoch": 0,
+    "epoch2_pending": false,
+    "epoch_started_at": ""
+   },
+   "epoch_started_at": "",
+   "equity": 0,
+   "gate_stats": {
+    "entries": 0,
+    "rejected": {},
+    "shadow": {}
+   },
+   "idle": {
+    "idle": false,
+    "reason": "",
+    "state": ""
+   },
+   "journal": [],
+   "label": "",
+   "marks": {},
+   "open": [],
+   "open_positions": 0,
+   "paper_only": false,
+   "paused_strategies": {},
+   "realized_pnl": 0,
+   "reconciliation": {
+    "cash": 0,
+    "equity": 0,
+    "expected_cash": 0,
+    "ok": false,
+    "open_value": 0
+   },
+   "rules": {
+    "auto_pause_dd_contribution_pct": 0,
+    "auto_pause_min_trades": 0,
+    "auto_pause_pf_below": 0,
+    "daily_loss_limit_pct": 0,
+    "dd_recover_margin_pct": 0,
+    "duplicate_window_min": 0,
+    "fee_pct": 0,
+    "long_only": false,
+    "max_open_positions": 0,
+    "max_position_pct": 0,
+    "min_notional_usd": 0,
+    "risk_per_trade_pct": 0,
+    "same_coin_cap": 0,
+    "shock_breadth_move_pct": 0,
+    "shock_breadth_share": 0,
+    "shock_btc_move_pct": 0,
+    "shock_cooldown_min": 0,
+    "slippage_pct": 0,
+    "x01_expiry_s": 0,
+    "x01_max_drift_pct": 0
+   },
+   "start_balance": 0,
+   "wallet": "",
+   "wallet_paused": null
+  },
+  "/api/wallet/equity": {
+   "paper_only": false,
+   "points": [],
+   "start_balance": 0,
+   "wallet": ""
+  }
+ },
+ "skipped": {
+  "/api/backtesting/strategies": 404,
+  "/api/chartlab/view": "timeout (needs live market data; hand-written empty shape in demo_mirror/fixtures/overrides.json)",
+  "/api/g2/ai/analyze": 405,
+  "/api/g2/coins/": 405,
+  "/api/g2/realmoney/approval": 405,
+  "/api/g2/replay/": 404,
+  "/api/guest-links/": 404,
+  "/api/guest-links/revoke-all": 405,
+  "/api/mobile/admin/devices/": 404,
+  "/api/mobile/admin/pair-code": 405,
+  "/api/paper-trading/kill-switch/activate": 405,
+  "/api/paper-trading/kill-switch/deactivate": 405,
+  "/api/paper-trading/start": 405,
+  "/api/paper-trading/stop": 405,
+  "/api/qa-links/": 404,
+  "/api/school/chart": "timeout (needs live market data; hand-written empty shape in demo_mirror/fixtures/overrides.json)",
+  "/api/school/exams/": 404,
+  "/api/school/teacher/mark": 405,
+  "/api/school/teacher/task": "timeout (needs live market data; hand-written empty shape in demo_mirror/fixtures/overrides.json)",
+  "/api/settings/account/password": 405,
+  "/api/settings/account/username": 405,
+  "/api/v4/results/switch/": 405,
+  "/api/v5/lab/wallets": 405,
+  "/api/v5/lab/wallets/": 404,
+  "/api/v5/wallets/": 404,
+  "/api/v5/whatif/run": 405,
+  "/api/v5/whatif/runs/": 404,
+  "/api/v6/ggm": 404,
+  "/api/v6/ggm/benchmarks": 422,
+  "/api/v6/ggm/position-size": 422,
+  "/api/v6/ggm/prereg/": 404,
+  "/api/v6/ggm/replay/": 404,
+  "/api/v6/ggm/restore-drill": 405,
+  "/api/v6/ggm/scoreboard/": 404,
+  "/api/wallet/settings": 405,
+  "/api/wallet/unpause/": 405
+ }
+}
