@@ -1,0 +1,1 @@
+{"ok":true,"data":{"items":[],"lab_paused":{},"autopause_flag":true,"rule":"CUSUM on R per trade vs the backtest expectancy (k=0.5, h=5.0, at least 20 trades). LAB: alert + pause new entries. MAIN: alert only."},"error":null,"ts":"2026-11-20T00:30:00Z"}

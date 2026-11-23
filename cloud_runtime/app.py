@@ -49,6 +49,14 @@ import os
 import threading
 from contextlib import asynccontextmanager
 
+# Day 8: cap glibc malloc arenas at 2 BEFORE any worker thread exists (Linux only, no-op elsewhere; SINDHU_MEMORY_TRIM=0 switches it off).
+# Many threads x many arenas is why identical code measured 389-459 MB on different Cloud instances. See paper_trading/memory_trim.py.
+from paper_trading import memory_trim as _memory_trim
+_memory_trim.cap_arenas()
+# Master plan V2 R6 (P29): count log lines per hour, skip successful GET access lines and websocket open/close noise (errors kept).
+from paper_trading import log_volume as _log_volume
+_log_volume.install()
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
@@ -68,7 +76,10 @@ from sindhu_web.api import project_meta as project_meta_api
 from sindhu_web.api import timeline_compare as timeline_compare_api
 from sindhu_web.api import report_builder as report_builder_api
 from sindhu_web.api import activity as activity_api
-from sindhu_web.api import intelligence as intelligence_api
+from sindhu_web.api import ops_checks as ops_checks_api
+from sindhu_web.api import wallet as wallet_api, private_access_api, brain_v4 as brain_v4_api, results_v4 as results_v4_api, whatif_v5 as whatif_v5_api, wallets_v5 as wallets_v5_api, lab_web as lab_web_api, ggm as ggm_api, mobile_ggm as mobile_ggm_api, school_v6 as school_v6_api, school_cards_v6 as school_cards_v6_api, g2_v7 as g2_v7_api, p13_lab as p13_lab_api, mobile_v1 as mobile_v1_api, mobile_grand as mobile_grand_api, demo_bridge as demo_bridge_api, m1_ops as m1_ops_api, chartlab as chartlab_api
+from sindhu_web.api import summary as summary_api
+from sindhu_web.api import v2_pages as v2_pages_api
 # 2026-09-16 audit: the CEO Control Room (this deployment's default landing
 # page) has a Settings card that reads/writes /api/settings -- never mounted
 # here, so every field showed blank/default values and every Save failed
@@ -100,7 +111,6 @@ APP_VERSION = "5.1-cloud"
 # specifically against endpoints this runner already mounts
 # (paper_trading_api's /api/paper-trading/strategy-overview).
 _CLOUD_NAV_PAGES = [
-    {"id": "how_to_trade", "label": "How to Trade", "enabled": True, "icon": "layers", "group": "Intelligence", "external_url": "/how-to-trade"},
     {"id": "paper_trading", "label": "Paper Trading", "enabled": True, "icon": "wallet", "group": "Paper Trading"},
     {"id": "strategy_overview", "label": "Strategies", "enabled": True, "icon": "layers", "group": "Paper Trading"},
     {"id": "telegram_dashboard", "label": "Telegram Signals", "enabled": True, "icon": "send", "group": "Paper Trading"},
@@ -162,6 +172,10 @@ async def _broadcast_loop():
 
 @asynccontextmanager
 async def _lifespan(app: FastAPI):
+    if os.environ.get('SINDHU_SHARED_PAPER_ENABLED')=='1':
+        # The Codex shared-paper-scanner mode was removed (recovery/clean). The legacy engine, Telegram
+        # delivery and every scheduler below always start; this flag no longer changes anything.
+        log('[cloud-runtime] WARNING SINDHU_SHARED_PAPER_ENABLED is set but ignored: shared mode was removed; starting the legacy engine.')
     if os.environ.get('SINDHU_SAFE_START')=='1':
         with storage.get_conn() as conn:
             conn.execute('SELECT 1').fetchone()
@@ -173,14 +187,25 @@ async def _lifespan(app: FastAPI):
     # -- so this same runner also works for a quick local smoke test
     # against a throwaway SQLite file, with no Postgres server required.
     storage.init_db()
+    from data_engine import db_size_guard
+    db_size_guard.check_and_warn(log)
+    from cloud_runtime import keepalive as _keepalive
+    _keepalive.start_if_configured(log)
+    from paper_trading import signal_ownership as _own, telegram_bot as _tgb
+    for _line in _own.delivery_report(_tgb.load_settings()):
+        log(_line)
 
     # Same "resume only if it was already running" contract as the local
     # app's lifespan (sindhu_web/server.py) -- a fresh deploy or restart
     # never silently leaves the engine off just because nobody was there
     # to flip it back on, but also never force-starts it against the
     # CEO's explicit choice.
-    from paper_trading.engine import resume_engine_on_startup
-    resume_engine_on_startup()
+    from paper_trading import engine_autoresume   # master plan V4 O1: same rules + kill-switch order check + background retry
+    engine_autoresume.resume_on_startup()
+    from paper_trading import ops_watch            # master plan V4 O1/A3: DB latency/size, memory, scan-failure and stale-data alerts
+    ops_watch.start_thread()
+    from paper_trading import m1_watch             # Mobile P1 A: heartbeat, daily checks, alerts, fresh data, weekly backup
+    m1_watch.start_thread()
 
     from paper_trading import telegram_bot as _telegram_bot
     _tg_enabled = _telegram_bot.load_settings().get("master_send_enabled", True)
@@ -199,6 +224,8 @@ async def _lifespan(app: FastAPI):
     # laptop (see sindhu_web/server.py's own lifespan for that side).
     from paper_trading import telegram_commands
     telegram_commands.start_command_polling_thread()
+    from paper_trading import self_check as _self_check
+    _self_check.start_background_self_check()      # master plan A17
 
     # Master Task 3, Phase 2.20: Challenge Mode's achievability-trend
     # snapshots -- Challenge Mode is already fully cloud-reachable (its own
@@ -292,6 +319,8 @@ async def _lifespan(app: FastAPI):
 def create_app():
     app = FastAPI(title="SINDHU Cloud (Lightweight)", lifespan=_lifespan)
 
+    from starlette.middleware.gzip import GZipMiddleware   # master plan C6: app.js 953 KB -> about a quarter on the wire
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
@@ -306,9 +335,29 @@ def create_app():
     async def _token_guard(request: Request, call_next):
         return await token_guard_middleware(request, call_next)
 
+    @app.middleware("http")
+    async def _private_access(request: Request, call_next):         # Prompt 2: entry link, access code, guest role (outside the token guard)
+        from sindhu_web import private_access
+        return await private_access.middleware(request, call_next)
+
+    @app.middleware("http")
+    async def _security_headers(request: Request, call_next):     # master plan V2 LG4 (CSP etc. on every HTML page)
+        from sindhu_web.security import security_headers_middleware
+        return await security_headers_middleware(request, call_next)
+
     # Grand Master Prompt, Phase 3.11: API Monitor -- see sindhu_web/
     # server.py's identical middleware for the reasoning; each deployment
     # tracks its own in-memory counters.
+    @app.middleware("http")
+    async def _security_headers(request: Request, call_next):
+        # Day 4 security review: basic hardening headers on every response (no CSP: the dashboard uses inline scripts/styles).
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "same-origin")
+        response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        return response
+
     @app.middleware("http")
     async def _api_monitor_middleware(request: Request, call_next):
         import time as _time
@@ -324,6 +373,9 @@ def create_app():
         # response never includes a traceback or any internal detail --
         # see cloud_runtime/README.md's security notes.
         log(f"[cloud-runtime] API ERROR on {request.method} {request.url.path}: {exc!r}")
+        from sindhu_web import assets as _err_assets      # master plan V2 PG9: HTML pages get the error page, never a traceback
+        if _err_assets.wants_html(request):
+            return _err_assets.error_page(500)
         return JSONResponse({"detail": "internal error"}, status_code=500)
 
     # Master Task Expansion, Part 6: system_api.router (uptime, CPU/RAM,
@@ -352,8 +404,14 @@ def create_app():
     for router in (paper_trading_api.router, ws.router, auth_api.router, system_api.router, strategy_lifecycle_api.router,
                    risk_department_api.router, memory_core_api.router, dashboard_scores_api.router,
                    project_meta_api.router, timeline_compare_api.router, report_builder_api.router,
-                   activity_api.router, settings_api.router, intelligence_api.router):
+                   activity_api.router, settings_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router, private_access_api.router, brain_v4_api.router, results_v4_api.router, whatif_v5_api.router, wallets_v5_api.router, lab_web_api.router, ggm_api.router, mobile_ggm_api.router, school_v6_api.router, school_cards_v6_api.router, g2_v7_api.router, p13_lab_api.router, mobile_v1_api.router, mobile_grand_api.router, demo_bridge_api.router, m1_ops_api.router, chartlab_api.router):
         app.include_router(router)
+    from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18: owner-only export (behind login)
+    app.include_router(_backup_v3.router)
+    from sindhu_web.api import strategy_corr_api as _strategy_corr_api   # master plan V3 X08
+    app.include_router(_strategy_corr_api.router)
+    from sindhu_web.api import reports_v3 as _reports_v3                 # master plan V3 X20/X16/X11 reports + safety tiles (behind login)
+    app.include_router(_reports_v3.router)
 
     @app.get("/api/token")
     def get_token():
@@ -372,52 +430,60 @@ def create_app():
     def get_home_stub():
         return {"version": APP_VERSION, "system_health": "OK"}
 
-    @app.get("/health")
-    def health_check():
-        """For an external uptime pinger (e.g. cron-job.org) to keep a
-        free-tier host from sleeping the app after ~15 minutes idle.
-        Exempt from the login gate (see sindhu_web/security.py's
-        _LOGIN_EXEMPT_PATHS) so the pinger needs no credentials.
-        Reads two already-computed module-level flags -- no database
-        read, no exchange call -- so this stays a near-zero-cost request
-        an external service can hit every few minutes.
-
-        cloud_mode/live_candles_only are included deliberately: a real
-        deploy once returned "access restricted to the local network" on
-        every request with no way to tell, from the outside, whether that
-        was because SINDHU_CLOUD_MODE genuinely wasn't set on the host or
-        because of some other bug -- this makes that immediately visible
-        without needing dashboard access or a redeploy to check. Neither
-        value is a secret; they're just which mode the process is in.
-
-        db_backend answers the same kind of question for DATABASE_URL:
-        "postgres" means login credentials/sessions and all Paper Trading
-        data genuinely survive a restart; "local_file (ephemeral on most
-        hosts)" means DATABASE_URL isn't set (or isn't reaching this
-        process) and login/trading state will be wiped on the next
-        restart/redeploy/sleep-wake cycle -- the exact bug Part 1 fixed
-        for the Postgres case. No connection string or credential is ever
-        exposed here, only which of the two modes the process picked.
-
-        started_at added after a real incident: a failed Render deploy
-        keeps the PREVIOUS successful process serving traffic, so polling
-        this endpoint for a 200 after a push proves nothing about whether
-        the NEW commit is actually live -- it only proves *some* process
-        is up. started_at is this process's own boot time (same value
-        system.py's record_startup() logs), so comparing it against the
-        push time is what actually distinguishes "new deploy is live" from
-        "old deploy never died"."""
+    def _process_flags():
+        """In-memory flags only (no database, no network): which mode this process runs in and when it started."""
         from data_engine.resample import LIVE_CANDLES_ONLY
         from sindhu_web.security import CLOUD_MODE
         from data_engine import db_backend
         from sindhu_web.api.system import _SERVER_START_ISO
+        try:
+            from paper_trading.engine import engine as _eng
+            engine_running = bool(getattr(_eng, "_running", False))
+        except Exception:
+            engine_running = None
         return {
-            "status": "ok",
+            "version": APP_VERSION,
+            "commit": (os.environ.get("RENDER_GIT_COMMIT") or "")[:7] or None,
+            "engine_running": engine_running,
             "cloud_mode": CLOUD_MODE,
             "live_candles_only": LIVE_CANDLES_ONLY,
             "db_backend": "postgres" if db_backend.IS_POSTGRES else "local_file (ephemeral on most hosts)",
+            # started_at tells a NEW deploy from an old process that kept serving after a failed deploy (compare with the push time)
             "started_at": _SERVER_START_ISO,
         }
+
+    @app.get("/health/details")
+    def health_details():
+        """Login v3: needs a session (it used to be public). Process flags + master plan A17 self-check (no secrets)."""
+        from paper_trading import self_check, ops_watch, engine_autoresume, alert_hooks
+        from sindhu_web import private_access as _pa
+        return {"status": "ok", **_process_flags(), **self_check.details(), **_pa.status_fields(),
+                "ops": {**ops_watch.health_fields(), "watch": ops_watch.status(), "autoresume": engine_autoresume.status(),
+                        "recent_alerts": alert_hooks.recent_ops_alerts()[-10:]}}
+
+    @app.api_route("/health", methods=["GET", "HEAD"])   # Master plan A1/P6: HEAD too (an uptime monitor sending HEAD got 405)
+    async def health_check(request: Request = None):
+        """For the external uptime pinger (keyword "ok") that keeps the free host awake. Public, so since login v3 it says ONLY
+        {"status": "ok"}: mode, commit, start time and the rest moved to /health/details (behind login). No database, no network."""
+        try:   # in-memory only: lets the dashboard / watchdog show whether an external pinger really reaches this service
+            from paper_trading import instance_state
+            instance_state.note_health_ping(request.headers.get("user-agent") if request is not None else None)
+        except Exception:
+            pass
+        # Master plan V4 O1: a signed-in owner also gets engine_running, last scan (UTC + PKT), memory MB, DB latency ms and build
+        # (all from memory: the DB latency is measured by ops_watch every minute). Anonymous callers (the uptime pinger) still get
+        # exactly {"status": "ok"}: no session lookup happens at all without a session cookie.
+        try:
+            from sindhu_web import auth as _auth
+            tok = request.cookies.get(_auth.SESSION_COOKIE) if request is not None else None
+            if tok:
+                from starlette.concurrency import run_in_threadpool
+                if await run_in_threadpool(_auth.is_valid_session, tok):
+                    from paper_trading import ops_watch
+                    return ops_watch.health_fields()
+        except Exception:
+            pass
+        return {"status": "ok"}
 
     app.mount("/static", StaticFiles(directory=_STATIC_DIR), name="static")
 
@@ -426,39 +492,19 @@ def create_app():
         session_token = request.cookies.get(auth.SESSION_COOKIE)
         if auth.is_valid_session(session_token):
             return RedirectResponse(url="/")
-        return FileResponse(os.path.join(_STATIC_DIR, "login.html"))
+        from sindhu_web import assets as _login_assets      # master plan V2 LG1: hashed asset URLs + build tag
+        return _login_assets.html_response("login.html")
 
-    @app.get("/")
-    def index(request: Request):
-        session_token = request.cookies.get(auth.SESSION_COOKIE)
-        if not auth.is_valid_session(session_token):
-            return RedirectResponse(url="/login")
-        index_path = os.path.join(_STATIC_DIR, "index.html")
-        with open(index_path, "r", encoding="utf-8") as f:
-            html = f.read()
-        js_path = os.path.join(_STATIC_DIR, "js", "app.js")
-        css_path = os.path.join(_STATIC_DIR, "css", "app.css")
-        js_v = int(os.path.getmtime(js_path)) if os.path.exists(js_path) else 0
-        css_v = int(os.path.getmtime(css_path)) if os.path.exists(css_path) else 0
-        html = html.replace('/static/js/app.js"', f'/static/js/app.js?v={js_v}"')
-        html = html.replace('/static/css/app.css"', f'/static/css/app.css?v={css_v}"')
-        # app.js's router defaults an empty location.hash to "#home", which
-        # calls endpoints this runner never mounts. Landing straight on
-        # Paper Trading is the one small, cloud-only HTML tweak needed to
-        # avoid that -- done here as a string substitution on the response,
-        # NOT as an edit to the shared index.html file, so the local app's
-        # own default page is completely untouched.
-        html = html.replace(
-            "<body>",
-            "<body><script>if(!location.hash){location.hash='#paper_trading';}</script>",
-            1,
-        )
-        return HTMLResponse(
-            html,
-            headers={"Cache-Control": "no-store, no-cache, must-revalidate", "Pragma": "no-cache"},
-        )
+    # Master plan V2 DS3/PG1: "/" is the new app (static/app2.html), "/legacy" the old dashboard (static/index.html), and
+    # /assets/... the fingerprinted, pre-compressed files (sindhu_web/assets.py).
+    from sindhu_web import assets as _assets
+    _assets.register(app)
+    _assets.register_pages(app, cloud=True)
 
     return app
 
 
 app = create_app()
+
+from sindhu_web.security import drop_uvicorn_server_header as _drop_server_header   # login v3: no "server: uvicorn"
+_drop_server_header()

@@ -1,0 +1,1 @@
+{"ok":true,"data":{"last_backup":null,"last_drill":null,"schedule":"backup weekly (Sunday after 01:00 UTC); restore drill monthly (day 1 after 02:00 UTC)","drill_method":"decompress the latest backup, verify every SHA-256, load each table into a scratch in-memory database and compare row counts; live tables are never touched"},"error":null,"ts":"2026-11-20T00:30:00Z"}

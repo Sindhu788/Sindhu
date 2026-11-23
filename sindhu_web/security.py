@@ -12,7 +12,8 @@ import secrets
 from datetime import datetime, timezone
 
 from fastapi import Request
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse
+from starlette.routing import Match
 
 from data_engine.config import env_flag
 from data_engine.paths import CONFIG_DIR, ensure_folders
@@ -45,13 +46,16 @@ _EXEMPT_PATHS = {"/", "/api/token"}
 # below. A wrong/missing secret there returns 401 before the payload is
 # ever touched -- exempting this one path from the LOGIN gate does not
 # loosen that check at all.
-_LOGIN_EXEMPT_PATHS = {"/login", "/api/auth/status", "/api/auth/setup", "/api/auth/login", "/health",
+# Login v3 (privacy): /health/details and the old public sign-in scene data are NOT here any more (details need a session; the scene
+# endpoint is gone). robots.txt is public and says "Disallow: /".
+_LOGIN_EXEMPT_PATHS = {"/login", "/api/auth/status", "/api/auth/setup", "/api/auth/login", "/api/auth/csrf", "/health", "/robots.txt",
                         "/api/paper-trading/strategy-sync/push",
                         # Master Task Expansion, Part 2: the LOCAL machine's cloud-aware
                         # auto-stop scheduler polls this from outside any browser session,
                         # same reasoning as strategy-sync/push above -- gated by the SAME
                         # X-Sindhu-Sync-Secret header/secret instead of a login session.
                         "/api/paper-trading/cloud-status-for-auto-stop",
+                        "/api/ops/settings-snapshot-sync",
                         # Phase 7 Item 25: the LOCAL machine's dashboard-load sync health
                         # check fetches this to diff against its own strategy library --
                         # same X-Sindhu-Sync-Secret gate as strategy-sync/push above, no
@@ -142,6 +146,28 @@ def get_or_create_token():
     return token
 
 
+from starlette.concurrency import run_in_threadpool
+
+
+def _matches_any_route(request) -> bool:
+    """True when some route or mount of the app matches this path (any method). Pure in-memory regex matching, no I/O.
+    If the app's routes cannot be read (unusual test setups), fail open: treat the path as known so nothing is newly blocked."""
+    app = request.scope.get("app")
+    routes = getattr(getattr(app, "router", None), "routes", None)
+    if not routes:
+        return True
+    scope = dict(request.scope)
+    scope["method"] = "GET"
+    try:
+        for route in routes:
+            match, _ = route.matches(scope)
+            if match != Match.NONE:
+                return True
+    except Exception:
+        return True
+    return False
+
+
 async def token_guard_middleware(request: Request, call_next):
     path = request.url.path
 
@@ -156,12 +182,24 @@ async def token_guard_middleware(request: Request, call_next):
     # the login gate further down) -- it reveals nothing sensitive (no
     # trading data, no settings, not even whether an account exists), so
     # bypassing the LAN check for it unconditionally costs nothing.
-    if path == "/health":
+    if path in ("/health", "/robots.txt"):     # login v3: /health only says {"status": "ok"}; /health/details needs a session
+        return await call_next(request)
+
+    # Master plan A1/S2: a path that matches NO route (bot probes such as /wp-admin, /order, /contact) gets a tiny 404 right here,
+    # before the session lookup below. That lookup is a database call: on Cloud every probe used to cost one (and a thread waiting
+    # on a slow database), only to end in a redirect to /login. Known routes behave exactly as before.
+    if not _matches_any_route(request):                  # login v3: the same plain 404 for everyone, no page, no framework text
+        return PlainTextResponse("Not found", status_code=404, headers={"Cache-Control": "no-store"})
+
+    if request.scope.get("sx_guest_ok"):         # Prompt 2: private_access.middleware already vetted this read-only guest request
         return await call_next(request)
 
     client_host = request.client.host if request.client else None
     if not _is_lan_client(client_host):
         return JSONResponse({"detail": "access restricted to the local network"}, status_code=403)
+
+    if request.scope.get("sx_mobile"):           # Mobile P1: set only by private_access for /api/mobile/v1/*, /internal/*, /api/demo-bridge/*, /privacy
+        return await call_next(request)          # (each of those routes checks its own bearer token / cron secret / is public)
 
     # Master Task 2, Part 5: the login gate. Unlike the token check below
     # (which only ever guarded state-changing requests), this applies to
@@ -173,9 +211,17 @@ async def token_guard_middleware(request: Request, call_next):
     # just decided one layer up. Static files stay reachable (app.js/
     # app.css are code, not data -- serving them pre-login leaks nothing,
     # and the login page needs this same static mount available too).
-    if path != "/" and path not in _LOGIN_EXEMPT_PATHS and not path.startswith("/static"):
+    # Login v3 (privacy): static files are no longer all public -- only the few the sign-in/error pages use (assets.PUBLIC_FILES).
+    # Any other /static or /assets file needs a session; without one it is a plain 404, so the app's code cannot be read from outside.
+    if path.startswith("/static") or path.startswith("/assets/"):
+        from sindhu_web import assets as _a
+        if not _a.is_public(path) and not await run_in_threadpool(auth.is_valid_session, request.cookies.get(auth.SESSION_COOKIE)):
+            return PlainTextResponse("Not found", status_code=404, headers={"Cache-Control": "no-store"})
+    elif path != "/" and path not in _LOGIN_EXEMPT_PATHS:
         session_token = request.cookies.get(auth.SESSION_COOKIE)
-        if not auth.is_valid_session(session_token):
+        # Blocking DB lookup: run it in the thread pool. Called directly it froze the WHOLE event loop (so /health too) whenever the
+        # database was slow or waking up (Day 4 finding).
+        if not await run_in_threadpool(auth.is_valid_session, session_token):
             if request.method in _SAFE_METHODS and not path.startswith("/api/") and not path.startswith("/ws"):
                 return RedirectResponse(url="/login")
             return JSONResponse({"detail": "login required"}, status_code=401)
@@ -185,8 +231,66 @@ async def token_guard_middleware(request: Request, call_next):
             or path.startswith("/static") or path.startswith("/ws"):
         return await call_next(request)
 
-    expected = get_or_create_token()
+    expected = await run_in_threadpool(get_or_create_token)
     provided = request.headers.get("x-sindhu-token")
     if provided != expected:
         return JSONResponse({"detail": "missing or invalid X-Sindhu-Token header"}, status_code=401)
     return await call_next(request)
+
+
+# ---- master plan V2 LG4: security headers on every HTML response (and nosniff everywhere)
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
+       "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
+# Master plan V4 U6: only the signed-in app page ("/", served after the login check) may also open the exchanges' PUBLIC market-data
+# feeds, so the live chart's browser connects to them directly (the server is not loaded). Read-only public data, no keys. The
+# sign-in page and every other HTML response keep connect-src 'self' (no exchange name on the public page).
+MARKET_FEEDS = ("https://data-api.binance.vision https://api.binance.com wss://data-stream.binance.vision wss://stream.binance.com "
+                "https://www.okx.com wss://ws.okx.com:8443")
+CSP_APP = CSP.replace("connect-src 'self';", "connect-src 'self' " + MARKET_FEEDS + ";")
+_HTML_HEADERS = {"Content-Security-Policy": CSP, "Referrer-Policy": "strict-origin-when-cross-origin",
+                 "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()", "X-Frame-Options": "DENY"}
+
+
+async def security_headers_middleware(request, call_next):
+    response = await call_next(request)
+    try:
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        # Prompt 2 P2-2: never indexed, cached or referred, on EVERY response (pages, API, errors, redirects)
+        response.headers["X-Robots-Tag"] = "noindex, nofollow, noarchive, nosnippet"
+        if response.headers.get("content-type", "").startswith("text/html"):
+            response.headers["Cache-Control"] = "no-store"          # pages are never kept by a browser or proxy
+        else:
+            response.headers.setdefault("Cache-Control", "no-store")
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        if response.headers.get("content-type", "").startswith("text/html"):
+            app_page = request.url.path == "/" and response.status_code == 200
+            for k, v in _HTML_HEADERS.items():
+                response.headers.setdefault(k, CSP_APP if app_page and k == "Content-Security-Policy" else v)
+    except Exception:
+        pass
+    return response
+
+
+def drop_uvicorn_server_header():
+    """Login v3 (privacy): remove uvicorn's default "server: uvicorn" response header without changing the start command.
+    Called at module level by the app modules, i.e. while uvicorn's Config.load() is importing the app: the headers are already
+    computed in that frame's Config, and uvicorn re-reads config.encoded_headers on every tick, so editing them here is enough.
+    The start command can also say --no-server-header (render.yaml / Procfile); this covers a dashboard command without it.
+    Returns True when a Config was found (False under tests / other servers: nothing to do)."""
+    try:
+        import sys
+        mod = sys.modules.get("uvicorn.config")        # no import here: only act when uvicorn itself is loading this app
+        if mod is None:
+            return False
+        f = sys._getframe(1)
+        while f is not None:
+            cfg = f.f_locals.get("self")
+            if isinstance(cfg, mod.Config):
+                cfg.server_header = False
+                cfg.encoded_headers = [h for h in getattr(cfg, "encoded_headers", []) if h[0] != b"server"]
+                return True
+            f = f.f_back
+    except Exception:
+        pass
+    return False

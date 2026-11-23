@@ -1,0 +1,867 @@
+{
+  "@@locale": "en",
+  "appName": "SINDHU",
+  "tagline": "Paper-trading research. Read only.",
+  "paperOnly": "Paper only: no real money, no orders.",
+  "navHome": "Home",
+  "navWallets": "Wallets",
+  "navResults": "Results",
+  "navLab": "Lab",
+  "navMore": "More",
+  "waking": "Waking the server...",
+  "wakingHelp": "The free server sleeps when nobody uses it. This can take up to 90 seconds.",
+  "wakingProgress": "{seconds} of {max} seconds",
+  "@wakingProgress": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "retry": "Try again",
+  "refresh": "Refresh",
+  "lastUpdated": "Last updated {time}",
+  "@lastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineBanner": "Offline: showing saved data",
+  "staleBanner": "Saved data, may be old",
+  "errNetwork": "Server not reachable. Check the internet and try again.",
+  "errServer": "The server had a problem. Try again in a minute.",
+  "errAuth": "This phone is no longer paired. Pair it again.",
+  "errRate": "Too many requests. Wait a moment.",
+  "errLocked": "Too many wrong tries from this network. Wait 15 minutes.",
+  "errUnknown": "Something went wrong. Try again.",
+  "empty": "Nothing here yet.",
+  "warming": "Preparing this screen on the server. It refreshes by itself.",
+  "pairTitle": "Pair this phone",
+  "pairHelp": "On the web dashboard open Settings > Mobile app, press \"Pair mobile app\" and type the 6-digit code here. It works once, for 5 minutes.",
+  "pairDeviceName": "Phone name",
+  "pairButton": "Pair",
+  "pairWrong": "Code is wrong, used or expired. Make a new one on the web.",
+  "pairLocked": "Too many wrong codes. Wait 15 minutes, then make a new code.",
+  "pairSuccess": "Paired",
+  "homeTitle": "SINDHU brain",
+  "homeState": "System state",
+  "homeRegime": "Market gate",
+  "homeIdle": "Why no trades",
+  "homeEquity": "MAIN equity",
+  "homeOpen": "Open positions",
+  "homeDayPnl": "Today P&L",
+  "homeLastScan": "Last scan",
+  "homeAlerts": "Open alerts",
+  "homeStrategies": "Strategies",
+  "homeStrategiesValue": "{active} active · {shadow} shadow · {paused} paused",
+  "@homeStrategiesValue": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "shadow": {
+        "type": "int"
+      },
+      "paused": {
+        "type": "int"
+      }
+    }
+  },
+  "homeFeed": "Latest events",
+  "engineRunning": "Engine running",
+  "engineStopped": "Engine stopped",
+  "walletsTitle": "Wallets",
+  "walletMain": "MAIN (trusted rules)",
+  "walletLab": "LAB (experiments)",
+  "walletCash": "Cash",
+  "walletEquity": "Equity",
+  "walletPnl": "P&L",
+  "walletOpenClosed": "{open} open · {closed} closed",
+  "@walletOpenClosed": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "closed": {
+        "type": "int"
+      }
+    }
+  },
+  "walletEpoch": "Epoch {epoch}",
+  "@walletEpoch": {
+    "placeholders": {
+      "epoch": {
+        "type": "int"
+      }
+    }
+  },
+  "walletEquityCurve": "Equity curve",
+  "walletStats": "Stats",
+  "walletWinPct": "Win %",
+  "walletPf": "Profit factor",
+  "walletMaxDd": "Max drawdown",
+  "walletNetPnl": "Net P&L",
+  "walletOpenPositions": "Open positions",
+  "walletHistory": "Closed history",
+  "walletWhyNot": "Why signals were not taken",
+  "journalTitle": "Journal",
+  "journalAll": "All",
+  "journalEvent": "Event",
+  "journalWallet": "Wallet",
+  "journalDate": "Date",
+  "journalClear": "Clear",
+  "journalWindow": "Latest 500 events",
+  "posEntry": "Entry",
+  "posExit": "Exit",
+  "posStop": "Stop",
+  "posTarget": "Target",
+  "posReason": "Reason",
+  "posGates": "Gates",
+  "posStatus": "Status",
+  "posSide": "Side",
+  "posTime": "Time (UTC)",
+  "resultsTitle": "Results",
+  "resultsWhyCash": "Why MAIN stays in cash",
+  "resultsVerdicts": "Verdicts",
+  "resultsGroups": "Strategy groups",
+  "resultsBest": "Best",
+  "resultsWorst": "Worst",
+  "resultsNames": "Name ↔ Code",
+  "resultsCount": "{count} strategies",
+  "@resultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsLockbox": "Lockbox tries",
+  "resultsEligible": "MAIN eligible",
+  "source": "Source: {name}",
+  "@source": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupActive": "Active",
+  "groupShadow": "Shadow (watched, no money)",
+  "groupInactive": "Off",
+  "groupPaused": "Paused",
+  "labTitle": "Portfolio Lab",
+  "labSub": "S-A-vt shadow tracker vs BTC buy-and-hold (record only)",
+  "labDays": "Days recorded",
+  "labInMarket": "In market",
+  "labDecision": "Decision date",
+  "labCountdown": "{days} days left",
+  "@labCountdown": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "labEquity": "Equity: $1,000 accounts",
+  "labDrawdown": "Drawdown %",
+  "labBackfilled": "Backfilled days",
+  "labCaveatTitle": "Honest note",
+  "labCaveat": "S-A-vt is mostly in cash while BTC is below its 200-day average. This test checks that the machine records correctly every day; it does not prove an edge yet. Judge only on the decision date, no tuning before.",
+  "labRobust": "P13 validation",
+  "labAccount": "Account",
+  "labNone": "none",
+  "schoolTitle": "School",
+  "schoolUnits": "Units",
+  "schoolToday": "Today's lesson",
+  "schoolTrades": "Trades",
+  "schoolWin": "Win %",
+  "schoolPf": "Profit factor",
+  "schoolExp": "Expectancy (R)",
+  "schoolRandom": "Better than random entries",
+  "schoolPrice": "Price (closed candles)",
+  "healthTitle": "System health",
+  "healthHeartbeat": "Heartbeat",
+  "healthTracker": "Last tracker record",
+  "healthBackup": "Last backup",
+  "healthFresh": "Fresh data (last candle)",
+  "healthCommit": "Server version",
+  "healthCron": "Keep-awake cron",
+  "healthChecks": "Checks",
+  "healthOk": "OK",
+  "healthProblem": "Problem",
+  "alertsTitle": "Alerts",
+  "alertsOpen": "Open",
+  "alertsResolved": "Fixed",
+  "alertsNone": "No alerts. All quiet.",
+  "journalMenu": "Journal",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsLangEn": "English",
+  "settingsLangHi": "Hinglish",
+  "settingsTheme": "Theme",
+  "settingsThemeDark": "Dark",
+  "settingsThemeLight": "Light",
+  "settingsThemeSystem": "Auto",
+  "settingsDevice": "This phone",
+  "settingsPairedSince": "Paired since",
+  "settingsUnpair": "Unpair this phone",
+  "settingsUnpairConfirm": "Unpair? You will need a new code from the web to pair again.",
+  "settingsPrivacy": "Privacy policy",
+  "settingsVersion": "App version",
+  "settingsCommit": "Server version",
+  "settingsCopyDiag": "Copy diagnostics",
+  "settingsCopied": "Copied (no secrets inside)",
+  "settingsSecure": "Block screenshots",
+  "settingsSecureHelp": "Hides the app in screenshots and the recent-apps view.",
+  "cancel": "Cancel",
+  "aboutTitle": "About",
+  "aboutBody": "SINDHU is a private research app. It shows paper-trading (simulated) results from the owner's own server. It cannot trade, holds no money and gives no financial advice.",
+  "aboutPublisher": "SINDHU Intelligent Systems",
+  "aboutLicenses": "Open-source licenses",
+  "moreTitle": "More",
+  "chartRange7d": "7D",
+  "chartRange1m": "1M",
+  "chartRange3m": "3M",
+  "chartRangeAll": "ALL",
+  "chartSummary": "{name}: {count} points, latest {last}, lowest {min}, highest {max}",
+  "@chartSummary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "last": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "demo": "DEMO DATA (synthetic)",
+  "errForbidden": "Not allowed. Nothing was changed.",
+  "labwEntry": "5 LAB research wallets",
+  "labwEntrySub": "Strategies grouped by past backtest results (paper, research only)",
+  "labwTitle": "LAB wallets",
+  "labwDisclaimer": "Research only. These groups describe past backtests; they are not evidence of future edge. Most tested strategies failed robustness checks.",
+  "labwActive": "Active",
+  "labwPaused": "Paused",
+  "labwEmpty": "Empty",
+  "labwNoEligible": "No eligible strategy",
+  "labwMembers": "{n} strategies",
+  "@labwMembers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "labwEquity": "Paper equity",
+  "labwPnl": "P&L",
+  "labwOpen": "Open positions",
+  "labwOverlap": "Strategies in more than one wallet",
+  "labwIneligible": "Not eligible (under 50 backtest trades)",
+  "labwSnapshot": "Frozen snapshot",
+  "labwMembersTitle": "Members",
+  "labwEquityTitle": "Paper equity curve",
+  "labwEquityWaiting": "The curve starts after the first hourly points are recorded.",
+  "labwWin": "Backtest win {v}",
+  "@labwWin": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "labwTrades": "{n} backtest trades",
+  "@labwTrades": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "labwNet": "Net {v} R",
+  "@labwNet": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "labwPaper": "Paper: {n} trades, {pnl}",
+  "@labwPaper": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "pnl": {
+        "type": "String"
+      }
+    }
+  },
+  "labwSignalLive": "Live signal from the research engine",
+  "labwSignalPaused": "Paused in the research engine (no new signals now)",
+  "labwSignalNone": "Backtest only: no live signal source",
+  "labwPause": "Pause new entries",
+  "labwResume": "Resume",
+  "labwPauseTitle": "Pause {id}?",
+  "@labwPauseTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "labwResumeTitle": "Resume {id}?",
+  "@labwResumeTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "labwPauseBody": "This wallet will not open new paper positions. Open positions still close normally. MAIN and its forward test are not touched.",
+  "labwResumeBody": "This wallet will mirror new research signals again. Paper only.",
+  "labwPausedOk": "{id} paused.",
+  "@labwPausedOk": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "labwResumedOk": "{id} running again.",
+  "@labwResumedOk": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "labwTradesTitle": "Closed paper trades",
+  "labwNoTrades": "No closed paper trades yet.",
+  "labwLoadMore": "Load more",
+  "controlFailed": "Not done: {why}",
+  "@controlFailed": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "lockTitle": "Enter your PIN",
+  "lockSubtitle": "SINDHU is locked",
+  "lockDigits": "{n} of {total} digits entered",
+  "@lockDigits": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockBackspace": "Delete last digit",
+  "lockLockedOut": "Too many wrong PINs. Try again in {time}.",
+  "@lockLockedOut": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lockUseBiometric": "Use fingerprint",
+  "lockBiometricReason": "Unlock SINDHU",
+  "lockWrong": "Wrong PIN. {left} tries left before a pause.",
+  "@lockWrong": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "lockSetTitle": "Choose a 6-digit PIN",
+  "lockConfirmTitle": "Type the PIN again",
+  "lockSetHelp": "The PIN stays on this phone only (stored as a hash). Do not use your bank PIN.",
+  "lockMismatch": "The two PINs were different. Start again.",
+  "lockNeedPin": "Set an app PIN first (Settings).",
+  "lockConfirmOwner": "Confirm it is you",
+  "lockConfirmOwnerHelp": "Owner actions always need a fresh PIN or fingerprint.",
+  "lockPinChanged": "PIN changed.",
+  "lockSettingsTitle": "App lock",
+  "lockSettingsHelp": "Locks when the app starts and after 60 seconds in the background. Works offline.",
+  "lockChangePin": "Change PIN",
+  "lockBiometric": "Fingerprint unlock",
+  "lockBiometricHelp": "Optional. The PIN always works too.",
+  "lockBiometricMissing": "No fingerprint is set up on this phone.",
+  "lockNow": "Lock now",
+  "lockAuto": "Auto-lock",
+  "lockAutoValue": "after {s} s in background",
+  "@lockAutoValue": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "updateTitle": "Updates",
+  "updateThis": "This app",
+  "updateLatest": "Latest",
+  "updateChecked": "Last checked",
+  "updateNone": "You have the latest version.",
+  "updateAvailable": "Update available: {latest} (you have {current}). See INSTALL_ON_PHONE.",
+  "@updateAvailable": {
+    "placeholders": {
+      "latest": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDismiss": "Hide",
+  "updateCheckNow": "Check for updates",
+  "updateNeededTitle": "Update needed",
+  "updateNeededBody": "This app ({current}) is older than the oldest supported version ({min}). Install version {latest} from the release folder.",
+  "@updateNeededBody": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "latest": {
+        "type": "String"
+      }
+    }
+  },
+  "pushTitle": "Push notifications",
+  "pushOff": "Off. Needs the owner Firebase setup first (OWNER_TODO). Telegram alerts keep working.",
+  "pushOn": "On: health alerts and the daily 08:00 PKT All OK.",
+  "gAlarm": "ALARM",
+  "gAlertSettings": "Quiet hours & alerts",
+  "gAll": "All",
+  "gAvgCorr": "Average correlation",
+  "gBackup": "Backup status",
+  "gBreakers": "Circuit breakers",
+  "gBtcMaxDd": "BTC max drawdown",
+  "gBtcReturn": "BTC buy-and-hold",
+  "gChanges": "What changed?",
+  "gCommit": "Code commit",
+  "gCompare": "Compare",
+  "gCompareSub": "Two wallets or strategies side by side",
+  "gConfigId": "Config id",
+  "gDaily": "Daily",
+  "gDailyStop": "daily stop",
+  "gDataAlerts": "Price-data alerts",
+  "gDataOk": "Price data looks healthy.",
+  "gDataQuality": "Data quality",
+  "gDd": "DD",
+  "gDecay": "Decay monitor",
+  "gDecayAlerts": "Decay alerts",
+  "gDecayNone": "No strategy has enough paper trades to judge yet.",
+  "gEdit": "Edit",
+  "gEmergencyOn": "LAB emergency stop is ON: no new LAB entries.",
+  "gEquityCurve": "Equity curve (backtest, after costs)",
+  "gExpertHelp": "Show every section on Home (strategies, latest events, all traffic lights).",
+  "gExpertMode": "Expert mode",
+  "gExportCsv": "CSV",
+  "gExportFailed": "Export failed. Try again.",
+  "gExportPdf": "PDF",
+  "gFavHint": "Pin the screens you use most (Edit).",
+  "gFavourites": "Favourites",
+  "gFeeDrag": "Fee drag",
+  "gFolds": "Walk-forward folds",
+  "gForward": "S-A-vt forward test",
+  "gForwardEarly": "The forward test has just started; the chart appears after a few days.",
+  "gForwardSub": "Days left, equity and drawdown vs BTC",
+  "gForwardTrades": "Forward paper trades",
+  "gFrom": "From",
+  "gFrozenSettings": "Frozen settings",
+  "gGlossary": "Glossary (School mode)",
+  "gGrossNet": "Gross / net (R4 costs)",
+  "gHealthCard": "Strategy health card",
+  "gHealthCards": "Strategy health cards",
+  "gHealthCardsSub": "Verdict, why, DSR, fee drag for every strategy",
+  "gHelp": "Help & FAQ",
+  "gHelpOffline": "This help works offline.",
+  "gIntegrity": "Research integrity",
+  "gIntegritySub": "42 strategies through DSR, PBO, walk-forward and strict costs",
+  "gLabDailyLoss": "LAB daily loss limit",
+  "gLastBackup": "Last backup",
+  "gLastDrill": "Last restore drill",
+  "gLastTrades": "Last backtest trades",
+  "gLedger": "Experiments ledger",
+  "gLedgerIds": "Ledger rows",
+  "gLedgerSub": "Every research run with commit, config, data window, costs",
+  "gLibraryPbo": "Library PBO",
+  "gListen": "Listen",
+  "gMaxDd": "Max drawdown",
+  "gNext": "Next",
+  "gNextSlide": "Next",
+  "gNo": "No",
+  "gNoChanges": "Nothing changed since your last visit.",
+  "gNoResults": "No results.",
+  "gNotYet": "not yet",
+  "gNote": "Note",
+  "gOff": "Off",
+  "gOk": "OK",
+  "gOpenCard": "Open health card",
+  "gPlainSummary": "Plain summary",
+  "gPortfolio": "Portfolio risk (shadow)",
+  "gPrereg": "Pre-registered S43 / S44",
+  "gPreregSub": "Rules written before the data was run; one run each",
+  "gPrev": "Previous",
+  "gQuietHours": "Quiet hours (PKT)",
+  "gQuietNote": "During quiet hours research alerts wait and arrive together afterwards. MAIN's own safety alerts are not affected.",
+  "gReadOnly": "Read-only. Nothing here changes a strategy, MAIN or LAB.",
+  "gReadiness": "Live-readiness scorecard",
+  "gReadinessSub": "Checklist per strategy; never enables real money",
+  "gReasons": "reasons",
+  "gRecords": "Tracker records",
+  "gReportOnly": "Report only: no verdict, config, MAIN or LAB row was changed.",
+  "gResearchHub": "Research hub",
+  "gResearchHubSub": "Integrity, pre-registered tests, forward test, readiness, risk",
+  "gResearchOnly": "Research only. Paper trading, no real money.",
+  "gRetries": "Retry attempts",
+  "gReturn": "S-A-vt return",
+  "gRisk": "Risk & monitoring",
+  "gRiskSub": "Breakers, decay, weather, portfolio, data",
+  "gS43": "S43 relative-strength rotation",
+  "gS44": "S44 dip-in-uptrend",
+  "gSave": "Save",
+  "gSearch": "Search",
+  "gSearchHelp": "Search strategies, wallets, trades, screens, glossary and help.",
+  "gSearchHint": "Search...",
+  "gSeed": "Seed",
+  "gShadow": "shadow",
+  "gShowExpert": "Show more (expert mode)",
+  "gSignals": "Market data signals (research)",
+  "gSize": "Size",
+  "gSkip": "Skip",
+  "gStart": "Start",
+  "gStop": "Stop",
+  "gSummary": "Daily / weekly summary",
+  "gSurvivorship": "Survivorship risk",
+  "gTables": "Tables checked",
+  "gTo": "To",
+  "gToday": "Aaj ka haal",
+  "gTour1T": "Welcome to SINDHU",
+  "gTour1B": "A paper-trading research system. It watches, tests and learns. No real money, no orders.",
+  "gTour2T": "Wallets",
+  "gTour2B": "MAIN is the strict paper wallet. LAB wallets group old strategies for research.",
+  "gTour3T": "Research you can trust",
+  "gTour3B": "Rules are written down before tests. Luck and overfitting are measured. Failures are shown plainly.",
+  "gTour4T": "The forward test",
+  "gTour4B": "S-A-vt runs on new days until 2027-02-15. Home shows the days left.",
+  "gTour5T": "Your phone, your lock",
+  "gTour5B": "Set a PIN in Settings. Tap ? next to any number to see what it means.",
+  "gTourAgain": "Show the tour again",
+  "gTrades": "Trades",
+  "gTrials": "Trials counted",
+  "gVoiceUnavailable": "Voice is not available on this phone.",
+  "gVsBtc": "S-A-vt vs BTC buy-and-hold",
+  "gWeather": "Market weather",
+  "gWeekly": "Weekly",
+  "gWf70": "Positive in 70 %+ of folds",
+  "gWfPositive": "Positive folds",
+  "gWhen": "When",
+  "gWindow": "Data window",
+  "gYes": "Yes",
+  "gExplain": "What is this?",
+  "gIntegrityLine": "{pass} of {n} strategies pass the luck test (DSR). After strict costs {net} are net positive; before costs {gross} were positive.",
+  "@gIntegrityLine": {
+    "placeholders": {
+      "pass": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      },
+      "net": {
+        "type": "int"
+      },
+      "gross": {
+        "type": "int"
+      }
+    }
+  },
+  "gPreregIntro": "Both strategies were written down (commit {commit}) before any data was run. One run each. Results are shown as they came out.",
+  "@gPreregIntro": {
+    "placeholders": {
+      "commit": {
+        "type": "String"
+      }
+    }
+  },
+  "gDaysLeft": "{n} days left",
+  "@gDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gDecision": "Decision date {date}",
+  "@gDecision": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gReadyCount": "{ready} of {total} READY",
+  "@gReadyCount": {
+    "placeholders": {
+      "ready": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gWouldDo": "Would trigger (shadow only): {what}",
+  "@gWouldDo": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "gChangesSince": "Since {time}",
+  "@gChangesSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "gQuietRange": "{start}:00 to {end}:00 PKT",
+  "@gQuietRange": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "zEdgeTitle": "Edge status",
+  "zPass": "Pass strategies",
+  "zForwardDay": "Forward test: day {day}/{total}",
+  "@zForwardDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "zLabAfterFees": "LAB (after fees)",
+  "zVsBtc": "vs BTC {v}",
+  "@zVsBtc": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "zPerfTitle": "Performance (after fees)",
+  "zToday": "Today",
+  "zYesterday": "Yesterday",
+  "z7d": "7 days",
+  "z15d": "15 days",
+  "z1m": "1 month",
+  "zFew": "Too little data: not reliable",
+  "zSeparate": "MAIN, LAB and the forward test are always separate. All numbers after fees. Paper only.",
+  "zTradesLine": "{n} trades · win {win} · RR {rr} · PF {pf}",
+  "@zTradesLine": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "win": {
+        "type": "String"
+      },
+      "rr": {
+        "type": "String"
+      },
+      "pf": {
+        "type": "String"
+      }
+    }
+  },
+  "zPrevDelta": "{d} vs previous period",
+  "@zPrevDelta": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "zPerWallet": "Each LAB wallet",
+  "zScorecard": "Scorecard",
+  "zScorecardSub": "Every strategy before and after fees (report only)",
+  "zScorecardNote": "Report only: this never changes MAIN.",
+  "zPassOf": "Pass: {p} / {t}",
+  "@zPassOf": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      },
+      "t": {
+        "type": "int"
+      }
+    }
+  },
+  "zDailyGroup": "Daily allocation (S-A-vt, S43, S44)",
+  "zLibraryGroup": "42 library strategies",
+  "zBeforeAfter": "before {b} → after {a}",
+  "@zBeforeAfter": {
+    "placeholders": {
+      "b": {
+        "type": "String"
+      },
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "zFeeKillers": "Fee-killers",
+  "zFeeKillersSub": "Positive before fees, negative after",
+  "zLeaderboard": "Leaderboard",
+  "zLeaderboardSub": "Paper trades 7 / 30 / 90 days (not advice)",
+  "zNotAdvice": "What happened in paper trading. Not a recommendation.",
+  "zHeatmap": "Monthly heatmap",
+  "zHeatmapSub": "Each wallet's month after fees, streaks",
+  "zStreaks": "Longest win {w} · loss {l}",
+  "@zStreaks": {
+    "placeholders": {
+      "w": {
+        "type": "int"
+      },
+      "l": {
+        "type": "int"
+      }
+    }
+  },
+  "zAlertsTitle": "Alerts & Errors",
+  "zAlertsSub": "Alerts, errors, catch-ups, decay, breakers",
+  "zAll": "All",
+  "zReplay": "Trade replay",
+  "zEntry": "Entry",
+  "zExit": "Exit",
+  "zStopTarget": "Stop / target",
+  "zWhyOpen": "Why opened",
+  "zWhyClose": "Why closed",
+  "zNoCandles": "No candles from the exchange; trade details below.",
+  "zCustomLab": "Custom LAB wallets",
+  "zCustomLabSub": "Your own experiment wallets (paper)",
+  "zNoCustom": "No custom LAB wallet yet.",
+  "zNewLab": "New LAB wallet",
+  "zLabWarning": "LAB = experiment. These strategies did not pass validation. Results prove nothing. MAIN is not affected.",
+  "zName": "Name (3-40: letters, numbers, - _)",
+  "zBalance": "Starting balance (USD, paper, 10-10000)",
+  "zPickStrategies": "Strategies ({n} chosen)",
+  "@zPickStrategies": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "zSearch": "Search strategies",
+  "zCreate": "Create LAB wallet",
+  "zCreateConfirm": "Create {name} with {bal} USD (paper) and {n} strategies?",
+  "@zCreateConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "bal": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "zCreated": "LAB wallet created.",
+  "zErrName": "Name: 3-40 letters, numbers, - or _ (no spaces, not MAIN / LAB-1..5).",
+  "zErrBalance": "Starting balance must be 10-10000 USD.",
+  "zErrStrategies": "Pick at least 1 strategy.",
+  "zStrategiesTitle": "Strategies in this wallet",
+  "zStActive": "Active",
+  "zStManual": "Manually paused",
+  "zStDecay": "Auto-paused by decay monitor",
+  "zPauseStrategy": "Pause this strategy in {id}?",
+  "@zPauseStrategy": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "zResumeStrategy": "Resume this strategy in {id}?",
+  "@zResumeStrategy": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "zPauseStrategyBody": "New paper entries of this strategy stop in this wallet. Open trades close normally.",
+  "zDecayResumeBody": "The decay monitor paused it: {why}. Resuming removes this pause for ALL LAB wallets. Sure?",
+  "@zDecayResumeBody": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "zDone": "Done. Recorded and sent to Telegram.",
+  "zPause": "Pause",
+  "zResume": "Resume",
+  "zDevices": "Paired devices",
+  "zDevicesSub": "Last seen; stale after 30 days",
+  "zLastSeen": "last seen {when}",
+  "@zLastSeen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "zStale": "Stale",
+  "zRevoked": "Revoked",
+  "zWaking": "Server is waking up (free plan). Trying again in {s} s ({n}/6).",
+  "@zWaking": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "zResearchMore": "More research"
+}

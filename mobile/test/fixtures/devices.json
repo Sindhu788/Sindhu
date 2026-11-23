@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "data": {
+  "devices": [
+   {
+    "id": "devfixture01",
+    "name": "Fixture phone",
+    "created_at": "2026-11-20T14:09:51.308513+00:00",
+    "last_seen": "2026-11-20T14:10:00.325801+00:00",
+    "days_since_seen": 0,
+    "revoked": false,
+    "demo": false,
+    "stale": false
+   }
+  ],
+  "active": 1,
+  "stale": 0,
+  "note": "A device not seen for 30 days is marked stale; revoke it with the control action device_revoke."
+ },
+ "error": null,
+ "ts": "2026-11-20T14:10:00.428850+00:00"
+}

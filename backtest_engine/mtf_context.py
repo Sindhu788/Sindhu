@@ -10,7 +10,18 @@ from data_engine.resample import get_ohlcv
 
 
 class MultiTimeframeContext:
-    def __init__(self, exchange, symbol, timeframes, start_ms=None, end_ms=None):
+    @classmethod
+    def from_frames(cls,frames,timeframes):
+        """Explicit native frames for offline tests; no storage/API access."""
+        if 'entry' not in timeframes or set(frames)!=set(timeframes):raise ValueError('One native frame per role including entry is required')
+        for frame in frames.values():
+            if frame.empty or frame.index.has_duplicates or not frame.index.is_monotonic_increasing:
+                raise ValueError('Native frames must be nonempty, unique and ordered')
+        obj=cls.__new__(cls);obj.exchange='synthetic';obj.symbol='SYNTHETIC';obj.roles=dict(timeframes)
+        obj.frames={role:frame.copy() for role,frame in frames.items()};obj.merged=None
+        return obj
+
+    def __init__(self, exchange, symbol, timeframes, start_ms=None, end_ms=None, ohlcv_fn=None):
         """timeframes: {role_name: timeframe_string}, must include "entry".
         Any other role names are strategy-defined (e.g. "bias", "trend",
         "analysis", "confirmation")."""
@@ -20,8 +31,10 @@ class MultiTimeframeContext:
         self.exchange = exchange
         self.symbol = symbol
         self.roles = dict(timeframes)
+        # start_ms may be one value for every role, or {role: start_ms} (master plan V3 S9: fast roles need less history)
+        fetch = ohlcv_fn if ohlcv_fn is not None else get_ohlcv      # S3: optional cached fetcher; default unchanged
         self.frames = {
-            role: get_ohlcv(exchange, symbol, tf, start_ms, end_ms)
+            role: fetch(exchange, symbol, tf, start_ms.get(role) if isinstance(start_ms, dict) else start_ms, end_ms)
             for role, tf in self.roles.items()
         }
         self.merged = None
@@ -37,13 +50,13 @@ class MultiTimeframeContext:
         bar's values as of each entry bar."""
         entry_df = self.frames["entry"]
         base = entry_df.add_prefix("entry_").copy()
-        base["_ts"] = base.index
+        base["_ts"] = base.index.as_unit("ns")
 
         for role, df in self.frames.items():
             if role == "entry" or df.empty:
                 continue
             known = df.shift(1).add_prefix(f"{role}_")
-            known["_ts"] = known.index
+            known["_ts"] = known.index.as_unit("ns")
             base = pd.merge_asof(
                 base.sort_values("_ts"), known.sort_values("_ts"),
                 on="_ts", direction="backward",

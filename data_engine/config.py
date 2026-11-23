@@ -10,6 +10,7 @@ and editable from the dashboard.
 
 import copy
 import json
+import threading
 import os
 
 from data_engine.paths import CONFIG_DIR, DATABASE_DIR, LOGS_DIR, DB_PATH, LOG_FILE, ensure_folders
@@ -57,8 +58,21 @@ _DEFAULT_EXCHANGES = {
     # _default_exchange()) so every call site is covered from one place.
     # Local development (SINDHU_CLOUD_MODE unset) is completely
     # unaffected, still defaults to "binance".
-    "default": "bybit" if env_flag("SINDHU_CLOUD_MODE") else "binance",
+    # Master plan A7 (P8): Bybit answers every request from Render with HTTP 403 (geo-block, Render log 5 Nov: "[exchange-breaker] bybit
+    # OPEN for 900s: geo-block 403"), so on Cloud the seed default is OKX, the exchange the Cloud scan and its positions really use.
+    "default": "okx" if env_flag("SINDHU_CLOUD_MODE") else "binance",
 }
+
+# Exchanges that block Render's servers by region (Binance: HTTP 451, Bybit: HTTP 403). In cloud mode they are never chosen.
+CLOUD_BLOCKED_EXCHANGES = ("binance", "bybit")
+CLOUD_FALLBACK_EXCHANGE = "okx"
+
+
+def cloud_safe_exchange(name):
+    """In cloud mode, map a region-blocked exchange (an old saved exchanges.json may still say binance/bybit) to OKX; else unchanged."""
+    if env_flag("SINDHU_CLOUD_MODE") and (name or "").lower() in CLOUD_BLOCKED_EXCHANGES:
+        return CLOUD_FALLBACK_EXCHANGE
+    return name
 
 _DEFAULT_COINS = {
     "num_coins": 50,
@@ -117,18 +131,53 @@ def load_or_seed(filename, defaults):
         with open(path, "w", encoding="utf-8") as f:
             json.dump(defaults, f, indent=2)
         return copy.deepcopy(defaults)
-    with open(path, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    data = _read_json_retry(path)
     merged = copy.deepcopy(defaults)
     merged.update(data)
     return merged
 
 
+def _read_json_retry(path, budget_s=1.0):
+    """Windows only blocks a reader for a moment while save_config swaps the file in; retry briefly instead of failing."""
+    import time as _t
+    deadline = _t.monotonic() + budget_s
+    while True:
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except (PermissionError, json.JSONDecodeError):
+            if _t.monotonic() > deadline:
+                raise
+            _t.sleep(0.01)
+
+
 def save_config(filename, data):
+    """Atomic: written to a temp file, then swapped in (master plan V2 PG11: a reader during a plain truncate-and-write saw an
+    empty file -> JSONDecodeError; found when sessions started sliding their expiry). Windows may briefly lock the target while it
+    is being read, so the swap is retried a few times."""
+    import time as _t
     ensure_folders()
     path = os.path.join(CONFIG_DIR, filename)
-    with open(path, "w", encoding="utf-8") as f:
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
+    deadline = _t.monotonic() + 3.0
+    while True:
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if _t.monotonic() > deadline:
+                break
+            _t.sleep(0.02)
+    try:                                   # still locked after 3 s: write in place as before (never lose the save)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+    finally:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
 
 
 def load_persistent(cloud_key, filename, defaults):
@@ -195,8 +244,7 @@ DEFAULT_EXCHANGE = _exchanges_cfg["default"]
 # was NOT enough. Binance geo-blocks Render's servers with a real HTTP
 # 451, so "binance" is never a safe cloud default regardless of what an
 # old file says.
-if env_flag("SINDHU_CLOUD_MODE") and DEFAULT_EXCHANGE == "binance":
-    DEFAULT_EXCHANGE = "bybit"
+DEFAULT_EXCHANGE = cloud_safe_exchange(DEFAULT_EXCHANGE)       # master plan A7: never binance/bybit on Cloud
 
 NUM_COINS = _coins_cfg["num_coins"]
 QUOTE_ASSET = _coins_cfg["quote_asset"]

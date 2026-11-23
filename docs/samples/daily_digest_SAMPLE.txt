@@ -1,0 +1,6 @@
+SAMPLE - generated from stubbed data, not real events
+
+Daily digest 2026-11-08
+3 routine notices, 2 kinds:
+- Backup done x2: ok 2
+- Report ready: weekly report generated

@@ -40,3 +40,27 @@ Thumbs.db
 .playwright-cli/
 docs/webqa/raw/
 docs/webqa/video/
+# Day 7: data and backups live OUTSIDE the repository; these lines only protect against copying them in by accident
+sindhu_data/
+sindhu_data_copy_*/
+sindhu_backup*/
+cloud_export_*/
+*.parquet
+.qa_link.local
+
+# Mobile P1: local backups, keystores, signing config
+backups/
+*.jks
+*.keystore
+key.properties
+mobile/android/key.properties
+
+# Mobile P2: the app's Dart data layer is source code, not runtime data (the rule above would hide it from git)
+!mobile/lib/data/
+
+# GGM book: large build outputs stay on disk (D:\sindhuook and docs/book), not in git
+docs/book/*.pdf
+docs/book/build/
+
+# FD raw outputs
+docs/fd/raw/

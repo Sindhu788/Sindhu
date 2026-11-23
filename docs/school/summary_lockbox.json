@@ -1,0 +1,175 @@
+{
+ "stage": "lockbox",
+ "partial": false,
+ "units": [
+  {
+   "unit": "regime@1h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "843 trades, PF 0.939, expectancy -0.0343 R, better than 90.5 % of random entries (need 95 %)",
+   "trades": 843,
+   "profit_factor": 0.939,
+   "expectancy_r": -0.0343,
+   "percentile": 90.5,
+   "licence": []
+  },
+  {
+   "unit": "regime@4h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "392 trades, PF 0.462, expectancy -0.3855 R, better than 0.0 % of random entries (need 95 %)",
+   "trades": 392,
+   "profit_factor": 0.462,
+   "expectancy_r": -0.3855,
+   "percentile": 0.0,
+   "licence": []
+  },
+  {
+   "unit": "sr@1h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "12843 trades, PF 0.838, expectancy -0.1018 R, better than 12.0 % of random entries (need 95 %)",
+   "trades": 12843,
+   "profit_factor": 0.838,
+   "expectancy_r": -0.1018,
+   "percentile": 12.0,
+   "licence": []
+  },
+  {
+   "unit": "sr@4h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "5585 trades, PF 0.926, expectancy -0.0482 R, better than 100.0 % of random entries (need 95 %)",
+   "trades": 5585,
+   "profit_factor": 0.926,
+   "expectancy_r": -0.0482,
+   "percentile": 100.0,
+   "licence": []
+  },
+  {
+   "unit": "sweep@1h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "1357 trades, PF 0.698, expectancy -0.1939 R, better than 0.5 % of random entries (need 95 %)",
+   "trades": 1357,
+   "profit_factor": 0.698,
+   "expectancy_r": -0.1939,
+   "percentile": 0.5,
+   "licence": []
+  },
+  {
+   "unit": "sweep@4h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "915 trades, PF 0.749, expectancy -0.175 R, better than 6.5 % of random entries (need 95 %)",
+   "trades": 915,
+   "profit_factor": 0.749,
+   "expectancy_r": -0.175,
+   "percentile": 6.5,
+   "licence": []
+  },
+  {
+   "unit": "ob@1h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "1523 trades, PF 0.791, expectancy -0.1278 R, better than 11.5 % of random entries (need 95 %)",
+   "trades": 1523,
+   "profit_factor": 0.791,
+   "expectancy_r": -0.1278,
+   "percentile": 11.5,
+   "licence": []
+  },
+  {
+   "unit": "ob@4h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "789 trades, PF 0.782, expectancy -0.1443 R, better than 8.8 % of random entries (need 95 %)",
+   "trades": 789,
+   "profit_factor": 0.782,
+   "expectancy_r": -0.1443,
+   "percentile": 8.8,
+   "licence": []
+  },
+  {
+   "unit": "fvg@1h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "1834 trades, PF 0.918, expectancy -0.0475 R, better than 92.0 % of random entries (need 95 %)",
+   "trades": 1834,
+   "profit_factor": 0.918,
+   "expectancy_r": -0.0475,
+   "percentile": 92.0,
+   "licence": []
+  },
+  {
+   "unit": "fvg@4h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "1018 trades, PF 0.812, expectancy -0.1227 R, better than 7.0 % of random entries (need 95 %)",
+   "trades": 1018,
+   "profit_factor": 0.812,
+   "expectancy_r": -0.1227,
+   "percentile": 7.0,
+   "licence": []
+  },
+  {
+   "unit": "candle@1h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "8913 trades, PF 0.836, expectancy -0.1043 R, better than 44.5 % of random entries (need 95 %)",
+   "trades": 8913,
+   "profit_factor": 0.836,
+   "expectancy_r": -0.1043,
+   "percentile": 44.5,
+   "licence": []
+  },
+  {
+   "unit": "candle@4h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "6352 trades, PF 0.784, expectancy -0.1476 R, better than 0.8 % of random entries (need 95 %)",
+   "trades": 6352,
+   "profit_factor": 0.784,
+   "expectancy_r": -0.1476,
+   "percentile": 0.8,
+   "licence": []
+  },
+  {
+   "unit": "combo@1h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "11024 trades, PF 0.872, expectancy -0.0791 R, better than 96.8 % of random entries (need 95 %)",
+   "trades": 11024,
+   "profit_factor": 0.872,
+   "expectancy_r": -0.0791,
+   "percentile": 96.8,
+   "licence": []
+  },
+  {
+   "unit": "combo@4h",
+   "stage": "lockbox",
+   "verdict": "FAIL",
+   "why": "6262 trades, PF 0.823, expectancy -0.1189 R, better than 13.8 % of random entries (need 95 %)",
+   "trades": 6262,
+   "profit_factor": 0.823,
+   "expectancy_r": -0.1189,
+   "percentile": 13.8,
+   "licence": []
+  }
+ ],
+ "benchmarks": {
+  "buy_and_hold_avg_pct": 46.7,
+  "buy_and_hold_median_pct": 27.13,
+  "coins": 48,
+  "btc_regime": {
+   "btc_return_pct": 28.14,
+   "label": "UP",
+   "btc_max_drawdown_pct": -11.32,
+   "days": 96,
+   "days_above_sma200_pct": 81.2,
+   "btc_first": 62823.64,
+   "btc_last": 80504.01,
+   "btc_vs_sma200_at_end": "above"
+  }
+ }
+}

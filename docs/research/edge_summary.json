@@ -1,0 +1,122 @@
+{
+ "config_hash": "66b18d63537159fd",
+ "ideas": {
+  "E1": {
+   "verdict": "FAIL",
+   "overall": {
+    "trades": 151,
+    "pf": 0.77,
+    "exp_r": -0.1447,
+    "win_pct": 35.1
+   },
+   "by_regime": {
+    "bull": {
+     "trades": 57,
+     "pf": 0.741,
+     "exp_r": -0.1641,
+     "win_pct": 36.8
+    },
+    "bear": {
+     "trades": 4,
+     "pf": 0.0,
+     "exp_r": -1.0137,
+     "win_pct": 0.0
+    },
+    "sideways": {
+     "trades": 90,
+     "pf": 0.847,
+     "exp_r": -0.0939,
+     "win_pct": 35.6
+    }
+   },
+   "regime_verdict": {
+    "bull": "FAIL",
+    "bear": "INCONCLUSIVE",
+    "sideways": "FAIL"
+   },
+   "random": {
+    "mean_exp_r": -0.038,
+    "p95_exp_r": 0.1883
+   },
+   "bh_pct": 115.8
+  },
+  "E2": {
+   "verdict": "FAIL",
+   "overall": {
+    "trades": 200,
+    "pf": 1.254,
+    "exp_r": 0.1387,
+    "win_pct": 43.5
+   },
+   "by_regime": {
+    "bull": {
+     "trades": 70,
+     "pf": 1.097,
+     "exp_r": 0.0545,
+     "win_pct": 42.9
+    },
+    "bear": {
+     "trades": 10,
+     "pf": 0.897,
+     "exp_r": -0.067,
+     "win_pct": 30.0
+    },
+    "sideways": {
+     "trades": 120,
+     "pf": 1.39,
+     "exp_r": 0.205,
+     "win_pct": 45.0
+    }
+   },
+   "regime_verdict": {
+    "bull": "FAIL",
+    "bear": "INCONCLUSIVE",
+    "sideways": "PASS"
+   },
+   "random": {
+    "mean_exp_r": -0.0365,
+    "p95_exp_r": 0.1751
+   },
+   "bh_pct": 115.8
+  },
+  "E3": {
+   "verdict": "PASS",
+   "overall": {
+    "trades": 172,
+    "pf": 2.102,
+    "exp_r": 0.6029,
+    "win_pct": 32.0
+   },
+   "by_regime": {
+    "bull": {
+     "trades": 96,
+     "pf": 2.494,
+     "exp_r": 0.7172,
+     "win_pct": 38.5
+    },
+    "bear": {
+     "trades": 2,
+     "pf": null,
+     "exp_r": 4.2338,
+     "win_pct": 100.0
+    },
+    "sideways": {
+     "trades": 74,
+     "pf": 1.549,
+     "exp_r": 0.3565,
+     "win_pct": 21.6
+    }
+   },
+   "regime_verdict": {
+    "bull": "PASS",
+    "bear": "INCONCLUSIVE",
+    "sideways": "FAIL"
+   },
+   "random": {
+    "mean_exp_r": 0.1022,
+    "p95_exp_r": 0.4573
+   },
+   "bh_pct": 115.8
+  }
+ }
+}

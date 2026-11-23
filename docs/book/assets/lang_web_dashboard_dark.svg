@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="Inter,Arial,sans-serif">
+<rect width="640" height="300" fill="#14111f"/>
+<text x="46" y="22" fill="#e8e6f0" font-size="14" font-weight="600">Web dashboard: lines per language</text>
+<line x1="46" x2="630" y1="254.0" y2="254.0" stroke="#3a3550" stroke-width="1"/>
+<text x="40" y="258.0" fill="#e8e6f0" font-size="10" text-anchor="end">0</text>
+<line x1="46" x2="630" y1="204.5" y2="204.5" stroke="#3a3550" stroke-width="1"/>
+<text x="40" y="208.5" fill="#e8e6f0" font-size="10" text-anchor="end">4766</text>
+<line x1="46" x2="630" y1="155.0" y2="155.0" stroke="#3a3550" stroke-width="1"/>
+<text x="40" y="159.0" fill="#e8e6f0" font-size="10" text-anchor="end">9532</text>
+<line x1="46" x2="630" y1="105.5" y2="105.5" stroke="#3a3550" stroke-width="1"/>
+<text x="40" y="109.5" fill="#e8e6f0" font-size="10" text-anchor="end">14299</text>
+<line x1="46" x2="630" y1="56.0" y2="56.0" stroke="#3a3550" stroke-width="1"/>
+<text x="40" y="60.0" fill="#e8e6f0" font-size="10" text-anchor="end">19065</text>
+<rect x="66.5" y="56.0" width="95.9" height="198.0" fill="#a78bfa" rx="2"/>
+<text x="114.5" y="268" fill="#e8e6f0" font-size="9" text-anchor="middle">JavaScript</text>
+<rect x="203.6" y="231.1" width="95.9" height="22.9" fill="#a78bfa" rx="2"/>
+<text x="251.5" y="268" fill="#e8e6f0" font-size="9" text-anchor="middle">CSS</text>
+<rect x="340.6" y="236.6" width="95.9" height="17.4" fill="#a78bfa" rx="2"/>
+<text x="388.5" y="268" fill="#e8e6f0" font-size="9" text-anchor="middle">Python</text>
+<rect x="477.6" y="250.2" width="95.9" height="3.8" fill="#a78bfa" rx="2"/>
+<text x="525.5" y="268" fill="#e8e6f0" font-size="9" text-anchor="middle">HTML</text>
+</svg>

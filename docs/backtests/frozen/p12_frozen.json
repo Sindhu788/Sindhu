@@ -1,0 +1,208 @@
+{
+ "P12-SA": {
+  "id": "P12-SA",
+  "fam": "SA",
+  "param": "lookback",
+  "value": 60,
+  "neighbours": [
+   100
+  ],
+  "kw": {},
+  "costs": {
+   "base": 0.0015,
+   "bnb": 0.00105,
+   "x2": 0.003
+  },
+  "lock": [
+   "2020-01-01",
+   "2023-10-31"
+  ],
+  "prereg_sha256": "60a74e2f52ea47efba9f9702bf0ab5e0df8a474bbc1315b98bdebf1dc2d29d26",
+  "hash": "4b3b7bbfa5c0bc79"
+ },
+ "P12-SA-vt": {
+  "id": "P12-SA-vt",
+  "fam": "SA",
+  "param": "lookback",
+  "value": 60,
+  "neighbours": [
+   100
+  ],
+  "kw": {
+   "vt": true
+  },
+  "costs": {
+   "base": 0.0015,
+   "bnb": 0.00105,
+   "x2": 0.003
+  },
+  "lock": [
+   "2020-01-01",
+   "2023-10-31"
+  ],
+  "prereg_sha256": "60a74e2f52ea47efba9f9702bf0ab5e0df8a474bbc1315b98bdebf1dc2d29d26",
+  "hash": "f32140099158c1b3"
+ },
+ "P12-SB": {
+  "id": "P12-SB",
+  "fam": "SB",
+  "param": "k",
+  "value": 3,
+  "neighbours": [
+   5
+  ],
+  "kw": {},
+  "costs": {
+   "base": 0.0015,
+   "bnb": 0.00105,
+   "x2": 0.003
+  },
+  "lock": [
+   "2020-01-01",
+   "2023-10-31"
+  ],
+  "prereg_sha256": "60a74e2f52ea47efba9f9702bf0ab5e0df8a474bbc1315b98bdebf1dc2d29d26",
+  "hash": "a0642ed4c3c24eb7"
+ },
+ "P12-SB-iv": {
+  "id": "P12-SB-iv",
+  "fam": "SB",
+  "param": "k",
+  "value": 3,
+  "neighbours": [
+   5
+  ],
+  "kw": {
+   "inv_vol": true
+  },
+  "costs": {
+   "base": 0.0015,
+   "bnb": 0.00105,
+   "x2": 0.003
+  },
+  "lock": [
+   "2020-01-01",
+   "2023-10-31"
+  ],
+  "prereg_sha256": "60a74e2f52ea47efba9f9702bf0ab5e0df8a474bbc1315b98bdebf1dc2d29d26",
+  "hash": "86fa214a6d9080cb"
+ },
+ "P12-SC": {
+  "id": "P12-SC",
+  "fam": "SC",
+  "param": "n",
+  "value": 35,
+  "neighbours": [
+   55
+  ],
+  "kw": {},
+  "costs": {
+   "base": 0.0015,
+   "bnb": 0.00105,
+   "x2": 0.003
+  },
+  "lock": [
+   "2020-01-01",
+   "2023-10-31"
+  ],
+  "prereg_sha256": "60a74e2f52ea47efba9f9702bf0ab5e0df8a474bbc1315b98bdebf1dc2d29d26",
+  "hash": "e397993e2551baec"
+ },
+ "P12-SC-nf": {
+  "id": "P12-SC-nf",
+  "fam": "SC",
+  "param": "n",
+  "value": 90,
+  "neighbours": [
+   55
+  ],
+  "kw": {
+   "filt": false
+  },
+  "costs": {
+   "base": 0.0015,
+   "bnb": 0.00105,
+   "x2": 0.003
+  },
+  "lock": [
+   "2020-01-01",
+   "2023-10-31"
+  ],
+  "prereg_sha256": "60a74e2f52ea47efba9f9702bf0ab5e0df8a474bbc1315b98bdebf1dc2d29d26",
+  "hash": "1a914867e13b19ec"
+ },
+ "P12-SD": {
+  "id": "P12-SD",
+  "fam": "SD",
+  "param": "thr",
+  "value": 0.0,
+  "neighbours": [
+   0.05
+  ],
+  "kw": {},
+  "costs": {
+   "base": 0.0015,
+   "bnb": 0.00105,
+   "x2": 0.003
+  },
+  "lock": [
+   "2020-01-01",
+   "2023-10-31"
+  ],
+  "prereg_sha256": "60a74e2f52ea47efba9f9702bf0ab5e0df8a474bbc1315b98bdebf1dc2d29d26",
+  "hash": "7111a0c16f9ca803"
+ },
+ "P12-SD-top3": {
+  "id": "P12-SD-top3",
+  "fam": "SD",
+  "param": "thr",
+  "value": 0.1,
+  "neighbours": [
+   0.05
+  ],
+  "kw": {
+   "extra": 3
+  },
+  "costs": {
+   "base": 0.0015,
+   "bnb": 0.00105,
+   "x2": 0.003
+  },
+  "lock": [
+   "2020-01-01",
+   "2023-10-31"
+  ],
+  "prereg_sha256": "60a74e2f52ea47efba9f9702bf0ab5e0df8a474bbc1315b98bdebf1dc2d29d26",
+  "hash": "1c8072c0b7624e43"
+ },
+ "P12-SE": {
+  "id": "P12-SE",
+  "fam": "SE",
+  "members": [
+   [
+    60,
+    {}
+   ],
+   [
+    3,
+    {}
+   ],
+   [
+    35,
+    {}
+   ]
+  ],
+  "neighbours": [],
+  "costs": {
+   "base": 0.0015,
+   "bnb": 0.00105,
+   "x2": 0.003
+  },
+  "lock": [
+   "2020-01-01",
+   "2023-10-31"
+  ],
+  "prereg_sha256": "60a74e2f52ea47efba9f9702bf0ab5e0df8a474bbc1315b98bdebf1dc2d29d26",
+  "hash": "4c42a9c7ae139b9c"
+ }
+}

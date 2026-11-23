@@ -34,6 +34,7 @@ import requests
 from data_engine import config as base_config, db_backend, storage, feature_toggles
 from paper_trading import confluence as confluence_mod, pattern_stats, signal_explainer
 from paper_trading import strategy_groups
+from paper_trading import timefmt as _timefmt   # master plan V4 T1
 
 # Lightweight cloud runner support: on a fresh deploy (or any restart of a
 # container with no persistent volume mounted at data/config/), the local
@@ -106,7 +107,7 @@ _DEFAULTS = {
     # gets sent to Telegram. Kept as a setting (not hardcoded) so it can be
     # flipped back from the Settings page by anyone who wants High-Confidence
     # -only again.
-    "auto_send_high_confidence_only": False,
+    "auto_send_high_confidence_only": True,   # master plan A22: stricter default everywhere (local already True; Cloud saved False until the owner changes it)
     # Grand Feature Expansion, Phase 2 Feature 22: Multi-Channel Support --
     # {strategy_id: channel_id} overrides. A strategy with no entry here
     # keeps going to the one default `channel_id` above, exactly as
@@ -367,7 +368,7 @@ def _live_stats_text():
         f"Open trades: {status['open_trades']}",
         f"Combined balance: ${status['balance']:.2f}",
         f"Signals sent today: {signals_today}",
-        f"Last updated: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+        f"Last updated: {_timefmt.fmt_datetime(datetime.now(timezone.utc))}",   # master plan V4 T1: UTC + PKT
     ]
     return "\n".join(lines)
 
@@ -541,7 +542,9 @@ def group_filter_check(position):
         return True, None
     from paper_trading import strategy_groups
     group = strategy_groups.get_group(strategy_id) if strategy_id else None
-    if group == group_filter:
+    # "profitable_challenge" = the owner-requested combined filter (Profitable OR Challenge group).
+    allowed_groups = ("profitable", "challenge") if group_filter == "profitable_challenge" else (group_filter,)
+    if group in allowed_groups:
         return True, None
     return False, (
         f"default channel is filtered to \"{group_filter}\" group signals only "
@@ -650,6 +653,24 @@ def _build_proxies(settings):
     return {"http": url, "https": url}
 
 
+_WITHHELD_LOG = {"reason": None, "at": 0.0}
+
+
+def _log_withheld_once(reason, min_interval_seconds=60):
+    """Log a withheld public signal. The same reason is repeated at most once a
+    minute so a busy scanner cannot flood the log, but it is never silent."""
+    import time as _t
+    now = _t.time()
+    if _WITHHELD_LOG["reason"] == reason and now - _WITHHELD_LOG["at"] < min_interval_seconds:
+        return
+    _WITHHELD_LOG.update(reason=reason, at=now)
+    try:
+        from data_engine.logging_setup import log as _log
+        _log(f"[telegram] WARNING signal NOT sent: {reason}")
+    except Exception:
+        pass
+
+
 def _raw_send(text, channel_id_override=None, force_alert=False, reply_markup=None):
     """Real HTTP call to the Telegram Bot API -- no simulation. Returns
     (success: bool, error: str|None).
@@ -688,9 +709,11 @@ def _raw_send(text, channel_id_override=None, force_alert=False, reply_markup=No
     settings = load_settings()
     token = settings.get("bot_token")
     channel_id = channel_id_override or settings.get("channel_id")
-    from paper_trading.signal_ownership import public_delivery_allowed
-    if not public_delivery_allowed(settings,channel_id):
-        return False, "Public delivery blocked: this process is not the configured signal publisher"
+    from paper_trading.signal_ownership import public_delivery_decision
+    allowed, why = public_delivery_decision(settings, channel_id)
+    if not allowed:
+        _log_withheld_once(why)
+        return False, "Public delivery blocked: " + why
     if not token or not channel_id:
         return False, "Telegram bot token or channel ID not configured yet"
     proxies = _build_proxies(settings)
@@ -848,6 +871,40 @@ def send_test_signal():
     return {"ok": ok, "error": err}
 
 
+_CHAT_ID_RE = re.compile(r"^-?\d{5,16}$")
+
+
+def validate_chat_id(value):
+    """Format check only (never contacts Telegram). A private chat id is 5-16 digits (group ids may start with '-').
+    Rejects bot tokens (contain ':'), @usernames, links and free text. Returns (ok, message)."""
+    v = str(value or "").strip()
+    if not v:
+        return True, ""          # empty = clear the setting
+    if ":" in v:
+        return False, "That looks like a bot token (it contains ':'). Enter your numeric chat id instead."
+    if v.startswith("@") or not v.lstrip("-").isdigit():
+        return False, "Enter the numeric chat id (digits only, e.g. 123456789), not a @username or text."
+    if not _CHAT_ID_RE.match(v):
+        return False, "A chat id has 5 to 16 digits."
+    return True, ""
+
+
+def _gate_exchange(pos, exchanges_cfg):
+    """Exchange whose candles/positions the confluence gate reads. DEFAULT (unchanged behaviour): exchanges.json "default" - which is
+    'bybit' on Cloud, an exchange that blocks Render, while the positions and candles are on OKX (Day 5 finding: the regime factor is then
+    never computed and the 'crowding' factor looks at the wrong exchange, so it always passes). With SINDHU_GATE_USE_POSITION_EXCHANGE=1 the
+    gate uses the exchange the position actually trades on. OFF by default because it changes gate inputs (owner decision)."""
+    if str(os.environ.get("SINDHU_GATE_USE_POSITION_EXCHANGE", "")).strip().lower() in ("1", "true", "yes", "on") and pos.get("exchange"):
+        return pos["exchange"]
+    # Master plan A7 (P8, owner instruction): on Cloud the gate never reads Bybit. It reads the position's own exchange (OKX there),
+    # so the regime factor is really computed instead of silently dropping out. This only makes the gate stricter (Day 7 audit:
+    # with the real exchange 9 of the 12 public signals would have been withheld). Local behaviour is unchanged.
+    from data_engine import config as _cfg
+    if _cfg.env_flag("SINDHU_CLOUD_MODE"):
+        return _cfg.cloud_safe_exchange(pos.get("exchange") or exchanges_cfg["default"])
+    return exchanges_cfg["default"]
+
+
 def send_private_message(text):
     """Master 15-Item task, Items 6 & 10: sends to the CEO's own private
     `personal_chat_id` (a DM with the bot) instead of the shared/public
@@ -861,7 +918,7 @@ def send_private_message(text):
     rather than silently falling back to the public channel (a private-
     only message must never leak to the shared channel by accident)."""
     settings = load_settings()
-    personal_chat_id = settings.get("personal_chat_id")
+    personal_chat_id = (os.environ.get("OWNER_CHAT_ID") or "").strip() or settings.get("personal_chat_id")   # master plan A15: env first
     if not personal_chat_id:
         return {"ok": False, "error": "personal_chat_id is not configured yet -- Settings > Telegram"}
     ok, err = _raw_send(text, channel_id_override=personal_chat_id)
@@ -880,7 +937,7 @@ def send_private_document(file_path, caption=None):
         return {'ok':False,'error':'Telegram dry-run: network delivery disabled'}
     settings = load_settings()
     token = settings.get("bot_token")
-    personal_chat_id = settings.get("personal_chat_id")
+    personal_chat_id = (os.environ.get("OWNER_CHAT_ID") or "").strip() or settings.get("personal_chat_id")   # master plan A15: env first
     if not token or not personal_chat_id:
         return {"ok": False, "error": "bot_token or personal_chat_id is not configured yet -- Settings > Telegram"}
     proxies = _build_proxies(settings)
@@ -1255,6 +1312,35 @@ _GROUP_MARKER_EMOJI = {"profitable": "\U0001F535", "losing": "\U0001F534", "chal
 _UNCLASSIFIED_MARKER_EMOJI = "\U000026AA"
 
 
+SIGNAL_DISCLAIMER = "Paper-trading research signal. Not financial advice. Past results do not predict future results."
+
+# Master plan A14 (P1): AUTOMATIC public signals are OFF by code default, on Cloud and locally, whatever the saved Telegram settings say
+# (Cloud's saved settings had auto_send_enabled=True and sent 12 signals, all from FAILED strategies). Only the owner turns them on, with
+# ONE Render env change: SINDHU_PUBLIC_SIGNALS=1. This only blocks sends; paper trading and every other gate are unchanged.
+_PUBLIC_SIGNALS_ENV = "SINDHU_PUBLIC_SIGNALS"
+PUBLIC_SIGNALS_OFF_REASON = "automatic public signals are off by code default (owner: set SINDHU_PUBLIC_SIGNALS=1 to allow)"
+
+
+def public_signals_allowed():
+    return str(os.environ.get(_PUBLIC_SIGNALS_ENV, "")).strip().lower() in ("1", "true", "yes", "on")
+
+
+_VALIDATION = None
+
+
+def validation_class(strategy_id):
+    """ROBUST / FRAGILE / FAILED / INSUFFICIENT_DATA from the backtest protocol (paper_trading/validation_classes.json), else NOT VALIDATED."""
+    global _VALIDATION
+    if _VALIDATION is None:
+        try:
+            import json
+            with open(os.path.join(os.path.dirname(__file__), "validation_classes.json"), encoding="utf-8") as f:
+                _VALIDATION = json.load(f).get("classes", {})
+        except Exception:
+            _VALIDATION = {}
+    return (_VALIDATION.get(strategy_id or "") or {}).get("class") or "NOT VALIDATED"
+
+
 def format_signal_message(position, confluence_result=None, reliability_result=None, high_confidence=False,
                            live_price=_UNSET, lang=None, explanation_text=None, grade_result=None):
     """Grand Master Batch, Phase 2.4 reduced this to exactly 5 things --
@@ -1320,8 +1406,15 @@ def format_signal_message(position, confluence_result=None, reliability_result=N
         f"{L['take_profit']}: {_format_price(position.get('take_profit'))}",
         f"{L['duration']}: {duration_text}" if duration_text else f"{L['duration']}: --",
     ]
+    # Master plan V4 R5 (was Day 6 Step 16, opt-in): the confidence figure is HIDDEN by default (AUC 0.463 out of sample, worse than a coin
+    # flip). It is shown only when a stored out-of-sample AUC >= 0.55 exists AND SINDHU_HIDE_CONFIDENCE=0; see paper_trading/confidence_display.py.
     if confidence is not None:
-        lines.append(f"{L['confidence']}: {confidence:g}%")
+        from paper_trading import confidence_display as _cd
+        lines.append(f"{L['confidence']}: {confidence:g}%" if _cd.visible() else _cd.hidden_text())
+    # Master plan A14 (P13): EVERY signal message ends with the disclaimer and the strategy's backtest validation class (was opt-in via
+    # SINDHU_SIGNAL_DISCLAIMER, which is now ignored: there is no way to send a signal without it).
+    lines.append(f"Backtest validation: {validation_class(position.get('strategy_id'))}")
+    lines.append(SIGNAL_DISCLAIMER)
     return "\n".join(lines)
 
 
@@ -1469,6 +1562,18 @@ def send_signal_for_position(position_id, trigger_type="manual", high_confidence
         )
         return {"ok": False, "error": cong_reason}
 
+    # Day 6 Step 17: prepared signal rules, OFF unless their environment flags are set (paper_trading/signal_rules.py).
+    from paper_trading import signal_rules
+    rule_ok, rule_reason = signal_rules.check_target_stop_cap(pos)
+    if rule_ok:
+        rule_ok, rule_reason = signal_rules.check_opposite_direction(pos, storage.find_recent_telegram_signal_for_symbol)
+    if not rule_ok:
+        storage.log_telegram_message(
+            position_id, pos.get("strategy_id"), pos.get("strategy_name"), trigger_type,
+            "", False, rule_reason, now,
+        )
+        return {"ok": False, "error": rule_reason}
+
     # Phase 3.4: Minimum Confidence % Filter (additional layer, off by default).
     conf_ok, conf_reason = min_confidence_check(pos)
     if not conf_ok:
@@ -1547,7 +1652,7 @@ def send_signal_for_position(position_id, trigger_type="manual", high_confidence
             return {"ok": False, "error": sanity_reason}
 
     exchanges_cfg = base_config.load_or_seed("exchanges.json", base_config.DEFAULTS["exchanges.json"])
-    exchange = exchanges_cfg["default"]
+    exchange = _gate_exchange(pos, exchanges_cfg)
     try:
         conf = confluence_mod.score_confluence(
             pos.get("strategy_id"), pos["symbol"], exchange,
@@ -1646,6 +1751,8 @@ def evaluate_auto_send(position_id):
          currently net negative).
     Returns (should_send: bool, reason: str) -- reason is always populated,
     even when True, for auditability."""
+    if not public_signals_allowed():
+        return False, PUBLIC_SIGNALS_OFF_REASON
     settings = load_settings()
     if not settings.get("auto_send_enabled", False):
         return False, "automatic sending is turned off in Settings"
@@ -1662,12 +1769,14 @@ def evaluate_auto_send(position_id):
         return False, f"strategy is paused by Drawdown Protection: {pause_reason}"
 
     exchanges_cfg = base_config.load_or_seed("exchanges.json", base_config.DEFAULTS["exchanges.json"])
-    exchange = exchanges_cfg["default"]
+    exchange = _gate_exchange(pos, exchanges_cfg)
     conf = confluence_mod.score_confluence(
         strategy_id, pos["symbol"], exchange, pos.get("market_state"), pos.get("session"), pos["direction"],
     )
     if conf["total"] == 0:
         return False, "not enough data yet to score confluence"
+    if conf.get("unknown"):              # master plan A8: regime input missing -> UNKNOWN -> withheld, never "Strong"
+        return False, "confluence UNKNOWN (market regime data unavailable): withheld"
     ratio = conf["passed"] / conf["total"]
     min_ratio = settings.get("auto_send_min_confluence_ratio", 1.0)
     if ratio < min_ratio:
@@ -1723,6 +1832,8 @@ def evaluate_auto_send_low_tier(position_id):
     paper_trading.pattern_stats or its 25-trade minimum.
 
     Returns (should_send: bool, reason: str)."""
+    if not public_signals_allowed():
+        return False, PUBLIC_SIGNALS_OFF_REASON
     settings = load_settings()
     if not settings.get("auto_send_enabled", False):
         return False, "automatic sending is turned off in Settings"
@@ -1739,12 +1850,14 @@ def evaluate_auto_send_low_tier(position_id):
         return False, f"strategy is paused by Drawdown Protection: {pause_reason}"
 
     exchanges_cfg = base_config.load_or_seed("exchanges.json", base_config.DEFAULTS["exchanges.json"])
-    exchange = exchanges_cfg["default"]
+    exchange = _gate_exchange(pos, exchanges_cfg)
     conf = confluence_mod.score_confluence(
         strategy_id, pos["symbol"], exchange, pos.get("market_state"), pos.get("session"), pos["direction"],
     )
     if conf["total"] == 0:
         return False, "not enough data yet to score confluence"
+    if conf.get("unknown"):              # master plan A8: regime input missing -> UNKNOWN -> withheld, never "Strong"
+        return False, "confluence UNKNOWN (market regime data unavailable): withheld"
     ratio = conf["passed"] / conf["total"]
     min_ratio = settings.get("auto_send_min_confluence_ratio", 1.0)
     if ratio < min_ratio:
@@ -1817,7 +1930,7 @@ def _record_near_miss(position_id, reason):
             return
         strategy_id = pos.get("strategy_id")
         exchanges_cfg = base_config.load_or_seed("exchanges.json", base_config.DEFAULTS["exchanges.json"])
-        exchange = exchanges_cfg["default"]
+        exchange = _gate_exchange(pos, exchanges_cfg)
         conf = confluence_mod.score_confluence(
             strategy_id, pos["symbol"], exchange, pos.get("market_state"), pos.get("session"), pos["direction"],
         )
@@ -1924,7 +2037,7 @@ def sweep_unsent_qualifying_signals():
 
     Returns a list of {"position_id", "tier"} for every signal actually
     sent this sweep (empty list = nothing qualified, or auto-send is off)."""
-    if not load_settings().get("auto_send_enabled", False):
+    if not public_signals_allowed() or not load_settings().get("auto_send_enabled", False):
         return []
     sent = []
     for pos in storage.get_open_paper_positions():
@@ -1946,11 +2059,43 @@ def sweep_unsent_qualifying_signals():
 MAX_RETRY_ATTEMPTS = 5
 
 
+def send_priority_alert(title, body="", level=None):
+    """Master plan V3 X15: CRITICAL/WARN go to the owner's PRIVATE chat at once, INFO is queued for the daily
+    digest. Never uses the public channel. Fail-soft. See paper_trading/alerts_v3.py."""
+    try:
+        from paper_trading import alerts_v3
+        return alerts_v3.route_alert(send_private_message, title, body, level)
+    except Exception:
+        return {"level": level, "action": "failed"}
+
+
+def send_daily_digest_if_due():
+    try:
+        from paper_trading import alerts_v3
+        return alerts_v3.send_digest_if_due(send_private_message)
+    except Exception:
+        return {"sent": False, "reason": "error"}
+
+
+def send_weekly_scorecard_if_due():
+    """Master plan V3 O2: compact weekly scorecard, owner private chat only, once per ISO week. Fail-soft."""
+    try:
+        from paper_trading import alerts_v3, scorecard
+        return alerts_v3.send_weekly_if_due(send_private_message, scorecard.gather_weekly_message)
+    except Exception:
+        return {"sent": False, "reason": "error"}
+
+
 def sweep_pending_telegram_retries():
     """Called periodically (see paper_trading.engine's tick loop). Returns
     {"delivered": [...], "abandoned": [...], "still_pending": [...]}
     (each a list of position_ids) for visibility/testing."""
     result = {"delivered": [], "abandoned": [], "still_pending": []}
+    send_daily_digest_if_due()           # master plan V3 X15: fail-soft, at most one digest per UTC day
+    send_weekly_scorecard_if_due()       # master plan V3 O2: fail-soft, owner chat only, once per ISO week
+    if not public_signals_allowed():     # master plan A14: queued PUBLIC signals wait (no attempt used up) while public signals are off
+        result["still_pending"] = [row["position_id"] for row in storage.list_pending_telegram_retries()]
+        return result
     for row in storage.list_pending_telegram_retries():
         send_result = send_signal_for_position(
             row["position_id"], trigger_type=row["trigger_type"],

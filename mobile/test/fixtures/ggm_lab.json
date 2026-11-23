@@ -1,0 +1,119 @@
+{
+ "ok": true,
+ "data": {
+  "count": 7,
+  "counts": {
+   "main": 1,
+   "auto": 5,
+   "custom": 1,
+   "custom_archived": 0
+  },
+  "auto": [
+   {
+    "id": "LAB-1",
+    "kind": "auto",
+    "name": "LAB-1 \u00b7 High win rate",
+    "rule": "win ratio >= 50 %",
+    "members": 1,
+    "equity": 99.149703,
+    "start_cash": 100.0,
+    "pnl": -0.850297,
+    "pnl_pct": -0.8503,
+    "open_positions": 0,
+    "closed_trades": 1,
+    "status": "active",
+    "status_chip": "Active",
+    "last_activity": "2026-11-18T00:09:35.095577+00:00"
+   },
+   {
+    "id": "LAB-2",
+    "kind": "auto",
+    "name": "LAB-2 \u00b7 Mid win rate",
+    "rule": "40 % <= win ratio < 50 %",
+    "members": 2,
+    "equity": 100.958911,
+    "start_cash": 100.0,
+    "pnl": 0.958911,
+    "pnl_pct": 0.9589,
+    "open_positions": 0,
+    "closed_trades": 1,
+    "status": "active",
+    "status_chip": "Active",
+    "last_activity": "2026-11-17T18:09:35.095577+00:00"
+   },
+   {
+    "id": "LAB-3",
+    "kind": "auto",
+    "name": "LAB-3 \u00b7 Low-mid win rate",
+    "rule": "30 % <= win ratio < 40 %",
+    "members": 2,
+    "equity": 100.0,
+    "start_cash": 100.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0,
+    "open_positions": 0,
+    "closed_trades": 0,
+    "status": "active",
+    "status_chip": "Active",
+    "last_activity": null
+   },
+   {
+    "id": "LAB-4",
+    "kind": "auto",
+    "name": "LAB-4 \u00b7 Low win rate",
+    "rule": "win ratio < 30 %",
+    "members": 2,
+    "equity": 100.365743,
+    "start_cash": 100.0,
+    "pnl": 0.365743,
+    "pnl_pct": 0.3657,
+    "open_positions": 0,
+    "closed_trades": 1,
+    "status": "active",
+    "status_chip": "Active",
+    "last_activity": "2026-11-18T06:09:35.095577+00:00"
+   },
+   {
+    "id": "LAB-5",
+    "kind": "auto",
+    "name": "LAB-5 \u00b7 Backtest profitable",
+    "rule": "net result after costs > 0 (any win ratio)",
+    "members": 2,
+    "equity": 101.324654,
+    "start_cash": 100.0,
+    "pnl": 1.324654,
+    "pnl_pct": 1.3247,
+    "open_positions": 0,
+    "closed_trades": 2,
+    "status": "active",
+    "status_chip": "Active",
+    "last_activity": "2026-11-18T06:09:35.095577+00:00"
+   }
+  ],
+  "custom": [
+   {
+    "id": "LAB-c0ffee01",
+    "kind": "custom",
+    "name": "phone-lab",
+    "rule": "owner-made experiment",
+    "members": 1,
+    "equity": 150.0,
+    "start_cash": 150.0,
+    "pnl": 0.0,
+    "pnl_pct": 0.0,
+    "open_positions": 0,
+    "closed_trades": 0,
+    "status": "active",
+    "status_chip": "Active",
+    "created_at": "2026-11-20 14:09:40",
+    "last_activity": null
+   }
+  ],
+  "max_custom": 10,
+  "disclaimer_hi": "LAB = experiment. In strategies ne test pass nahi kiya. Is wallet ke nateeje kuch sabit nahi karte. MAIN par koi asar nahi.",
+  "disclaimer_en": "LAB = experiment. These strategies did not pass validation. Results here prove nothing. MAIN is not affected.",
+  "paper_only": true
+ },
+ "error": null,
+ "ts": "2026-11-20T14:09:58.624555+00:00"
+}

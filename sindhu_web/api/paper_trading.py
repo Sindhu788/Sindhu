@@ -54,7 +54,10 @@ def _on_engine_event(payload):
 
 @router.get("/api/paper-trading/status")
 def get_status():
-    return engine.status()
+    st = engine.status()
+    if isinstance(st, dict):                          # Prompt 1 F5: the research engine is not a wallet
+        st = dict(st, label="research, not a wallet (MAIN_WALLET is the only wallet)")
+    return st
 
 
 @router.get("/api/paper-trading/health-check")
@@ -73,7 +76,8 @@ def start_engine():
     # Batch 9, Task 3: persist this explicit choice immediately (not just
     # on a clean shutdown) so a restart -- including an ungraceful one --
     # restores the engine to ON.
-    pt_config.update(engine_enabled=True)
+    from paper_trading import engine_autoresume          # master plan V4 O1: choice + time, read on the next restart
+    engine_autoresume.record_desired(True, "dashboard")
     sync.notify("paper_trading", "started", "Paper Trading engine started")
     return {"ok": True}
 
@@ -81,9 +85,12 @@ def start_engine():
 @router.post("/api/paper-trading/stop")
 def stop_engine():
     stopped = engine.stop()
+    # Master plan V4 O1: a deliberate Stop is saved even when the loop had already ended on its own, so it stays stopped after
+    # the next restart.
+    from paper_trading import engine_autoresume
+    engine_autoresume.record_desired(False, "dashboard")
     if not stopped:
         raise HTTPException(400, "engine already stopped")
-    pt_config.update(engine_enabled=False)
     sync.notify("paper_trading", "stopped", "Paper Trading engine stopped")
     return {"ok": True}
 
@@ -181,6 +188,7 @@ class SettingsUpdate(BaseModel):
     cooling_off_hours: Optional[float] = None
     max_portfolio_risk_pct_per_coin: Optional[float] = None
     max_open_positions_per_coin: Optional[int] = None
+    confirm: Optional[bool] = None      # master plan V3 X17: required to apply a change that LOOSENS a limit
 
 
 @router.get("/api/paper-trading/settings")
@@ -191,6 +199,7 @@ def get_settings():
 @router.post("/api/paper-trading/settings")
 def update_settings(req: SettingsUpdate):
     fields = req.dict(exclude_none=True)
+    confirm = bool(fields.pop("confirm", False))
     # 2026-09-16 audit: reject nonsensical values (negative balance, risk %
     # over 100, unknown enum...) with a per-field message instead of saving
     # them. 422 + {"errors": {field: message}} so the dashboard can show
@@ -199,7 +208,11 @@ def update_settings(req: SettingsUpdate):
     if errors:
         raise HTTPException(422, {"errors": errors})
     before = pt_config.load()
+    from sindhu_web.api import guarded_save                # master plan V3 X17: looser change needs confirm (409 otherwise)
+    changes = {k: (before.get(k), v) for k, v in fields.items() if before.get(k) != v}
+    guarded_save.preflight(changes, confirm)
     settings = pt_config.update(**fields)
+    guarded_save.log_applied(changes, confirm)
     pt_config.record_change(before, settings)
     sync.notify("paper_trading", "updated", "Paper Trading settings changed")
     return settings
@@ -1271,7 +1284,8 @@ def resume_local_after_cloud_pause():
     except RuntimeError as e:
         raise HTTPException(409, str(e))
     if started:
-        pt_config.update(engine_enabled=True)
+        from paper_trading import engine_autoresume
+        engine_autoresume.record_desired(True, "dashboard")
         sync.notify("paper_trading", "started", "Paper Trading engine resumed (manual, after a cloud-aware auto-stop)")
     return {"ok": True, "started": started}
 
@@ -2040,6 +2054,10 @@ def get_telegram_settings():
 
 @router.post("/api/paper-trading/telegram/settings")
 def update_telegram_settings(req: TelegramSettingsUpdate):
+    if req.personal_chat_id is not None:
+        ok, msg = telegram_bot.validate_chat_id(req.personal_chat_id)
+        if not ok:
+            raise HTTPException(status_code=422, detail=msg)
     telegram_bot.save_settings(**req.dict(exclude_unset=True))
     note = ""
     if req.master_send_enabled is not None:
@@ -2461,6 +2479,7 @@ def get_live_signal_feed(limit: int = 50):
 
 
 @router.get("/api/paper-trading/signal-tracker/match-table")
+@storage.in_connection_scope
 def get_signal_match_table():
     """Batch 6, Task 5: per-strategy backtest vs paper vs Telegram-sent
     win rate, side by side, flagging real divergence once both sides have
@@ -2856,6 +2875,7 @@ def check_graveyard_similarity(req: SimilarityCheck):
 
 
 @router.get("/api/paper-trading/retirement-suggestions")
+@cache.cached_endpoint("retirement_suggestions", 60)
 def get_retirement_suggestions():
     """Grand Feature Expansion, Phase 4 Feature 4: Auto-Retirement
     Suggestion. Archiving itself reuses the existing, fully reversible

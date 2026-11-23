@@ -16,3 +16,5 @@ python-multipart
 youtube-transcript-api
 telethon
 pytest
+# web demo guests: password hashes (bcrypt cost 12)
+bcrypt==4.2.1

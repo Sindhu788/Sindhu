@@ -67,9 +67,25 @@ def _reply(chat_id, text):
         pass
 
 
+def owner_chat_id():
+    """Master plan A15 (P15/P36): the owner's PRIVATE chat with the bot: env OWNER_CHAT_ID, else the saved personal_chat_id."""
+    import os
+    return (os.environ.get("OWNER_CHAT_ID") or "").strip() or (telegram_bot.load_settings().get("personal_chat_id") or "").strip() or None
+
+
 def _is_authorized(chat_id):
-    configured = telegram_bot.load_settings().get("channel_id")
-    return bool(configured) and str(chat_id) == str(configured)
+    """Master plan A15: commands are accepted ONLY from the owner's private chat. Before, the public signal group (channel_id) was
+    authorized, so any group member could /pause or /resume the engine. With no owner chat configured, nobody is authorized."""
+    owner = owner_chat_id()
+    ok = bool(owner) and str(chat_id) == str(owner)
+    if not ok:
+        try:
+            from paper_trading import log_dedup
+            log_dedup.maybe_log(default_log, "telegram-commands-unauthorized", PermissionError("unauthorized chat"),
+                                "[telegram-commands] ignored a command from a chat that is not the owner's private chat", every=3600)
+        except Exception:
+            pass
+    return ok
 
 
 def _status_reply(args=""):
@@ -93,10 +109,12 @@ def _status_reply(args=""):
 
 def _pause_reply(args=""):
     from paper_trading.engine import engine
+    from paper_trading import engine_autoresume          # master plan V4 O1: a deliberate stop also survives restarts
     if not engine.is_running():
+        engine_autoresume.record_desired(False, "telegram")
         return "Engine is already stopped."
     engine.stop()
-    pt_config.update(engine_enabled=False)
+    engine_autoresume.record_desired(False, "telegram")
     from sindhu_web import sync
     sync.notify("paper_trading", "stopped", "Paper Trading engine stopped via Telegram /pause")
     return "Engine stopped."
@@ -110,7 +128,8 @@ def _resume_reply(args=""):
         engine.start()
     except RuntimeError as e:
         return f"Could not resume: {e}"
-    pt_config.update(engine_enabled=True)
+    from paper_trading import engine_autoresume
+    engine_autoresume.record_desired(True, "telegram")
     from sindhu_web import sync
     sync.notify("paper_trading", "started", "Paper Trading engine started via Telegram /resume")
     return "Engine started."
@@ -139,6 +158,10 @@ def _help_reply(args=""):
         "/test -- sends a clearly-labeled fake signal to the main channel, for format checking only\n"
         "/challenge, /stopchallenge, /resumechallenge, /mychallenges, /report -- see /menu for full details\n"
         "/menu -- the complete guide (every command + every signal marker explained)\n"
+        "/panel -- buttons: Status, Report, Health, LAB pause/resume\n"
+        "/guest_new [hours], /guest_list, /guest_extend <user> <hours>, /guest_revoke <user>, /guest_revoke_all -- web demo guests\n"
+        "/guest_code [hours], /guest_code_list, /guest_code_revoke G1, /guest_code_extend G1 [hours] -- offline Android demo codes\n"
+        "/quiet 23 7 | off, /lab_stop, /lab_go\n"
         "/help -- this message"
     )
 
@@ -158,6 +181,57 @@ def _register_challenge_commands():
 
 
 _register_challenge_commands()
+
+
+def _register_g2_commands():
+    from paper_trading import telegram_g2_commands
+    telegram_g2_commands.register(_COMMANDS, _pause_reply, _resume_reply, _help_reply)
+
+
+_register_g2_commands()
+
+
+def _devices_reply(args=""):
+    """Mobile P1 E: paired phones (owner chat only, like every command). Never a token or hash."""
+    from sindhu_web import mobile_auth
+    devs = mobile_auth.list_devices()
+    if not devs:
+        return "No mobile device is paired."
+    lines = ["Paired mobile devices:"]
+    for d in devs[:20]:
+        lines.append(f"{d['id']}  {d['name']}  {'REVOKED' if d['revoked'] else 'active'}  scope={','.join(d['scopes'])}  last seen {d['last_seen'] or '-'}")
+    lines.append("Revoke: /revoke <id>")
+    return "\n".join(lines)
+
+
+def _revoke_reply(args=""):
+    from sindhu_web import mobile_auth
+    did = (args or "").strip().split()[0] if (args or "").strip() else ""
+    if not did:
+        return "Usage: /revoke <device id>  (see /devices)"
+    return f"Device {did} revoked." if mobile_auth.revoke(did, reason="owner (Telegram)") else f"No active device with id {did}."
+
+
+def _pair_reply(args=""):
+    """Mobile P3: a one-time 6-digit pairing code for the phone app (owner private chat only, like every command). 5 minutes,
+    one use, any older unused code is cancelled. The code is only useful together with the app; it is not a password."""
+    from paper_trading import m1_watch
+    from sindhu_web import mobile_auth
+    code, exp = mobile_auth.new_pairing_code()
+    return (f"SINDHU app pairing code: {code}\nValid until {m1_watch.pkt_text(exp)} (5 min, one use). "
+            "Type it in the app. If you did not ask for this, ignore it: an unused code expires by itself.")
+
+
+_COMMANDS.update({"/devices": _devices_reply, "/revoke": _revoke_reply, "/pair": _pair_reply})
+
+
+def _register_grand_commands():
+    """Grand plan: /panel (inline buttons), /quiet, /lab_stop, /lab_go, /guest_* (demo guest codes). Owner chat only."""
+    from paper_trading import telegram_grand
+    _COMMANDS.update(telegram_grand.COMMANDS)
+
+
+_register_grand_commands()
 
 
 def _answer_callback_query(callback_query_id, text=None):
@@ -186,6 +260,18 @@ def _handle_callback_query(callback_query):
     if not chat_id or not _is_authorized(chat_id):
         _answer_callback_query(callback_query_id)
         return None
+
+    data = str(callback_query.get("data") or "")
+    if data.startswith("g:"):                      # Grand plan U11 panel buttons
+        from paper_trading import telegram_grand
+        try:
+            text, markup = telegram_grand.handle_callback(data)
+        except Exception as e:
+            text, markup = f"Could not do that ({type(e).__name__}). Nothing changed.", None
+        _answer_callback_query(callback_query_id)
+        telegram_grand.send(chat_id, text, markup)
+        default_log(f"[telegram-commands] owner button {data}")
+        return text
 
     parsed = signal_reactions.parse_reaction_callback(callback_query.get("data"))
     if not parsed:
@@ -226,7 +312,12 @@ def handle_update(update):
     handler = _COMMANDS.get(command)
     if not handler:
         return None
+    default_log(f"[telegram-commands] owner command {command}")
     reply = handler(args)
+    if isinstance(reply, tuple) and reply and reply[0] == "__PANEL__":
+        from paper_trading import telegram_grand
+        telegram_grand.send(chat_id, reply[1], telegram_grand.PANEL)
+        return reply[1]
     _reply(chat_id, reply)
     return reply
 
@@ -254,14 +345,19 @@ def start_command_polling_thread():
     only when there is no bot token configured yet, or after an error."""
 
     def _loop():
+        from paper_trading import log_dedup as _ld
+        failures = 0
         while True:
             try:
                 if _bot_token():
                     poll_once()
                 else:
                     time.sleep(30)
+                failures = 0
             except Exception as e:
-                default_log(f"[telegram-commands] poll error: {e!r}")
-                time.sleep(5)
+                failures += 1
+                _ld.maybe_log(default_log, "telegram-commands", e, f"[telegram-commands] poll error: {e!r}")
+                # Master plan A6: was a fixed 5 s, i.e. ~40 identical error lines an hour while the database was unreachable.
+                time.sleep(_ld.backoff_seconds(failures, base=5.0, cap=300.0))
 
     threading.Thread(target=_loop, daemon=True).start()

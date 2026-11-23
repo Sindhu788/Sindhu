@@ -23,6 +23,12 @@ def _postgres_expiry_notice(app_cfg):
     showing a scary countdown that doesn't apply."""
     if not db_backend.IS_POSTGRES:
         return None
+    # A Neon destination has no relationship to Render's retired 30-day DB.
+    # Inspect only the hostname internally; never return the connection string.
+    import os
+    from urllib.parse import urlsplit
+    if (urlsplit(os.environ.get('DATABASE_URL', '')).hostname or '').endswith('.neon.tech'):
+        return None
     created = datetime.strptime(app_cfg["postgres_free_tier_created_date"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
     expiry = created + timedelta(days=POSTGRES_FREE_TIER_DAYS)
     days_remaining = (expiry - datetime.now(timezone.utc)).days
@@ -69,6 +75,7 @@ class SettingsUpdate(BaseModel):
     theme: Optional[str] = None
     refresh_speed_seconds: Optional[int] = None
     default_risk_pct: Optional[float] = None
+    confirm: Optional[bool] = None      # master plan V3 X17: required to raise the default risk (a looser change)
 
 
 def _validate_settings_update(req):
@@ -96,6 +103,12 @@ def update_settings(req: SettingsUpdate):
     if errors:
         from fastapi import HTTPException
         raise HTTPException(422, {"errors": errors})
+    risk_change = None
+    if req.default_risk_pct is not None:                    # master plan V3 X17: raising risk needs confirm=true (409 otherwise)
+        from sindhu_web.api import guarded_save
+        old_cfg = config.load_persistent("settings_app", "app_settings.json", config.DEFAULTS["app_settings.json"])
+        risk_change = {"default_risk_pct": (old_cfg.get("default_risk_pct"), req.default_risk_pct)}
+        guarded_save.preflight(risk_change, bool(req.confirm), {"default_risk_pct": "risk_pct_default"})
     if req.exchange is not None:
         cfg = config.load_persistent("settings_exchanges", "exchanges.json", config.DEFAULTS["exchanges.json"])
         cfg["default"] = req.exchange
@@ -121,6 +134,7 @@ def update_settings(req: SettingsUpdate):
         cfg = config.load_persistent("settings_app", "app_settings.json", config.DEFAULTS["app_settings.json"])
         cfg["default_risk_pct"] = req.default_risk_pct
         config.save_persistent("settings_app", "app_settings.json", cfg)
+        guarded_save.log_applied(risk_change, bool(req.confirm), alias={"default_risk_pct": "risk_pct_default"})
 
     sync.notify("settings", "updated", "Settings changed")
     return {"ok": True}

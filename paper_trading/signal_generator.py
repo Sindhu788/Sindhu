@@ -25,6 +25,7 @@ from backtest_engine.mtf_context import MultiTimeframeContext
 from knowledge_engine.condition_eval import evaluate_condition
 
 from paper_trading import frame_builder
+from paper_trading.market_data_guard import closed_recent_frame
 
 
 def _lookback_start_ms(settings):
@@ -34,7 +35,28 @@ def _lookback_start_ms(settings):
     more 1m rows than necessary from a database with tens of millions of
     them."""
     days = settings.get("lookback_days", 20)
-    return int(time.time() * 1000) - days * 86400 * 1000
+    # Master plan V3 S1: aligned DOWN to UTC midnight (so 20-21 days). Before, the start moved with every scan, so two scans inside
+    # the same candle could warm indicators up from different first rows; aligned, every scan within a candle sees identical inputs.
+    day = 86400 * 1000
+    return ((int(time.time() * 1000) - days * day) // day) * day
+
+
+FAST_TIMEFRAMES = {"1m", "5m", "15m"}
+
+
+def role_lookback_days(settings, timeframe):
+    """Master plan V3 S9: history per timeframe role. Fast roles (1m/5m/15m) use `fast_lookback_days` (default 7) instead of the full
+    `lookback_days` (default 20): tools/lookback_equivalence.py found identical signals for all 35 enabled strategies with a fast role
+    (30 evaluation points each, 8 Nov 2026), and it cuts their downloads by about 65 %. Never longer than lookback_days."""
+    days = settings.get("lookback_days", 20)
+    if str(timeframe) in FAST_TIMEFRAMES:
+        return min(days, settings.get("fast_lookback_days", 7))
+    return days
+
+
+def role_start_ms(settings, timeframe):
+    day = 86400 * 1000
+    return ((int(time.time() * 1000) - int(role_lookback_days(settings, timeframe) * day)) // day) * day
 
 
 def _apply_lessons(df, i, direction, lessons):
@@ -55,16 +77,52 @@ def _apply_lessons(df, i, direction, lessons):
     return None, applied_ids
 
 
+def _cached_fetch(exchange, symbol, tf, start_ms=None, end_ms=None):
+    """Master plan V3 S3: in-memory resampled-candle cache in front of mtf_context.get_ohlcv (resolved at call time)."""
+    import backtest_engine.mtf_context as _mtf
+    from paper_trading import resample_cache
+    return resample_cache.get_ohlcv(exchange, symbol, tf, start_ms, end_ms, base=_mtf.get_ohlcv)
+
+
 def strategy_candidates(exchange, symbol, strategies, lessons, settings):
     candidates = []
     start_ms = _lookback_start_ms(settings)
+    from paper_trading import research_only
+    from data_engine import candle_fingerprint
+    from paper_trading import candle_memo
+    from paper_trading import resample_cache
+    fetch = _cached_fetch if resample_cache.enabled() else None
+    memo_on = candle_memo.enabled()            # master plan V3 S1: reuse the result while no candle of any role has closed
+    from paper_trading import tier_gate
+    tier_on = tier_gate.enabled()              # master plan V4 V3-S1: skip coins not armed by their higher-timeframe condition
     for s in strategies:
         cfg = s["config"]
+        if research_only.is_research_only(cfg.timeframes.get("entry")):      # Day 6: OFF unless SINDHU_RESEARCH_ONLY_TIMEFRAMES is set
+            continue
+        if memo_on:
+            hit, cached = candle_memo.lookup(exchange, symbol, s, cfg.timeframes, lessons)
+            if hit:
+                if cached is not None:
+                    candidates.append(cached)
+                continue
+        if tier_on and tier_gate.lookup(exchange, symbol, s, settings):
+            continue
+        if tier_on:
+            tier_gate.note_evaluated()
         try:
-            ctx = MultiTimeframeContext(exchange, symbol, cfg.timeframes, start_ms=start_ms)
+            ctx = MultiTimeframeContext(exchange, symbol, cfg.timeframes,
+                                        start_ms={role: role_start_ms(settings, tf) for role, tf in cfg.timeframes.items()},
+                                        ohlcv_fn=fetch)
         except ValueError:
             continue
         if ctx.is_empty():
+            continue
+        try:
+            for role,tf in ctx.roles.items():
+                ctx.frames[role],_=closed_recent_frame(ctx.frames[role],tf,label=f"{exchange}:{symbol}:{role}")
+                candle_fingerprint.note(exchange, symbol, tf, ctx.frames[role])      # Day 6: OFF unless SINDHU_CANDLE_FINGERPRINT=1
+        except ValueError as exc:
+            settings.get('_scan_diagnostics',[]).append(str(exc))
             continue
 
         strat = ConfiguredStrategy(cfg)
@@ -82,6 +140,10 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
         except Exception:
             continue
         if signal is None or signal.action not in ("buy", "sell"):
+            if memo_on:
+                candle_memo.store(exchange, symbol, s, ctx.frames, lessons, None)
+            if tier_on:
+                tier_gate.store_if_disarmed(exchange, symbol, s, strat, merged, i, ctx, settings)
             continue
 
         direction = "bullish" if signal.action == "buy" else "bearish"
@@ -94,7 +156,7 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
         candidates.append({
             "source": "strategy",
             "strategy_id": s["strategy_id"], "strategy_name": s["strategy_name"],
-            "strategy_version": s.get("priority"),
+            "strategy_version": s.get("strategy_version"),
             "direction": direction, "action": signal.action,
             "entry_price": float(merged["close"].iloc[i]),
             "stop_loss": signal.stop_loss, "take_profit": signal.take_profit,
@@ -110,7 +172,12 @@ def strategy_candidates(exchange, symbol, strategies, lessons, settings):
             "timeframe": cfg.timeframes.get("entry"),
             "approved": True, "veto_reason": veto_reason,
             "lesson_ids": applied_ids,
+            # master plan V3 X14: what this decision was computed from (strategy spec + last closed candle of every role)
+            "spec_hash": candle_memo.config_fingerprint(s)[:12],
+            "candles": {role: int(f.index[-1].timestamp() * 1000) for role, f in ctx.frames.items() if f is not None and len(f)},
         })
+        if memo_on:
+            candle_memo.store(exchange, symbol, s, ctx.frames, lessons, candidates[-1])
     return candidates
 
 
@@ -121,7 +188,11 @@ def lesson_candidates(exchange, symbol, lessons, settings):
 
     timeframe = settings.get("lesson_default_timeframe", "1h")
     start_ms = _lookback_start_ms(settings)
-    df = frame_builder.build_entry_frame(exchange, symbol, timeframe, require_lessons, start_ms=start_ms)
+    try:
+        df = frame_builder.build_entry_frame(exchange, symbol, timeframe, require_lessons, start_ms=start_ms)
+    except ValueError as exc:
+        settings.get('_scan_diagnostics',[]).append(str(exc))
+        return []
     if df is None:
         return []
     i = len(df) - 1

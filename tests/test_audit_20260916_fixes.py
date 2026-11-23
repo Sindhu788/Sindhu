@@ -115,7 +115,7 @@ def test_general_settings_rejects_invalid_values(test_db):
 
 
 def test_general_settings_valid_save_persists(test_db):
-    assert settings_api.update_settings(settings_api.SettingsUpdate(default_risk_pct=0.75, refresh_speed_seconds=20))["ok"]
+    assert settings_api.update_settings(settings_api.SettingsUpdate(default_risk_pct=0.75, confirm=True, refresh_speed_seconds=20))["ok"]
     got = settings_api.get_settings()
     assert got["default_risk_pct"] == 0.75 and got["refresh_speed_seconds"] == 20
 

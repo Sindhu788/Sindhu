@@ -17,6 +17,7 @@ import os
 import threading
 import time
 import uuid
+from paper_trading.market_data_guard import MarketDataRejected
 from datetime import datetime, timezone, timedelta as _timedelta
 
 from data_engine import storage, config as base_config, feature_toggles
@@ -37,6 +38,10 @@ from data_engine.logging_setup import log as default_log
 LIVE_CANDLES_ONLY = env_flag("SINDHU_LIVE_CANDLES")
 
 from paper_trading import config as pt_config
+from backtest_engine import concepts
+from paper_trading import memory_guard
+from paper_trading import memory_trim, stage_timer
+from data_engine import db_backend as _db_backend
 from paper_trading import coin_filter, coin_blacklist, coin_priority, live_feed, market_state, strategy_matcher, lesson_matcher
 from paper_trading import signal_generator, confidence, risk_manager, guards, position_manager
 from paper_trading import auto_avoid, drawdown_guard, kill_switch, lesson_auto_apply, telegram_bot, capital_allocation
@@ -62,9 +67,7 @@ def _default_exchange():
     # deploys. Binance geo-blocks Render's servers with a real HTTP 451,
     # so "binance" specifically is never a safe cloud default regardless
     # of what an old file says.
-    if base_config.env_flag("SINDHU_CLOUD_MODE") and default == "binance":
-        return "bybit"
-    return default
+    return base_config.cloud_safe_exchange(default)       # master plan A7: never binance/bybit on Cloud
 
 
 # Task 4 (Batch 2): the Telegram fresh-signal sweep (see
@@ -121,6 +124,101 @@ WIN_RATE_DECAY_SWEEP_INTERVAL_SECONDS = 3600
 CUSTOM_ALERT_RULES_SWEEP_INTERVAL_SECONDS = 3600
 
 
+def _wallet_enabled():
+    """Master plan A9: MAIN_WALLET is on by default (paper only); SINDHU_WALLET=0 switches the mirror off."""
+    return os.environ.get("SINDHU_WALLET", "1") != "0"
+
+
+def _budget_seconds(name, default):
+    try:
+        return max(1.0, float(os.environ.get(name, default)))
+    except ValueError:
+        return float(default)
+
+
+def _set_coin_fetch_deadline(clear=False):
+    """Master plan A5: candle downloads for ONE coin may take at most SINDHU_COIN_FETCH_BUDGET_S (default 180 s); then that coin is
+    skipped for this scan instead of stalling the whole scan. Live-candle mode only; never raises."""
+    try:
+        if not LIVE_CANDLES_ONLY:
+            return
+        from data_engine import live_candles
+        live_candles.set_fetch_deadline(None if clear else time.monotonic() + _budget_seconds("SINDHU_COIN_FETCH_BUDGET_S", 180))
+    except Exception:
+        pass
+
+
+_SCANS_FINISHED = 0   # master plan V2 R2: scans finished since this process started
+
+
+def _set_refetch_budget():
+    """V2 R2 (P27): no limit for the first two scans after a start (every series is cold), then SINDHU_REFETCH_BUDGET (default 8)
+    heavy downloads per scan."""
+    try:
+        from data_engine import live_candles
+        try:
+            k = int(os.environ.get("SINDHU_REFETCH_BUDGET", "8"))
+        except ValueError:
+            k = 8
+        # V2 R2 fix (G1 logs, 6 Nov): with K=3 coins whose first download was cut by a deadline waited many scans. First TWO scans
+        # unlimited, then 8 per scan by default.
+        live_candles.set_refetch_budget(None if _SCANS_FINISHED < 2 else k)
+    except Exception:
+        pass
+
+
+def _fetch_stats_snapshot():
+    """Master plan A2: candle-download counters at scan start (live-candle mode only). Never raises."""
+    try:
+        from data_engine import live_candles
+        return live_candles.fetch_stats_snapshot()
+    except Exception:
+        return {}
+
+
+def _candle_fetch_summary(before):
+    """'candles: 120 requests, 3,400 rows, 41.0s (cold 2, backfill 0, incremental 118)' for this scan. Never raises."""
+    try:
+        from data_engine import live_candles
+        if before is None:
+            return "candles: n/a"
+        d = live_candles.fetch_stats_delta(before)
+        return (f"candles: {d['requests']} requests, {d['rows']:,} rows, {d['seconds']:.1f}s "
+                f"(cold {d['cold']}, backfill {d['backfill']}, incremental {d['incremental']}, slow series >20s {d.get('slow_series', 0)})")
+    except Exception:
+        return "candles: n/a"
+
+
+_COMMIT_CACHE = []
+
+
+def _code_commit():
+    """Short git commit of the running code (Render env, else git, else 'unknown'); computed once per process."""
+    if not _COMMIT_CACHE:
+        c = os.environ.get("RENDER_GIT_COMMIT") or os.environ.get("SINDHU_COMMIT")
+        if not c:
+            try:
+                from sindhu_web import assets as _a
+                c = _a._commit()
+            except Exception:
+                c = "unknown"
+        _COMMIT_CACHE.append(str(c)[:7])
+    return _COMMIT_CACHE[0]
+
+
+def _settings_hash():
+    """sha1 (12 chars) of the paper-trading settings in force (cached reads, so cheap)."""
+    try:
+        import hashlib as _h
+        import json as _j
+        return _h.sha1(_j.dumps(pt_config.load(), sort_keys=True, default=str).encode()).hexdigest()[:12]
+    except Exception:
+        return None
+
+
+_RELEASE_RSS_MB = float(os.environ.get("SINDHU_RELEASE_RSS_MB", "380"))   # V3 S5: always release above this RSS (Cloud steady ~350 MB, soft limit 400)
+
+
 class PaperTradingEngine:
     def __init__(self):
         self._thread = None
@@ -132,12 +230,18 @@ class PaperTradingEngine:
         self._log = default_log
         self._on_event = None
         self._last_tick_at = None
+        self._last_housekeeping_at = None
+        self._hk_lock = threading.Lock()
+        self._scan_id = None
+        self._scan_activity_ts = None
         self._last_summary = {"shortlisted": [], "opened": 0, "closed": 0, "rejected": 0}
         self._tick_count = 0
         self._started_at = None
         self._last_telegram_sweep_at = None  # Task 4 (Batch 2) -- see TELEGRAM_SWEEP_INTERVAL_SECONDS
         self._last_divergence_check_at = None  # Grand Feature Expansion, Phase 1 Feature 8
         self._last_retry_sweep_at = None  # Grand Feature Expansion, Phase 2 Feature 11
+        self._last_db_guard_at = None  # recovery: hourly DB size warning + scan-log pruning
+        self._last_watchdog_at = None  # recovery: 60 s owner-chat watchdog
         self._last_decay_sweep_at = None  # Grand Feature Expansion, Phase 3 Feature 11
         self._last_custom_alerts_sweep_at = None  # Grand Feature Expansion, Phase 4 Feature 25
         # Grand Master Prompt, Phase 3.12/3.14: Scan Timer + Scanner
@@ -154,6 +258,8 @@ class PaperTradingEngine:
         # their own connections. Decisions are now buffered here and
         # flushed in ONE batched write per tick -- see _flush_decisions().
         self._pending_decisions = []
+        self._scan_lock = threading.Lock()
+        self._current_scan = None
 
     # ------------------------------------------------------------ control
     def is_running(self):
@@ -170,6 +276,7 @@ class PaperTradingEngine:
         once is enough for however many strategies are active; the
         automation pipeline's Paper Trading handoff just enables a new
         strategy's config rather than restarting the engine scoped to it."""
+        self._require_scanning_allowed()
         with self._lock:
             if self._running:
                 return False
@@ -184,6 +291,8 @@ class PaperTradingEngine:
             self._started_at = _now_iso()
             self._thread = threading.Thread(target=self._loop, daemon=True)
             self._thread.start()
+            threading.Thread(target=self._stall_reporter, args=(self._thread,), daemon=True, name='scan-stall-reporter').start()
+            threading.Thread(target=self._housekeeper_loop, args=(self._thread,), daemon=True, name='engine-housekeeper').start()
         return True
 
     def stop(self):
@@ -278,6 +387,7 @@ class PaperTradingEngine:
                 pass
         return {
             "running": self._running,
+            "safe_start": os.environ.get('SINDHU_SAFE_START') == '1',
             "dry_run": settings.get("dry_run", True),
             "started_at": self._started_at,
             "last_tick_at": self._last_tick_at,
@@ -301,6 +411,9 @@ class PaperTradingEngine:
         return self._last_summary
 
     def run_single_coin_scan_now(self, symbol):
+        return self._run_scan('coin', lambda: self._coin_scan_impl(symbol))
+
+    def _coin_scan_impl(self, symbol):
         """Master Task Expansion, Part 6: Manual Scan -- Scan Selected Coin
         (Cloud Monitoring Roadmap). Runs the exact same per-coin pipeline
         _tick() uses for every coin (market_state.classify -> _process_coin,
@@ -312,8 +425,10 @@ class PaperTradingEngine:
         if kill_switch.is_active():
             return {"symbol": symbol, "skipped": True, "reason": "kill switch is active"}
         if not coin_blacklist.filter_out_blacklisted([symbol]):
+            self._current_scan.update(outcome='blocked', reason='Coin blacklist excludes selected symbol.')
             return {"symbol": symbol, "skipped": True, "reason": f"{symbol} is on the coin blacklist"}
         settings = pt_config.load()
+        self._current_scan['coins_scanned'] += 1
         # Same exchange-failover awareness as _tick(): prefer whichever
         # exchange the real tick loop last confirmed actually works (e.g.
         # in cloud mode, once bybit's geo-block forced a fallback to okx/
@@ -324,15 +439,135 @@ class PaperTradingEngine:
         try:
             snapshot = market_state.classify(exchange, symbol)
         except Exception as e:
+            self._current_scan.update(outcome='error', reason='Market data unavailable.', errors=1)
+            reason=str(e) if isinstance(e,MarketDataRejected) else 'Market data unavailable; evaluation skipped.'
+            self._log_decision(exchange, symbol, {}, 'no_trade', reason, {})
             return {"symbol": symbol, "skipped": False, "error": str(e)}
+        if snapshot is None:
+            self._log_decision(exchange, symbol, {}, 'no_trade', 'Market snapshot unavailable.', {})
+            return {"symbol":symbol,'skipped':True,'reason':'Market snapshot unavailable.'}
+        self._record_candle_receipt(exchange,symbol,snapshot)
         opened, rejected = self._process_coin(exchange, symbol, snapshot, settings)
         self._flush_decisions()
         return {"symbol": symbol, "skipped": False, "market_state": snapshot["market_state"],
                 "opened": opened, "rejected": rejected}
 
     # ------------------------------------------------------------ loop
+    def _beat(self, phase, force=False, **kw):
+        """Best-effort scan heartbeat (see scan_telemetry.beat). Never raises, never blocks the scan for long."""
+        self._scan_activity_ts = time.time()      # in-memory sign of life, read by the watchdog (no DB needed)
+        cs = self._current_scan
+        if cs is None:
+            return
+        try:
+            from paper_trading import scan_telemetry
+            with storage.get_conn() as conn:
+                scan_telemetry.beat(conn, self._scan_id, cs['kind'], cs['started_at'], phase, coins_scanned=cs['coins_scanned'],
+                                    errors=cs['errors'], force=force, **kw)
+        except Exception:
+            pass
+
+    def _prefetch_candles(self, exchange, symbols, settings):
+        """Cold-start speed-up for the free plan. After a restart the in-memory candle cache is empty and the first scan downloads
+        20 days of candles for every (coin, timeframe) one request at a time (measured 15-17 min on Render, 3 Nov). This warms the SAME
+        series the coin loop will ask for, a few coins at a time, so the loop finds them in the cache. It only fills the cache: every
+        decision is still made in the loop, by the same code, on the same data, with the same gates. Bounded (SINDHU_PREFETCH_WORKERS,
+        default 4, 0 = off; OKX allows ~10 candle requests/s and each worker needs ~1.3/s) and best effort: any error is ignored and the
+        loop simply fetches that series itself, as before."""
+        try:
+            workers = int(os.environ.get('SINDHU_PREFETCH_WORKERS', '4'))
+        except ValueError:
+            workers = 4
+        if workers <= 0 or not LIVE_CANDLES_ONLY or len(symbols) < 2 or not memory_guard.optional_work_allowed():
+            return
+        from concurrent.futures import ThreadPoolExecutor
+        from data_engine.resample import get_ohlcv
+        start_ms = signal_generator._lookback_start_ms(settings)
+        t0 = time.monotonic()
+        done = [0]
+        budget = _budget_seconds('SINDHU_PREFETCH_BUDGET_S', 600)
+        deadline = t0 + budget
+        from data_engine import live_candles as _lc
+
+        def one(sym):
+            _lc.set_fetch_deadline(deadline)     # master plan A5: this warm-up never runs past the prefetch budget
+            if time.monotonic() > deadline:
+                done[0] += 1
+                return
+            try:
+                snap = market_state.classify(exchange, sym)
+                if not snap:
+                    return
+                wanted = set()
+                for st in strategy_matcher.relevant_strategies(sym, snap['market_state']):
+                    wanted.update(st['config'].timeframes.values())
+                for tf in sorted(wanted):          # each series once; the loop then finds it in the cache
+                    get_ohlcv(exchange, sym, tf, signal_generator.role_start_ms(settings, tf), None)   # V3 S9: per-timeframe window
+            except Exception:
+                pass
+            finally:
+                done[0] += 1
+                self._beat('prefetch', idx=done[0], total=len(symbols), symbol=sym)
+
+        self._beat('prefetch', force=True, total=len(symbols))
+        with ThreadPoolExecutor(max_workers=min(workers, len(symbols)), thread_name_prefix='candle-prefetch') as pool:
+            list(pool.map(one, symbols))
+        took = time.monotonic() - t0
+        note = f" (budget {budget:.0f}s reached: the rest is fetched by the coin loop, resuming partial downloads)" if took > budget else ""
+        self._log(f"[paper-trading] scan phase prefetch: {len(symbols)} coins warmed with {min(workers, len(symbols))} workers in {took:.0f}s{note}")
+
+    def _stall_reporter(self, engine_thread, check_every=30, stall_after=120, repeat_after=600):   # master plan A5: 120 s
+        """Diagnosis only. If a scan shows no sign of life for `stall_after` seconds, log WHERE the engine thread is waiting (its stack,
+        innermost frames) at most once per `repeat_after` seconds. Read-only: it never interrupts or changes the scan. Exists because a
+        hung network call on the free plan is otherwise invisible (idle CPU, no log line)."""
+        import sys, traceback
+        last_report = 0.0
+        while engine_thread.is_alive():
+            time.sleep(check_every)
+            try:
+                act = self._scan_activity_ts
+                if self._current_scan is None or not act:
+                    continue
+                idle = time.time() - act
+                if idle >= stall_after and time.time() - last_report >= repeat_after:
+                    last_report = time.time()
+                    frame = sys._current_frames().get(engine_thread.ident)
+                    if frame is not None:
+                        lines = traceback.format_stack(frame)[-6:]
+                        where = " <- ".join(" ".join(l.strip().splitlines()[0].split()) for l in reversed(lines))
+                        # what exactly is it downloading? (names only: symbol/interval/pages/cursor age - no secrets)
+                        f = frame
+                        while f is not None:
+                            if f.f_code.co_name == "_retry" and "attempt" in f.f_locals:
+                                where += f" | retry attempt {f.f_locals.get('attempt')} last_error {type(f.f_locals.get('last_err')).__name__}"
+                                break
+                            f = f.f_back
+                        f = frame
+                        while f is not None:
+                            if f.f_code.co_name == "_fetch_range":
+                                lv = f.f_locals
+                                where += (f" | downloading {lv.get('symbol')} {lv.get('interval')} page {lv.get('pages')} "
+                                          f"window {(lv.get('end_ms', 0) - lv.get('start_ms', 0)) / 86_400_000:.1f}d "
+                                          f"cursor {(lv.get('end_ms', 0) - (lv.get('cursor') or 0)) / 86_400_000:.1f}d from end")
+                                break
+                            f = f.f_back
+                        self._log(f"[paper-trading] scan shows no progress for {idle:.0f}s; engine thread is at: {where}")
+            except Exception:
+                pass
+
+    def _recover_interrupted_scan(self):
+        try:
+            from paper_trading import scan_telemetry
+            with storage.get_conn() as conn:
+                r = scan_telemetry.recover_interrupted(conn)
+            if r:
+                self._log(f"[paper-trading] previous scan was interrupted: {r['reason']}")
+        except Exception as e:
+            self._log(f"[paper-trading] interrupted-scan check failed: {e!r}")
+
     def _loop(self):
         self._log("[paper-trading] engine started")
+        self._recover_interrupted_scan()
         self._emit({"type": "engine_started", "dry_run": pt_config.load().get("dry_run")})
         while not self._stop_flag.is_set():
             try:
@@ -354,12 +589,78 @@ class PaperTradingEngine:
 
     # ------------------------------------------------------------ tick
     def _tick(self):
+        return self._run_scan('scheduled_or_manual_tick', self._tick_impl)
+
+    @staticmethod
+    def _require_scanning_allowed():
+        if os.environ.get('SINDHU_SAFE_START') == '1':
+            raise RuntimeError('Safe startup is enabled; scanning stays disabled until an approved configuration change.')
+
+    def _run_scan(self, kind, function):
+        from paper_trading.scan_telemetry import utc_now, write_receipt
+        self._require_scanning_allowed()
+        if not self._scan_lock.acquire(blocking=False):
+            raise RuntimeError('A scan is already in progress; duplicate scan refused.')
+        self._current_scan = dict(started_at=utc_now(), kind=kind, outcome='complete', reason='',
+                                  coins_scanned=0, candidates=0, rejected=0, accepted=0,
+                                  no_trade=0, errors=0)
+        self._scan_id = uuid.uuid4().hex
+        concepts.memo_enable(memory_guard.optional_work_allowed())      # share swing/S-R/BOS/order-block results between strategies for the duration of this scan only
+        self._scan_t0 = time.monotonic()
+        self._beat('start', force=True)
+        try:
+            if kill_switch.is_active():
+                self._current_scan.update(outcome='blocked', reason='Kill switch is active.')
+            return function()
+        except Exception as exc:
+            self._current_scan.update(outcome='error', reason=type(exc).__name__)
+            self._current_scan['errors'] += 1
+            raise
+        finally:
+            try:
+                ms = concepts.memo_stats()
+                self._log(f"[paper-trading] concept memo this scan: {ms['hits']} hits, {ms['misses']} misses, {ms['mb']} MB")
+            except Exception:
+                pass
+            concepts.memo_enable(False)
+            self._scan_progress.update(in_progress=False, current_symbol=None)
+            self._flush_decisions()
+            if self._current_scan['outcome']=='complete' and self._current_scan['errors']:
+                self._current_scan.update(outcome='partial', reason='One or more coin evaluations failed.')
+            self._current_scan['completed_at'] = utc_now()
+            try:
+                with storage.get_conn() as conn:
+                    write_receipt(conn, self._current_scan)
+                    conn.execute("UPDATE paper_scan_heartbeat SET phase='idle', updated_at=? WHERE id='current'", (utc_now(),))
+                self._log(f"[paper-trading] scan finished: {self._current_scan['outcome']}, {self._current_scan['coins_scanned']} coins, "
+                          f"{self._current_scan['errors']} errors, {time.monotonic() - self._scan_t0:.0f}s")
+            except Exception:
+                self._log('[paper-trading] Scan receipt could not be persisted; diagnostics coverage is incomplete.')
+            try:                                   # master plan V4 O1/A3: consecutive scan failures -> owner alert (never raises)
+                from paper_trading import ops_watch
+                ops_watch.record_scan(self._current_scan.get('outcome'), self._current_scan.get('reason'))
+            except Exception:
+                pass
+            self._current_scan = None
+            global _SCANS_FINISHED
+            _SCANS_FINISHED += 1
+            self._scan_lock.release()
+
+    def _tick_impl(self):
         tick_started_monotonic = time.monotonic()
         if kill_switch.is_active():
             self._last_summary = {"shortlisted": [], "opened": 0, "closed": 0, "rejected": 0}
             self._last_tick_duration_seconds = round(time.monotonic() - tick_started_monotonic, 2)
             return
         settings = pt_config.load()
+        try:                                   # master plan A17: an invalid saved config refuses NEW trading (positions keep their stops)
+            from paper_trading import self_check
+            _cfg_errors = self_check.config_errors()
+        except Exception:
+            _cfg_errors = {}
+        self._config_block = _cfg_errors       # read by _process_coin: no NEW entry; the coin loop still monitors open positions
+        if _cfg_errors:
+            self._log(f"[self-check] new entries disabled: invalid settings {_cfg_errors}")
         if LIVE_CANDLES_ONLY:
             # Urgent bug fix, 2026-09-08: Binance 451-blocked Render (fixed by
             # defaulting to bybit), then bybit ITSELF started 403-ing every
@@ -374,15 +675,19 @@ class PaperTradingEngine:
             from data_engine.symbols import pick_top_symbols
             coins_cfg = base_config.load_or_seed("coins.json", base_config.DEFAULTS["coins.json"])
             candidates = list(base_config.load_or_seed("exchanges.json", base_config.DEFAULTS["exchanges.json"])["enabled"])
-            if env_flag("SINDHU_CLOUD_MODE") and "binance" in candidates:
-                candidates.remove("binance")
+            if env_flag("SINDHU_CLOUD_MODE"):
+                # binance (451) and, master plan A7, bybit (403) block Render: never try them on Cloud (was one failing call per wake)
+                candidates = [c for c in candidates if c not in base_config.CLOUD_BLOCKED_EXCHANGES] or [base_config.CLOUD_FALLBACK_EXCHANGE]
+            self._beat('exchange', force=True)
             exchange, client, tradeable = get_working_exchange_client(candidates, coins_cfg["quote_asset"], log=self._log)
             symbols = pick_top_symbols(client, n=coins_cfg["num_coins"], quote=coins_cfg["quote_asset"], tradeable=tradeable)
+            self._log(f"[paper-trading] scan phase exchange+symbols: {exchange}, {len(symbols)} symbols, {time.monotonic() - tick_started_monotonic:.0f}s")
         else:
             exchange = _default_exchange()
             client = get_exchange_client(exchange)
             symbols = storage.load_symbols(exchange)
         if not symbols:
+            self._current_scan.update(outcome='blocked', reason='No exchange symbols available.')
             self._last_summary = {"shortlisted": [], "opened": 0, "closed": 0, "rejected": 0}
             self._last_tick_duration_seconds = round(time.monotonic() - tick_started_monotonic, 2)
             return
@@ -398,53 +703,123 @@ class PaperTradingEngine:
         # AFTER ranking, on top of whatever coin_filter.shortlist() already
         # picked, never instead of it.
         symbols = coin_priority.filter_out_demoted(symbols)
+        self._beat('shortlist', force=True, total=len(symbols))
         shortlist = coin_filter.shortlist(exchange, symbols, settings.get("coin_filter_top_n", 20),
-                                          log=self._log)
+                                          log=self._log, mode=settings.get("coin_filter_mode", "activity"))
         shortlist = coin_priority.ensure_pinned_included(shortlist, symbols, log=self._log)
         shortlisted_symbols = [s["symbol"] for s in shortlist]
+        self._log(f"[paper-trading] scan phase shortlist: {len(shortlist)} of {len(symbols)} coins, {time.monotonic() - tick_started_monotonic:.0f}s since scan start")
         if not LIVE_CANDLES_ONLY:
             live_feed.refresh_coins(client, shortlisted_symbols, log=self._log)
 
+        _set_refetch_budget()
+        self._prefetch_candles(exchange, shortlisted_symbols, settings)
         opened, closed, rejected = 0, 0, 0
         self._guards.release_all()
 
         self._scan_progress = {"in_progress": True, "current_symbol": None, "index": 0, "total": len(shortlist)}
+        # Day 8: light per-stage timing (in-memory counters only, no database writes) so the Cloud log shows where the scan time goes.
+        stages = self._stages = stage_timer.StageTimer()
+        stages.add("before_coins", time.monotonic() - tick_started_monotonic)
+        db_before = _db_backend.db_stats_snapshot()
+        db_before['_candles'] = _fetch_stats_snapshot()
+        try:
+            _db_backend.thread_scope_begin()       # master plan V2 R5: this scan thread's own database time, not all threads
+        except Exception:
+            pass
+        coin_mark = None
+        prev_coin_heavy = False
         for entry in shortlist:
+            if coin_mark:
+                self._log_coin_stages(stages, *coin_mark)
             symbol = entry["symbol"]
+            self._current_scan['coins_scanned'] += 1
             self._scan_progress["index"] += 1
+            # Master plan V3 S5: only after a coin that really evaluated strategies (big temporary frames) or when memory is already
+            # high. On Cloud every coin paid ~1.2 s (gc.collect + malloc_trim) even when it was skipped as "no new market event":
+            # 11-12 s of a 33 s scan (8 Nov). Results are unaffected either way.
+            if LIVE_CANDLES_ONLY and self._scan_progress["index"] > 1 and (prev_coin_heavy or memory_guard.rss_mb() >= _RELEASE_RSS_MB):
+                with stages.stage("memory_release"):
+                    memory_trim.release_memory()           # hand the previous coin's temporary frames back (no effect on any result)
+            prev_coin_heavy = False
+            coin_mark = (symbol, self._scan_progress["index"], len(shortlist), stages.snapshot()[0], time.monotonic())
             self._scan_progress["current_symbol"] = symbol
+            self._beat('coins', idx=self._scan_progress["index"], total=len(shortlist), symbol=symbol)
+            _set_coin_fetch_deadline()
             try:
-                snapshot = market_state.classify(exchange, symbol)
+                with stages.stage("classify"):
+                    snapshot = market_state.classify(exchange, symbol)
             except Exception as e:
+                if type(e).__name__ == "RefetchDeferred":          # V2 R2: a planned skip, not an error
+                    self._log_decision(exchange, symbol, {}, 'no_trade', 'Candle history still loading; queued for a later scan.', {})
+                    continue
                 self._log(f"[paper-trading] market state error {symbol}: {e!r}")
+                self._current_scan['errors'] += 1
+                try:                                       # master plan V3 X03: no data counts toward the feed-down pause
+                    from paper_trading import feed_guard
+                    ev = feed_guard.GUARD.observe_failure(int(time.time() * 1000))
+                    if ev:
+                        self._log(f"[feed-guard] entries {ev}: {feed_guard.GUARD.status().get('reason', '')}")
+                except Exception:
+                    pass
+                reason=str(e) if isinstance(e,MarketDataRejected) else 'Market data unavailable; evaluation skipped.'
+                self._log_decision(exchange, symbol, {}, 'no_trade', reason, {})
                 continue
             if snapshot is None:
+                self._log_decision(exchange, symbol, {}, 'no_trade', 'Market snapshot unavailable.', {})
                 continue
+            self._record_candle_receipt(exchange,symbol,snapshot)
+            if _wallet_enabled():
+                from paper_trading import wallet
+                wallet.mark(symbol, snapshot.get("price"))
 
-            closed += len(position_manager.monitor_and_close(
-                exchange, symbol, snapshot["price"],
-                high=snapshot.get("high"), low=snapshot.get("low"),
-            ))
+            with stages.stage("monitor_positions"):
+                closed += len(position_manager.monitor_and_close(
+                    exchange, symbol, snapshot["price"],
+                    high=snapshot.get("high"), low=snapshot.get("low"),
+                ))
 
             events = self._event_tracker.check(snapshot)
             if not events:
+                self._log_decision(exchange, symbol, {}, 'no_trade', 'No new market event; duplicate evaluation skipped.', snapshot)
                 continue
 
+            prev_coin_heavy = True
             try:
-                o, r = self._process_coin(exchange, symbol, snapshot, settings)
+                with stages.stage("process_coin"):
+                    o, r = self._process_coin(exchange, symbol, snapshot, settings)
                 opened += o
                 rejected += r
             except Exception as e:
+                if type(e).__name__ == "RefetchDeferred":          # V2 R2: a planned skip, not an error
+                    self._log_decision(exchange, symbol, {}, 'no_trade', 'Candle history still loading; queued for a later scan.', snapshot)
+                    continue
                 self._log(f"[paper-trading] decision error {symbol}: {e!r}")
+                self._current_scan['errors'] += 1
 
+        _set_coin_fetch_deadline(clear=True)
+        if _wallet_enabled():
+            try:
+                from paper_trading import wallet
+                wallet.refresh_marks(client)           # master plan V3 X01: current prices for the signal drift check
+                for d in wallet.settle():
+                    if d.get("decision") == "opened":
+                        self._log(f"[wallet] MAIN_WALLET opened ${d['notional']:.2f} (fee ${d['fee']:.4f})")
+            except Exception as e:
+                self._log(f"[wallet] settle error: {e!r}")
+        if coin_mark:
+            self._log_coin_stages(stages, *coin_mark)
         self._scan_progress["in_progress"] = False
         self._scan_progress["current_symbol"] = None
+        self._beat('finishing', force=True)
 
         # One batched write for every decision the whole coin-scan loop
         # above just buffered -- see _flush_decisions' own docstring.
-        self._flush_decisions()
+        with stages.stage("flush_decisions"):
+            self._flush_decisions()
 
-        closed += self._monitor_orphaned_positions(exchange, client, shortlisted_symbols)
+        with stages.stage("orphan_positions"):
+            closed += self._monitor_orphaned_positions(exchange, client, shortlisted_symbols)
 
         # Lesson Auto-Apply (item 2): re-scan pattern memory once per tick
         # and promote/refresh any pattern that now clears the auto-apply
@@ -464,6 +839,109 @@ class PaperTradingEngine:
         except Exception as e:
             self._log(f"[paper-trading] capital allocation error: {e!r}")
 
+        with stages.stage("housekeeping_full"):
+            self._housekeeping()
+        self._log_scan_stages(stages, db_before, tick_started_monotonic)
+
+        self._tick_count += 1
+        self._last_tick_at = _now_iso()
+        self._last_tick_duration_seconds = round(time.monotonic() - tick_started_monotonic, 2)
+        self._last_summary = {
+            "shortlisted": shortlisted_symbols, "opened": opened, "closed": closed, "rejected": rejected,
+        }
+        self._emit({"type": "tick", "summary": self._last_summary, "at": self._last_tick_at})
+
+    def _log_coin_stages(self, stages, symbol, idx, total, before, t_start):
+        """One log line per coin: seconds in each stage for that coin plus the process memory. Never raises."""
+        try:
+            d = stages.delta_since(before)
+            rest = d.get("process_coin", 0.0) - d.get("evaluate_strategies", 0.0) - d.get("open_risk_db", 0.0)
+            parts = [f"{k} {v:.1f}s" for k, v in sorted(d.items(), key=lambda kv: -kv[1]) if k != "process_coin"]
+            if "process_coin" in d:
+                parts.append(f"decide_other {max(rest, 0.0):.1f}s")
+            took = time.monotonic() - t_start
+            # master plan V2 R6 (P29): one line per coin only for slow coins (>= SINDHU_SCAN_COIN_LOG_S, default 60 s) or with
+            # SINDHU_VERBOSE_SCAN=1; the per-scan [scan-stages] line keeps the totals for every coin (was 50 lines per scan).
+            if took >= _budget_seconds("SINDHU_SCAN_COIN_LOG_S", 60) or os.environ.get("SINDHU_VERBOSE_SCAN") == "1":
+                self._log(f"[scan-coin] {idx}/{total} {symbol} {took:.1f}s | " + " | ".join(parts) + f" | rss {memory_guard.rss_mb():.0f} MB")
+        except Exception:
+            pass
+
+    def _log_scan_stages(self, stages, db_before, tick_started_monotonic):
+        """One summary line per scan: seconds per stage, database usage and memory release. Never raises."""
+        try:
+            order = ["before_coins", "classify", "monitor_positions", "process_coin", "evaluate_strategies", "open_risk_db", "memory_release",
+                     "flush_decisions", "orphan_positions", "housekeeping_full", "telegram_sweep"]
+            mt = memory_trim.stats()
+            self._last_stages = {"at": _now_iso(), "total_s": round(time.monotonic() - tick_started_monotonic), "stages": stages.summary(order),
+                                 "db": _db_backend.db_stats_summary(db_before), "candles": _candle_fetch_summary(db_before.get('_candles')),
+                                 "rss_mb": round(memory_guard.rss_mb())}       # master plan V2 PG7 (System page)
+            counters = dict(getattr(stages, "counters", {}) or {})
+            try:                                                                   # master plan V3 S1: memo reuse this process
+                from paper_trading import candle_memo
+                if candle_memo.enabled():
+                    ms = candle_memo.stats()
+                    counters.update(memo_hits_total=ms["hits"], memo_misses_total=ms["misses"])
+            except Exception:
+                pass
+            self._last_stages["counts"] = counters                                  # master plan V3 S2
+            stage_timer.HISTORY.add(time.monotonic() - tick_started_monotonic, stages.snapshot()[0], counters)
+            self._log(f"[scan-stages] total {time.monotonic() - tick_started_monotonic:.0f}s | {stages.summary(order)} | "
+                      f"counts {' '.join(f'{k}={v}' for k, v in sorted(counters.items()))} | "
+                      f"{_db_backend.db_stats_summary(db_before)} | memory release x{mt['calls']} {mt['seconds']:.1f}s total (trimmed {mt['trimmed']}x) | "
+                      f"{_candle_fetch_summary(db_before.get('_candles'))} | rss {memory_guard.rss_mb():.0f} MB")
+        except Exception:
+            pass
+        try:
+            mine, top = _db_backend.thread_scope_end()
+            if mine:
+                total = max(1e-9, time.monotonic() - tick_started_monotonic)
+                db_s = mine.get("query_seconds", 0.0) + mine.get("commit_seconds", 0.0) + mine.get("checkout_seconds", 0.0)
+                try:
+                    self._last_stages["scan_db"] = {"statements": mine.get("queries", 0), "statement_s": round(mine.get("query_seconds", 0.0), 1),
+                                                    "commits": mine.get("commits", 0), "commit_s": round(mine.get("commit_seconds", 0.0), 1),
+                                                    "share_pct": round(100 * db_s / total), "top": top[:5]}
+                except Exception:
+                    pass
+                self._log(f"[scan-db] scan thread only: {mine.get('queries', 0)} statements {mine.get('query_seconds', 0.0):.1f}s, "
+                          f"{mine.get('commits', 0)} commits {mine.get('commit_seconds', 0.0):.1f}s, {mine.get('checkouts', 0)} checkouts "
+                          f"{mine.get('checkout_seconds', 0.0):.1f}s = {db_s:.0f}s of {total:.0f}s ({100 * db_s / total:.0f}%) | top: "
+                          + "; ".join(f"{n}x {s}s {shape}" for shape, n, s in top[:5]))
+        except Exception:
+            pass
+
+    def _housekeeper_loop(self, engine_thread, every=60):
+        """Day 5: the time-critical duties (Telegram fresh-signal sweep, owner watchdog, reconciliation) run on THEIR OWN thread once a minute.
+        Measured on Render: housekeeping(light) took up to 108 s per run; run inside the scan loop it consumed more than half of the 26-minute
+        cold scan, and while a scan stalled the 60 s sweep stalled with it. A lock keeps light and full runs from overlapping."""
+        while engine_thread.is_alive() and not self._stop_flag.wait(every):
+            if self._hk_lock.locked():
+                continue
+            try:
+                self._housekeeping(light=True)
+            except Exception:
+                pass
+
+    def _housekeeping(self, light=False):
+        """Periodic duties (Telegram sweep, watchdog, reconciliation, DB guard, ...). Each has its own throttle. Called at the end of
+        every scan AND at most once a minute from inside the coin loop, because a cold scan on the free plan can take many minutes
+        and these duties (above all the 60 s fresh-signal sweep and the owner watchdog) must not wait for it. Same thread, so no new
+        concurrency. Never raises."""
+        with self._hk_lock:
+            self._last_housekeeping_at = time.monotonic()
+            memory_guard.check(self._log)
+            t0 = time.monotonic()
+            try:
+                self._housekeeping_impl(light)
+                if time.monotonic() - t0 > 5:
+                    self._log(f"[paper-trading] housekeeping({'light' if light else 'full'}) took {time.monotonic() - t0:.0f}s")
+            except Exception as e:
+                self._log(f"[paper-trading] housekeeping error: {e!r}")
+
+    def _housekeeping_impl(self, light=False):
+        """light=True (called from inside the coin loop): only the time-critical duties - Telegram fresh-signal sweep, retry sweep,
+        owner watchdog/daily summary/reconciliation. The slow hourly jobs (backtest-vs-paper divergence, DB guard, win-rate decay,
+        custom alert rules) wait for the end of the scan, as before, so they can never hold up scanning."""
         # Task 4 (Batch 2): Telegram fresh-signal sweep -- throttled to
         # TELEGRAM_SWEEP_INTERVAL_SECONDS (see that constant's own comment
         # for why this now runs roughly once per tick rather than hourly).
@@ -473,16 +951,17 @@ class PaperTradingEngine:
         if self._last_telegram_sweep_at is None or (now - self._last_telegram_sweep_at) >= TELEGRAM_SWEEP_INTERVAL_SECONDS:
             self._last_telegram_sweep_at = now
             try:
-                sent = telegram_bot.sweep_unsent_qualifying_signals()
+                with (getattr(self, "_stages", None) or stage_timer.StageTimer()).stage("telegram_sweep"):
+                    sent = telegram_bot.sweep_unsent_qualifying_signals()
                 if sent:
                     self._log(f"[paper-trading] Telegram hourly sweep sent {len(sent)} previously-unsent signal(s): "
                                f"{[s['position_id'] for s in sent]}")
             except Exception as e:
-                self._log(f"[paper-trading] Telegram hourly sweep error: {e!r}")
+                from paper_trading import log_dedup as _ld; _ld.maybe_log(self._log, "telegram-hourly-sweep", e, f"[paper-trading] Telegram hourly sweep error: {e!r}")
 
         # Grand Feature Expansion, Phase 1 Feature 8: hourly Backtest-vs-
         # Paper Divergence check -- see DIVERGENCE_CHECK_INTERVAL_SECONDS.
-        if self._last_divergence_check_at is None or (now - self._last_divergence_check_at) >= DIVERGENCE_CHECK_INTERVAL_SECONDS:
+        if not light and (self._last_divergence_check_at is None or (now - self._last_divergence_check_at) >= DIVERGENCE_CHECK_INTERVAL_SECONDS):
             self._last_divergence_check_at = now
             try:
                 alerted = signal_tracker.check_and_alert_divergence()
@@ -501,11 +980,33 @@ class PaperTradingEngine:
                     self._log(f"[paper-trading] Telegram retry sweep: delivered={retry_result['delivered']} "
                                f"abandoned={retry_result['abandoned']}")
             except Exception as e:
-                self._log(f"[paper-trading] Telegram retry sweep error: {e!r}")
+                from paper_trading import log_dedup as _ld; _ld.maybe_log(self._log, "telegram-retry-sweep", e, f"[paper-trading] Telegram retry sweep error: {e!r}")
+
+        # Recovery: 60 s watchdog -> owner chat only (stale data, stalled scanner, engine stopped, send failures, ...).
+        if self._last_watchdog_at is None or (now - self._last_watchdog_at) >= 60:
+            self._last_watchdog_at = now
+            try:
+                from paper_trading import monitoring
+                monitoring.watchdog_tick(self)
+                monitoring.maybe_send_daily_summary()
+                from paper_trading import reconciliation
+                reconciliation.maybe_alert()
+            except Exception as e:
+                from paper_trading import log_dedup as _ld; _ld.maybe_log(self._log, "watchdog", e, f"[paper-trading] watchdog error: {e!r}")
+
+        # Recovery: hourly database-size warning and bounded pruning of the scan-receipt log.
+        if not light and (self._last_db_guard_at is None or (now - self._last_db_guard_at) >= 3600):
+            self._last_db_guard_at = now
+            try:
+                from data_engine import db_size_guard
+                db_size_guard.prune_append_only_logs()
+                db_size_guard.check_and_warn(self._log)
+            except Exception as e:
+                self._log(f"[paper-trading] DB size guard error: {e!r}")
 
         # Grand Feature Expansion, Phase 3 Feature 11: hourly Win-Rate
         # Decay Detection sweep -- see WIN_RATE_DECAY_SWEEP_INTERVAL_SECONDS.
-        if self._last_decay_sweep_at is None or (now - self._last_decay_sweep_at) >= WIN_RATE_DECAY_SWEEP_INTERVAL_SECONDS:
+        if not light and (self._last_decay_sweep_at is None or (now - self._last_decay_sweep_at) >= WIN_RATE_DECAY_SWEEP_INTERVAL_SECONDS):
             self._last_decay_sweep_at = now
             try:
                 decayed = insights.sweep_win_rate_decay_alerts()
@@ -516,7 +1017,7 @@ class PaperTradingEngine:
 
         # Grand Feature Expansion, Phase 4 Feature 25: hourly Custom Alert
         # Rules sweep -- see CUSTOM_ALERT_RULES_SWEEP_INTERVAL_SECONDS.
-        if self._last_custom_alerts_sweep_at is None or (now - self._last_custom_alerts_sweep_at) >= CUSTOM_ALERT_RULES_SWEEP_INTERVAL_SECONDS:
+        if not light and (self._last_custom_alerts_sweep_at is None or (now - self._last_custom_alerts_sweep_at) >= CUSTOM_ALERT_RULES_SWEEP_INTERVAL_SECONDS):
             self._last_custom_alerts_sweep_at = now
             try:
                 triggered = custom_alerts.sweep_custom_alert_rules()
@@ -524,14 +1025,6 @@ class PaperTradingEngine:
                     self._log(f"[paper-trading] Custom alert rule(s) triggered: {triggered}")
             except Exception as e:
                 self._log(f"[paper-trading] Custom alert rules sweep error: {e!r}")
-
-        self._tick_count += 1
-        self._last_tick_at = _now_iso()
-        self._last_tick_duration_seconds = round(time.monotonic() - tick_started_monotonic, 2)
-        self._last_summary = {
-            "shortlisted": shortlisted_symbols, "opened": opened, "closed": closed, "rejected": rejected,
-        }
-        self._emit({"type": "tick", "summary": self._last_summary, "at": self._last_tick_at})
 
     def _monitor_orphaned_positions(self, exchange, client, shortlisted_symbols):
         """Trade Monitor must keep watching a coin's open position even if
@@ -578,12 +1071,31 @@ class PaperTradingEngine:
         return closed
 
     def _process_coin(self, exchange, symbol, snapshot, settings):
+        if getattr(self, "_config_block", None):        # master plan A17
+            self._log_decision(exchange, symbol, {}, "rejected", f"config error, new entries disabled: {sorted(self._config_block)[:3]}", snapshot)
+            return 0, 1
+        settings = dict(settings, _scan_diagnostics=[])
         market_type = snapshot["market_state"]
         strategies = strategy_matcher.relevant_strategies(symbol, market_type)
         lessons = lesson_matcher.relevant_lessons(market_type, settings.get("lesson_default_timeframe", "1h"))
 
-        candidates = signal_generator.generate_candidates(exchange, symbol, strategies, lessons, settings)
+        _st = getattr(self, "_stages", None) or stage_timer.StageTimer()
+        try:   # master plan V3 S2: how much work one scan does (baseline for the tiered scan S1)
+            stage_timer.count(_st, "coins_evaluated")
+            stage_timer.count(_st, "strategy_evaluations", len(strategies))
+            stage_timer.count(_st, "timeframe_frames", sum(len(getattr(s["config"], "timeframes", {}) or {}) for s in strategies))
+        except Exception:
+            pass
+        with _st.stage("evaluate_strategies"):
+            candidates = signal_generator.generate_candidates(exchange, symbol, strategies, lessons, settings)
+        if settings['_scan_diagnostics']:
+            self._log_decision(exchange,symbol,{},'no_trade',
+                               '; '.join(sorted(set(settings['_scan_diagnostics'])))[:300],snapshot)
+        if self._current_scan is not None:
+            self._current_scan['candidates'] += len(candidates)
         if not candidates:
+            self._log_decision(exchange, symbol, {}, 'no_trade',
+                               'No eligible strategies or lessons.' if not strategies and not lessons else 'No entry rule matched.', snapshot)
             return 0, 0
 
         rejected = 0
@@ -603,6 +1115,11 @@ class PaperTradingEngine:
 
         if not approved:
             return 0, rejected
+
+        if getattr(self, '_shared_execution', None) is not None and len({c['direction'] for c in approved}) > 1:
+            for c in approved:
+                self._log_decision(exchange, symbol, c, 'rejected', 'Conflicting strategy directions in shared wallet.', snapshot)
+            return 0, rejected + len(approved)
 
         # Group by book (strategy_id, or the shared "__lessons__" book for
         # lesson-only candidates) and process each group independently --
@@ -646,13 +1163,49 @@ class PaperTradingEngine:
                     rejected += 1
                     continue
 
-            o, r = self._open_if_allowed(book, exchange, symbol, pick, snapshot, settings)
+            with _st.stage("open_risk_db"):
+                o, r = self._open_if_allowed(book, exchange, symbol, pick, snapshot, settings)
             opened += o
             rejected += r
 
         return opened, rejected
 
     def _open_if_allowed(self, book, exchange, symbol, pick, snapshot, settings):
+        try:                                   # master plan V3 D2 / X03: bad or late data blocks NEW entries (positions keep their stops)
+            from paper_trading import data_quality, feed_guard
+            if not data_quality.entries_allowed(symbol):
+                self._log_decision(exchange, symbol, pick, "rejected", "data quality BLOCKED for this coin (gaps/stale/duplicates)", snapshot)
+                return 0, 1
+            if feed_guard.GUARD.paused:
+                self._log_decision(exchange, symbol, pick, "rejected", feed_guard.PAUSED_MESSAGE, snapshot)
+                return 0, 1
+            from paper_trading import cross_check            # D4: a price mismatch with a 2nd exchange blocks this coin for one candle
+            if not cross_check.entries_allowed(symbol, int(time.time() * 1000)):
+                self._log_decision(exchange, symbol, pick, "rejected", "cross-check mismatch with a second exchange", snapshot)
+                return 0, 1
+        except Exception:
+            pass
+        try:                                   # master plan V3 X06 / X07: macro event window and stablecoin depeg pause NEW entries only
+            from paper_trading import event_calendar, depeg_watch
+            if str(settings.get("event_window_mode", "pause")).lower() == "pause":
+                in_win, ev_name = event_calendar.check()
+                if in_win:
+                    self._log_decision(exchange, symbol, pick, "rejected", f"event_window: {ev_name}", snapshot)
+                    return 0, 1
+            depeg_watch.refresh(exchange_id=exchange)
+            if depeg_watch.is_paused():
+                self._log_decision(exchange, symbol, pick, "rejected", "depeg_pause: " + str(depeg_watch.GUARD.reason), snapshot)
+                return 0, 1
+        except Exception:
+            pass
+        try:                                   # master plan V3 X05: a market-wide shock pauses NEW entries (stops/targets keep running)
+            from paper_trading import shock_watch
+            shocked, shock_reason = shock_watch.is_paused()
+            if shocked:
+                self._log_decision(exchange, symbol, pick, "rejected", shock_reason or "shock_pause", snapshot)
+                return 0, 1
+        except Exception:
+            pass
         if not self._guards.reserve(book, exchange, symbol):
             return 0, 0
 
@@ -725,8 +1278,17 @@ class PaperTradingEngine:
                                 "dry run -- would have opened this trade", snapshot)
             return 0, 0
 
+        # Explicit local shared-account adapter. All existing approval gates
+        # above still run. The global/legacy engine never installs this hook.
+        shared_execution = getattr(self, '_shared_execution', None)
+        if shared_execution is not None:
+            return shared_execution(book, exchange, symbol, pick, snapshot, settings, size, risk_amount)
+
         pos = position_manager.open_position(exchange, symbol, pick, size, risk_amount, pick["confidence"], snapshot)
         self._log_decision(exchange, symbol, pick, "opened", "trade opened", snapshot, position_id=pos["id"])
+        if _wallet_enabled():                  # master plan A9: offer the (fully gated) research position to MAIN_WALLET; decided at scan end
+            from paper_trading import wallet
+            wallet.offer(pos, pick, snapshot)
         self._log(f"[paper-trading] OPENED {symbol} {pos['direction']} @ {pos['entry_price']:.6f} "
                   f"(strategy={pick.get('strategy_name') or pick.get('lesson_title')})")
         self._emit({"type": "position_opened", "position": pos})
@@ -768,18 +1330,35 @@ class PaperTradingEngine:
         try:
             tier, reason = telegram_bot.evaluate_auto_send_tier(pos["id"])
             if tier is not None:
-                telegram_bot.send_signal_for_position(pos["id"], trigger_type="automatic", high_confidence=(tier == "high"))
-                self._log(f"[paper-trading] Telegram auto-signal sent for {pos['id']} (tier={tier}): {reason}")
+                _res = telegram_bot.send_signal_for_position(pos["id"], trigger_type="automatic", high_confidence=(tier == "high")) or {}
+                # The old line said "sent" even when a later gate withheld the message (duplicate / stale / drift / group).
+                if _res.get("ok"):
+                    self._log(f"[paper-trading] Telegram auto-signal sent for {pos['id']} (tier={tier}): {reason}")
+                else:
+                    self._log(f"[paper-trading] Telegram auto-signal NOT sent for {pos['id']} (tier={tier}): {_res.get('error') or _res.get('reason') or 'withheld'}")
         except Exception as e:
             self._log(f"[paper-trading] Telegram auto-send check failed: {e!r}")
 
         return 1, 0
+
+    def _record_candle_receipt(self, exchange, symbol, snapshot):
+        if snapshot.get('candle_receipt') and self._current_scan is not None:
+            self._current_scan.setdefault('market_data',[]).append(
+                dict(snapshot['candle_receipt'],exchange=exchange,symbol=symbol))
 
     def _log_decision(self, exchange, symbol, candidate, decision, reason, snapshot, position_id=None):
         """Buffers the decision instead of writing it immediately -- see
         _pending_decisions' own comment in __init__ for why. Flushed by
         _flush_decisions() once per tick (or once per manual single-coin
         scan), never left across ticks."""
+        if self._current_scan is not None:
+            metric = {'rejected':'rejected', 'opened':'accepted', 'dry_run':'accepted', 'no_trade':'no_trade'}.get(decision)
+            if metric:
+                self._current_scan[metric] += 1
+        if candidate.get("strategy_id"):          # master plan V3 X14: reproducibility hashes on every signal decision
+            snapshot = dict(snapshot or {}, _repro={"commit": _code_commit(), "spec_hash": candidate.get("spec_hash"),
+                                                    "config_hash": _settings_hash(), "candles": candidate.get("candles"),
+                                                    "strategy_version": candidate.get("strategy_version")})
         self._pending_decisions.append({
             "exchange": exchange, "symbol": symbol, "direction": candidate.get("direction"),
             "decision": decision, "reason": reason,
@@ -789,6 +1368,10 @@ class PaperTradingEngine:
             "timeframe": candidate.get("timeframe"), "position_id": position_id,
             "market_snapshot": snapshot, "created_at": _now_iso(),
         })
+        # A scan can take many minutes on the free plan and the instance can sleep mid-scan: flush in small batches
+        # so decisions are not lost (they used to be written only when the whole scan ended).
+        if len(self._pending_decisions) >= 10:
+            self._flush_decisions()
 
     def _flush_decisions(self):
         """Writes every decision buffered since the last flush in ONE
@@ -801,6 +1384,8 @@ class PaperTradingEngine:
         pending, self._pending_decisions = self._pending_decisions, []
         try:
             storage.log_paper_decisions_batch(pending)
+            from paper_trading import decision_trace
+            decision_trace.record(pending)  # compact per-gate trace for the "why" endpoint
         except Exception as e:
             self._log(f"[paper-trading] decision log flush error: {e!r}")
 
@@ -819,6 +1404,9 @@ def resume_engine_on_startup():
     "resume only if it was already running" contract as
     evolution_engine.engine.resume_evolution_jobs_on_startup, called
     once from sindhu_web/server.py's lifespan."""
+    if os.environ.get('SINDHU_SAFE_START') == '1':
+        default_log('[paper-trading] Staying OFF -- safe startup is enabled.')
+        return
     if kill_switch.is_active():
         default_log("[paper-trading] Staying OFF -- kill switch is active (must be explicitly deactivated first).")
         return

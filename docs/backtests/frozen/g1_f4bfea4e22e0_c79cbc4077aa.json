@@ -1,0 +1,13 @@
+{
+ "strategy_id": "f4bfea4e22e0",
+ "name": "SAR + SMC (CISD Entry) [Manual Build]",
+ "config_hash": "c79cbc4077aafde7",
+ "data_version": "443112b191d05d52",
+ "design": "2025-11-01..2026-07-31",
+ "lockbox": "2026-08-01..2026-11-04",
+ "costs": "engine cost model: commission 0.10 % + spread + slippage per side",
+ "frozen_at_utc": "2026-11-17T13:08:17+00:00",
+ "code_commit": "4fda315c48c22e837b1bb970e15ae458b120663c",
+ "min_lockbox_trades": 50,
+ "random_runs": 1000
+}

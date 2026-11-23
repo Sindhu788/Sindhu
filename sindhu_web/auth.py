@@ -35,7 +35,9 @@ from data_engine import db_backend, storage
 _CRED_FILE = "auth_credentials.json"
 _SESSIONS_FILE = "auth_sessions.json"
 _PBKDF2_ITERATIONS = 200_000
-SESSION_LIFETIME_DAYS = 30
+SESSION_LIFETIME_DAYS = 30          # absolute cap (also the cookie's max-age)
+SESSION_IDLE_HOURS = 12             # master plan V2 LG4: a session ends after 12 h without use (sliding)
+_SESSION_TOUCH_S = 300              # extend at most every 5 min (one small write), not on every request
 
 SESSION_COOKIE = "sindhu_session"
 
@@ -64,10 +66,53 @@ def has_credentials():
     return bool(creds.get("username") and creds.get("password_hash"))
 
 
+# Master plan V4 U4 / SEC-C: new hashes use scrypt (memory-hard, in the standard library; argon2/bcrypt are not installed and no new
+# requirement is added). Stored as "scrypt$N$r$p$<hex>" in password_hash; the per-account random salt stays in the salt column.
+# N=2^15, r=8 -> 32 MiB and roughly 0.1 s per check: strong, but small enough for the 512 MB Render instance. Old hashes (plain hex,
+# PBKDF2-SHA256 200k) still verify, so nobody is locked out by this change.
+_SCRYPT_N, _SCRYPT_R, _SCRYPT_P = 2 ** 15, 8, 1
+_SCRYPT_MAXMEM = 64 * 1024 * 1024
+
+
+def _scrypt_hex(password, salt, n, r, p):
+    return hashlib.scrypt(password.encode("utf-8"), salt=salt, n=n, r=r, p=p, maxmem=_SCRYPT_MAXMEM, dklen=32).hex()
+
+
 def _hash_password(password, salt_hex=None):
+    """(salt_hex, stored_hash) for a NEW password (scrypt). Signature kept for tools/reset_dashboard_user.py."""
     salt = bytes.fromhex(salt_hex) if salt_hex else os.urandom(16)
-    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, _PBKDF2_ITERATIONS)
-    return salt.hex(), digest.hex()
+    return salt.hex(), f"scrypt${_SCRYPT_N}${_SCRYPT_R}${_SCRYPT_P}${_scrypt_hex(password, salt, _SCRYPT_N, _SCRYPT_R, _SCRYPT_P)}"
+
+
+def _hash_like(password, salt_hex, stored):
+    """Hash `password` the same way `stored` was made (scrypt or legacy PBKDF2), for a constant-time compare."""
+    salt = bytes.fromhex(salt_hex)
+    if str(stored).startswith("scrypt$"):
+        try:
+            _, n, r, p, _h = str(stored).split("$")
+            n, r, p = int(n), int(r), int(p)
+            if not (2 ** 10 <= n <= 2 ** 17 and 1 <= r <= 16 and 1 <= p <= 4):
+                raise ValueError("scrypt params out of range")
+        except ValueError:
+            n, r, p = _SCRYPT_N, _SCRYPT_R, _SCRYPT_P
+        return f"scrypt${n}${r}${p}${_scrypt_hex(password, salt, n, r, p)}"
+    return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, _PBKDF2_ITERATIONS).hex()
+
+
+def hash_scheme():
+    """'scrypt' or 'pbkdf2' (legacy) for the saved account, '' when there is none. Never returns the hash itself."""
+    stored = _stored_hash()
+    if not stored:
+        return ""
+    return "scrypt" if stored.startswith("scrypt$") else "pbkdf2"
+
+
+def _stored_hash():
+    if db_backend.IS_POSTGRES:
+        with storage.get_conn() as conn:
+            row = conn.execute("SELECT password_hash FROM auth_credentials WHERE id = 1").fetchone()
+        return str(row[0]) if row and row[0] else ""
+    return str(base_config.load_or_seed(_CRED_FILE, {}).get("password_hash") or "")
 
 
 def set_credentials(username, password):
@@ -101,17 +146,43 @@ def verify_password(username, password):
         if not row or not row[0] or not row[2]:
             return False
         db_username, salt, password_hash = row
-        if username != db_username:
-            return False
-        _, hash_hex = _hash_password(password, salt)
-        return secrets.compare_digest(hash_hex, password_hash)
+        hash_hex = _hash_like(password, salt, password_hash)   # always hash: same time for a wrong username (master plan V2 LG4)
+        user_ok = secrets.compare_digest(str(username).encode("utf-8"), str(db_username).encode("utf-8"))
+        return secrets.compare_digest(hash_hex.encode(), str(password_hash).encode()) and user_ok
     creds = base_config.load_or_seed(_CRED_FILE, {})
     if not creds.get("username") or not creds.get("password_hash"):
         return False
-    if username != creds["username"]:
+    hash_hex = _hash_like(password, creds["salt"], creds["password_hash"])
+    user_ok = secrets.compare_digest(str(username).encode("utf-8"), str(creds["username"]).encode("utf-8"))
+    return secrets.compare_digest(hash_hex.encode(), str(creds["password_hash"]).encode()) and user_ok
+
+
+def verify_current_password(password):
+    """True when `password` is the saved account's password (whatever its username is). Used by Settings (U4)."""
+    return verify_password(_current_username(), password)
+
+
+def current_username():
+    return _current_username()
+
+
+def set_username(new_username):
+    """Rename the saved account; the password hash stays exactly as it is. False when there is no saved account."""
+    updated_at = _now().isoformat()
+    if db_backend.IS_POSTGRES:
+        with storage.get_conn() as conn:
+            row = conn.execute("SELECT id FROM auth_credentials WHERE id = 1").fetchone()
+            if not row:
+                return False
+            conn.execute("UPDATE auth_credentials SET username = ?, updated_at = ? WHERE id = 1", (new_username, updated_at))
+        return True
+    creds = base_config.load_or_seed(_CRED_FILE, {})
+    if not creds.get("password_hash"):
         return False
-    _, hash_hex = _hash_password(password, creds["salt"])
-    return secrets.compare_digest(hash_hex, creds["password_hash"])
+    creds["username"] = new_username
+    creds["updated_at"] = updated_at
+    base_config.save_config(_CRED_FILE, creds)
+    return True
 
 
 def change_password(current_password, new_password):
@@ -129,7 +200,7 @@ def _load_sessions():
 def create_session():
     token = secrets.token_hex(32)
     created_at = _now().isoformat()
-    expires_at = (_now() + timedelta(days=SESSION_LIFETIME_DAYS)).isoformat()
+    expires_at = (_now() + timedelta(hours=SESSION_IDLE_HOURS)).isoformat()
     if db_backend.IS_POSTGRES:
         with storage.get_conn() as conn:
             conn.execute(
@@ -143,21 +214,44 @@ def create_session():
     return token
 
 
+def _slide(created_at_iso, expires_at_iso):
+    """New expires_at when the session should be extended now, else None (master plan V2 LG4 idle timeout)."""
+    now = _now()
+    exp = datetime.fromisoformat(expires_at_iso)
+    if (exp - now).total_seconds() > SESSION_IDLE_HOURS * 3600 - _SESSION_TOUCH_S:
+        return None
+    cap = datetime.fromisoformat(created_at_iso) + timedelta(days=SESSION_LIFETIME_DAYS) if created_at_iso else now
+    new = min(now + timedelta(hours=SESSION_IDLE_HOURS), cap)
+    return new.isoformat() if new > exp else None
+
+
 def is_valid_session(token):
     if not token:
         return False
     if db_backend.IS_POSTGRES:
         with storage.get_conn() as conn:
             row = conn.execute(
-                "SELECT expires_at FROM auth_sessions WHERE token = ?", (token,)
+                "SELECT created_at, expires_at FROM auth_sessions WHERE token = ?", (token,)
             ).fetchone()
-        if not row:
-            return False
-        return _now() < datetime.fromisoformat(row[0])
-    entry = _load_sessions()["sessions"].get(token)
+            if not row:
+                return False
+            if _now() >= datetime.fromisoformat(row[1]):
+                return False
+            new = _slide(row[0], row[1])
+            if new:
+                conn.execute("UPDATE auth_sessions SET expires_at = ? WHERE token = ?", (new, token))
+        return True
+    sessions = _load_sessions()
+    entry = sessions["sessions"].get(token)
     if not entry:
         return False
-    return _now() < datetime.fromisoformat(entry["expires_at"])
+    if _now() >= datetime.fromisoformat(entry["expires_at"]):
+        return False
+    new = _slide(entry.get("created_at"), entry["expires_at"])
+    if new:
+        entry["expires_at"] = new
+        base_config.save_config(_SESSIONS_FILE, sessions)
+    return True
 
 
 def session_expires_at(token):
@@ -177,6 +271,22 @@ def session_expires_at(token):
         return row[0] if row else None
     entry = _load_sessions()["sessions"].get(token)
     return entry["expires_at"] if entry else None
+
+
+def invalidate_other_sessions(keep_token):
+    """Sign out every session except `keep_token` (U4: after a username/password change). Returns how many were removed."""
+    keep_token = keep_token or ""
+    if db_backend.IS_POSTGRES:
+        with storage.get_conn() as conn:
+            n = conn.execute("SELECT COUNT(*) FROM auth_sessions WHERE token <> ?", (keep_token,)).fetchone()[0]
+            conn.execute("DELETE FROM auth_sessions WHERE token <> ?", (keep_token,))
+        return int(n or 0)
+    sessions = _load_sessions()
+    before = sessions.get("sessions", {})
+    kept = {t: v for t, v in before.items() if t == keep_token}
+    removed = len(before) - len(kept)
+    base_config.save_config(_SESSIONS_FILE, {"sessions": kept})
+    return removed
 
 
 def invalidate_session(token):
