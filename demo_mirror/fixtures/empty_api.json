@@ -1,6 +1,13 @@
 {
  "_about": "Shapes of the real API answers on an EMPTY database. Built by scripts/demo/gen_empty_fixtures.py. No real values.",
  "endpoints": {
+  "/api/activity": {
+   "activity": []
+  },
+  "/api/audit-trail": {
+   "audit_trail": [],
+   "total_count": 0
+  },
   "/api/champion": {
    "message": "",
    "note": "",
@@ -44,6 +51,13 @@
    "ok": false,
    "paper_only": false,
    "running": false
+  },
+  "/api/decision-center": {
+   "all_problems_count": 0,
+   "biggest_problem": "",
+   "estimated_impact": "",
+   "priority_level": "",
+   "recommended_action": ""
   },
   "/api/drift-report": {
    "ok": false,
@@ -154,10 +168,22 @@
     "warnings": []
    }
   },
+  "/api/home": {
+   "system_health": "",
+   "version": ""
+  },
+  "/api/memory-core/checkpoints": {
+   "checkpoints": [],
+   "directory_exists": false,
+   "total_count": 0
+  },
   "/api/mobile/admin/devices": {
    "audit": [],
    "demo_mode": false,
    "devices": []
+  },
+  "/api/ops/warnings": {
+   "warnings": []
   },
   "/api/p13/lab": {
    "constraints": {
@@ -612,8 +638,246 @@
    "paper_only": false,
    "tracker": {}
   },
+  "/api/paper-trading/account-drawdown-status": {
+   "current_balance": 0,
+   "drawdown_pct": 0,
+   "paused": false,
+   "paused_reason": null,
+   "peak_balance": 0
+  },
+  "/api/paper-trading/active-signals": {
+   "signals": []
+  },
+  "/api/paper-trading/alerts": {
+   "alerts": []
+  },
+  "/api/paper-trading/analytics": {
+   "best_coin": null,
+   "best_strategy": null,
+   "current_balance": 0,
+   "loss_count": 0,
+   "new_alerts": [],
+   "open_positions_count": 0,
+   "per_coin": [],
+   "per_strategy": [],
+   "period": "",
+   "summary": {
+    "active_strategies": 0,
+    "avg_rr": null,
+    "avg_rr_mean": null,
+    "closed_trades": 0,
+    "total_pnl": 0,
+    "win_count": 0,
+    "win_rate": 0
+   },
+   "worst_coin": null,
+   "worst_strategy": null
+  },
+  "/api/paper-trading/balance-history/": {
+   "initial_balance": 0,
+   "points": [],
+   "strategy_id": ""
+  },
+  "/api/paper-trading/best-check-time": {
+   "best_hours_utc": [],
+   "has_enough_data": false,
+   "hourly_counts": [],
+   "total_signals": 0
+  },
+  "/api/paper-trading/best-strategy-this-month": {
+   "best": null
+  },
+  "/api/paper-trading/challenge": {
+   "configured": false
+  },
+  "/api/paper-trading/challenge/best-portfolio": {
+   "combined_pnl": 0,
+   "portfolio": [],
+   "reason": ""
+  },
+  "/api/paper-trading/challenges": {
+   "challenges": []
+  },
+  "/api/paper-trading/challenges/rotation-suggestion": {
+   "reason": "",
+   "suggestion": null
+  },
+  "/api/paper-trading/cloud-aware-auto-stop/state": {
+   "last_check_at": null,
+   "last_check_result": null,
+   "paused_at": null,
+   "paused_by_cloud": false
+  },
+  "/api/paper-trading/cloud-sync/status": {
+   "generated_at": null,
+   "has_run": false
+  },
+  "/api/paper-trading/coin-blacklist": {
+   "blacklist": []
+  },
+  "/api/paper-trading/coin-deep-dive/": {
+   "profitable_strategy_count": 0,
+   "strategies": [],
+   "strategy_count": 0,
+   "symbol": "",
+   "total_closed_trades": 0,
+   "total_pnl": 0
+  },
+  "/api/paper-trading/coin-exposure": {
+   "exposure": []
+  },
+  "/api/paper-trading/coin-heatmap": {
+   "coins": []
+  },
+  "/api/paper-trading/coin-priority": {
+   "demoted": [],
+   "pinned": []
+  },
+  "/api/paper-trading/coin-stats/": {
+   "coins": []
+  },
+  "/api/paper-trading/confluence-history/": {
+   "history": [],
+   "strategy_id": ""
+  },
+  "/api/paper-trading/confluence-open-positions": {
+   "ready": false,
+   "scores": {}
+  },
+  "/api/paper-trading/correlation-warnings": {
+   "warnings": []
+  },
+  "/api/paper-trading/custom-alert-rules": {
+   "comparison_choices": [],
+   "metric_choices": [],
+   "rules": []
+  },
+  "/api/paper-trading/dashboard-badge-status": {
+   "live_candles": {
+    "detail": "",
+    "ok": false
+   },
+   "paper_trading": {
+    "detail": "",
+    "ok": false
+   },
+   "telegram": {
+    "detail": "",
+    "ok": false
+   }
+  },
   "/api/paper-trading/decisions": {
    "decisions": []
+  },
+  "/api/paper-trading/direction-exposure": {
+   "long": {
+    "pct_of_total_notional": 0,
+    "position_count": 0,
+    "total_notional": 0,
+    "total_risk": 0
+   },
+   "short": {
+    "pct_of_total_notional": 0,
+    "position_count": 0,
+    "total_notional": 0,
+    "total_risk": 0
+   }
+  },
+  "/api/paper-trading/duplicate-exposure-warnings": {
+   "warnings": []
+  },
+  "/api/paper-trading/export-center/trades.json": [],
+  "/api/paper-trading/genealogy/": {
+   "timeline": [],
+   "versions": []
+  },
+  "/api/paper-trading/goals": {
+   "goals": []
+  },
+  "/api/paper-trading/graveyard": {
+   "graveyard": []
+  },
+  "/api/paper-trading/groups": {
+   "challenge_daily": {
+    "date": "",
+    "hit": false,
+    "pnl_today": 0,
+    "target_usd": 0
+   },
+   "challenge_recent_days": [],
+   "groups": {
+    "challenge": {
+     "balance": 0,
+     "closed_trades": 0,
+     "group_key": "",
+     "label": "",
+     "open_positions": 0,
+     "strategies": [],
+     "strategy_count": 0,
+     "total_pnl": 0,
+     "win_count": 0,
+     "win_rate_pct": 0
+    },
+    "losing": {
+     "balance": 0,
+     "closed_trades": 0,
+     "group_key": "",
+     "label": "",
+     "open_positions": 0,
+     "strategies": [],
+     "strategy_count": 0,
+     "total_pnl": 0,
+     "win_count": 0,
+     "win_rate_pct": 0
+    },
+    "profitable": {
+     "balance": 0,
+     "closed_trades": 0,
+     "group_key": "",
+     "label": "",
+     "open_positions": 0,
+     "strategies": [],
+     "strategy_count": 0,
+     "total_pnl": 0,
+     "win_count": 0,
+     "win_rate_pct": 0
+    }
+   }
+  },
+  "/api/paper-trading/health-score": {
+   "color": "",
+   "components": {
+    "pnl_trend": {
+     "detail": "",
+     "recent_pnl": 0,
+     "recent_trade_count": 0,
+     "score": 0,
+     "weight": 0
+    },
+    "profitable_ratio": {
+     "classified_count": 0,
+     "detail": "",
+     "profitable_count": 0,
+     "score": 0,
+     "weight": 0
+    },
+    "safety_gates": {
+     "detail": "",
+     "score": 0,
+     "tripped": [],
+     "weight": 0
+    },
+    "telegram_delivery": {
+     "detail": "",
+     "score": 0,
+     "state": "",
+     "weight": 0
+    }
+   },
+   "score": 0
+  },
+  "/api/paper-trading/hour-of-day-stats": {
+   "hours": []
   },
   "/api/paper-trading/kill-switch/status": {
    "activated_at": null,
@@ -625,8 +889,1155 @@
    "deactivated_by": null,
    "reason": null
   },
+  "/api/paper-trading/lesson-candidates": {
+   "candidates": []
+  },
+  "/api/paper-trading/lesson-performance": {
+   "performance": []
+  },
+  "/api/paper-trading/maintenance-mode": {
+   "active": false,
+   "entered_at": null,
+   "entered_by": null,
+   "was_engine_running": null,
+   "was_telegram_enabled": null
+  },
+  "/api/paper-trading/pattern-reliability": {
+   "method": "",
+   "min_sample_size": 0,
+   "patterns": []
+  },
+  "/api/paper-trading/pattern-sharing/suggestions": {
+   "suggestions": []
+  },
+  "/api/paper-trading/paused-strategies": {
+   "paused": []
+  },
+  "/api/paper-trading/portfolio": {
+   "combined_realized_pnl": 0,
+   "correlation_concentration_pct": 0,
+   "correlation_warning_count": 0,
+   "open_position_count": 0,
+   "total_exposure": 0,
+   "total_open_risk": 0
+  },
+  "/api/paper-trading/portfolio-risk-score": {
+   "avg_sharpe": null,
+   "reason": "",
+   "risk_score": null,
+   "strategies_with_data": 0,
+   "worst_drawdown_pct": null
+  },
   "/api/paper-trading/positions": {
    "positions": []
+  },
+  "/api/paper-trading/readiness/": {
+   "checklist": [],
+   "ready_for_real_trading": false,
+   "strategy_id": ""
+  },
+  "/api/paper-trading/regime": {
+   "exchange": "",
+   "regimes": {}
+  },
+  "/api/paper-trading/reset-balance/preview": {
+   "closed_trades_preserved": 0,
+   "current_combined_balance": 0,
+   "initial_balance": 0,
+   "open_positions_left_running": 0,
+   "reset_combined_balance": 0,
+   "strategies_affected": 0
+  },
+  "/api/paper-trading/retirement-suggestions": {
+   "suggestions": []
+  },
+  "/api/paper-trading/risk-metrics-all": {
+   "metrics": {
+    "00749e40c3ca": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "0113516effdb": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "04598eaca214": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "0607fcfab381": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "0897eb126593": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "08b78d5274f1": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "0ce843c91da9": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "12119ea3d3d3": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "12144b72800b": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "125a27fc0a6e": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "143a732de079": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "152f6d41d44d": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "1be394d92302": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "1e0a42397286": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "1f43468bb6af": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "209fb6596dc3": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "2a3e9253aecb": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "2a7a1524c270": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "2cb794ae81ca": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "2d7299c7a197": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "2e4f21179b50": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "2f6ff7755c8f": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "35dd0d9db3e8": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "37d24c769686": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "382e25a266fd": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "3b3c7178ca72": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "3bbe5c358da0": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "3fef95339b15": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "4334392c8c67": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "433942cfbbe0": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "45040c58cf5a": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "45a238de1868": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "480cc42075a4": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "49a282a0c3c6": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "4a21f037fd6c": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "4d8cd8e4fd0d": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "4d95c286d7cf": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "4e796953a469": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "4ef4af9803cb": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "50811e310b3f": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "525dd3071e2a": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "52c6ab43fd4a": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "53202c72f639": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "53c80e6c5b6a": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "54c9f3b67aa6": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "594c16205e7f": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "59978271c6ce": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "5a26c66ffa42": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "5d2a6762a435": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "5de9ade6fbec": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "5fadaba693e7": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "62698d8e936f": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "62e44ad0fa92": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "632d8ce48ebb": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "6587f55cd23a": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "69c34f5bf0d5": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "6c9dddb14b67": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "6da11cec0f73": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "6de60a62e9b2": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "6efdd4ca5de5": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "7446d45c67ba": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "74c3a80238d4": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "770d68250de1": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "7775cebf0fd3": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "783e00b4c6a9": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "798166a860a3": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "79bda8dea533": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "7b328f19ca1b": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "7c8a8f40ce2a": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "7f78fbba7694": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "80575fc09218": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "8082cfffd06b": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "8398b164f7e2": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "83f70596fb93": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "84525b11cd18": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "86a1e5062c20": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "86ceac60820b": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "86d0c82f996f": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "872544b77a57": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "87c0c79ac0cb": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "89336c051842": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "896b4834f95b": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "8a048e8a2224": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "8a3e5cedea3c": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "8b878a159ead": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "8c8bb18a5528": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "8d2ecbfd4c5b": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "8d527d2e0861": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "8d6b9231759c": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "8d94d5ee403f": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "8e56262e2b75": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "909e02bad309": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "90a2331a3b1c": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "911f386e038c": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "92839a928a13": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "92ba53d6b3c8": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "9362d4e28a07": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "96f7cb9100f0": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "9780977051f8": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "99fbf2454f8a": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "a701d6ee17f5": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "a7be577a2752": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "afed01694985": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "b1517b33b546": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "b1e3a504718a": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "b36687e8401a": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "b397a95c9d43": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "b4caef4ee47d": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "b6bf0c760e89": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "b9884b3e5e5d": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "b9a9874567d5": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "bd9e3962455e": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "bddde91aee6d": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "beab3636067e": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "c4f1c978e8fd": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "c502890cdef2": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "c9398aeb6e10": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "c97cdd681edb": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "ca0777badd9f": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "ca25e64032ca": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "ca5030fee497": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "ce7d2a42108a": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "cf835208fb31": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "d124c383d0fb": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "d3e441733525": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "d614d4f320e9": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "d62e5015a93b": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "d781b37694ef": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "da2cbe88135e": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "dd33f6d1677e": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "df54bf110449": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "df643d86c987": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "e117bb9c6b9b": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "e25028146948": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "e2d090ed4ff4": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "e600af5c11e1": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "e636f066f17e": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "ea65002241aa": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "eb8339a631bc": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "eba4cc77ee31": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "ecec74744ec1": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "edb442d731aa": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "f2bada5fba26": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "f4bfea4e22e0": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "f54df623a982": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "f6b225c6ddd4": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "f825023d91fd": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "fa53f7c15a04": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "fb090ba34aa8": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "fd31c5362535": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "feec1b3e58fa": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "ff5eee6d928e": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "ff86bccce8ba": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    },
+    "ffc6be772f8e": {
+     "current_drawdown_pct": null,
+     "max_drawdown_pct": null,
+     "sample_size": 0,
+     "sharpe_ratio": null,
+     "sortino_ratio": null
+    }
+   }
+  },
+  "/api/paper-trading/risk-pct-recommendations": {
+   "recommendations": []
+  },
+  "/api/paper-trading/session-stats": {
+   "sessions": []
   },
   "/api/paper-trading/settings": {
    "account_drawdown_pause_pct_threshold": 0,
@@ -662,8 +2073,353 @@
    "time_filter_block_start_utc": "",
    "time_filter_enabled": false
   },
+  "/api/paper-trading/settings/defaults": {
+   "account_drawdown_pause_pct_threshold": 0,
+   "coin_filter_mode": "",
+   "coin_filter_top_n": 0,
+   "commission_pct": 0,
+   "cooldown_minutes": 0,
+   "cooling_off_hours": 0,
+   "cooling_off_loss_streak": 0,
+   "daily_goal_pct": 0,
+   "drawdown_pause_pct_threshold": 0,
+   "drawdown_pause_streak_threshold": 0,
+   "dry_run": false,
+   "engine_enabled": false,
+   "ensemble_voting_min_agreeing_strategies": 0,
+   "initial_balance": 0,
+   "lesson_default_rr": 0,
+   "lesson_default_sl_pct": 0,
+   "lesson_default_timeframe": "",
+   "lookback_days": 0,
+   "max_open_positions_per_coin": 0,
+   "max_open_trades": 0,
+   "max_portfolio_risk_pct_per_coin": 0,
+   "ntfy_topic": "",
+   "opposite_signal_policy": "",
+   "priority_rule": "",
+   "profit_lock_enabled": false,
+   "profit_lock_trail_pct": 0,
+   "profit_lock_trigger_r": 0,
+   "risk_pct_default": 0,
+   "tick_interval_seconds": 0,
+   "time_filter_block_end_utc": "",
+   "time_filter_block_start_utc": "",
+   "time_filter_enabled": false
+  },
+  "/api/paper-trading/settings/history": {
+   "entries": []
+  },
+  "/api/paper-trading/signal-history": {
+   "signals": []
+  },
+  "/api/paper-trading/signal-tracker/feed": {
+   "breakeven": 0,
+   "closed": 0,
+   "losses": 0,
+   "min_sample_size": 0,
+   "pending": 0,
+   "signals": [],
+   "total_signals": 0,
+   "win_rate_pct": null,
+   "wins": 0
+  },
+  "/api/paper-trading/signal-tracker/match-table": {
+   "divergence_threshold_pct": 0,
+   "min_sample_size": 0,
+   "strategies": []
+  },
+  "/api/paper-trading/status": {
+   "balance": 0,
+   "dry_run": false,
+   "label": "",
+   "last_summary": {
+    "closed": 0,
+    "opened": 0,
+    "rejected": 0,
+    "shortlisted": []
+   },
+   "last_tick_at": null,
+   "last_tick_duration_seconds": null,
+   "next_tick_at": null,
+   "open_trades": 0,
+   "per_strategy": [],
+   "queue": 0,
+   "running": false,
+   "safe_start": false,
+   "scan_progress": {
+    "current_symbol": null,
+    "in_progress": false,
+    "index": 0,
+    "total": 0
+   },
+   "signals_sent_today": 0,
+   "started_at": null,
+   "tick_count": 0,
+   "trades_today": 0
+  },
+  "/api/paper-trading/strategy-config/": {
+   "enabled": false,
+   "htf_confluence_filter_enabled": null,
+   "max_open_trades_override": null,
+   "priority": 0,
+   "risk_pct_override": null,
+   "strategy_id": "",
+   "supported_coins": [],
+   "supported_market_types": [],
+   "trailing_stop_enabled": null,
+   "volume_spike_filter_enabled": null
+  },
+  "/api/paper-trading/strategy-config/enable-all": {
+   "enabled": false,
+   "htf_confluence_filter_enabled": null,
+   "max_open_trades_override": null,
+   "priority": 0,
+   "risk_pct_override": null,
+   "strategy_id": "",
+   "supported_coins": [],
+   "supported_market_types": [],
+   "trailing_stop_enabled": null,
+   "volume_spike_filter_enabled": null
+  },
+  "/api/paper-trading/strategy-configs": {
+   "configs": {}
+  },
+  "/api/paper-trading/strategy-correlation-matrix": {
+   "matrix": [],
+   "min_aligned_days": 0,
+   "strategies": []
+  },
+  "/api/paper-trading/strategy-exposure": {
+   "exposure": []
+  },
   "/api/paper-trading/strategy-overview": {
    "strategies": []
+  },
+  "/api/paper-trading/strategy-performance": {
+   "performance": []
+  },
+  "/api/paper-trading/strategy-periods/": {
+   "current_balance": 0,
+   "enabled": false,
+   "initial_balance": 0,
+   "paused": false,
+   "periods": [],
+   "strategy_id": "",
+   "strategy_name": ""
+  },
+  "/api/paper-trading/strategy-sync/bandwidth": {
+   "average_bytes_per_push": 0,
+   "push_count": 0,
+   "total_bytes_sent": 0
+  },
+  "/api/paper-trading/strategy-sync/conflicts": {
+   "conflicts": []
+  },
+  "/api/paper-trading/strategy-sync/health-check": {
+   "error": "",
+   "reachable": false
+  },
+  "/api/paper-trading/strategy-sync/log": {
+   "log": []
+  },
+  "/api/paper-trading/strategy-sync/offline-queue": {
+   "queued": []
+  },
+  "/api/paper-trading/strategy-sync/secret": {
+   "secret": ""
+  },
+  "/api/paper-trading/strategy-sync/status": {
+   "synced_strategies": []
+  },
+  "/api/paper-trading/strategy-sync/target": {
+   "cloud_url": "",
+   "sync_secret_configured": false
+  },
+  "/api/paper-trading/strategy-sync/timeline": {
+   "timeline": []
+  },
+  "/api/paper-trading/style-breakdown": {
+   "styles": {
+    "intraday": {
+     "balance": 0,
+     "closed_trades": 0,
+     "label": "",
+     "open_positions": 0,
+     "strategies": [],
+     "strategy_count": 0,
+     "style_key": "",
+     "total_pnl": 0,
+     "win_count": 0,
+     "win_rate_pct": 0
+    },
+    "scalping": {
+     "balance": 0,
+     "closed_trades": 0,
+     "label": "",
+     "open_positions": 0,
+     "strategies": [],
+     "strategy_count": 0,
+     "style_key": "",
+     "total_pnl": 0,
+     "win_count": 0,
+     "win_rate_pct": 0
+    },
+    "swing": {
+     "balance": 0,
+     "closed_trades": 0,
+     "label": "",
+     "open_positions": 0,
+     "strategies": [],
+     "strategy_count": 0,
+     "style_key": "",
+     "total_pnl": 0,
+     "win_count": 0,
+     "win_rate_pct": 0
+    },
+    "undetermined": {
+     "balance": 0,
+     "closed_trades": 0,
+     "label": "",
+     "open_positions": 0,
+     "strategies": [],
+     "strategy_count": 0,
+     "style_key": "",
+     "total_pnl": 0,
+     "win_count": 0,
+     "win_rate_pct": 0
+    }
+   }
+  },
+  "/api/paper-trading/telegram/alert-status": {
+   "hours_since": null,
+   "last_sent_at": null,
+   "message": "",
+   "stale": false
+  },
+  "/api/paper-trading/telegram/analytics": {
+   "best_strategy": null,
+   "hypothetical_pnl": {
+    "counted_trades": 0,
+    "hypothetical_balance": 0,
+    "hypothetical_capital": 0,
+    "hypothetical_pnl": 0,
+    "risk_pct_used": 0
+   },
+   "strategy_breakdown": [],
+   "summary": {
+    "breakeven": 0,
+    "closed": 0,
+    "losses": 0,
+    "min_sample_size": 0,
+    "pending": 0,
+    "total_pnl": 0,
+    "total_signals": 0,
+    "win_rate_pct": null,
+    "wins": 0
+   }
+  },
+  "/api/paper-trading/telegram/connection-status": {
+   "can_deliver": false,
+   "channel_connected": false,
+   "last_failure_at": null,
+   "last_failure_reason": null,
+   "last_success_at": null,
+   "messages_sent_today": 0,
+   "proxy_configured": false,
+   "proxy_enabled": false,
+   "reason": "",
+   "settings": {
+    "additional_channel_ids": [],
+    "auto_send_enabled": false,
+    "auto_send_high_confidence_only": false,
+    "auto_send_min_confluence_count": 0,
+    "auto_send_min_confluence_ratio": 0,
+    "channel_group_filter": "",
+    "channel_id": "",
+    "language": "",
+    "live_stats_message": null,
+    "master_send_enabled": false,
+    "min_confidence_pct_to_send": 0,
+    "min_tp_distance_filter_enabled": false,
+    "min_tp_distance_pct_default": 0,
+    "min_tp_distance_pct_intraday": 0,
+    "min_tp_distance_pct_scalping": 0,
+    "min_tp_distance_pct_swing": 0,
+    "personal_chat_id": "",
+    "proxy_configured": false,
+    "proxy_enabled": false,
+    "quiet_mode_active": false,
+    "quiet_mode_until": null,
+    "rate_limit_per_hour": 0,
+    "send_close_followups": false,
+    "signal_freshness_minutes": 0,
+    "signal_price_drift_pct": 0,
+    "silent_hours_enabled": false,
+    "silent_hours_end_utc": "",
+    "silent_hours_start_utc": "",
+    "snoozed_strategies": {},
+    "strategy_channel_overrides": {},
+    "token_configured": false
+   },
+   "state": ""
+  },
+  "/api/paper-trading/telegram/delivery-log": {
+   "period": "",
+   "signals": [],
+   "summary": {
+    "by_status": [],
+    "closed_trades": 0,
+    "delivered": 0,
+    "failed": 0,
+    "never_sent": 0,
+    "outcomes": {
+     "breakeven": 0,
+     "loss": 0,
+     "pending": 0,
+     "unknown": 0,
+     "win": 0
+    },
+    "queued": 0,
+    "total_generated": 0,
+    "win_rate_pct": null,
+    "withheld": 0
+   }
+  },
+  "/api/paper-trading/telegram/log": {
+   "messages": []
+  },
+  "/api/paper-trading/telegram/near-misses": {
+   "confluence_deficit_bands": [],
+   "near_misses": [],
+   "pattern_gate_insufficient_data_count": 0,
+   "pattern_required_trades": 0,
+   "total": 0
+  },
+  "/api/paper-trading/telegram/network-check": {
+   "auto_send_enabled": false,
+   "bot_token_configured": false,
+   "channel_id_configured": false,
+   "elapsed_ms": 0,
+   "error": "",
+   "master_send_enabled": false,
+   "proxy_enabled": false,
+   "reachable": false
+  },
+  "/api/paper-trading/telegram/performance-report": {
+   "best_strategy": null,
+   "closed": 0,
+   "min_sample_size": 0,
+   "net_pnl": 0,
+   "net_pnl_pct": 0,
+   "pending": 0,
+   "period": "",
+   "total_signals_sent": 0,
+   "win_rate_pct": null,
+   "worst_strategy": null
+  },
+  "/api/paper-trading/telegram/reactions": {
+   "reactions": []
   },
   "/api/paper-trading/telegram/settings": {
    "additional_channel_ids": [],
@@ -698,13 +2454,154 @@
    "strategy_channel_overrides": {},
    "token_configured": false
   },
+  "/api/paper-trading/telegram/status-summary": {
+   "generated_at": "",
+   "groups": {
+    "challenge": {
+     "closed_trades": 0,
+     "label": "",
+     "open_positions": 0,
+     "strategy_count": 0,
+     "total_pnl": 0,
+     "win_count": 0,
+     "win_rate_pct": 0
+    },
+    "losing": {
+     "closed_trades": 0,
+     "label": "",
+     "open_positions": 0,
+     "strategy_count": 0,
+     "total_pnl": 0,
+     "win_count": 0,
+     "win_rate_pct": 0
+    },
+    "profitable": {
+     "closed_trades": 0,
+     "label": "",
+     "open_positions": 0,
+     "strategy_count": 0,
+     "total_pnl": 0,
+     "win_count": 0,
+     "win_rate_pct": 0
+    }
+   },
+   "overall": {
+    "total_pnl": 0,
+    "total_trades": 0,
+    "win_count": 0,
+    "win_rate_pct": 0
+   },
+   "telegram_today": {
+    "breakeven": 0,
+    "by_group": {
+     "challenge": 0,
+     "losing": 0,
+     "profitable": 0,
+     "unassigned": 0
+    },
+    "day_start_utc": "",
+    "lost": 0,
+    "pending": 0,
+    "sent": 0,
+    "won": 0
+   },
+   "unassigned": {
+    "closed_trades": 0,
+    "total_pnl": 0
+   }
+  },
   "/api/paper-trading/trades": {
    "trades": []
+  },
+  "/api/paper-trading/weekly-reports": {
+   "reports": []
+  },
+  "/api/project-score": {
+   "formula_note": "",
+   "modules": {
+    "database": {
+     "module": "",
+     "reasons": [],
+     "score": 0
+    },
+    "evolution": {
+     "module": "",
+     "reasons": [],
+     "score": null
+    },
+    "paper_trading": {
+     "module": "",
+     "reasons": [],
+     "score": 0
+    },
+    "self_learning": {
+     "module": "",
+     "reasons": [],
+     "score": null
+    },
+    "telegram": {
+     "module": "",
+     "reasons": [],
+     "score": 0
+    }
+   },
+   "overall": 0,
+   "performance": 0,
+   "reliability": 0,
+   "risk": 0,
+   "stability": 0
   },
   "/api/qa-links": {
    "links": [],
    "options": [],
    "uses": []
+  },
+  "/api/risk-department": {
+   "account_drawdown": {
+    "current_balance": 0,
+    "drawdown_pct": 0,
+    "paused": false,
+    "paused_reason": null,
+    "peak_balance": 0
+   },
+   "coin_blacklist": [],
+   "confluence_threshold": {
+    "auto_send_min_confluence_count": 0,
+    "auto_send_min_confluence_ratio": 0
+   },
+   "evolution_gate": {
+    "governor": null,
+    "recent_comparisons_checked": 0,
+    "recent_rollbacks": 0,
+    "trade_threshold_for_judgement": 0
+   },
+   "generated_at": "",
+   "incomplete_lock": {
+    "locked_count": 0,
+    "locked_strategy_ids": [],
+    "total_active_strategies": 0
+   },
+   "kill_switch": {
+    "activated_at": null,
+    "activated_by": null,
+    "activation_count": 0,
+    "active": false,
+    "close_positions": false,
+    "deactivated_at": null,
+    "deactivated_by": null,
+    "reason": null
+   },
+   "paused_strategies": [],
+   "position_cap_usage": [],
+   "signal_freshness_minutes": 0,
+   "wilson_gate": {
+    "min_sample_size": 0,
+    "patterns_crossed_threshold": 0,
+    "total_patterns_tracked": 0
+   }
+  },
+  "/api/safety-gate-trip-history": {
+   "events": []
   },
   "/api/safety-status": {
    "ok": false,
@@ -1078,6 +2975,18 @@
    "rule": "",
    "total_marks": 0
   },
+  "/api/settings": {
+   "available_exchanges": [],
+   "database_location": "",
+   "default_risk_pct": 0,
+   "exchange": "",
+   "history_days": 0,
+   "num_coins": 0,
+   "postgres_free_tier": null,
+   "quote_asset": "",
+   "refresh_speed_seconds": 0,
+   "theme": ""
+  },
   "/api/settings/account": {
    "audit": [],
    "env_recovery_configured": false,
@@ -1097,6 +3006,15 @@
    "session_idle_hours": 0,
    "username": ""
   },
+  "/api/settings/coin-event-caution": {
+   "api_key_configured": false
+  },
+  "/api/settings/costs": {
+   "items": [],
+   "monthly_total_usd": 0,
+   "one_time_total_usd": 0,
+   "yearly_total_usd": 0
+  },
   "/api/strategies/correlation": {
    "generated_at": "",
    "min_trades": 0,
@@ -1115,6 +3033,23 @@
      "same_bet": []
     }
    }
+  },
+  "/api/strategy-lifecycle": {
+   "part1_status": {
+    "done": 0,
+    "in_progress": 0,
+    "pending": 0,
+    "skipped": 0,
+    "total": 0
+   },
+   "part2_status": {
+    "done": 0,
+    "in_progress": 0,
+    "pending": 0,
+    "skipped": 0,
+    "total": 0
+   },
+   "rows": []
   },
   "/api/summary": {
    "age_s": 0,
@@ -1204,6 +3139,32 @@
     "wallet": "",
     "wallet_paused": null
    }
+  },
+  "/api/system/api-monitor": {
+   "average_response_time_seconds": 0,
+   "failed_requests": 0,
+   "total_requests": 0
+  },
+  "/api/system/health": {
+   "active_background_processes": [],
+   "active_process_count": 0,
+   "cpu_percent": 0,
+   "database_size_bytes": 0,
+   "last_restart_at": "",
+   "ram_percent": 0,
+   "recent_errors": [],
+   "uptime_seconds": 0
+  },
+  "/api/system/restart-analytics": {
+   "deployment": "",
+   "gaps_between_recent_restarts": [],
+   "last_restart_at": "",
+   "note": "",
+   "recent_restarts": [],
+   "restart_count": 0
+  },
+  "/api/undo-last-action": {
+   "action": null
   },
   "/api/v2/benchmark": {
    "preregistration": "",
@@ -2650,27 +4611,190 @@
   }
  },
  "skipped": {
+  "/api/": 404,
+  "/api/ai/cache/clear": 404,
+  "/api/ai/dashboard": 404,
+  "/api/ai/dictionary": 404,
+  "/api/ai/import": 404,
+  "/api/ai/import/queue": 404,
+  "/api/ai/import/queue/": 404,
+  "/api/ai/import/queue/retry-failed": 404,
+  "/api/ai/import/upload": 404,
+  "/api/ai/import/youtube": 404,
+  "/api/ai/logs": 404,
+  "/api/ai/providers": 404,
+  "/api/ai/providers/": 404,
+  "/api/ai/providers/deactivate": 404,
+  "/api/ai/usage": 404,
+  "/api/automation/pipeline-history": 404,
+  "/api/automation/pipeline-history/": 404,
+  "/api/automation/submission-queue": 404,
+  "/api/automation/submit-batch": 404,
+  "/api/backtest-history": 404,
+  "/api/backtest-history/": 404,
+  "/api/backtesting/clarification/all": 404,
+  "/api/backtesting/cross-coin-validation/": 404,
+  "/api/backtesting/duplicates": 404,
+  "/api/backtesting/duration-stats": 404,
+  "/api/backtesting/feature-importance": 404,
+  "/api/backtesting/monte-carlo/": 404,
+  "/api/backtesting/parse": 404,
+  "/api/backtesting/replay/": 404,
+  "/api/backtesting/run": 404,
+  "/api/backtesting/slippage-sensitivity/": 404,
   "/api/backtesting/strategies": 404,
+  "/api/backtesting/strategies/": 404,
+  "/api/backtesting/strategies/similarity-check": 404,
+  "/api/backtesting/strategy-variants": 404,
+  "/api/backtesting/stress-test/": 404,
+  "/api/backtesting/trade-audit/": 404,
+  "/api/backtesting/what-if": 404,
+  "/api/backup/create": 404,
+  "/api/backup/list": 404,
   "/api/chartlab/view": "timeout (needs live market data; hand-written empty shape in demo_mirror/fixtures/overrides.json)",
+  "/api/compare-strategies": 404,
+  "/api/compare-strategies/dual-tp": 404,
+  "/api/concepts/family-tree": 404,
+  "/api/concepts/usage": 404,
+  "/api/data": 404,
+  "/api/data/download": 404,
+  "/api/data/quality": 404,
+  "/api/evolution/champions": 404,
+  "/api/evolution/comparisons": 404,
+  "/api/evolution/history/compare": 404,
+  "/api/evolution/knowledge-versions": 404,
+  "/api/evolution/learning-freeze": 404,
+  "/api/evolution/learning-freeze/": 404,
+  "/api/evolution/lessons": 404,
+  "/api/evolution/research/dna-correlations": 404,
+  "/api/evolution/run-tick": 404,
+  "/api/evolution/settings": 404,
+  "/api/evolution/start": 404,
+  "/api/evolution/status": 404,
+  "/api/evolution/stop": 404,
+  "/api/evolution/strategies": 404,
+  "/api/evolution/strategies/": 404,
+  "/api/evolution/weekly-reviews": 404,
+  "/api/evolution/weekly-reviews/generate-now": 404,
+  "/api/external-signals/channels": 404,
+  "/api/external-signals/channels/": 404,
+  "/api/external-signals/comparison": 404,
+  "/api/external-signals/settings": 404,
+  "/api/feature-control/master-pause": 404,
+  "/api/feature-control/state": 404,
+  "/api/feature-control/toggle": 404,
+  "/api/feedback": 404,
   "/api/g2/ai/analyze": 405,
   "/api/g2/coins/": 405,
   "/api/g2/realmoney/approval": 405,
   "/api/g2/replay/": 404,
   "/api/guest-links/": 404,
   "/api/guest-links/revoke-all": 405,
+  "/api/incidents": 404,
+  "/api/incidents/": 404,
+  "/api/infra-weekly-digest": 404,
+  "/api/infra-weekly-digest/generate-now": 404,
+  "/api/jobs": 404,
+  "/api/jobs/": 404,
+  "/api/knowledge-compiler/compile": 404,
+  "/api/knowledge-compiler/documents": 404,
+  "/api/knowledge/categories": 404,
+  "/api/knowledge/lessons": 404,
+  "/api/knowledge/lessons/": 404,
+  "/api/knowledge/report": 404,
+  "/api/live-logs": 404,
+  "/api/manager-chat/ask": 404,
+  "/api/market": 404,
   "/api/mobile/admin/devices/": 404,
   "/api/mobile/admin/pair-code": 405,
+  "/api/network": 404,
+  "/api/ops/test-owner-alert": 405,
+  "/api/paper-trading/account-drawdown-resume": 405,
+  "/api/paper-trading/challenge/clear": 405,
+  "/api/paper-trading/challenge/recommend": 405,
+  "/api/paper-trading/challenges/": 404,
+  "/api/paper-trading/challenges/replay": 405,
+  "/api/paper-trading/cloud-aware-auto-stop/resume": 405,
+  "/api/paper-trading/cloud-sync/download": 404,
+  "/api/paper-trading/cloud-sync/import": 405,
+  "/api/paper-trading/cloud-sync/run-now": 405,
+  "/api/paper-trading/coin-blacklist/": 405,
+  "/api/paper-trading/coin-priority/": 405,
+  "/api/paper-trading/coin-priority/demote": 405,
+  "/api/paper-trading/coin-priority/pin": 405,
+  "/api/paper-trading/custom-alert-rules/": 405,
+  "/api/paper-trading/export-center/trades.csv": 200,
+  "/api/paper-trading/goals/": 405,
+  "/api/paper-trading/health-check": "timeout (needs live market data; hand-written empty shape in demo_mirror/fixtures/overrides.json)",
   "/api/paper-trading/kill-switch/activate": 405,
   "/api/paper-trading/kill-switch/deactivate": 405,
+  "/api/paper-trading/maintenance-mode/": 404,
+  "/api/paper-trading/override/": 405,
+  "/api/paper-trading/pattern-sharing/generate": 405,
+  "/api/paper-trading/pattern-sharing/suggestions/": 404,
+  "/api/paper-trading/position-size-calculator": 405,
+  "/api/paper-trading/positions/": 404,
+  "/api/paper-trading/practice-mode/evaluate": 405,
+  "/api/paper-trading/private-report/send-now": 405,
+  "/api/paper-trading/reset-balance": 405,
+  "/api/paper-trading/run-coin-scan-now/": 405,
+  "/api/paper-trading/run-tick-now": 405,
+  "/api/paper-trading/signal-detail/": 404,
   "/api/paper-trading/start": 405,
+  "/api/paper-trading/status-ping/send-now": 405,
   "/api/paper-trading/stop": 405,
+  "/api/paper-trading/strategy-comparison/export": 200,
+  "/api/paper-trading/strategy-profile/": 404,
+  "/api/paper-trading/strategy-sync/offline-queue/": 405,
+  "/api/paper-trading/strategy-sync/offline-queue/flush": 405,
+  "/api/paper-trading/strategy-sync/trigger/": 405,
+  "/api/paper-trading/telegram/additional-channels": 405,
+  "/api/paper-trading/telegram/additional-channels/": 405,
+  "/api/paper-trading/telegram/channel-override/": 405,
+  "/api/paper-trading/telegram/daily-missed-opportunity-report/generate-now": 405,
+  "/api/paper-trading/telegram/live-stats/update-now": 405,
+  "/api/paper-trading/telegram/preview/": 404,
+  "/api/paper-trading/telegram/quiet-mode": 405,
+  "/api/paper-trading/telegram/snooze/": 405,
+  "/api/paper-trading/telegram/test": 405,
+  "/api/paper-trading/telegram/test-proxy": 405,
+  "/api/paper-trading/telegram/test-signal": 405,
+  "/api/paper-trading/trade-journal/export-pdf": 200,
+  "/api/paper-trading/weekly-reports/generate-now": 405,
+  "/api/project-status": 404,
   "/api/qa-links/": 404,
+  "/api/quick-notes": 404,
+  "/api/quick-notes/": 404,
+  "/api/reports/": 404,
+  "/api/reports/best-worst/strategies": 404,
+  "/api/research/runs": 404,
+  "/api/research/search": 404,
+  "/api/research/settings": 404,
+  "/api/research/web-sourced-strategies": 404,
   "/api/school/chart": "timeout (needs live market data; hand-written empty shape in demo_mirror/fixtures/overrides.json)",
   "/api/school/exams/": 404,
   "/api/school/teacher/mark": 405,
   "/api/school/teacher/task": "timeout (needs live market data; hand-written empty shape in demo_mirror/fixtures/overrides.json)",
+  "/api/search": 404,
+  "/api/self-learning/attempts": 404,
+  "/api/self-learning/combination-scores": 404,
+  "/api/self-learning/cycles": 404,
+  "/api/self-learning/run-now": 404,
+  "/api/self-learning/status": 404,
+  "/api/session-handoff": 404,
   "/api/settings/account/password": 405,
   "/api/settings/account/username": 405,
+  "/api/settings/costs/": 405,
+  "/api/sindhu-strategy/candidates": 404,
+  "/api/sindhu-strategy/daily-log": 404,
+  "/api/sindhu-strategy/generate": 404,
+  "/api/strategy-lab/approve": 404,
+  "/api/strategy-lab/latest": 404,
+  "/api/strategy-lab/scan-now": 404,
+  "/api/strategy-lifecycle/": 404,
+  "/api/strategy-summary": 404,
+  "/api/system/client-diagnostics": 405,
+  "/api/system/restart-services": 405,
   "/api/v4/results/switch/": 405,
   "/api/v5/lab/wallets": 405,
   "/api/v5/lab/wallets/": 404,
@@ -2685,6 +4809,80 @@
   "/api/v6/ggm/restore-drill": 405,
   "/api/v6/ggm/scoreboard/": 404,
   "/api/wallet/settings": 405,
-  "/api/wallet/unpause/": 405
+  "/api/wallet/unpause/": 405,
+  "/api/weekly-snapshot/create-now": 404,
+  "/api/weekly-snapshot/list": 404,
+  "/api/what-changed": 404,
+  "/api/wizard/classify-other": 404,
+  "/api/wizard/concept-library": 404,
+  "/api/wizard/save": 404
+ },
+ "structure": {
+  "/api/nav": {
+   "groups": [
+    "Paper Trading",
+    "Intelligence",
+    "Risk",
+    "Memory Core"
+   ],
+   "pages": [
+    {
+     "enabled": true,
+     "group": "Paper Trading",
+     "icon": "wallet",
+     "id": "paper_trading",
+     "label": "Paper Trading"
+    },
+    {
+     "enabled": true,
+     "group": "Paper Trading",
+     "icon": "layers",
+     "id": "strategy_overview",
+     "label": "Strategies"
+    },
+    {
+     "enabled": true,
+     "group": "Paper Trading",
+     "icon": "send",
+     "id": "telegram_dashboard",
+     "label": "Telegram Signals"
+    },
+    {
+     "enabled": true,
+     "group": "Paper Trading",
+     "icon": "activity",
+     "id": "signal_tracker",
+     "label": "Signal Tracker"
+    },
+    {
+     "enabled": true,
+     "group": "Paper Trading",
+     "icon": "target",
+     "id": "challenge_mode",
+     "label": "Challenge Mode"
+    },
+    {
+     "enabled": true,
+     "group": "Intelligence",
+     "icon": "spark",
+     "id": "self_learning",
+     "label": "Self-Learning Engine"
+    },
+    {
+     "enabled": true,
+     "group": "Risk",
+     "icon": "gear",
+     "id": "risk_department",
+     "label": "Risk"
+    },
+    {
+     "enabled": true,
+     "group": "Memory Core",
+     "icon": "history",
+     "id": "memory_core",
+     "label": "Memory Core"
+    }
+   ]
+  }
  }
 }

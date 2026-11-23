@@ -39,7 +39,16 @@
     return realFetch.apply(this, arguments);
   };
   var RealWS = window.WebSocket;
-  if (RealWS) window.WebSocket = function (url) { throw new DOMException("Demo: external connections are blocked", "SecurityError"); };
+  if (RealWS) window.WebSocket = function (url) {
+    var same = false;
+    try { same = new URL(url, location.href).host === location.host; } catch (e) {}
+    if (!same) throw new DOMException("Demo: external connections are blocked", "SecurityError");
+    // the demo has no live log socket: an inert, closed socket (the old dashboard then shows its own "offline" state)
+    var sock = { readyState: 3, url: String(url), close: function () {}, send: function () {}, addEventListener: function () {}, removeEventListener: function () {}, onclose: null, onerror: null, onopen: null, onmessage: null };
+    setTimeout(function () { if (typeof sock.onclose === "function") sock.onclose({ code: 1006, reason: "demo", wasClean: false }); }, 30000);
+    return sock;
+  };
+  window.WebSocket.CONNECTING = 0; window.WebSocket.OPEN = 1; window.WebSocket.CLOSING = 2; window.WebSocket.CLOSED = 3;
 
   function start() {
     once(); mark(document);
