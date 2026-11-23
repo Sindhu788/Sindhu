@@ -16,7 +16,13 @@
     var n = document.createElement("div"); n.className = "demo-note"; n.textContent = NOTE; n.setAttribute("aria-hidden", "true"); document.body.appendChild(n);
   }
 
+  function lockInputs() {                                   // settings fields would only ever show 0 / blank: make them visibly read-only
+    var f = document.querySelectorAll("input[type=number]:not([disabled]), input[type=password]:not(#sxPass):not(#sxPass2), textarea:not([disabled])");
+    for (var i = 0; i < f.length; i++) { f[i].disabled = true; f[i].title = TIP; f[i].classList.add("demo-disabled"); }
+  }
+
   function mark(root) {
+    lockInputs();
     var btns = (root || document).querySelectorAll("button:not(.demo-disabled)");
     for (var i = 0; i < btns.length; i++) {
       var el = btns[i], t = (el.textContent || "").trim();
@@ -37,8 +43,11 @@
 
   function start() {
     once(); mark(document);
-    new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) { for (var j = 0; j < m[i].addedNodes.length; j++) { var n = m[i].addedNodes[j]; if (n.nodeType === 1) mark(n); } } })
-      .observe(document.body, { childList: true, subtree: true });
+    var queued = false;
+    new MutationObserver(function () {                     // any change: re-scan once per frame (covers a button added on its own or inside a new block)
+      if (queued) return; queued = true;
+      requestAnimationFrame(function () { queued = false; mark(document); });
+    }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
