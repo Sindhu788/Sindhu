@@ -3,6 +3,9 @@
 All times are commit author times from `git log --format='%h %ad %s'`, shown as `HH:MM UTC (HH:MM PKT)` (PKT = UTC+5). "Deployed" means the commit went live on the Cloud service (Render, `sindhu-cloud-1.onrender.com`, branch `codex/trading-intelligence`); deploy times come from docs/ROLLBACK.md. Paper trading only in every version. No version demonstrated a trading edge.
 The build id is shown in the dashboard footer (`build <commit>-<hash>`, since V2) and in `/health/details` after login.
 
+## Home explainer (24 Nov 2026, MASTER RUN P6, branch codex/master-run-P6, not deployed)
+- Home card "Why does MAIN_WALLET have 0 trades?" (last 3 days of journal reasons, read only, Hinglish + English), edge card shows last scan, progress strip arrows for win %, PnL, RR and a books label per row. Scorecard re-run reproduced the stored numbers (0/45 pass).
+
 ## Web LAB wallets (20 Nov 2026) - LAB-1..5 and custom LAB on the web dashboard
 - Root cause of the "nothing happens" create form: the POST reached the server and got 400 (validation); the reason showed only in a short toast.
   Now: browser-side checks, field-level errors (EN + Hinglish), server logs the failing field, searchable checklist picker.
