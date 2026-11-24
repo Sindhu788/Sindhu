@@ -13,7 +13,7 @@ Statuses are honest: DONE / PARTIAL / BLOCKED / SKIPPED. UNVERIFIED means there 
 |---|---|---|---|---|
 | P0 baseline | DONE | `codex/master-run` 7a1bd6c | `docs/MASTER_RUN/baseline.json` | none |
 | P1 Ops Telegram notifier | PARTIAL: outbox mode (no Ops bot token yet), 26 tests | `codex/master-run-P1` a815321 | docs + tests | create Ops bot token, put in `.env.master` |
-| P2 demo mirror finish | DONE (demo merged; suite 3926 passed at that time) | `codex/master-run-P2` ac0d7e1 | `evidence/P2/P2_SUMMARY.md` | Render demo settings |
+| P2 demo mirror finish | DONE WITH GAPS (4080 passed after /legacy; DOM parity only 33 of 132 views identical, Lighthouse login 40/100/96/54) | `codex/master-run-P2` ac0d7e1 | `evidence/P2/P2_SUMMARY.md` | Render demo settings |
 | P3 folders + daily data | DONE (0 moves; consolidation was already done 22 Nov; daily data sealed by design, stale since 2026-11-04) | `codex/master-run-P3` 834232e | `evidence/P3/P3_SUMMARY.md` | unseal decision |
 | P4 logo + login | DONE (A_river_S, narrow win 34 vs 33) | `codex/master-run-P4` 5239b5a | `evidence/P4/P4_SUMMARY.md` | trademark search (not done) |
 | P5 Android v1.2.1 | **PREPARED, not built**: code ready (1.2.1+6, new logo pack, v1+v2+v3 signing). Local build impossible: Windows Application Control blocks `dart.exe` (event 3077). Build runs on GitHub Actions via tag `mobile-v1.2.1` (secrets already set); tag push needs the owner | `codex/master-run-P5` defbf47 (local tag `mobile-v1.2.1` not pushed) | `evidence/P5/P5_SUMMARY.md`, `INSTALL_HELP_HINGLISH.md` | run the 2 push commands in P5_SUMMARY, then download the APK |

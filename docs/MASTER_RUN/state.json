@@ -1,81 +1,82 @@
 {
- "run": "MASTER_RUN_V5",
- "started": "2026-11-24",
- "base_branch": "origin/codex/trading-intelligence",
- "integration_branch": "codex/master-run-integration",
- "phases": {
-  "P0": {
-   "status": "done",
-   "branch": "codex/master-run"
+  "run": "MASTER_RUN_V5",
+  "started": "2026-11-24",
+  "base_branch": "origin/codex/trading-intelligence",
+  "integration_branch": "codex/master-run-integration",
+  "phases": {
+    "P0": {
+      "status": "done",
+      "branch": "codex/master-run"
+    },
+    "P1": {
+      "status": "partial",
+      "branch": "codex/master-run-P1",
+      "note": "outbox mode, no Ops bot token"
+    },
+    "P2": {
+      "status": "done_with_gaps",
+      "branch": "codex/master-run-P2",
+      "gap": "DOM/bbox parity not met (33/132 views identical tree); see evidence/P2/P2_PARITY_STRUCT.md"
+    },
+    "P3": {
+      "status": "done",
+      "branch": "codex/master-run-P3"
+    },
+    "P4": {
+      "status": "done",
+      "branch": "codex/master-run-P4"
+    },
+    "P5": {
+      "status": "blocked",
+      "note": "Flutter/Java/Android SDK not installed; owner permission needed"
+    },
+    "P6": {
+      "status": "done",
+      "branch": "codex/master-run-P6"
+    },
+    "P7": {
+      "status": "partial",
+      "branch": "codex/master-run-P7"
+    },
+    "P8": {
+      "status": "done_with_gaps",
+      "branch": "codex/master-run-P8"
+    },
+    "P9": {
+      "status": "done",
+      "branch": "codex/master-run-P9",
+      "result": "0 of 14 pass"
+    },
+    "P10": {
+      "status": "done",
+      "branch": "codex/master-run-P10"
+    },
+    "P11": {
+      "status": "partial",
+      "branch": "codex/master-run-P11"
+    },
+    "P12": {
+      "status": "partial",
+      "branch": "codex/master-run-P12",
+      "note": "real video runs blocked (network)"
+    },
+    "P13": {
+      "status": "partial",
+      "branch": "codex/master-run-P13"
+    },
+    "P14": {
+      "status": "skipped",
+      "note": "see evidence/P14"
+    },
+    "P15": {
+      "status": "in_progress",
+      "branch": "codex/master-run-integration"
+    }
   },
-  "P1": {
-   "status": "partial",
-   "branch": "codex/master-run-P1",
-   "note": "outbox mode, no Ops bot token"
-  },
-  "P2": {
-   "status": "done",
-   "branch": "codex/master-run-P2"
-  },
-  "P3": {
-   "status": "done",
-   "branch": "codex/master-run-P3"
-  },
-  "P4": {
-   "status": "done",
-   "branch": "codex/master-run-P4"
-  },
-  "P5": {
-   "status": "blocked",
-   "note": "Flutter/Java/Android SDK not installed; owner permission needed"
-  },
-  "P6": {
-   "status": "done",
-   "branch": "codex/master-run-P6"
-  },
-  "P7": {
-   "status": "partial",
-   "branch": "codex/master-run-P7"
-  },
-  "P8": {
-   "status": "done_with_gaps",
-   "branch": "codex/master-run-P8"
-  },
-  "P9": {
-   "status": "done",
-   "branch": "codex/master-run-P9",
-   "result": "0 of 14 pass"
-  },
-  "P10": {
-   "status": "done",
-   "branch": "codex/master-run-P10"
-  },
-  "P11": {
-   "status": "partial",
-   "branch": "codex/master-run-P11"
-  },
-  "P12": {
-   "status": "partial",
-   "branch": "codex/master-run-P12",
-   "note": "real video runs blocked (network)"
-  },
-  "P13": {
-   "status": "partial",
-   "branch": "codex/master-run-P13"
-  },
-  "P14": {
-   "status": "skipped",
-   "note": "see evidence/P14"
-  },
-  "P15": {
-   "status": "in_progress",
-   "branch": "codex/master-run-integration"
-  }
- },
- "blockers": [
-  "Ops Telegram token not in .env.master (outbox mode)",
-  "Flutter/Java/Android SDK missing (P5)",
-  "YouTube unreachable from this laptop (P12 real runs)",
-  "PROMO_TELEGRAM_LINK empty (Reels without CTA)"
- ]
+  "blockers": [
+    "Ops Telegram token not in .env.master (outbox mode)",
+    "Flutter/Java/Android SDK missing (P5)",
+    "YouTube unreachable from this laptop (P12 real runs)",
+    "PROMO_TELEGRAM_LINK empty (Reels without CTA)"
+  ]
 }

@@ -6,7 +6,7 @@ PROGRESS: 95% | P15 integration done, full-suite result pending | 24 Nov
 |---|---|
 | P0 | done |
 | P1 | partial (outbox mode) |
-| P2 | done |
+| P2 | done_with_gaps (parity 33/132) |
 | P3 | done |
 | P4 | done |
 | P5 | BLOCKED (tools) |
