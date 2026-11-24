@@ -25,6 +25,7 @@
         <div><span class="k">Pass strategies</span><strong class="mono">${e.passing}/${e.total}</strong></div>
         <div><span class="k">Forward test</span><strong class="mono">day ${e.forward_day || 0}/${e.forward_days_total}</strong><span class="t-hint">${pct(e.forward_return_pct)} vs BTC ${pct(e.forward_btc_pct)}</span></div>
         <div><span class="k">LAB (fees ke baad)</span><strong class="mono ${cls(e.lab_after_fees_pct)}">${pct(e.lab_after_fees_pct, 3)}</strong></div>
+        <div><span class="k">Aakhri scan</span><strong class="mono">${e.last_scan_at ? esc(S2.fmt.ago ? S2.fmt.ago(e.last_scan_at) : e.last_scan_at) : "--"}</strong><span class="t-hint">${e.last_scan_at ? esc(S2.fmt.time ? S2.fmt.time(e.last_scan_at) : "") : "engine ne abhi scan poora nahi kiya"}</span></div>
         <a class="btn sm" href="#/scorecard">${icon("list")}Scorecard</a></div>`;
     } catch (err) { document.getElementById("ggmEdge").innerHTML = `<div class="card-b t-hint">Edge card: ${esc(err.message)}</div>`; }
     try {
@@ -36,11 +37,15 @@
         const cell = (k, pr) => {
           if (!pr) return `--`;
           if (k === "FORWARD") return `<strong class="${cls(pr.ret_pct)}">${pct(pr.ret_pct)}</strong><div class="t-hint">BTC ${pct(pr.btc_pct)} &middot; ${pr.arrow === "up" ? "&#9650;" : pr.arrow === "down" ? "&#9660;" : "="} ${pct(pr.delta)}</div>`;
+          const ar = a => (a === "up" ? `<span class="up" aria-label="up">&#9650;</span>` : a === "down" ? `<span class="down" aria-label="down">&#9660;</span>` : a === "flat" ? `<span aria-label="same">=</span>` : `<span class="t-3" title="pichhle period mein data nahi">&ndash;</span>`);
           return `<strong class="${cls(pr.net_pnl)}">${usd(pr.net_pnl)}</strong> <span class="t-hint">(${pct(pr.ret_pct)})</span>
-            <div class="t-hint">${pr.trades} trades &middot; win ${pr.win_pct === null ? "--" : num(pr.win_pct, 1) + "%"} &middot; RR ${num(pr.rr)} &middot; PF ${num(pr.pf)} &middot; DD ${num(pr.max_dd_pct)}%</div>
-            <div class="t-hint">${pr.arrow === "up" ? "&#9650;" : pr.arrow === "down" ? "&#9660;" : "="} ${usd(pr.delta)} pichle barabar period se &middot; vs BTC ${pct(pr.vs_btc_pct)}</div>${pr.few ? FEW : ""}`;
+            <div class="t-hint">${pr.trades} trades &middot; PF ${num(pr.pf)} &middot; DD ${num(pr.max_dd_pct)}%</div>
+            <div class="ggm-cmp t-hint">Win % <strong>${pr.win_pct === null ? "--" : num(pr.win_pct, 1) + "%"}</strong> ${ar(pr.win_arrow)} <span>(pehle ${pr.prev_win_pct === null || pr.prev_win_pct === undefined ? "--" : num(pr.prev_win_pct, 1) + "%"})</span>
+              &middot; PnL ${ar(pr.arrow)} <span>(${usd(pr.delta)})</span>
+              &middot; RR <strong>${num(pr.rr)}</strong> ${ar(pr.rr_arrow)} <span>(pehle ${num(pr.prev_rr)})</span></div>
+            <div class="t-hint">vs BTC ${pct(pr.vs_btc_pct)} &middot; arrow = pichhle barabar period se</div>${pr.few ? FEW : ""}`;
         };
-        const rows = p.rows.map(r => `<div class="ggm-row"><div class="ggm-row-h">${esc(r.label)}</div><div class="ggm-row-b">${cell(r.row, r.periods[period])}</div>` +
+        const rows = p.rows.map(r => `<div class="ggm-row"><div class="ggm-row-h">${esc(r.label)}${r.books ? `<div class="t-hint" style="font-weight:400">Shamil: ${esc(r.books)}</div>` : ""}</div><div class="ggm-row-b">${cell(r.row, r.periods[period])}</div>` +
           (r.wallets ? `<details class="ggm-sub"><summary>Har LAB wallet</summary><ul class="ggm-wl">${r.wallets.map(w => { const x = w.periods[period] || {};
             return `<li><span class="mono">${esc(w.wallet_id)}</span><span class="${cls(x.net_pnl)}">${usd(x.net_pnl)}</span><span class="t-hint">${x.trades || 0} trades</span>${x.few ? FEW : ""}</li>`; }).join("")}</ul></details>` : "") + `</div>`);
         document.getElementById("ggmPerf").innerHTML = `<div class="card-h"><h3>Performance (fees ke baad)</h3>

@@ -3,6 +3,7 @@
 GET  /api/v6/ggm/edge                 R6 edge status card
 GET  /api/v6/ggm/scorecard            R1 + R2 scorecard (report only)
 GET  /api/v6/ggm/performance          P1 performance strip (MAIN / LAB / forward test, separate)
+GET  /api/v6/ggm/why-idle             P6 why MAIN_WALLET is idle (journal reasons, last 3 days, read only)
 Further GGM endpoints are added below their item ID."""
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
@@ -45,6 +46,14 @@ async def performance(request: Request):
     _on("ggm_perf_strip")
     from paper_trading import ggm
     return await run_in_threadpool(ggm.perf_strip)
+
+
+@router.get(P + "/why-idle")
+async def why_idle(request: Request, days: int = 3):
+    """P6: why MAIN_WALLET has no (or few) trades: the last `days` days of journal reasons in plain words. Read only, owner only."""
+    _owner_only(request)
+    from paper_trading import home_explainer
+    return await run_in_threadpool(home_explainer.why_idle, max(1, min(int(days), 30)))
 
 
 async def _body(request):

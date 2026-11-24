@@ -596,3 +596,10 @@ Wajah: `scripts/tg_send.py` (D:\sindhu_m2) ko TELEGRAM_BOT_TOKEN + OWNER_CHAT_ID
 - Decision: no folder was moved (the 22 Nov consolidation already did it; the remaining real folders are deliberately in place, see docs/FD_PLAN_V5.md).
 - Decision: research_candles_daily is NOT backfilled (sealed on purpose). If you ever want it unsealed you must register the unseal first (docs/DAILY_DATA_ROOT_CAUSE.md).
 - Optional: `D:\sindhu_venv_stable\Scripts\python.exe scripts\refresh_daily_parquet.py --root D:\SINDHU_HUB\05_Market_Data\daily_fwd` (local csv, keep that folder away from research code until unseal).
+
+## P6 Home explainer + progress strip (24 Nov, branch codex/master-run-P6, not deployed)
+- New read-only endpoint `GET /api/v6/ggm/why-idle` (owner only) + Home card "Why does MAIN_WALLET have 0 trades?" (Hinglish main line, English under it). Counts the last 3 days of MAIN_WALLET journal reasons; counts always add up; unknown reasons go to OTHER; if the journal cannot be read it says NOT VERIFIED and shows no number.
+- Edge card now also shows "Aakhri scan" (engine last scan). Progress strip (already on the deployed line as GGM P1: Aaj, Kal, 7 din, 15 din, 1 mahina) now has arrows for Win %, PnL and RR (vs the previous equal period) and a "Shamil:" line naming the books in each row. MAIN / LAB / forward test stay separate rows: there is no combined balance anywhere.
+- Demo mirror: after merging P2 + P6, run `python scripts/demo/gen_empty_fixtures.py` once so the demo knows `/api/v6/ggm/why-idle` (otherwise the demo shows the card's "not reachable" line).
+- Decision / reason / alternative: endpoint added to the existing ggm router (already mounted in both apps) / alternative: a new router file (rejected: needs edits in two app files).
+- UNVERIFIED: the Home page was checked in a browser only with mock API answers (real numbers are proven by the unit tests, not by the screenshot); not run against the live database.

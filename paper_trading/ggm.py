@@ -103,6 +103,14 @@ def lab_after_fees():
     return out
 
 
+def _last_scan_at():
+    try:
+        from paper_trading import home_explainer
+        return home_explainer.last_scan_at()
+    except Exception:
+        return None
+
+
 def edge_status():
     sc = scorecard()
     fw = forward()
@@ -115,6 +123,7 @@ def edge_status():
             "forward_return_pct": fw.get("return_pct"), "forward_btc_pct": fw.get("btc_return_pct"),
             "lab_after_fees_pct": auto.get("pct"), "lab_after_fees_usd": auto.get("pnl"), "custom_lab": lab.get("custom"),
             "scorecard_generated": sc.get("generated_utc"), "paper_only": True,
+            "last_scan_at": _last_scan_at(),
             "line": (f"Pass strategies: {passing}/{total} | Forward test: day {fw.get('days_running') or 0} | "
                      f"LAB (after fees): {'+' if (auto.get('pct') or 0) >= 0 else ''}{auto.get('pct') if auto.get('pct') is not None else '--'}%"),
             "note": "MAIN, LAB and the forward test are separate; this card never blends them."}
@@ -220,6 +229,13 @@ def stats(trades, start_equity=100.0):
             "pf": round(sum(w) / abs(sum(l)), 3) if l else None, "max_dd_pct": round(dd, 3), "few": n < FEW}
 
 
+def _arrow(cur, prev):
+    """up / down / flat / None (None = one side has no value, e.g. no trades in that period: no arrow is drawn)."""
+    if cur is None or prev is None:
+        return None
+    return "up" if cur > prev else "down" if cur < prev else "flat"
+
+
 def _in(t, a, b):
     c = _ts(t.get("closed_at"))
     return c is not None and a <= c < b + timedelta(microseconds=1)
@@ -235,6 +251,7 @@ def _period_rows(trades, start_equity, now, closes):
         bt = btc_return(a, b, closes)
         out[k] = dict(s, ret_pct=None if ret is None else round(ret, 3), prev_net_pnl=p["net_pnl"], delta=round(s["net_pnl"] - p["net_pnl"], 4),
                       arrow="up" if s["net_pnl"] > p["net_pnl"] else "down" if s["net_pnl"] < p["net_pnl"] else "flat",
+                      prev_win_pct=p["win_pct"], win_arrow=_arrow(s["win_pct"], p["win_pct"]), prev_rr=p["rr"], rr_arrow=_arrow(s["rr"], p["rr"]),
                       btc_pct=bt, vs_btc_pct=None if (bt is None or ret is None) else round(ret - bt, 3))
     return out
 
@@ -279,7 +296,8 @@ def perf_strip(now=None, closes=None):
     now = now or now_utc()
     closes = btc_daily() if closes is None else closes
     mt, epoch = main_trades()
-    rows = [{"row": "MAIN", "label": f"MAIN (epoch {epoch})", "periods": _period_rows(mt, 100.0, now, closes)}]
+    rows = [{"row": "MAIN", "label": f"MAIN (epoch {epoch})",
+             "books": "MAIN_WALLET only (one virtual book, epoch %s)" % epoch, "periods": _period_rows(mt, 100.0, now, closes)}]
     lt = lab_trades()
     try:
         from paper_trading import lab_buckets as LB, multi_wallet as MW
@@ -293,7 +311,10 @@ def perf_strip(now=None, closes=None):
     per = []
     for wid in sorted({t["wallet_id"] for t in lt} | set(starts)):
         per.append({"wallet_id": wid, "periods": _period_rows([t for t in lt if t["wallet_id"] == wid], starts.get(wid) or 100.0, now, closes)})
-    rows.append({"row": "LAB", "label": "LAB (sab wallets, fees ke baad)", "periods": _period_rows(lt, start_all, now, closes), "wallets": per})
-    rows.append({"row": "FORWARD", "label": "Forward test (S-A-vt, 1000 USD paper)", "periods": _forward_periods(now, closes)})
+    rows.append({"row": "LAB", "label": "LAB (sab wallets, fees ke baad)",
+                 "books": "LAB wallets only: " + (", ".join(sorted(starts)) or "none") + " (independent virtual books, shown one by one below; the row total is a sum of independent books, not one balance)",
+                 "periods": _period_rows(lt, start_all, now, closes), "wallets": per})
+    rows.append({"row": "FORWARD", "label": "Forward test (S-A-vt, 1000 USD paper)",
+                 "books": "S-A-vt forward-test tracker only (its own 1000 USD paper book)", "periods": _forward_periods(now, closes)})
     return {"generated_utc": now.isoformat(), "periods": [{"id": k, "label": v} for k, v in PERIODS], "rows": rows, "few_threshold": FEW,
             "few_hi": FEW_HI, "few_en": FEW_EN, "after_fees": True, "btc_available": bool(closes), "paper_only": True}
