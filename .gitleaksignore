@@ -1,0 +1,4 @@
+# P15: reviewed, all three are FAKE test fixtures / a doc example (no real secret). History untouched.
+1fe6fbbef8023eb94d160749f2141239ca7fd880:docs/OWNER_TODO.md:generic-api-key:635
+17c54ea98c618f33c360d1faccbcb9f666dc22e7:tests/test_book_weekly_update.py:generic-api-key:24
+6294501b2a56b90416fa5d3928e423352d2716fc:tests/test_notify_telegram.py:jwt:57
