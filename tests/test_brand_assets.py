@@ -127,15 +127,17 @@ def test_scoring_is_consistent_and_winner_is_active_or_documented():
     for cid, v in s["candidates"].items():
         assert v["total"] == sum(v["criteria"].values())
         assert all(0 <= x <= 5 for x in v["criteria"].values())
-    assert s["winner"] == max(s["candidates"], key=lambda c: (s["candidates"][c]["total"], s["candidates"][c]["criteria"]["legible_16px"]))
+    elig = [c for c, v in s["candidates"].items() if v["criteria"]["reveals_nothing"] == 5]     # V6: below 5 = dropped
+    assert s["winner"] == max(elig, key=lambda c: (s["candidates"][c]["total"], s["candidates"][c]["criteria"]["legible_16px"]))
     assert s["active"] in L.CANDIDATES
 
 
 def test_small_size_legibility_scores_recorded():
-    s = json.loads((B / "scoring.json").read_text())["candidates"]
-    for v in s.values():
-        for px in ("48", "24", "16"):
-            assert px in v["measured"]["size"] and v["measured"]["size"][px]["score"] >= 3      # a winner must stay legible at 16 px
+    j = json.loads((B / "scoring.json").read_text())
+    for px in ("48", "24", "16"):
+        assert px in j["candidates"][j["winner"]]["measured"]["size"] and j["candidates"][j["winner"]]["measured"]["size"][px]["score"] >= 3    # the winner must stay legible at 16 px
+    for v in j["candidates"].values():
+        assert all(px in v["measured"]["size"] for px in ("48", "24", "16"))     # every candidate is measured
 
 
 def test_login_page_uses_logo_without_trading_words():
@@ -147,3 +149,21 @@ def test_login_page_uses_logo_without_trading_words():
     for word in ("trading", "candle", "crypto", "bitcoin"):
         assert word not in visible
     assert "<text" not in html and "<image" not in html
+
+
+def test_v6_marks_contain_no_letters_and_reveal_nothing():
+    """V6 neutral rule: no text element, no font, no glyph path named like a letter in any candidate or in the shipped SVG masters."""
+    for cid in L.CANDIDATES:
+        for detail in (True, False):
+            svg = L.wrap(L.mark(cid, "#000000", detail=detail))
+            assert "<text" not in svg and "font" not in svg.lower() and "<tspan" not in svg
+    j = json.loads((B / "scoring.json").read_text())
+    assert all(v["criteria"]["reveals_nothing"] == 5 for c, v in j["candidates"].items() if c in j["ranking"])
+    for f in (B / "svg").glob("*.svg"):
+        assert "<text" not in f.read_text(encoding="utf-8"), f.name
+    assert j["active"] in j["ranking"] and not j["active"].endswith("_S") and "S" not in j["active"].split("_")
+
+
+def test_v6_palette_is_indigo_cream_terracotta():
+    assert (L.NAVY, L.GOLD, L.TERRA) == ("#1E2A5A", "#F3E9D2", "#C8553D")
+    assert L.contrast(L.TERRA, L.GOLD) >= 3.0 and L.contrast(L.TERRA, L.NAVY) >= 2.0

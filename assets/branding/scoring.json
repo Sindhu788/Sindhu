@@ -1,200 +1,218 @@
 {
   "ranking": [
-    "A_river_S",
-    "C_negative_S",
-    "B_delta"
+    "E_riverbend",
+    "D_dolphin",
+    "F_ajrak"
   ],
-  "winner": "A_river_S",
-  "active": "A_river_S",
+  "winner": "E_riverbend",
+  "active": "E_riverbend",
   "candidates": {
-    "A_river_S": {
-      "title": "Monogram S from two parallel river strokes",
+    "D_dolphin": {
+      "title": "River dolphin outline over one wave",
       "criteria": {
-        "legible_48px": 5,
-        "legible_24px": 5,
-        "legible_16px": 3,
+        "legible_48px": 4,
+        "legible_24px": 3,
+        "legible_16px": 2,
         "one_colour": 5,
         "light_dark_coloured_bg": 5,
-        "distinct_from_crypto": 4,
-        "simple_to_redraw": 3,
-        "no_brand_lookalike": 4
+        "distinct_from_crypto": 5,
+        "simple_to_redraw": 1,
+        "no_brand_lookalike": 4,
+        "reveals_nothing": 5
       },
       "total": 34,
-      "max": 40,
+      "max": 45,
       "measured": {
         "size": {
           "48": {
-            "lost_pct": 0.7,
-            "lost_pct_full_detail": 0.7,
+            "lost_pct": 2.4,
+            "lost_pct_full_detail": 2.4,
+            "score": 4
+          },
+          "24": {
+            "lost_pct": 9.5,
+            "lost_pct_full_detail": 27.1,
+            "score": 3
+          },
+          "16": {
+            "lost_pct": 16.8,
+            "lost_pct_full_detail": 35.5,
+            "score": 2
+          }
+        },
+        "backgrounds_passing_3to1": 9,
+        "background_contrast_best_brand_colour": {
+          "white": 13.69,
+          "paper": 12.8,
+          "navy": 13.69,
+          "black": 21.0,
+          "mid-grey": 3.95,
+          "blue": 4.86,
+          "green": 4.14,
+          "red": 4.38,
+          "gold": 11.34
+        },
+        "path_commands": 19,
+        "shapes": 5,
+        "ink_coverage_pct": 13.8
+      },
+      "judgement": {
+        "distinct_from_crypto": {
+          "score": 5,
+          "why": "A river dolphin over one wave: an animal and water. No coin, chart, arrow, shield or letter."
+        },
+        "no_brand_lookalike": {
+          "score": 4,
+          "why": "Dolphin silhouettes exist in many logos (swim clubs, a few banks use leaping dolphins). This one has a very long thin beak, a hump back and a notched fluke over a single wave, unlike the common leaping pair. No reverse-image search run: UNVERIFIED."
+        },
+        "reveals_nothing": {
+          "score": 5,
+          "why": "Nothing about trading, crypto, finance or markets: a river animal."
+        },
+        "needs_second_drawing": {
+          "score": -1,
+          "why": "Below 40 px the eye and the wave are dropped (detail=False): the solid dolphin silhouette is the small-size drawing."
+        }
+      },
+      "eligible": true
+    },
+    "E_riverbend": {
+      "title": "Three tributaries joining one bending channel",
+      "criteria": {
+        "legible_48px": 5,
+        "legible_24px": 5,
+        "legible_16px": 4,
+        "one_colour": 5,
+        "light_dark_coloured_bg": 5,
+        "distinct_from_crypto": 4,
+        "simple_to_redraw": 4,
+        "no_brand_lookalike": 2,
+        "reveals_nothing": 5
+      },
+      "total": 39,
+      "max": 45,
+      "measured": {
+        "size": {
+          "48": {
+            "lost_pct": 0.5,
+            "lost_pct_full_detail": 0.5,
             "score": 5
           },
           "24": {
             "lost_pct": 1.4,
-            "lost_pct_full_detail": 34.3,
+            "lost_pct_full_detail": 1.4,
             "score": 5
           },
           "16": {
-            "lost_pct": 5.7,
-            "lost_pct_full_detail": 100.2,
-            "score": 3
-          }
-        },
-        "backgrounds_passing_3to1": 9,
-        "background_contrast_best_brand_colour": {
-          "white": 16.52,
-          "paper": 14.65,
-          "navy": 16.52,
-          "black": 21.0,
-          "mid-grey": 4.18,
-          "blue": 4.86,
-          "green": 4.14,
-          "red": 4.38,
-          "gold": 7.34
-        },
-        "path_commands": 6,
-        "shapes": 4,
-        "ink_coverage_pct": 15.4
-      },
-      "judgement": {
-        "distinct_from_crypto": {
-          "score": 4,
-          "why": "An S monogram with a river split; no coin, diamond, hex, bar-stack or letter-in-circle that crypto marks use. Nearest cousin: inline/double-line S lettering (generic typography), not a known crypto mark."
-        },
-        "no_brand_lookalike": {
-          "score": 4,
-          "why": "Shape description: single S, two half-turns, split along the middle. No famous brand uses exactly this; some fintech S marks are S-in-circle. Close-ish: none found by description (no reverse-image search run: UNVERIFIED)."
-        },
-        "needs_second_drawing": {
-          "score": -1,
-          "why": "Needs a solid-S small-size variant below 40 px (the split is under 1 px at 24 and 16 px)."
-        }
-      }
-    },
-    "B_delta": {
-      "title": "Indus delta, three strokes converging",
-      "criteria": {
-        "legible_48px": 5,
-        "legible_24px": 5,
-        "legible_16px": 4,
-        "one_colour": 5,
-        "light_dark_coloured_bg": 5,
-        "distinct_from_crypto": 3,
-        "simple_to_redraw": 4,
-        "no_brand_lookalike": 2
-      },
-      "total": 33,
-      "max": 40,
-      "measured": {
-        "size": {
-          "48": {
-            "lost_pct": 0.6,
-            "lost_pct_full_detail": 0.6,
-            "score": 5
-          },
-          "24": {
-            "lost_pct": 1.5,
-            "lost_pct_full_detail": 1.5,
-            "score": 5
-          },
-          "16": {
-            "lost_pct": 4.8,
-            "lost_pct_full_detail": 4.8,
+            "lost_pct": 4.1,
+            "lost_pct_full_detail": 4.1,
             "score": 4
           }
         },
         "backgrounds_passing_3to1": 9,
         "background_contrast_best_brand_colour": {
-          "white": 16.52,
-          "paper": 14.65,
-          "navy": 16.52,
+          "white": 13.69,
+          "paper": 12.8,
+          "navy": 13.69,
           "black": 21.0,
-          "mid-grey": 4.18,
+          "mid-grey": 3.95,
           "blue": 4.86,
           "green": 4.14,
           "red": 4.38,
-          "gold": 7.34
+          "gold": 11.34
         },
-        "path_commands": 6,
-        "shapes": 3,
-        "ink_coverage_pct": 14.7
+        "path_commands": 8,
+        "shapes": 4,
+        "ink_coverage_pct": 15.5
       },
       "judgement": {
         "distinct_from_crypto": {
-          "score": 3,
-          "why": "Three strokes meeting in one stem reads as a trident / the Greek letter psi. No crypto coin looks like this, but the shape is generic."
+          "score": 4,
+          "why": "Three joining strokes could be misread as a network or flow diagram; there is no coin, arrow or chart, and the bend stops it reading as a trident."
         },
         "no_brand_lookalike": {
           "score": 2,
-          "why": "Trident / psi shapes are used by many brands (tridents of sea, sport and car marks, psi symbols). FLAG: close to known trident-style marks; needs a real trademark search before any use."
+          "why": "Honest visual review: it reads as a coral or a twig, a very common nature/wellness-brand shape, and as a generic confluence icon; it does not read as a river on its own. UNVERIFIED by search."
+        },
+        "reveals_nothing": {
+          "score": 5,
+          "why": "Only flowing lines; no price, chart or finance cue."
         },
         "needs_second_drawing": {
           "score": 0,
           "why": ""
         }
-      }
+      },
+      "eligible": true
     },
-    "C_negative_S": {
-      "title": "Rounded square with negative-space S",
+    "F_ajrak": {
+      "title": "Ajrak-style tile with a diamond ring and discs",
       "criteria": {
         "legible_48px": 5,
-        "legible_24px": 5,
-        "legible_16px": 4,
+        "legible_24px": 2,
+        "legible_16px": 2,
         "one_colour": 3,
         "light_dark_coloured_bg": 5,
-        "distinct_from_crypto": 3,
-        "simple_to_redraw": 5,
-        "no_brand_lookalike": 3
+        "distinct_from_crypto": 5,
+        "simple_to_redraw": 2,
+        "no_brand_lookalike": 3,
+        "reveals_nothing": 5
       },
-      "total": 33,
-      "max": 40,
+      "total": 32,
+      "max": 45,
       "measured": {
         "size": {
           "48": {
-            "lost_pct": 0.0,
-            "lost_pct_full_detail": 0.0,
+            "lost_pct": 1.0,
+            "lost_pct_full_detail": 1.0,
             "score": 5
           },
           "24": {
-            "lost_pct": 0.8,
-            "lost_pct_full_detail": 0.8,
-            "score": 5
+            "lost_pct": 10.8,
+            "lost_pct_full_detail": 13.3,
+            "score": 2
           },
           "16": {
-            "lost_pct": 2.5,
-            "lost_pct_full_detail": 2.5,
-            "score": 4
+            "lost_pct": 14.2,
+            "lost_pct_full_detail": 20.5,
+            "score": 2
           }
         },
         "backgrounds_passing_3to1": 9,
         "background_contrast_best_brand_colour": {
-          "white": 16.52,
-          "paper": 14.65,
-          "navy": 16.52,
+          "white": 13.69,
+          "paper": 12.8,
+          "navy": 13.69,
           "black": 21.0,
-          "mid-grey": 4.18,
+          "mid-grey": 3.95,
           "blue": 4.86,
           "green": 4.14,
           "red": 4.38,
-          "gold": 7.34
+          "gold": 11.34
         },
-        "path_commands": 3,
-        "shapes": 4,
-        "ink_coverage_pct": 45.2
+        "path_commands": 5,
+        "shapes": 9,
+        "ink_coverage_pct": 49.3
       },
       "judgement": {
         "distinct_from_crypto": {
-          "score": 3,
-          "why": "Rounded square app-tile with a letter is the most common app-icon pattern; crypto wallets use it too, though none with this S."
+          "score": 5,
+          "why": "A block-print tile motif from Sindh textile; no finance cue."
         },
         "no_brand_lookalike": {
           "score": 3,
-          "why": "Rounded square + S cut-out is generic; several apps use a plain S tile (UNVERIFIED which). Looks like a template rather than something ours."
+          "why": "Diamond-in-rounded-square tiles are used by several apps and a hotel chain; the disc rhythm differs, but it is generic. UNVERIFIED by search."
+        },
+        "reveals_nothing": {
+          "score": 5,
+          "why": "A textile pattern; nothing about markets."
         },
         "needs_second_drawing": {
-          "score": 0,
-          "why": ""
+          "score": -1,
+          "why": "The four corner discs close up at 16 px; detail=False drops them."
         }
-      }
+      },
+      "eligible": true
     }
   }
 }

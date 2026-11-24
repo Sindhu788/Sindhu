@@ -174,20 +174,24 @@ def complexity(cid):
 
 # Judgement scores (0-5) a script cannot measure. The reasoning is stored with the score so the owner can disagree with it.
 JUDGEMENT = {
-    "A_river_S": {
-        "distinct_from_crypto": (4, "An S monogram with a river split; no coin, diamond, hex, bar-stack or letter-in-circle that crypto marks use. Nearest cousin: inline/double-line S lettering (generic typography), not a known crypto mark."),
-        "no_brand_lookalike": (4, "Shape description: single S, two half-turns, split along the middle. No famous brand uses exactly this; some fintech S marks are S-in-circle. Close-ish: none found by description (no reverse-image search run: UNVERIFIED)."),
-        "needs_second_drawing": (-1, "Needs a solid-S small-size variant below 40 px (the split is under 1 px at 24 and 16 px)."),
+    # V6 scale note: "reveals_nothing" is a hard gate. It must be 5, otherwise the candidate is dropped (see scoring_md / main).
+    "D_dolphin": {
+        "distinct_from_crypto": (5, "A river dolphin over one wave: an animal and water. No coin, chart, arrow, shield or letter."),
+        "no_brand_lookalike": (4, "Dolphin silhouettes exist in many logos (swim clubs, a few banks use leaping dolphins). This one has a very long thin beak, a hump back and a notched fluke over a single wave, unlike the common leaping pair. No reverse-image search run: UNVERIFIED."),
+        "reveals_nothing": (5, "Nothing about trading, crypto, finance or markets: a river animal."),
+        "needs_second_drawing": (-1, "Below 40 px the eye and the wave are dropped (detail=False): the solid dolphin silhouette is the small-size drawing."),
     },
-    "B_delta": {
-        "distinct_from_crypto": (3, "Three strokes meeting in one stem reads as a trident / the Greek letter psi. No crypto coin looks like this, but the shape is generic."),
-        "no_brand_lookalike": (2, "Trident / psi shapes are used by many brands (tridents of sea, sport and car marks, psi symbols). FLAG: close to known trident-style marks; needs a real trademark search before any use."),
+    "E_riverbend": {
+        "distinct_from_crypto": (4, "Three joining strokes could be misread as a network or flow diagram; there is no coin, arrow or chart, and the bend stops it reading as a trident."),
+        "no_brand_lookalike": (2, "Honest visual review: it reads as a coral or a twig, a very common nature/wellness-brand shape, and as a generic confluence icon; it does not read as a river on its own. UNVERIFIED by search."),
+        "reveals_nothing": (5, "Only flowing lines; no price, chart or finance cue."),
         "needs_second_drawing": (0, ""),
     },
-    "C_negative_S": {
-        "distinct_from_crypto": (3, "Rounded square app-tile with a letter is the most common app-icon pattern; crypto wallets use it too, though none with this S."),
-        "no_brand_lookalike": (3, "Rounded square + S cut-out is generic; several apps use a plain S tile (UNVERIFIED which). Looks like a template rather than something ours."),
-        "needs_second_drawing": (0, ""),
+    "F_ajrak": {
+        "distinct_from_crypto": (5, "A block-print tile motif from Sindh textile; no finance cue."),
+        "no_brand_lookalike": (3, "Diamond-in-rounded-square tiles are used by several apps and a hotel chain; the disc rhythm differs, but it is generic. UNVERIFIED by search."),
+        "reveals_nothing": (5, "A textile pattern; nothing about markets."),
+        "needs_second_drawing": (-1, "The four corner discs close up at 16 px; detail=False drops them."),
     },
 }
 
@@ -221,12 +225,16 @@ def score_all(R):
             "distinct_from_crypto": JUDGEMENT[cid]["distinct_from_crypto"][0],
             "simple_to_redraw": max(0, min(5, simp)),
             "no_brand_lookalike": JUDGEMENT[cid]["no_brand_lookalike"][0],
+            "reveals_nothing": JUDGEMENT[cid]["reveals_nothing"][0],
         }
         table[cid] = {"title": meta["title"], "criteria": crit, "total": sum(crit.values()), "max": 5 * len(crit),
                       "measured": {"size": sz, "backgrounds_passing_3to1": passes, "background_contrast_best_brand_colour": bgd,
                                    "path_commands": cmds, "shapes": shapes, "ink_coverage_pct": cover},
                       "judgement": {k: {"score": v[0], "why": v[1]} for k, v in JUDGEMENT[cid].items()}}
-    ranked = sorted(table, key=lambda c: (-table[c]["total"], -table[c]["criteria"]["legible_16px"], -table[c]["criteria"]["no_brand_lookalike"], c))
+    eligible = [c for c in table if table[c]["criteria"]["reveals_nothing"] == 5]      # V6: "reveals nothing" must be 5 or the candidate is dropped
+    for c in table:
+        table[c]["eligible"] = c in eligible
+    ranked = sorted(eligible, key=lambda c: (-table[c]["total"], -table[c]["criteria"]["legible_16px"], -table[c]["criteria"]["no_brand_lookalike"], c))
     return table, ranked
 
 
@@ -402,7 +410,7 @@ def main(argv=None):
                 print("unknown candidate", a.use, "choose from", list(L.CANDIDATES))
                 return 1
             active_file.write_text(a.use + "\n", encoding="utf-8")
-        elif not active_file.exists():
+        elif not active_file.exists() or active_file.read_text(encoding="utf-8").strip() not in L.CANDIDATES:      # V6: retired S candidates fall back to the new winner
             active_file.write_text(ranked[0] + "\n", encoding="utf-8")
         active = active_file.read_text(encoding="utf-8").strip()
         save(OUT / "scoring.json", json.dumps({"ranking": ranked, "winner": ranked[0], "active": active, "candidates": table}, indent=2) + "\n")

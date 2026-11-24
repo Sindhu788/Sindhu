@@ -1,27 +1,31 @@
+> V6 (25 Nov 2026): the S monogram was retired. The mark contains no letter and says nothing about trading, crypto or markets. The earlier pack is archived in `alternatives/v5_*`.
+
 # SINDHU brand guide
 
 The active logo is named in `assets/branding/ACTIVE` (one line, a candidate id). To change it:
 
 ```powershell
-python scripts/brand/build_brand.py --use B_delta     # or A_river_S, C_negative_S; rewrites ACTIVE and rebuilds the whole pack
+python scripts/brand/build_brand.py --use D_dolphin     # or E_riverbend, F_ajrak; rewrites ACTIVE and rebuilds the whole pack
 ```
 
 ## Colours
 | role | name | hex | use |
 |---|---|---|---|
-| primary | Deep navy | `#0B1F3A` | backgrounds, the mark on light surfaces, text |
-| accent | Warm gold | `#D9A441` | the mark on navy, one highlight per screen |
-| neutral | Paper | `#F5F1E8` | light backgrounds |
+| primary | Deep indigo | `#1E2A5A` | backgrounds, the mark on light surfaces, text |
+| mark | Cream | `#F3E9D2` | the mark on indigo (file names still say `gold` for compatibility) |
+| accent | Terracotta | `#C8553D` | one highlight per screen, links, small marks (never body text on indigo) |
+| book only | Gold | `#D9A441` | book cover (P11), not the app |
+| neutral | Warm white | `#FBF7EE` | light backgrounds |
 
-Contrast (WCAG): gold on navy about 7.3:1 (passes AA and AAA for graphics and large text); navy on paper about 14:1; gold on paper about 2:1 (too low: never put gold on paper, use navy). One colour only: the mark is never a gradient and never two colours.
+Contrast (WCAG): cream on indigo about 11:1 (AA and AAA); indigo on warm white about 13:1; cream on warm white about 1.1:1 (never: use indigo). One colour only: the mark is never a gradient and never two colours.
 Monochrome: black or white (`svg/mark_mono_black.svg`, `svg/mark_mono_white.svg`).
 
 ## Clear space and minimum size
 - Clear space on every side: half the mark height.
-- Minimum size: 16 px (favicon, uses the solid variant), 24 dp notification (solid, white on transparent), 48 px for the version with the river split.
+- Minimum size: 16 px (favicon, uses the solid variant), 24 dp notification (solid, white on transparent), 48 px for the version with the eye and wave detail.
 
 ## Fonts (open licences only)
-UI and headings: **Inter** (SIL Open Font License). Long text, book: **Source Serif 4** (SIL OFL). No font is embedded in a logo file; the marks contain no text. If a wordmark is needed, set "SINDHU" in Inter SemiBold, letter-spacing 0.12 em, navy or gold.
+UI and headings: **Inter** (SIL Open Font License). Long text, book: **Source Serif 4** (SIL OFL). No font is embedded in a logo file; the marks contain no text. If a wordmark is needed, set "SINDHU" in Inter SemiBold, letter-spacing 0.12 em, indigo or cream.
 
 ## Where each file goes
 | file | destination |
