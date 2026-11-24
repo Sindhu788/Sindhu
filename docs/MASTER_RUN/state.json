@@ -23,9 +23,10 @@
       "branch": "codex/master-run-P3"
     },
     "P4": {
-      "status": "reopened",
+      "status": "done_with_gaps",
       "branch": "codex/master-run-P4",
-      "note": "V6: ACTIVE logo A_river_S is an S monogram; old assets move to assets/branding/alternatives/v5_*; rebuild with dolphin / river-bend / ajrak concepts, no letters"
+      "note": "V6 rebuild: provisional winner E_riverbend (39/45), D_dolphin 34, F_ajrak 32; web login/favicon still carry the retired S mark until P17; ACTIVE can be overridden by the owner",
+      "commit": "bc3e688"
     },
     "P5": {
       "status": "reopened",

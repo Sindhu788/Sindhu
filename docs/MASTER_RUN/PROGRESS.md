@@ -1,6 +1,6 @@
 # MASTER RUN V6 - progress
 
-PROGRESS: 53% | plan grew (V6): P4+P5 reopened, P16/P17/P18 added | 25 Nov
+PROGRESS: 57% | plan grew (V6); P4 rebuilt, next P16 | 25 Nov
 
 | Phase | Status |
 |---|---|
@@ -8,7 +8,7 @@ PROGRESS: 53% | plan grew (V6): P4+P5 reopened, P16/P17/P18 added | 25 Nov
 | P1 | partial (outbox mode; Telegram API unreachable from this laptop) |
 | P2 | done_with_gaps (parity 33/132) |
 | P3 | done |
-| P4 | REOPENED (V6: neutral logo, no letter S) |
+| P4 | done_with_gaps (V6 logo rebuilt, bc3e688; web login still has old S until P17) |
 | P16 | pending (mobile test rig) |
 | P17 | pending (neutral audit + UX review) |
 | P5 | REOPENED + blocked (tools: Flutter/Java/Android SDK) |

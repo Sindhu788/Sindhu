@@ -663,3 +663,4 @@ Wajah: `scripts/tg_send.py` (D:\sindhu_m2) ko TELEGRAM_BOT_TOKEN + OWNER_CHAT_ID
 3. Decision (V6 0.1): the ACTIVE logo `A_river_S` is an S monogram, so P4 and P5 are REOPENED. v5 assets copied (not deleted) to `assets/branding/alternatives/v5_*`; P4 is rebuilt with the dolphin / river-bend / ajrak concepts, no letters.
 4. Decision: V6 progress weights applied. Percentage moved from 95% (V5 weights) to 53% because the plan grew (V6: P16, P17, P18 added, P4 and P5 reopened). It does not go backwards from here.
 5. Decision: WQ-3 (web QA video) is not part of this run.
+6. **Pick the logo** (P4, V6): provisional winner by score is `E_riverbend` (39/45), but on sight it reads as a coral/twig; `D_dolphin` (34) is the most characterful. See `assets/branding/contact_sheet.png`. Switch with `python scripts/brand/build_brand.py --use D_dolphin` (rebuilds the whole pack). No reverse-image or trademark search was run (UNVERIFIED).
