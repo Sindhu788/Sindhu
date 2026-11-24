@@ -1,0 +1,2 @@
+D:\SINDHU_HUB\02_Worktrees\master-run\research\p9\run_p9.py:144: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  sun = pd.Series(C.index.dayofweek == 6, index=C.index)

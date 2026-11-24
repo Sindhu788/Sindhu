@@ -626,3 +626,10 @@ Wajah: `scripts/tg_send.py` (D:\sindhu_m2) ko TELEGRAM_BOT_TOKEN + OWNER_CHAT_ID
 - Demo mirror: after merging P2 + P6, run `python scripts/demo/gen_empty_fixtures.py` once so the demo knows `/api/v6/ggm/why-idle` (otherwise the demo shows the card's "not reachable" line).
 - Decision / reason / alternative: endpoint added to the existing ggm router (already mounted in both apps) / alternative: a new router file (rejected: needs edits in two app files).
 - UNVERIFIED: the Home page was checked in a browser only with mock API answers (real numbers are proven by the unit tests, not by the screenshot); not run against the live database.
+
+## P9 / P12 / P13 notes (24 Nov 2026, branches codex/master-run-P9, -P12)
+- **P9 research:** results in `docs/research/P9_RESULTS.md` (after the run). Owner decision rule proposed: if no candidate passes all 10 checks by 2027-02-15, change the approach. Macro data is public FRED CSV (no key needed). Long/short ratio history: BLOCKED (needs a paid CoinGlass key = your call).
+- **Your two longer reports** ("strategy and trading edge", "improvement plan") were not found on this laptop: if you have the files, copy them into `docs/research/` (I only copied the repo's own `EDGE_RESEARCH_REPORT.md`).
+- **P12 YouTube tool:** built and tested on fixture transcripts. The 2 sample videos could not be fetched (YouTube is unreachable from this laptop: connection reset). To finish: run `tools\yt_research.py <id>` from a network that reaches YouTube, or save the transcript as a file and use `--transcript-file`.
+- **P13 Part A:** `SINDHU_PartA_v2.mp4` already contains the Sia voice (via Remotion `<Audio>`); loudness was -23.6 LUFS. A normalised copy (-16 LUFS) was written next to it as `SINDHU_PartA_v3_final.mp4` (folder `D:\SINDHU_HUB\13_Videos\Videos`, outside git).
+- **Gitleaks note (24 Nov):** commit "P11: new chapters ..." on `codex/master-run-P11` contains a FAKE test string shaped like a key (`token=abcdef123456` in `tests/test_book_weekly_update.py`); it is a fixture, not a secret. The next commit removed it; history was not rewritten. If a scan on that branch shows it, it is this one.
