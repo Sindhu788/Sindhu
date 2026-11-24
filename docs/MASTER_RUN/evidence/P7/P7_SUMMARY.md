@@ -14,7 +14,7 @@ Branch: `codex/master-run-P7` (from P6). Not merged, not deployed.
 
 ## Regression
 Full suite was started and stopped on purpose (about 6 % done after 15 min because P9 was using the CPU). Targeted existing tests
-(`test_v2_login_and_assets`, `test_cloud_runtime`, `test_g3_wallets`, `test_chartlab`, `test_frontend_timefmt_v4`, `test_login_v3`, `test_mission_v4`) were run instead; result is recorded in the commit/PROGRESS line.
+(`test_v2_login_and_assets`, `test_cloud_runtime`, `test_g3_wallets`, `test_chartlab`, `test_frontend_timefmt_v4`, `test_login_v3`, `test_mission_v4`) were run instead: **94 passed** (6 min).
 The full suite is a P15 task on the integration branch.
 
 ## Not done / UNVERIFIED
