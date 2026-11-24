@@ -21,7 +21,7 @@ BUILD = os.path.join(BOOK, "build")
 REL = r"D:\sindhu_releases"
 OUT_DIR = r"D:\sindhu\book"
 OUT_PDF = os.path.join(OUT_DIR, "SINDHU_Book_v1.pdf")
-COVER = os.path.join(OUT_DIR, "cover", "SINDHU_BOOK_COVER_FINAL.png")
+COVER = os.path.join(BOOK, "cover", "front_chosen.png") if os.path.exists(os.path.join(BOOK, "cover", "front_chosen.png")) else os.path.join(OUT_DIR, "cover", "SINDHU_BOOK_COVER_FINAL.png")
 THEMES = {"light": {"bg": "#ffffff", "fg": "#1f2430", "muted": "#5b6170", "box": "#f3f0ff", "line": "#6d28d9", "acc": "#0f766e"},
           "dark": {"bg": "#14111f", "fg": "#e8e6f0", "muted": "#a7a3b8", "box": "#241e38", "line": "#a78bfa", "acc": "#5eead4"}}
 SECRET_PATTERNS = [
