@@ -26,7 +26,8 @@ All 50 are under `tests/` (49 fixture strings, 1 JWT-shaped string in a redactio
 Caveat: verdict by file path + comparison of hashes with `.env.master` values (no match); no per-finding manual read of values.
 
 ## 4. Render paste file
-`D:sindhuender_demo_env_paste.txt` exists (outside git). Variable names only: DEMO_MODE, DEMO_GUEST_HASHES, DEMO_SESSION_SECRET.
+`D:\sindhu\render_demo_env_paste.txt` exists (outside git). Variable names only: DEMO_MODE, DEMO_GUEST_HASHES, DEMO_SESSION_SECRET.
+ender_demo_env_paste.txt` exists (outside git). Variable names only: DEMO_MODE, DEMO_GUEST_HASHES, DEMO_SESSION_SECRET.
 
 ## 5. 4080 tests
 4080 passed, 4 skipped, 0 failed on integration HEAD 9fed807 (full suite, after /legacy was added); later commit 1641796 changes docs only.
