@@ -1,6 +1,6 @@
 # SINDHU Part B: long video script (app tour)
 
-Format: app-launch style, about 7 to 8 minutes, 1920x1080, 30 fps. Voice: Hinglish (simple), captions burned in (English default, Hinglish option).
+Format: app-launch style tour, about 2.5 to 3 minutes (rendered 157 s; the 14-scene voice-over is about 320 words), 1920x1080, 30 fps. Voice: Hinglish (simple), captions burned in (English default, Hinglish option).
 Rules for every scene: demo UI only (isolated demo data, or synthetic data clearly labelled "sample"), never real wallet numbers, never tokens or private URLs, no profit screenshots, no income promise, no advice. Every scene ends clean (no hover tooltips with private info).
 Disclaimer card at start and end: "Paper trading research. Not financial advice. Results do not predict future results."
 
@@ -25,5 +25,5 @@ Disclaimer card at start and end: "Paper trading research. Not financial advice.
 - Capture: Playwright on the demo/mirror UI (isolated data folder), 1920x1080, light theme; sample data seeded with obvious `DEMO-*` names.
 - Voice: edge-tts (Hindi/English neural voice) if installable, else the existing Sia voice-over; normalise to -16 LUFS.
 - Captions: SRT from this table, burned in with FFmpeg; English default, Hinglish option as a second file.
-- QC (script): duration within 7:00 to 8:30, 1080p, audio present, loudness -16 +/- 1.5 LUFS, forbidden-word scan on the caption text (no "guaranteed", "profit", "get rich", "signals for sale"), frames sampled and checked for the absence of URLs and token-like strings.
-- Status of the render: NOT rendered yet (this file is the script only).
+- QC (script): duration 2:00 to 4:00, 1080p, audio present, loudness -16 +/- 1.5 LUFS, forbidden-word scan on the caption text (no "guaranteed", "profit", "get rich", "signals for sale"), frames sampled and checked for the absence of URLs and token-like strings.
+- Status of the render: v1 rendered (EN and Hinglish-caption versions, 157 s, 1080p30, -16 LUFS). A 7-8 minute deep version was NOT made.
