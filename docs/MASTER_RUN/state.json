@@ -86,8 +86,11 @@
       "note": "Part A done for web pre-login surfaces (scan clean, login logo swapped); APK/PDF/OCR UNVERIFIED; Part B UX review not done"
     },
     "P18": {
-      "status": "pending",
-      "name": "Two animations: owner + friends"
+      "status": "done_with_gaps",
+      "name": "Two animations",
+      "branch": "codex/master-run-integration",
+      "commit": "f29d7b4+",
+      "note": "both MP4s rendered, QC pass (1920x1080 30fps, duration diff 0.0 s, friends lexicon hits none); runs 3.4 min (target 6-8); OCR, audio transcript and human watch UNVERIFIED; 'Pre-registration' label slightly wide for its box"
     }
   },
   "blockers": [

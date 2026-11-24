@@ -1,0 +1,32 @@
+{
+  "versions": {
+    "owner": {
+      "file": "D:\\SINDHU_HUB\\13_Videos\\Animations\\owner\\SINDHU_animation_owner.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "audio": true,
+      "duration_s": 205.99,
+      "format_ok": true,
+      "secret_or_private_url_hits": []
+    },
+    "friends": {
+      "file": "D:\\SINDHU_HUB\\13_Videos\\Animations\\friends\\SINDHU_animation_friends.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "audio": true,
+      "duration_s": 205.99,
+      "format_ok": true,
+      "secret_or_private_url_hits": [],
+      "lexicon_hits": {}
+    }
+  },
+  "unverified": [
+    "OCR of frames (pytesseract not installed)",
+    "audio transcript (no ASR model installed): voice is assumed to equal the script text",
+    "a human listen / watch in the built-in browser player"
+  ],
+  "duration_diff_s": 0.0,
+  "pass": true
+}
