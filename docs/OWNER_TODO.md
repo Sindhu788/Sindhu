@@ -596,3 +596,8 @@ Wajah: `scripts/tg_send.py` (D:\sindhu_m2) ko TELEGRAM_BOT_TOKEN + OWNER_CHAT_ID
 - Decision: no folder was moved (the 22 Nov consolidation already did it; the remaining real folders are deliberately in place, see docs/FD_PLAN_V5.md).
 - Decision: research_candles_daily is NOT backfilled (sealed on purpose). If you ever want it unsealed you must register the unseal first (docs/DAILY_DATA_ROOT_CAUSE.md).
 - Optional: `D:\sindhu_venv_stable\Scripts\python.exe scripts\refresh_daily_parquet.py --root D:\SINDHU_HUB\05_Market_Data\daily_fwd` (local csv, keep that folder away from research code until unseal).
+
+## P4b logo on the login page (24 Nov, branch codex/master-run-P4)
+- `sindhu_web/static/login.html` and `css/login.css` now show the new SINDHU mark (header + above "Sign in") and an inline SVG favicon; no "trading" words, no candles. Nothing is deployed: it goes live only when you merge this branch and Render deploys. Screenshots: `docs/MASTER_RUN/evidence/P4/login_*.png`.
+- Decision / reason / alternative: logo files inline in the HTML (a signed-out visitor may only fetch the login CSS/JS/fonts) / alternative: add the SVG to PUBLIC_FILES (rejected: widens the public surface).
+- UNVERIFIED: whether login.html/login.css are on the md5-baseline list (checked only that the 19 login tests pass).

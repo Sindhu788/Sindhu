@@ -136,3 +136,14 @@ def test_small_size_legibility_scores_recorded():
     for v in s.values():
         for px in ("48", "24", "16"):
             assert px in v["measured"]["size"] and v["measured"]["size"][px]["score"] >= 3      # a winner must stay legible at 16 px
+
+
+def test_login_page_uses_logo_without_trading_words():
+    root = Path(__file__).resolve().parents[1] / "sindhu_web" / "static"
+    html = (root / "login.html").read_text(encoding="utf-8")
+    assert html.count('class="sx-mark') == 2 and "SINDHU" in html
+    assert 'rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,' in html     # inline: a signed-out visitor may not fetch other files
+    visible = re.sub(r"<script.*?</script>|<svg.*?</svg>|<style.*?</style>", "", html, flags=re.S).lower()
+    for word in ("trading", "candle", "crypto", "bitcoin"):
+        assert word not in visible
+    assert "<text" not in html and "<image" not in html

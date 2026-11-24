@@ -264,6 +264,7 @@ def build_pack(R, cid):
     save(svg / "logo_master.svg", icon_svg(R, cid, shape="rounded", detail=True))
     save(svg / "icon_full_bleed.svg", icon_svg(R, cid))
     save(svg / "mark_gold.svg", mark_only_svg(R, cid, L.GOLD, title="SINDHU"))
+    save(svg / "mark_gold_solid.svg", mark_only_svg(R, cid, L.GOLD, detail=False, title="SINDHU"))
     save(svg / "mark_navy.svg", mark_only_svg(R, cid, L.NAVY, title="SINDHU"))
     save(svg / "mark_mono_black.svg", mark_only_svg(R, cid, "#000000", title="SINDHU"))
     save(svg / "mark_mono_white.svg", mark_only_svg(R, cid, "#FFFFFF", title="SINDHU"))

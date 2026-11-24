@@ -26,7 +26,9 @@ body.sx {
 /* ---------- top bar */
 .sx-top { position: fixed; z-index: 4; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
   padding: max(16px, env(safe-area-inset-top)) 24px 0; pointer-events: none; }
-.sx-brand { font: 700 24px/1 var(--sx-font); letter-spacing: .26em; color: #dff6ff; text-shadow: 0 0 14px rgba(60, 200, 255, .5); }
+.sx-brand { display: inline-flex; align-items: center; gap: 12px; font: 700 24px/1 var(--sx-font); letter-spacing: .26em; color: #dff6ff; text-shadow: 0 0 14px rgba(60, 200, 255, .5); }
+.sx-mark { width: 34px; height: 34px; flex: none; display: block; }
+.sx-mark-lg { width: 60px; height: 60px; margin: 0 0 14px; }
 .sx-open { pointer-events: auto; min-height: 42px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(60, 200, 255, .6);
   background: rgba(0, 71, 179, .2); color: var(--sx-ice); font: 600 14px/1 var(--sx-font); letter-spacing: .04em; cursor: pointer;
   box-shadow: 0 0 20px rgba(60, 200, 255, .24), inset 0 0 14px rgba(60, 200, 255, .1);
