@@ -1,0 +1,248 @@
+[
+{
+"RuleID": "generic-api-key",
+"File": "_archive/demo_web_v1/tests/demo_web_e2e/lh_login.py",
+"StartLine": 10,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": ".env.example",
+"StartLine": 6,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "_archive/demo_web_v1/tests/demo_web_e2e/test_e2e.py",
+"StartLine": 170,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "_archive/demo_web_v1/tests/test_demo_web.py",
+"StartLine": 77,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/__pycache__/test_book_tools.cpython-313-pytest-9.2.0.pyc",
+"StartLine": 9,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_book_tools.py",
+"StartLine": 21,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_chart_v4.py",
+"StartLine": 27,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_chart_v4.py",
+"StartLine": 34,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_dashboard_password.py",
+"StartLine": 30,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_dashboard_password.py",
+"StartLine": 32,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_dashboard_password.py",
+"StartLine": 36,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_dashboard_password.py",
+"StartLine": 39,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_daily_hinglish_report_v4.py",
+"StartLine": 165,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_daily_hinglish_report_v4.py",
+"StartLine": 166,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_qa_access.py",
+"StartLine": 97,
+"Commit": ""
+},
+{
+"RuleID": "jwt",
+"File": "tests/test_notify_telegram.py",
+"StartLine": 57,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 65,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 118,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 129,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 130,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 137,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 140,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 192,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 193,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 252,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 261,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 263,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 268,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_login_v3.py",
+"StartLine": 269,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 35,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 36,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 41,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 43,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 67,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 68,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 73,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 75,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 83,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 86,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 91,
+"Commit": ""
+},
+{
+"RuleID": "generic-api-key",
+"File": "tests/test_v2_login_and_assets.py",
+"StartLine": 105,
+"Commit": ""
+}
+]

@@ -1,0 +1,6 @@
+# Demo service only: no database driver, no exchange library, no Telegram, no AI client.
+fastapi==0.141.1
+starlette==1.6.0
+pydantic==2.13.5
+uvicorn==0.53.0
+bcrypt==4.2.1
