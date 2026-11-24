@@ -36,6 +36,10 @@ Thumbs.db
 # debugging and are never meant to be committed.
 *.log
 
+# WQ web QA local artifacts
+.playwright-cli/
+docs/webqa/raw/
+docs/webqa/video/
 # Day 7: data and backups live OUTSIDE the repository; these lines only protect against copying them in by accident
 sindhu_data/
 sindhu_data_copy_*/

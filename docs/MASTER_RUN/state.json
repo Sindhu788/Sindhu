@@ -1,0 +1,21 @@
+{
+  "run": "MASTER_RUN_V5",
+  "started": "2026-11-24",
+  "base_branch": "codex/trading-intelligence",
+  "integration_branch": "codex/master-run",
+  "worktree": "D:\\SINDHU_HUB\\02_Worktrees\\master-run",
+  "phases": {
+    "P0": {"status": "in_progress", "branch": "codex/master-run", "evidence": "docs/MASTER_RUN/evidence/P0"},
+    "P1": {"status": "pending", "branch": "codex/master-run-P1", "depends_on": ["P0"]},
+    "P2": {"status": "pending", "branch": "codex/master-run-P2", "depends_on": ["P1"], "input": "origin codex/demo-mirror e2be0dc"},
+    "P3": {"status": "pending", "run_alone": true},
+    "P4": {"status": "pending"}, "P5": {"status": "pending"}, "P6": {"status": "pending"},
+    "P7": {"status": "pending"}, "P8": {"status": "pending"}, "P9": {"status": "pending"},
+    "P10": {"status": "pending"}, "P11": {"status": "pending"}, "P12": {"status": "pending"},
+    "P13": {"status": "pending"}, "P14": {"status": "pending"}, "P15": {"status": "pending"}
+  },
+  "blockers": [
+    "Ops Telegram credentials (TELEGRAM_OPS_BOT_TOKEN / TELEGRAM_OPS_CHAT_ID) are not in .env.master: outbox mode",
+    "gitleaks / flutter / java / adb / apksigner not installed"
+  ]
+}
