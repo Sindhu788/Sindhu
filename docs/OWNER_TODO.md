@@ -656,3 +656,10 @@ Wajah: `scripts/tg_send.py` (D:\sindhu_m2) ko TELEGRAM_BOT_TOKEN + OWNER_CHAT_ID
 - **Demo parity gap:** only 33 of 132 views have an identical DOM tree vs MAIN (see `docs/MASTER_RUN/evidence/P2/P2_PARITY_STRUCT.md`). Biggest: chartlab, scorecard, strategies, backtests, wallets, results. Decide: fix page by page (separate task) or accept as "empty-state difference" for the public demo.
 - **Gitleaks:** 50 history findings triaged = 0 real, 0 unknown, so no rotation needed. Re-check only if a real key is ever pasted into `tests/`.
 - **Lighthouse:** demo login performance 40 (local, headless). Optional: re-measure on the deployed Render demo.
+
+## V6 resume (25 Nov) - TOP PRIORITY
+1. **Revoke the Ops-bot token** (it was pasted in chat and in the V6 prompt): BotFather -> `/revoke`, then put the new `TELEGRAM_OPS_BOT_TOKEN` only in `D:\sindhu\.env.master`. Chat id variable: `TELEGRAM_OPS_CHAT_ID`.
+2. **Telegram does not deliver from this laptop**: `api.telegram.org` answers with "connection forcibly closed" (WinError 10054) on `getMe`, so every message stays in `D:\SINDHU_HUB\_outbox` (outbox mode). Decision: I did not try proxies or VPNs. Owner options: another network or hotspot for a test, or a DNS/VPN you trust. The outbox is flushed automatically at the start of each phase once the API answers.
+3. Decision (V6 0.1): the ACTIVE logo `A_river_S` is an S monogram, so P4 and P5 are REOPENED. v5 assets copied (not deleted) to `assets/branding/alternatives/v5_*`; P4 is rebuilt with the dolphin / river-bend / ajrak concepts, no letters.
+4. Decision: V6 progress weights applied. Percentage moved from 95% (V5 weights) to 53% because the plan grew (V6: P16, P17, P18 added, P4 and P5 reopened). It does not go backwards from here.
+5. Decision: WQ-3 (web QA video) is not part of this run.

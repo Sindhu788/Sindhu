@@ -1,5 +1,5 @@
 {
-  "run": "MASTER_RUN_V5",
+  "run": "MASTER_RUN_V6",
   "started": "2026-11-24",
   "base_branch": "origin/codex/trading-intelligence",
   "integration_branch": "codex/master-run-integration",
@@ -23,12 +23,13 @@
       "branch": "codex/master-run-P3"
     },
     "P4": {
-      "status": "done",
-      "branch": "codex/master-run-P4"
+      "status": "reopened",
+      "branch": "codex/master-run-P4",
+      "note": "V6: ACTIVE logo A_river_S is an S monogram; old assets move to assets/branding/alternatives/v5_*; rebuild with dolphin / river-bend / ajrak concepts, no letters"
     },
     "P5": {
-      "status": "blocked",
-      "note": "Flutter/Java/Android SDK not installed; owner permission needed"
+      "status": "reopened",
+      "note": "V6: also blocked by tools (Flutter/Java/Android SDK missing); needs P4, P16, P17 first"
     },
     "P6": {
       "status": "done",
@@ -40,7 +41,8 @@
     },
     "P8": {
       "status": "done_with_gaps",
-      "branch": "codex/master-run-P8"
+      "branch": "codex/master-run-P8",
+      "note": "V6: WQ-3 removed from this run (separate prompt)"
     },
     "P9": {
       "status": "done",
@@ -69,14 +71,27 @@
       "note": "see evidence/P14"
     },
     "P15": {
-      "status": "in_progress",
+      "status": "pending_last",
       "branch": "codex/master-run-integration"
+    },
+    "P16": {
+      "status": "pending",
+      "name": "Mobile test rig: virtual phone + viewer"
+    },
+    "P17": {
+      "status": "pending",
+      "name": "Neutral-by-default audit + UX review"
+    },
+    "P18": {
+      "status": "pending",
+      "name": "Two animations: owner + friends"
     }
   },
   "blockers": [
-    "Ops Telegram token not in .env.master (outbox mode)",
     "Flutter/Java/Android SDK missing (P5)",
     "YouTube unreachable from this laptop (P12 real runs)",
-    "PROMO_TELEGRAM_LINK empty (Reels without CTA)"
-  ]
+    "PROMO_TELEGRAM_LINK empty (Reels without CTA)",
+    "Telegram API unreachable from this laptop (connection reset on getMe); outbox mode continues"
+  ],
+  "v6_resumed": "2026-11-25"
 }

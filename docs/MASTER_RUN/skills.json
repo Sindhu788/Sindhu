@@ -1,0 +1,73 @@
+{
+  "design": [
+    "artifact-design (page design)",
+    "dataviz (charts)",
+    "ian-xiaohei-illustrations (illustration, off-brand)"
+  ],
+  "frontend_testing": [
+    "playwright-cli (browser automation)",
+    "run (launch app)",
+    "test-driven-development",
+    "verification-before-completion"
+  ],
+  "debugging_review": [
+    "systematic-debugging",
+    "code-review",
+    "simplify",
+    "security-review",
+    "requesting-code-review",
+    "receiving-code-review"
+  ],
+  "planning_process": [
+    "brainstorming",
+    "writing-plans",
+    "executing-plans",
+    "subagent-driven-development",
+    "dispatching-parallel-agents",
+    "using-git-worktrees",
+    "finishing-a-development-branch"
+  ],
+  "video_animation": [
+    "remotion-best-practices",
+    "remotion-create",
+    "remotion-markup",
+    "remotion-captions",
+    "remotion-render",
+    "remotion-studio",
+    "remotion-license",
+    "remotion-docs",
+    "remotion-multimedia"
+  ],
+  "youtube": [
+    "watch",
+    "yt-audit",
+    "yt-chapters",
+    "yt-package",
+    "yt-script",
+    "yt-seo",
+    "yt-shorts",
+    "yt-plan",
+    "yt-viral",
+    "yt-retention",
+    "yt-edit",
+    "yt-comment"
+  ],
+  "docs_files": [
+    "anthropic-skills:docx",
+    "anthropic-skills:pdf",
+    "anthropic-skills:pptx",
+    "anthropic-skills:xlsx",
+    "anthropic-skills:docs"
+  ],
+  "browser_computer": [
+    "anthropic-skills:built-in-browser",
+    "anthropic-skills:chrome-browser",
+    "anthropic-skills:computer-use"
+  ],
+  "research": [
+    "anthropic-skills:deep-research"
+  ],
+  "android_flutter": [],
+  "notes": "No Android/Flutter skill installed. Design skills here are page/chart oriented; logo work is hand-built SVG by code. Skills that ask questions are answered with the safest option per V6 2.5.",
+  "date": "2026-11-25"
+}
