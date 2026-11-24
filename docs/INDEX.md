@@ -147,3 +147,7 @@ pre-registrations), `book/` + `book_assets/` (the SINDHU book), `school/`, `stra
 - [Web QA report](webqa/WEB_QA_REPORT.md) / [HTML](webqa/WEB_QA_REPORT.html) - 2026-11-21 web QA (local + live read-only)
 - [WQ state](webqa/WQ_STATE.md), [WQ plan](WQ_PLAN.md)
 - [Owner TODO](OWNER_TODO.md) - Telegram setup, blocked items
+
+## MASTER RUN (V5) additions
+- [FD plan V5](FD_PLAN_V5.md), [FD inventory](FD_INVENTORY.md), [FD manifest](FD_MANIFEST.csv), [Environments](ENVIRONMENTS.md), [Dev local server](DEV_LOCAL_SERVER.md)
+- [Telegram Ops](TELEGRAM_OPS.md), [Demo deploy steps](DEMO_DEPLOY_STEPS.md), [Master run progress](MASTER_RUN/PROGRESS.md)

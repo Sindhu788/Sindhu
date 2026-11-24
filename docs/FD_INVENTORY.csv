@@ -1,0 +1,41 @@
+folder,type,target,last_write,size_mb,files,git,worktree,branch,dirty,unpushed,refs_in_repo,class
+sindhu,real,,2026-11-24 02:21,35040.8,19949,yes,main,codex/trading-intelligence,10 changed,0,184,KEEP-IN-PLACE
+sindhu_backup_day4,junction,D:\SINDHU_HUB\07_Backups\backup_day4,2026-11-04 22:28,(via hub),,,,,,,7,ALREADY-MOVED (junction to hub)
+sindhu_backup_phase0,real,,2026-11-05 17:22,10735.6,343,no,,,,,12,MOVE
+sindhu_backup_venv_20261104,junction,D:\SINDHU_HUB\07_Backups\backup_venv_20261104,2026-11-03 00:32,(via hub),,,,,,,8,ALREADY-MOVED (junction to hub)
+sindhu_backups,junction,D:\SINDHU_HUB\07_Backups\backups,2026-11-06 07:54,(via hub),,,,,,,16,ALREADY-MOVED (junction to hub)
+sindhu_clean,junction,D:\SINDHU_HUB\02_Worktrees\clean,2026-11-09 16:12,(via hub),,,,,,,24,ALREADY-MOVED (junction to hub)
+sindhu_data,junction,D:\SINDHU_HUB\05_Market_Data\data,2026-11-05 01:29,(via hub),,,,,,,70,ALREADY-MOVED (junction to hub)
+sindhu_g1,real,,2026-11-17 17:59,47.6,2110,yes,yes,grand/phase1,15 changed,0,9,ASK-OWNER (dirty or unpushed or unknown upstream)
+sindhu_g1_cache,junction,D:\SINDHU_HUB\11_Caches_and_Temp\g1_cache,2026-11-17 18:05,(via hub),,,,,,,5,ALREADY-MOVED (junction to hub)
+sindhu_g1_run,junction,D:\SINDHU_HUB\06_Research_Runs\g1_run,2026-11-18 02:29,(via hub),,,,,,,15,ALREADY-MOVED (junction to hub)
+sindhu_g2,junction,D:\SINDHU_HUB\02_Worktrees\g2,2026-11-17 18:40,(via hub),,,,,,,7,ALREADY-MOVED (junction to hub)
+sindhu_h1,real,,2026-11-22 13:24,77.6,3743,yes,yes,h1-deploy2,clean,0,28,MOVE
+SINDHU_HUB,real,,2026-11-23 19:08,see hub,,n/a,n/a,n/a,n/a,n/a,28,HUB
+sindhu_keys,real,,2026-11-20 09:08,not read,not read,n/a,n/a,n/a,n/a,n/a,27,KEEP-IN-PLACE
+sindhu_m1,real,,2026-11-18 17:17,2389.0,4961,yes,yes,mobile1/main,2 changed,0,10,ASK-OWNER (dirty or unpushed or unknown upstream)
+sindhu_m2,real,,2026-11-20 15:47,134.5,3829,yes,yes,mobile2/main,clean,1,30,ASK-OWNER (dirty or unpushed or unknown upstream)
+sindhu_merge,real,,2026-11-08 16:11,22.4,1514,yes,yes,h1-deploy,66 changed,0,15,ASK-OWNER (dirty or unpushed or unknown upstream)
+sindhu_n1,junction,D:\SINDHU_HUB\02_Worktrees\n1,2026-11-18 02:33,(via hub),,,,,,,7,ALREADY-MOVED (junction to hub)
+sindhu_older_data,junction,D:\SINDHU_HUB\05_Market_Data\older_data,2026-11-18 01:09,(via hub),,,,,,,8,ALREADY-MOVED (junction to hub)
+sindhu_p12,junction,D:\SINDHU_HUB\02_Worktrees\p12,2026-11-18 08:53,(via hub),,,,,,,7,ALREADY-MOVED (junction to hub)
+sindhu_p12_data,junction,D:\SINDHU_HUB\05_Market_Data\p12_data,2026-11-18 08:52,(via hub),,,,,,,9,ALREADY-MOVED (junction to hub)
+sindhu_p13,junction,D:\SINDHU_HUB\02_Worktrees\p13,2026-11-18 11:45,(via hub),,,,,,,7,ALREADY-MOVED (junction to hub)
+sindhu_p13_data,junction,D:\SINDHU_HUB\05_Market_Data\p13_data,2026-11-18 10:24,(via hub),,,,,,,8,ALREADY-MOVED (junction to hub)
+sindhu_p2,junction,D:\SINDHU_HUB\02_Worktrees\p2,2026-11-16 20:09,(via hub),,,,,,,7,ALREADY-MOVED (junction to hub)
+sindhu_p3,junction,D:\SINDHU_HUB\02_Worktrees\p3,2026-11-16 21:14,(via hub),,,,,,,13,ALREADY-MOVED (junction to hub)
+sindhu_p4,junction,D:\SINDHU_HUB\02_Worktrees\p4,2026-11-17 12:49,(via hub),,,,,,,7,ALREADY-MOVED (junction to hub)
+sindhu_p4_cache,junction,D:\SINDHU_HUB\11_Caches_and_Temp\p4_cache,2026-11-17 12:36,(via hub),,,,,,,5,ALREADY-MOVED (junction to hub)
+sindhu_p4_dev2,junction,D:\SINDHU_HUB\06_Research_Runs\p4_dev2,2026-11-17 12:32,(via hub),,,,,,,5,ALREADY-MOVED (junction to hub)
+sindhu_recovery,junction,D:\SINDHU_HUB\02_Worktrees\recovery,2026-11-03 05:22,(via hub),,,,,,,6,ALREADY-MOVED (junction to hub)
+sindhu_releases,real,,2026-11-21 20:01,625.5,411,no,,,,,35,KEEP-IN-PLACE
+sindhu_research_data,junction,D:\SINDHU_HUB\05_Market_Data\research_data,2026-11-21 20:01,(via hub),,,,,,,13,ALREADY-MOVED (junction to hub)
+sindhu_runtime,real,,2026-11-09 19:39,228.0,8385,no,,,,,59,MOVE
+sindhu_s1,junction,D:\SINDHU_HUB\02_Worktrees\s1,2026-11-17 21:16,(via hub),,,,,,,8,ALREADY-MOVED (junction to hub)
+sindhu_school_run,junction,D:\SINDHU_HUB\06_Research_Runs\school_run,2026-11-17 23:47,(via hub),,,,,,,6,ALREADY-MOVED (junction to hub)
+sindhu_suites,junction,D:\SINDHU_HUB\06_Research_Runs\suites,2026-11-18 02:17,(via hub),,,,,,,6,ALREADY-MOVED (junction to hub)
+sindhu_venv,real,,2026-11-03 18:05,446.4,13427,no,,,,,9,KEEP-IN-PLACE (venv paths are absolute)
+sindhu_venv_bt,real,,2026-11-18 09:48,572.3,15924,no,,,,,25,KEEP-IN-PLACE (venv paths are absolute)
+sindhu_venv_data,real,,2026-11-05 00:05,216.5,7045,no,,,,,9,KEEP-IN-PLACE (venv paths are absolute)
+sindhu_venv_stable,real,,2026-11-03 00:32,456.3,14354,no,,,,,46,KEEP-IN-PLACE (venv paths are absolute)
+sindhu_wtA,junction,D:\SINDHU_HUB\02_Worktrees\wtA,2026-11-16 17:53,(via hub),,,,,,,19,ALREADY-MOVED (junction to hub)

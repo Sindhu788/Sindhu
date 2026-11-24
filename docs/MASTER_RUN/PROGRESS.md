@@ -7,7 +7,8 @@ PROGRESS: 2% | P0 preflight | started 2026-11-24
 | P0 | in progress | baseline.json written, baseline suite running (evidence/P0/baseline_suite.log) |
 | P1 | pending | Ops Telegram credentials missing -> outbox mode |
 | P2 | pending | input: origin codex/demo-mirror e2be0dc |
-| P3-P15 | pending | |
+| P3 | done: 0 moves (22 Nov consolidation already done), daily data sealed by design | evidence/P3/P3_SUMMARY.md |
+| P4-P15 | pending | |
 
 Facts found in P0 (evidence: baseline.json):
 - research_candles_daily max(day) = 2026-11-04 on 2026-11-24: still stale (P3 part B).
