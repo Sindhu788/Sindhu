@@ -26,6 +26,8 @@
     { id: "whatif", label: "What-If", icon: "flask-conical", group: "Research" },
     { id: "chartlab", label: "Chart Lab (shadow)", icon: "trending-up", group: "Research" },
     { id: "wallets", label: "Wallets", icon: "wallet", group: "Wallets & trades" },
+    { id: "rwallets", label: "Research wallets", icon: "flask-conical", group: "Wallets & trades" },
+    { id: "labnofee", label: "Lab bina fee", icon: "flask-conical", group: "Research" },
     { id: "wallet", label: "Wallet (detail)", icon: "wallet", group: "Wallets & trades" },
     { id: "trades", label: "Trades", icon: "arrow-left-right", group: "Wallets & trades" },
     { id: "leaderboard", label: "Leaderboard", icon: "trending-up", group: "Wallets & trades" },
@@ -224,6 +226,8 @@
     chartlab: "Chart Lab (SHADOW): band candles par School ke concepts, checklist, scanner aur shadow log. Sirf signals likhe jaate hain, koi trade ya order nahi.",
     whatif: "Agar ye limit ya strategy hoti to kya hota: sirf andaza, kuch change nahi hota.",
     wallets: "Alag alag paper wallets. MAIN wallet ko koi cheez khud se nahi chhoo sakti.",
+    rwallets: "Sirf research (experiment) wallets: profit/loss filter aur purane epochs. MAIN wallet yahan nahi aata.",
+    labnofee: "Lab, bina fee: har strategy aur combined book ka nakli-paise record, fee ke saath shadow number bhi. Real paisa nahi, advice nahi.",
     limits: "Risk limits: ek trade mein kitna risk aur kitne coins. Badalne ke liye confirm chahiye.",
     backtests: "Purane data par strategy ki jaanch. Ye guarantee nahi ki aage bhi chalegi.",
     reports: "Roz aur hafte ki reports."
