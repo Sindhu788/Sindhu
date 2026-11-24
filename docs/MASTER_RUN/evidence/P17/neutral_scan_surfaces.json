@@ -1,0 +1,7 @@
+{
+ "hits": [],
+ "skipped": [
+  "image OCR: pytesseract not installed"
+ ],
+ "words_checked": 60
+}

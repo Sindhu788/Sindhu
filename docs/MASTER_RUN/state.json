@@ -76,12 +76,14 @@
       "branch": "codex/master-run-integration"
     },
     "P16": {
-      "status": "pending",
-      "name": "Mobile test rig: virtual phone + viewer"
+      "status": "blocked",
+      "name": "Mobile test rig",
+      "note": "virtualization off / WHPX unreadable; owner BIOS + Windows feature step; see evidence/P16/PREFLIGHT.md"
     },
     "P17": {
-      "status": "pending",
-      "name": "Neutral-by-default audit + UX review"
+      "status": "partial",
+      "name": "Neutral audit + UX review",
+      "note": "Part A done for web pre-login surfaces (scan clean, login logo swapped); APK/PDF/OCR UNVERIFIED; Part B UX review not done"
     },
     "P18": {
       "status": "pending",

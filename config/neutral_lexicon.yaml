@@ -1,0 +1,64 @@
+# V6 P17: words that must NOT appear on any pre-login surface (case-insensitive, whole word or phrase).
+# Neutral means silent, never false. Add words here; scripts/neutral_scan.py and the friends-animation QC both read this file.
+english:
+  - trade
+  - trades
+  - trading
+  - trader
+  - crypto
+  - cryptocurrency
+  - coin
+  - coins
+  - bitcoin
+  - btc
+  - eth
+  - ethereum
+  - altcoin
+  - exchange
+  - binance
+  - buy
+  - sell
+  - long
+  - short
+  - signal
+  - signals
+  - pnl
+  - profit
+  - loss
+  - wallet
+  - wallets
+  - portfolio
+  - strategy
+  - strategies
+  - backtest
+  - candle
+  - candles
+  - chart
+  - charts
+  - leverage
+  - futures
+  - forex
+  - stock
+  - stocks
+  - market
+  - markets
+  - invest
+  - investing
+  - investment
+  - get rich
+  - passive income
+  - guaranteed returns
+hinglish_roman_urdu:
+  - munafa
+  - nuksan
+  - kharido
+  - kharidna
+  - becho
+  - bechna
+  - sauda
+  - paisa kamao
+  - paise kamao
+  - ameer ban
+  - amir ban
+  - karobar
+  - mandi

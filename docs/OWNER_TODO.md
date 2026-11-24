@@ -667,3 +667,5 @@ Wajah: `scripts/tg_send.py` (D:\sindhu_m2) ko TELEGRAM_BOT_TOKEN + OWNER_CHAT_ID
 
 7. Decision done: owner chose `D_dolphin` as the active logo (25 Nov). Item 6 above is closed.
 8. Standing instruction (25 Nov): if the owner does not answer, pick the safest option, log it here and keep going with the next phase.
+9. **Virtual phone (P16) is blocked on you**: enable CPU virtualization in BIOS (Intel VT-x or AMD-V), and turn on the Windows feature "Windows Hypervisor Platform" (Turn Windows features on or off, needs admin, then restart). I did not touch any Windows setting. Also keep about 15 GB free on D:. Details: `docs/MASTER_RUN/evidence/P16/PREFLIGHT.md`. P5 (Android app) waits on this plus the Flutter/Java toolchain.
+10. Decision (P17): login page marks and favicon now use the dolphin; the neutral scan (`python scripts/neutral_scan.py`) is clean on all pre-login surfaces. Image text (OCR), the APK and the PDF cover are not scanned yet (no pytesseract, no APK, cover not re-checked): UNVERIFIED until then. Post-login pages are untouched by owner decision.
