@@ -791,3 +791,10 @@ Verified facts only; details and evidence are in docs/ (INVESTIGATION_REPORT, DE
 - **Strategy work:** Ichimoku 1d Indicator-Exit stays FRAGILE (docs/STRATEGY_FORENSICS.md dossier); the 5 INSUFFICIENT_DATA strategies need more history; candidate tool proven on a demo (docs/NEW_STRATEGY_HOWTO.md); forward-test report/registration tools (docs/BACKTEST_PROTOCOL.md section 11).
 - **Reviews and plans:** docs/WEEKLY_REVIEW.md (appended), docs/GO_LIVE_CRITERIA.md (0 of 15 gates met), docs/PROMO_PLAN.md (rewritten, compliant), docs/SECURITY_REVIEW.md (15 findings).
 - **Not done:** Step 16 (local health page); sleep/wake test of the local app (NOT VERIFIED).
+
+## STATUS 24 Nov 2026 - MASTER RUN V5 (P4, P6, P8, P10; branches codex/master-run-*, none merged or deployed)
+- **Brand:** logo pack `assets/branding/` (candidate A "river S", scored 34/40; contact sheet and guide inside), login page shows the mark with no trading words or candles. Trademark search NOT done (UNVERIFIED).
+- **Home:** card "why is MAIN_WALLET idle" (`GET /api/v6/ggm/why-idle`, owner only, read only), edge card shows last scan, strip arrows. Scorecard re-run: 0/45 pass.
+- **Reliability (P8):** safe-stop tests, scheduler kit in `ops/reliability/` (not executed), `docs/RELIABILITY.md` section 7.
+- **Owner docs (P10):** `docs/OWNER_GUIDE.md`, `docs/OWNER_GUIDE_EN.md`, `docs/GLOSSARY.md`, priority list at the top of `docs/OWNER_TODO.md`.
+- MAIN_WALLET, S-A-vt, frozen configs and cost assumptions were not touched. Progress: `docs/MASTER_RUN/PROGRESS.md`.

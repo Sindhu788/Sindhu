@@ -151,3 +151,4 @@ pre-registrations), `book/` + `book_assets/` (the SINDHU book), `school/`, `stra
 ## MASTER RUN (V5) additions
 - [FD plan V5](FD_PLAN_V5.md), [FD inventory](FD_INVENTORY.md), [FD manifest](FD_MANIFEST.csv), [Environments](ENVIRONMENTS.md), [Dev local server](DEV_LOCAL_SERVER.md)
 - [Telegram Ops](TELEGRAM_OPS.md), [Demo deploy steps](DEMO_DEPLOY_STEPS.md), [Master run progress](MASTER_RUN/PROGRESS.md)
+- [Owner guide (Hinglish)](OWNER_GUIDE.md), [Owner guide (English)](OWNER_GUIDE_EN.md), [Glossary](GLOSSARY.md), [Reliability kit](RELIABILITY.md) (section 7)

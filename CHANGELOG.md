@@ -3,6 +3,10 @@
 All times are commit author times from `git log --format='%h %ad %s'`, shown as `HH:MM UTC (HH:MM PKT)` (PKT = UTC+5). "Deployed" means the commit went live on the Cloud service (Render, `sindhu-cloud-1.onrender.com`, branch `codex/trading-intelligence`); deploy times come from docs/ROLLBACK.md. Paper trading only in every version. No version demonstrated a trading edge.
 The build id is shown in the dashboard footer (`build <commit>-<hash>`, since V2) and in `/health/details` after login.
 
+
+## Reliability + owner docs (24 Nov 2026, MASTER RUN P8/P10, branches codex/master-run-P8 / -P10, not deployed)
+- P8: 30 safe-stop tests (bad/stale/duplicate candles, feed pause and resume, entry reject with reason, scan_failed alert), `ops/reliability/` kit (Cloudflare Worker cron, Supabase pg_cron SQL, Healthchecks.io ping helper; none executed), `docs/RELIABILITY.md` section 7, read-only browser sweep script `tests/web_lab_e2e/qa_sweep.py`. No trading logic changed.
+- P10: `docs/OWNER_GUIDE.md` (Hinglish) + `docs/OWNER_GUIDE_EN.md`, `docs/GLOSSARY.md`, prioritised master-run list at the top of `docs/OWNER_TODO.md`.
 ## Home explainer (24 Nov 2026, MASTER RUN P6, branch codex/master-run-P6, not deployed)
 - Home card "Why does MAIN_WALLET have 0 trades?" (last 3 days of journal reasons, read only, Hinglish + English), edge card shows last scan, progress strip arrows for win %, PnL, RR and a books label per row. Scorecard re-run reproduced the stored numbers (0/45 pass).
 
