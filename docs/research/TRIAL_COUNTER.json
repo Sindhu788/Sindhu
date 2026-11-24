@@ -2,7 +2,8 @@
   "rule": "append-only; N for every DSR = value of `total` at the time of the run; each pre-registered variant adds 1 BEFORE its first run",
   "baseline": {"date": "2026-11-21", "n": 72, "source": "entries in docs/backtests/LOCKBOX_REGISTER.json (R6 integrity run used 70; the larger count is the conservative one)"},
   "entries": [
-    {"date": "2026-11-21", "prereg": "docs/research/PREREG_NX.md", "added": 15, "why": "9 P1 look-back members + P1, P2, P3, P4, P5, P6 (registered before the first run)"}
+    {"date": "2026-11-21", "prereg": "docs/research/PREREG_NX.md", "added": 15, "why": "9 P1 look-back members + P1, P2, P3, P4, P5, P6 (registered before the first run)"},
+    {"date": "2026-11-24", "prereg": "docs/research/PREREG_P9_2026-11-24.md", "added": 14, "why": "A1_30, A1_90, A1_180, A1_ENS, A2, A3, B_15, B_25, B_35, B_ENS, C1, C2, D1, E1 (registered before the first run)"}
   ],
-  "total": 87
+  "total": 101
 }

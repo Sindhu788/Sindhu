@@ -1,0 +1,347 @@
+{
+ "A1_30": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": true,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 round trips": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": true,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": true
+  },
+  "passed": 8,
+  "failed": [
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5"
+  ],
+  "too_few_trades": false,
+  "lockbox_unverified": false
+ },
+ "A1_90": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 round trips": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": true
+  },
+  "passed": 6,
+  "failed": [
+   "1 net>0 and Sharpe>BTC",
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "8 Sharpe>95th pct random timing"
+  ],
+  "too_few_trades": false,
+  "lockbox_unverified": false
+ },
+ "A1_180": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": true,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 round trips": false,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": true
+  },
+  "passed": 6,
+  "failed": [
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "5 >=30 round trips",
+   "8 Sharpe>95th pct random timing"
+  ],
+  "too_few_trades": true,
+  "lockbox_unverified": false
+ },
+ "A1_ENS": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": true,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 round trips": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": true
+  },
+  "passed": 7,
+  "failed": [
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "8 Sharpe>95th pct random timing"
+  ],
+  "too_few_trades": false,
+  "lockbox_unverified": false
+ },
+ "A2": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 round trips": false,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": true
+  },
+  "passed": 5,
+  "failed": [
+   "1 net>0 and Sharpe>BTC",
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "5 >=30 round trips",
+   "8 Sharpe>95th pct random timing"
+  ],
+  "too_few_trades": true,
+  "lockbox_unverified": false
+ },
+ "A3": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": true,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 round trips": false,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": true
+  },
+  "passed": 6,
+  "failed": [
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "5 >=30 round trips",
+   "8 Sharpe>95th pct random timing"
+  ],
+  "too_few_trades": true,
+  "lockbox_unverified": false
+ },
+ "B_15": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 round trips": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": false
+  },
+  "passed": 5,
+  "failed": [
+   "1 net>0 and Sharpe>BTC",
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "8 Sharpe>95th pct random timing",
+   "10 lockbox net>0"
+  ],
+  "too_few_trades": false,
+  "lockbox_unverified": false
+ },
+ "B_25": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 round trips": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": false
+  },
+  "passed": 5,
+  "failed": [
+   "1 net>0 and Sharpe>BTC",
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "8 Sharpe>95th pct random timing",
+   "10 lockbox net>0"
+  ],
+  "too_few_trades": false,
+  "lockbox_unverified": false
+ },
+ "B_35": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 round trips": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": false
+  },
+  "passed": 5,
+  "failed": [
+   "1 net>0 and Sharpe>BTC",
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "8 Sharpe>95th pct random timing",
+   "10 lockbox net>0"
+  ],
+  "too_few_trades": false,
+  "lockbox_unverified": false
+ },
+ "B_ENS": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 round trips": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": false
+  },
+  "passed": 5,
+  "failed": [
+   "1 net>0 and Sharpe>BTC",
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "8 Sharpe>95th pct random timing",
+   "10 lockbox net>0"
+  ],
+  "too_few_trades": false,
+  "lockbox_unverified": false
+ },
+ "C1": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": false,
+   "5 >=30 round trips": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": false
+  },
+  "passed": 4,
+  "failed": [
+   "1 net>0 and Sharpe>BTC",
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "4 CPCV>=60% paths positive",
+   "8 Sharpe>95th pct random timing",
+   "10 lockbox net>0"
+  ],
+  "too_few_trades": false,
+  "lockbox_unverified": false
+ },
+ "C2": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": false,
+   "5 >=30 round trips": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": false
+  },
+  "passed": 4,
+  "failed": [
+   "1 net>0 and Sharpe>BTC",
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "4 CPCV>=60% paths positive",
+   "8 Sharpe>95th pct random timing",
+   "10 lockbox net>0"
+  ],
+  "too_few_trades": false,
+  "lockbox_unverified": false
+ },
+ "D1": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": true,
+   "5 >=30 round trips": true,
+   "6 maxDD no worse than BTC": true,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": false
+  },
+  "passed": 5,
+  "failed": [
+   "1 net>0 and Sharpe>BTC",
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "8 Sharpe>95th pct random timing",
+   "10 lockbox net>0"
+  ],
+  "too_few_trades": false,
+  "lockbox_unverified": true
+ },
+ "E1": {
+  "label": "FAIL",
+  "criteria": {
+   "1 net>0 and Sharpe>BTC": false,
+   "2 DSR>=0.95 (N=101)": false,
+   "3 PBO<0.5": false,
+   "4 CPCV>=60% paths positive": false,
+   "5 >=30 round trips": true,
+   "6 maxDD no worse than BTC": false,
+   "7 gross edge/trip>=0.60% (2x cost)": true,
+   "8 Sharpe>95th pct random timing": false,
+   "9 net>0 at 0.30%/side": true,
+   "10 lockbox net>0": true
+  },
+  "passed": 4,
+  "failed": [
+   "1 net>0 and Sharpe>BTC",
+   "2 DSR>=0.95 (N=101)",
+   "3 PBO<0.5",
+   "4 CPCV>=60% paths positive",
+   "6 maxDD no worse than BTC",
+   "8 Sharpe>95th pct random timing"
+  ],
+  "too_few_trades": false,
+  "lockbox_unverified": false
+ }
+}
