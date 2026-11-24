@@ -65,7 +65,8 @@
 
     function draw() {
       if (!chart || !data) return;
-      const c = $("clOv"), ctx = c.getContext("2d"), r = window.devicePixelRatio || 1, W = c.width / r, H = c.height / r;
+      const c = $("clOv"); if (!c) return;   // the page was replaced while a late chart callback was still running
+      const ctx = c.getContext("2d"), r = window.devicePixelRatio || 1, W = c.width / r, H = c.height / r;
       ctx.setTransform(r, 0, 0, r, 0, 0); ctx.clearRect(0, 0, W, H);
       const xs = (ms, edge) => { const x = X(ms); return x === null || x === undefined ? edge : x; };
       for (const [k, col, lab] of [["fvg", "6,182,212", "FVG"], ["ob", "139,92,246", "OB"]]) {

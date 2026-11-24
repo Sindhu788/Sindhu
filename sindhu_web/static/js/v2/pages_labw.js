@@ -203,6 +203,7 @@
 
   async function renderDetail(el, o) {
     const id = o.q.id || "";
+    if (!id) { el.innerHTML = '<p class="t-hint">Koi LAB wallet chuna nahi gaya. <a href="#/wallets">Wallets</a> page se ek chuno.</p>'; return; }
     o.actions.innerHTML = `<a class="btn sm" href="#/wallets">${icon("chevron-left")}Wallets</a> <button class="btn sm" id="lwRef" type="button">${icon("refresh-cw")}Refresh</button>`;
     const [d, wn] = await Promise.all([S2.api("/api/v5/lab/wallets/" + encodeURIComponent(id), { timeout: 30000 }),
       S2.api("/api/v5/lab/wallets/" + encodeURIComponent(id) + "/why-not?days=7", { timeout: 30000 })]);
