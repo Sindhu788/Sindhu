@@ -633,3 +633,8 @@ Wajah: `scripts/tg_send.py` (D:\sindhu_m2) ko TELEGRAM_BOT_TOKEN + OWNER_CHAT_ID
 - **P12 YouTube tool:** built and tested on fixture transcripts. The 2 sample videos could not be fetched (YouTube is unreachable from this laptop: connection reset). To finish: run `tools\yt_research.py <id>` from a network that reaches YouTube, or save the transcript as a file and use `--transcript-file`.
 - **P13 Part A:** `SINDHU_PartA_v2.mp4` already contains the Sia voice (via Remotion `<Audio>`); loudness was -23.6 LUFS. A normalised copy (-16 LUFS) was written next to it as `SINDHU_PartA_v3_final.mp4` (folder `D:\SINDHU_HUB\13_Videos\Videos`, outside git).
 - **Gitleaks note (24 Nov):** commit "P11: new chapters ..." on `codex/master-run-P11` contains a FAKE test string shaped like a key (`token=abcdef123456` in `tests/test_book_weekly_update.py`); it is a fixture, not a secret. The next commit removed it; history was not rewritten. If a scan on that branch shows it, it is this one.
+
+## P9 follow-ups (24 Nov)
+- vectorbt cross-check is UNVERIFIED: numba cannot load a DLL in `D:\sindhu_venv_x` (likely missing Microsoft Visual C++ Redistributable). Optional: install it, then rerun `python research/p9/crosscheck.py` in that venv. Decision: left as UNVERIFIED (system install needs your OK). Alternative: ignore, since QuantStats matches and no strategy passed anyway.
+- backtrader differs from our engine by 7.5 points on rule A2 (cause unknown). Not important for the verdict (all FAIL) but should be understood before any future PASS is believed.
+- Lockbox benchmark "BTC buy-and-hold 0.0 %" in `P9_RESULTS_lockbox.json` is wrong (the 50/50 benchmark is fine); unreliable, not used by any check.

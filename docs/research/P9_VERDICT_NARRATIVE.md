@@ -25,7 +25,7 @@ So the honest reading is "looks good, but not distinguishable from luck given ho
 - Lockbox window is 2017-08..2019-12 (older data kept aside). This data was opened before by the earlier NX stage, so it is **not pristine**; treat check 10 as weak evidence.
 - In that window the "BTC buy-and-hold" benchmark printed 0.0 % (Sharpe 0), which is clearly wrong (the 50/50 benchmark printed +50 %). It does not enter any of the 10 checks, but the benchmark line for the lockbox is **unreliable** and should not be quoted. Cause not yet found.
 - D1 (funding carry) could not be checked in the lockbox (no funding history before 2019-12): UNVERIFIED.
-- The cross-check against vectorbt/quantstats/backtrader: see `CROSSCHECK_P9.md` (if missing or partial, it is UNVERIFIED).
+- Cross-check (`CROSSCHECK_P9.md`, a check not a trial): **vectorbt is UNVERIFIED** (numba fails to load a DLL on this laptop; probably a missing system runtime, not fixed because that needs a system install). **backtrader** on rule A2 gave +594.8 % vs our +587.3 % (7.5 points apart, 30 entries vs 29): flagged; cause NOT found (a guess is the final still-open position or warm-up handling, unproven), so the engine is not fully confirmed by an independent engine. **QuantStats** Sharpe and max drawdown match our engine for the six candidates checked (for example A1_30 1.22 and -47.0 %). Freqtrade, Lean and Qlib were not run.
 - Trial counter is now 101 (it counted these 14 once; re-running the same stage adds no trials).
 
 ## Owner decision rule

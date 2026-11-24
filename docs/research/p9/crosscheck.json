@@ -1,0 +1,83 @@
+{
+ "rows": [
+  {
+   "candidate": "D1",
+   "set": "worst",
+   "engine_total": 0.6424315949261814,
+   "engine_trades": 2153,
+   "vectorbt_error": "UNVERIFIED: ImportError: Numba could not be imported.\n--------------------------------------------------------------------------------\nIf you are seeing this message and are undertaking",
+   "qs_sharpe": 0.4546861226460636,
+   "qs_max_drawdown": -0.3494638403192789,
+   "qs_html": "docs/research/p9/quantstats/D1.html"
+  },
+  {
+   "candidate": "C1",
+   "set": "worst",
+   "engine_total": 0.7628095057841127,
+   "engine_trades": 880,
+   "vectorbt_error": "UNVERIFIED: ImportError: Numba could not be imported.\n--------------------------------------------------------------------------------\nIf you are seeing this message and are undertaking",
+   "qs_sharpe": 0.5727859440024662,
+   "qs_max_drawdown": -0.42763187401002845,
+   "qs_html": "docs/research/p9/quantstats/C1.html"
+  },
+  {
+   "candidate": "E1",
+   "set": "worst",
+   "engine_total": 0.8420318991907347,
+   "engine_trades": 155,
+   "vectorbt_error": "UNVERIFIED: ImportError: Numba could not be imported.\n--------------------------------------------------------------------------------\nIf you are seeing this message and are undertaking",
+   "qs_sharpe": 0.4317044137010998,
+   "qs_max_drawdown": -0.7915476569642602,
+   "qs_html": "docs/research/p9/quantstats/E1.html"
+  },
+  {
+   "candidate": "A1_180",
+   "set": "best",
+   "engine_total": 7.45547449719157,
+   "engine_trades": 26,
+   "vectorbt_error": "UNVERIFIED: ImportError: Numba could not be imported.\n--------------------------------------------------------------------------------\nIf you are seeing this message and are undertaking",
+   "qs_sharpe": 0.9163282427184255,
+   "qs_max_drawdown": -0.6491063111527999,
+   "qs_html": "docs/research/p9/quantstats/A1_180.html"
+  },
+  {
+   "candidate": "A1_ENS",
+   "set": "best",
+   "engine_total": 8.589083936103266,
+   "engine_trades": 56,
+   "vectorbt_error": "UNVERIFIED: ImportError: Numba could not be imported.\n--------------------------------------------------------------------------------\nIf you are seeing this message and are undertaking",
+   "qs_sharpe": 1.0489082960178662,
+   "qs_max_drawdown": -0.48908383556877066,
+   "qs_html": "docs/research/p9/quantstats/A1_ENS.html"
+  },
+  {
+   "candidate": "A1_30",
+   "set": "best",
+   "engine_total": 15.495124929275917,
+   "engine_trades": 103,
+   "vectorbt_error": "UNVERIFIED: ImportError: Numba could not be imported.\n--------------------------------------------------------------------------------\nIf you are seeing this message and are undertaking",
+   "qs_sharpe": 1.2153861323830806,
+   "qs_max_drawdown": -0.47029957190893934,
+   "qs_html": "docs/research/p9/quantstats/A1_30.html"
+  }
+ ],
+ "backtrader": {
+  "candidate": "A2",
+  "tool": "backtrader",
+  "backtrader_total": 5.947753780389974,
+  "backtrader_trades": 30,
+  "engine_total": 5.873144098947185,
+  "engine_trades": 29,
+  "diff_pp": 7.460968144278901,
+  "flag_total": true,
+  "flag_trades": true
+ },
+ "notes": [
+  "--------------------------------------\nIf you are seeing this message and are undertaking Numba development work, you may need to rebuild Numba.\nPlease see the development set up guide:\n\nhttps://numba.readthedocs.io/en/stable/developer/contributing.html.\n\n--------------------------------------------------------------------------------\nIf you are not working on Numba development, the original error was: 'DLL load failed while importing _typeconv: The specified module could not be found.'.\nFor help, please visit:\n\nhttps://numba.readthedocs.io/en/stable/user/faq.html#numba-could-not-be-imported\n\n",
+  "--------------------------------------\nIf you are seeing this message and are undertaking Numba development work, you may need to rebuild Numba.\nPlease see the development set up guide:\n\nhttps://numba.readthedocs.io/en/stable/developer/contributing.html.\n\n--------------------------------------------------------------------------------\nIf you are not working on Numba development, the original error was: 'DLL load failed while importing _typeconv: The specified module could not be found.'.\nFor help, please visit:\n\nhttps://numba.readthedocs.io/en/stable/user/faq.html#numba-could-not-be-imported\n\n",
+  "--------------------------------------\nIf you are seeing this message and are undertaking Numba development work, you may need to rebuild Numba.\nPlease see the development set up guide:\n\nhttps://numba.readthedocs.io/en/stable/developer/contributing.html.\n\n--------------------------------------------------------------------------------\nIf you are not working on Numba development, the original error was: 'DLL load failed while importing _typeconv: The specified module could not be found.'.\nFor help, please visit:\n\nhttps://numba.readthedocs.io/en/stable/user/faq.html#numba-could-not-be-imported\n\n",
+  "--------------------------------------\nIf you are seeing this message and are undertaking Numba development work, you may need to rebuild Numba.\nPlease see the development set up guide:\n\nhttps://numba.readthedocs.io/en/stable/developer/contributing.html.\n\n--------------------------------------------------------------------------------\nIf you are not working on Numba development, the original error was: 'DLL load failed while importing _typeconv: The specified module could not be found.'.\nFor help, please visit:\n\nhttps://numba.readthedocs.io/en/stable/user/faq.html#numba-could-not-be-imported\n\n",
+  "--------------------------------------\nIf you are seeing this message and are undertaking Numba development work, you may need to rebuild Numba.\nPlease see the development set up guide:\n\nhttps://numba.readthedocs.io/en/stable/developer/contributing.html.\n\n--------------------------------------------------------------------------------\nIf you are not working on Numba development, the original error was: 'DLL load failed while importing _typeconv: The specified module could not be found.'.\nFor help, please visit:\n\nhttps://numba.readthedocs.io/en/stable/user/faq.html#numba-could-not-be-imported\n\n",
+  "--------------------------------------\nIf you are seeing this message and are undertaking Numba development work, you may need to rebuild Numba.\nPlease see the development set up guide:\n\nhttps://numba.readthedocs.io/en/stable/developer/contributing.html.\n\n--------------------------------------------------------------------------------\nIf you are not working on Numba development, the original error was: 'DLL load failed while importing _typeconv: The specified module could not be found.'.\nFor help, please visit:\n\nhttps://numba.readthedocs.io/en/stable/user/faq.html#numba-could-not-be-imported\n\n"
+ ]
+}
