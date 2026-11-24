@@ -1,86 +1,81 @@
 {
  "run": "MASTER_RUN_V5",
  "started": "2026-11-24",
- "base_branch": "codex/trading-intelligence",
- "integration_branch": "codex/master-run",
- "worktree": "D:\\SINDHU_HUB\\02_Worktrees\\master-run",
+ "base_branch": "origin/codex/trading-intelligence",
+ "integration_branch": "codex/master-run-integration",
  "phases": {
   "P0": {
-   "status": "in_progress",
-   "branch": "codex/master-run",
-   "evidence": "docs/MASTER_RUN/evidence/P0"
+   "status": "done",
+   "branch": "codex/master-run"
   },
   "P1": {
-   "status": "pending",
+   "status": "partial",
    "branch": "codex/master-run-P1",
-   "depends_on": [
-    "P0"
-   ]
+   "note": "outbox mode, no Ops bot token"
   },
   "P2": {
-   "status": "pending",
-   "branch": "codex/master-run-P2",
-   "depends_on": [
-    "P1"
-   ],
-   "input": "origin codex/demo-mirror e2be0dc"
+   "status": "done",
+   "branch": "codex/master-run-P2"
   },
   "P3": {
    "status": "done",
-   "branch": "codex/master-run-P3",
-   "run_alone": true
+   "branch": "codex/master-run-P3"
   },
   "P4": {
-   "status": "pending"
+   "status": "done",
+   "branch": "codex/master-run-P4"
   },
   "P5": {
-   "status": "pending"
+   "status": "blocked",
+   "note": "Flutter/Java/Android SDK not installed; owner permission needed"
   },
   "P6": {
    "status": "done",
-   "branch": "codex/master-run-P6",
-   "evidence": "docs/MASTER_RUN/evidence/P6"
+   "branch": "codex/master-run-P6"
   },
   "P7": {
-   "status": "pending"
+   "status": "partial",
+   "branch": "codex/master-run-P7"
   },
   "P8": {
-   "status": "done_partial",
-   "branch": "codex/master-run-P8",
-   "evidence": "docs/MASTER_RUN/evidence/P8",
-   "gaps": [
-    "duplicate old pages not merged",
-    "no real outage test",
-    "kit not executed",
-    "focus-ring finding not reproduced"
-   ]
+   "status": "done_with_gaps",
+   "branch": "codex/master-run-P8"
   },
   "P9": {
-   "status": "pending"
+   "status": "done",
+   "branch": "codex/master-run-P9",
+   "result": "0 of 14 pass"
   },
   "P10": {
    "status": "done",
-   "branch": "codex/master-run-P10",
-   "evidence": "docs/OWNER_GUIDE.md, docs/OWNER_GUIDE_EN.md, docs/GLOSSARY.md, docs/OWNER_TODO.md"
+   "branch": "codex/master-run-P10"
   },
   "P11": {
-   "status": "pending"
+   "status": "partial",
+   "branch": "codex/master-run-P11"
   },
   "P12": {
-   "status": "pending"
+   "status": "partial",
+   "branch": "codex/master-run-P12",
+   "note": "real video runs blocked (network)"
   },
   "P13": {
-   "status": "pending"
+   "status": "partial",
+   "branch": "codex/master-run-P13"
   },
   "P14": {
-   "status": "pending"
+   "status": "skipped",
+   "note": "see evidence/P14"
   },
   "P15": {
-   "status": "pending"
+   "status": "in_progress",
+   "branch": "codex/master-run-integration"
   }
  },
  "blockers": [
-  "Ops Telegram credentials (TELEGRAM_OPS_BOT_TOKEN / TELEGRAM_OPS_CHAT_ID) are not in .env.master: outbox mode",
-  "gitleaks / flutter / java / adb / apksigner not installed"
+  "Ops Telegram token not in .env.master (outbox mode)",
+  "Flutter/Java/Android SDK missing (P5)",
+  "YouTube unreachable from this laptop (P12 real runs)",
+  "PROMO_TELEGRAM_LINK empty (Reels without CTA)"
  ]
 }
