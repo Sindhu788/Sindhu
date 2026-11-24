@@ -1,4 +1,27 @@
-# OWNER / MANAGER TODO (only what truly needs a person) - updated 21 Nov 2026
+# OWNER / MANAGER TODO (only what truly needs a person) - updated 24 Nov 2026
+
+## MASTER RUN - PRIORITY LIST (24 Nov 2026) - sirf aap kar sakte hain, is order mein (har step ke neeche exact command)
+Rule: ek waqt mein ek kaam. Koi bhi secret chat mein mat bhejna; sirf `D:\sindhu\.env.master` mein likho. Detail ke liye `docs/OWNER_GUIDE.md`.
+
+**1. [SABSE ZAROORI] USB backup:** `D:\sindhu_keys` folder aur `D:\sindhu\.env.master` file ko pen drive par copy karo (khud, haath se). Maine in dono ko kabhi nahi chhua. Cloud/git par kabhi nahi.
+**2. Purana Ops-bot token revoke karo:** pehle chat mein jo token paste hua tha wo ab leaked maano. Telegram > BotFather > `/revoke` > us bot ko chuno > naya token. Phir `.env.master` mein sirf `TELEGRAM_OPS_BOT_TOKEN=` (naya) aur `TELEGRAM_OPS_CHAT_ID=` likho.
+**3. Ops bot ko `/start` bhejo** (Telegram mein apne Ops bot par), phir queue bhejo (P1 branch merge ke baad):
+```powershell
+D:\sindhu_venv_stable\Scripts\python.exe D:\sindhu\tools\notify_telegram.py --flush
+```
+**4. Render demo settings (P2):** `docs/DEMO_DEPLOY_STEPS.md` ke steps (service `sindhu-intelligence-demo`, branch, build/start command, sirf `DEMO_*` variables, purane `DEMO_BRIDGE_*` hatao). Paste file: `D:\sindhu\render_demo_env_paste.txt` (git-ignored). Login test: guest1 (password sirf `.env.master` mein). **Agar P2 report kehti hai ke purana DEMO_BRIDGE secret real tha:** use rotate karo.
+**5. Merge order tay karo:** P1 -> P2 -> P3 -> P4 -> P6 -> P8 -> P10 ... (final order P15 ke `FINAL_REPORT.md` mein aayega). Maine kuch merge nahi kiya. Dirty folders pehle: `D:\sindhu_g1`, `D:\sindhu_m1`, `D:\sindhu_merge` (upar "MASTER RUN P3" section), aur `git -C D:\sindhu_m2 push origin mobile2/main`.
+**6. Cloudflare cron + Healthchecks.io (free accounts, aap banayenge):** files `ops/reliability/` aur steps `docs/RELIABILITY.md` section 7. Pehle Render par flag `nx_scan_trigger` ON karne ka faisla, phir Worker paste. Cron secret sirf Cloudflare "Secret" aur Render env mein, chat mein nahi.
+**7. Render $7/month faisla:** server so jaata hai (cold start 20-60 s). Paid plan ya free ping (Cloudflare Worker upar). Aapke paise ka faisla, maine kuch nahi badla.
+**8. Google Drive for desktop install karo:** `scripts/pc/weekly_backup.ps1` ke liye (iske bina backup BLOCKED).
+**9. Hafta-wari backup:** keys USB par, `D:\sindhu_releases` Google Drive par. `D:` par free space 5 GB se neeche na jaaye (abhi ke numbers `docs/FD_STATE.md`).
+**10. App (P5, abhi BLOCKED):** Flutter + Java + Android SDK is laptop par installed nahi hain. Install ki permission mil jaye to P5 chalega. Tab: nayi APK install karo; agar "signature conflict" aaye to purani app uninstall karo; purane test devices ko app ke andar se revoke karo.
+**11. Firebase push (sirf owner):** project banao, `google-services.json` do. Iske bina push BLOCKED.
+**12. Play Store internal testing:** $25 developer account chahiye; maine kuch upload nahi kiya.
+**13. Logo ka trademark/reverse-image search (aap ya vakeel):** maine nahi kiya (UNVERIFIED). Phir P4b login logo ka merge/deploy faisla.
+**14. Unseal ka faisla:** `research_candles_daily` 2026-11-04 par sealed hai. Kholna hai to pehle register karo (`docs/DAILY_DATA_ROOT_CAUSE.md`); warna kuch mat karo.
+**15. Purane items agar abhi bhi khule hain:** GitHub Education / repo-private se jude purane notes (upar ke sections), Supabase DB password badalna, purani Render services suspend karna.
+**16. Reels ka CTA:** `.env.master` mein `PROMO_TELEGRAM_LINK=` khaali hai to Reels bina call-to-action ke banenge (P13).
 
 ## NX (21 Nov 2026) - sirf aap kar sakte hain
 - **NX-1 Telegram bhejna (BLOCKED):** is laptop par `TELEGRAM_BOT_TOKEN` aur `OWNER_CHAT_ID` set nahi hain, isliye book + report abhi `D:\SINDHU_HUB\_outbox` mein queue hain (kuch bhi bheja nahi gaya). Karna:
