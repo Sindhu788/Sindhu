@@ -406,6 +406,8 @@ def create_app():
                    project_meta_api.router, timeline_compare_api.router, report_builder_api.router,
                    activity_api.router, settings_api.router, ops_checks_api.router, wallet_api.router, summary_api.router, v2_pages_api.router, private_access_api.router, brain_v4_api.router, results_v4_api.router, whatif_v5_api.router, wallets_v5_api.router, lab_web_api.router, ggm_api.router, mobile_ggm_api.router, school_v6_api.router, school_cards_v6_api.router, g2_v7_api.router, p13_lab_api.router, mobile_v1_api.router, mobile_grand_api.router, demo_bridge_api.router, m1_ops_api.router, chartlab_api.router):
         app.include_router(router)
+    from sindhu_web.api import p7_lab as _p7_lab                 # P7: research wallets overview + Lab bina fee (owner only, paper only)
+    app.include_router(_p7_lab.router)
     from sindhu_web.api import backup_v3 as _backup_v3          # master plan V3 X18: owner-only export (behind login)
     app.include_router(_backup_v3.router)
     from sindhu_web.api import strategy_corr_api as _strategy_corr_api   # master plan V3 X08
