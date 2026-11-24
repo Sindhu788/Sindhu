@@ -53,3 +53,18 @@ Checked by reading the code and strings, **not** by a live phone run.
 * Key: `C:\Users\<you>\.sindhu\backup.key` (created on first run; **copy it to the USB**, without it a backup cannot be opened). DB URL: `%USERPROFILE%\.sindhu\db.env` (`DATABASE_URL=...`). Neither is ever printed, committed or sent.
 * Schedule: `scripts/pc/register_backup_task.ps1` (no admin needed, 03:30 daily).
 * Status: encryption round trip **VERIFIED** (`selftest ok`); live backup + restore drill **NOT VERIFIED** - this PC has no `DATABASE_URL` (owner step NX-5). The server also keeps its own weekly backup (`m1_backup`).
+
+## 7. MASTER RUN P8: ready-to-use kit (NOT applied to production, owner steps only)
+Everything below is a file on branch `codex/master-run-P8`; nothing was created in Cloudflare, Supabase or Healthchecks by this run. Secrets are only variable names.
+
+| Piece | File | Owner steps |
+|---|---|---|
+| Free Cloudflare cron trigger (every 5 min, wakes the server) | `ops/reliability/cloudflare_worker_cron.js` | Cloudflare > Workers > create Worker, paste file, add variable `SINDHU_BASE_URL` and secret `SINDHU_CRON_SECRET`, Triggers > Cron `*/5 * * * *`. Then turn the flag on: Render env `SINDHU_FLAG_NX_SCAN_TRIGGER=on` |
+| Supabase pg_cron backup trigger + nightly in-DB copy (7 days) | `ops/reliability/supabase_pg_cron.sql` | Supabase SQL editor: store the two values with `vault.create_secret(...)` (the file shows how, values are not in it), then run the file. Stop with the two `cron.unschedule` lines at its end |
+| Idempotent scan with catch-up | already live: slot idempotency in `/internal/nx/scan-trigger`, scan lock, `late_scan` tag, gap log (sections 1-2). Missed windows are never replayed on stale prices (decision GGM-D3) | none |
+| Healthchecks.io alerts | `ops/reliability/healthchecks_ping.py` (reads `HEALTHCHECKS_PING_URL`; no URL = does nothing) | healthchecks.io: one check, period 1 day, grace 3 h; put its ping URL in `.env.master`; call the script at the end of the nightly backup task (`python ops/reliability/healthchecks_ping.py ok`) |
+| Nightly own-DB backup | `scripts/pc/db_backup.py` + `register_backup_task.ps1` (section 6) | needs `DATABASE_URL` in `%USERPROFILE%\.sindhu\db.env` |
+| Monthly restore drill | `scripts/pc/db_backup.py drill` (scratch schema, row counts compared, dropped) and the "Restore drill abhi chalao" button on `#/alerts` | first Sunday of the month: run the drill, write the date and result in `docs/OWNER_TODO.md`; copy the key file to the USB again after any key change |
+| Safe-stop proof | `tests/test_safe_stop_p8.py` (25 tests: timeout, HTTP 429, malformed JSON, connection reset, stale / NaN / zero / unsorted / duplicate / gapped / future candles, feed pause + auto resume, 3 failed scans = one alert) | none |
+
+Status: Cloudflare Worker and pg_cron SQL are **UNVERIFIED** (not run anywhere; the JS parses, the SQL was read, not executed). The paid-plan option (Render about 7 USD/month, server never sleeps) remains the simplest fix and is the owner's decision.
