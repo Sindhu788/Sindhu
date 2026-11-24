@@ -18,7 +18,7 @@ No reverse-image search or trademark search was run (UNVERIFIED): the 'lookalike
 | **total (of 45)** | **34** | **39** | **32** |
 
 Ranking: E_riverbend > D_dolphin > F_ajrak. Winner by total score (ties: 16 px legibility, then lookalike score): **E_riverbend**.
-Active logo (`assets/branding/ACTIVE`): **E_riverbend**.
+Active logo (`assets/branding/ACTIVE`): **D_dolphin**.
 
 ## Measured detail
 

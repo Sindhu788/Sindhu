@@ -25,7 +25,7 @@
     "P4": {
       "status": "done_with_gaps",
       "branch": "codex/master-run-P4",
-      "note": "V6 rebuild: provisional winner E_riverbend (39/45), D_dolphin 34, F_ajrak 32; web login/favicon still carry the retired S mark until P17; ACTIVE can be overridden by the owner",
+      "note": "V6 rebuild: owner chose D_dolphin (score 34; E_riverbend scored 39). Web login/favicon still carry the retired S mark until P17.",
       "commit": "bc3e688"
     },
     "P5": {

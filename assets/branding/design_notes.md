@@ -4,7 +4,7 @@ All three are drawn in code (`scripts/brand/logo_defs.py`) on a 1024 x 1024 grid
 Palette: indigo `#1E2A5A`, cream `#F3E9D2`, terracotta accent `#C8553D` (see BRAND_GUIDE.md). The old S monogram family (A_river_S, B_delta, C_negative_S) is retired
 and kept in `alternatives/` for reference only.
 
-## D. dolphin (Bhulan, the Indus river dolphin)
+## D. dolphin (Bhulan, the Indus river dolphin) - ACTIVE (owner choice, 25 Nov 2026)
 - One closed body outline of 11 cubic segments: very long thin beak, small round forehead, low hump with a pointed dorsal fin, tapering tail stock, notched fluke.
   Beak tip at (112, 640), fluke tip at (972, 468); the shape is slightly arched, not symmetrical.
 - Eye: a round cut-out (r 16) at (392, 592) through an SVG mask, so it works on any background.
@@ -12,7 +12,7 @@ and kept in `alternatives/` for reference only.
 - Optical size: at 40 px and below the eye and the wave are dropped (`detail=False`): a solid silhouette.
 - Honest review: the most characterful of the three, but the thin beak costs legibility at 16 px (score 2) and the outline needs 11 curves (hard to redraw by hand).
 
-## E. river bend (ACTIVE: provisional winner by score)
+## E. river bend (highest score, not chosen)
 - Four round-capped strokes of width 100. Three tributaries meet at (540, 560) (two) and (563, 651) (one, lower down), and one channel bends out to the lower right.
   Tributaries start at different heights (150, 210, 330) so the mark is asymmetric and does not read as a trident.
 - Honest review: it scores best because it is simple and survives 16 px, but on sight it reads as a coral or a twig more than as a river. The owner may prefer D.
@@ -30,4 +30,4 @@ any candidate whose "reveals nothing" score is below 5.
 Computed by `logo_defs.contrast`; `tests/test_brand_assets.py` re-checks them.
 
 ## Why the winner won
-See `SCORING.md`: E 39, D 34, F 32. The owner can switch with one line: `python scripts/brand/build_brand.py --use D_dolphin`.
+See `SCORING.md`: E 39, D 34, F 32. The owner chose D over the score winner E. Switch with `python scripts/brand/build_brand.py --use <id>`.
