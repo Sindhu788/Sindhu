@@ -1,0 +1,73 @@
+[
+  {
+    "id": "what_is_paper_trading",
+    "title": "What is paper trading?",
+    "caption": "Paper trading means practising with pretend money so you can learn how markets behave before any real money is involved. It is a classroom, not a shortcut.",
+    "script": [
+      "What is paper trading?",
+      "It means practising with pretend money.",
+      "You pick a market, you place a trade on paper, and the system tracks what would have happened.",
+      "No real money moves. No real order is ever sent.",
+      "So why bother?",
+      "Because the market is a harsh teacher, and paper trading lets you learn from mistakes without paying for them.",
+      "You can test an idea, write down the rules first, and see whether it works or fails.",
+      "Here is the honest part.",
+      "Paper results are cleaner than real life.",
+      "Real trading has fees, slippage, and emotions that paper does not feel.",
+      "That is why a good paper test includes realistic fees, and why a pass on paper is only a first step.",
+      "At SINDHU, every idea is written down before it is tested, and most ideas fail.",
+      "We show those failures, because a failed test saves you from a costly mistake.",
+      "Think of paper trading as a flight simulator.",
+      "It can teach you the controls, but it cannot promise a smooth flight.",
+      "Learn first. Test honestly. Never treat a simulation as a promise.",
+      "Paper trading research, not advice."
+    ]
+  },
+  {
+    "id": "why_strategies_fail",
+    "title": "Why most strategies fail (honest version)",
+    "caption": "Most trading ideas look great on a chart and fail a fair test. Here is why, in plain words.",
+    "script": [
+      "Why do most trading strategies fail?",
+      "Let me give you the honest version.",
+      "First, a chart can always be explained after the fact.",
+      "You look at old prices, find a pattern, and it looks obvious.",
+      "But the pattern was found by looking at the answer.",
+      "Second, if you try enough ideas, one will look good by pure luck.",
+      "Try a hundred random strategies, and a few will seem brilliant.",
+      "Third, costs. Every trade pays a fee, and small edges disappear once fees are counted.",
+      "Fourth, markets change. What worked last year may stop working this year.",
+      "So a serious test does three things.",
+      "It writes the rules before looking at the results.",
+      "It keeps some data locked away and checks it only once.",
+      "And it counts every idea tried, not only the winners.",
+      "When an idea fails that test, the right move is to say so.",
+      "A failed idea is not a waste. It is information.",
+      "Be careful of anyone who shows only the winners.",
+      "Paper trading research, not advice."
+    ]
+  },
+  {
+    "id": "how_sindhu_tests_an_idea",
+    "title": "How SINDHU tests an idea",
+    "caption": "A look at the steps every idea goes through in a paper-trading research desk: write the rules, test fairly, count the failures, then watch it forward.",
+    "script": [
+      "How does SINDHU test a trading idea?",
+      "Step one. Write the rules down before testing.",
+      "What do we buy, when do we exit, and what would count as a pass or a fail?",
+      "Step two. Test on past data, with realistic fees included.",
+      "Step three. Keep a locked box of data that is opened only once.",
+      "If the idea only works on the data we used to build it, it fails.",
+      "Step four. Count every idea we have ever tried.",
+      "The more ideas you try, the easier it is to fool yourself, so the bar goes up.",
+      "Step five. Compare with a simple baseline, like just holding the asset.",
+      "If a clever idea cannot beat holding, it is not worth the trouble.",
+      "Step six. Run the idea forward on paper, in real time, with the rules frozen.",
+      "Only after all of that does an idea earn a closer look.",
+      "And even then, it is paper trading, with no real money.",
+      "Most ideas do not make it. We publish those results too.",
+      "Honest research first, always.",
+      "Paper trading research, not advice."
+    ]
+  }
+]
