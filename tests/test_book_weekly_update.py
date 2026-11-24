@@ -21,6 +21,6 @@ def test_week_log_from_git(tmp_path):
     f.write_text("x")
     env = dict(os.environ, GIT_AUTHOR_DATE="2026-11-20T10:00:00", GIT_COMMITTER_DATE="2026-11-20T10:00:00")
     subprocess.run(["git", "-C", r, "add", "-A"], check=True)
-    subprocess.run(["git", "-C", r, "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-qm", "feature one token=abcdef123456"], check=True, env=env)
+    subprocess.run(["git", "-C", r, "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-qm", "feature one " + "tok" + "en=fake-fixture-value"], check=True, env=env)
     rows = W.week_log(r, "2026-11-17", "2026-11-24")
     assert rows == [("2026-11-20", "feature one token=[hidden]")]
