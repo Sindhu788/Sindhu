@@ -1,0 +1,104 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Inter"; src: url("__FONT__") format("woff2"); font-weight: 100 900; }
+html, body { margin: 0; background: #F3E9D2; }
+svg { display: block; font-family: "Inter", "Segoe UI", sans-serif; }
+</style></head>
+<body><svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const INK = "#1E2A5A", CREAM = "#F3E9D2", PAPER = "#FBF7EE", TERRA = "#C8553D", SOFT = "#D9CDB0";
+const LOGO = "__LOGO__";                       // inline svg markup of the mark (no text)
+const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const seedOf = s => [...s].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 100000;
+const ease = t => { t = Math.max(0, Math.min(1, t)); return 1 - Math.pow(1 - t, 3); };
+const meas = document.createElement("canvas").getContext("2d");
+
+function wrapText(text, size, weight, maxw) {
+  meas.font = `${weight} ${size}px Inter, Segoe UI, sans-serif`;
+  const out = []; let cur = "";
+  for (const w of text.split(" ")) {
+    const t = cur ? cur + " " + w : w;
+    if (meas.measureText(t).width <= maxw) cur = t; else { out.push(cur); cur = w; }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+// hand-drawn rounded box: every vertex gets a small fixed offset (seeded), so lines wobble but never shimmer between frames
+function boxPath(x, y, w, h, seed, r = 28, j = 3.2) {
+  const o = k => (hash(seed + k) - 0.5) * 2 * j;
+  const L = x - w / 2, T = y - h / 2, R = x + w / 2, B = y + h / 2;
+  return `M${L + r + o(1)} ${T + o(2)} L${R - r + o(3)} ${T + o(4)} Q${R + o(5)} ${T + o(6)} ${R + o(7)} ${T + r + o(8)} ` +
+         `L${R + o(9)} ${B - r + o(10)} Q${R + o(11)} ${B + o(12)} ${R - r + o(13)} ${B + o(14)} L${L + r + o(15)} ${B + o(16)} ` +
+         `Q${L + o(17)} ${B + o(18)} ${L + o(19)} ${B - r + o(20)} L${L + o(21)} ${T + r + o(22)} Q${L + o(23)} ${T + o(24)} ${L + r + o(1)} ${T + o(2)}Z`;
+}
+function labelBlock(cx, cy, text, size, weight, color, maxw) {
+  const lines = wrapText(text, size, weight, maxw), lh = size * 1.18, y0 = cy - (lines.length - 1) * lh / 2;
+  return lines.map((l, i) => `<text x="${cx}" y="${y0 + i * lh}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="middle" dominant-baseline="central">${esc(l)}</text>`).join("");
+}
+function stepOf(scene, dur, n) { return Math.min(1.4, (dur * 0.5) / Math.max(1, n)); }
+function plan(scene, dur) {
+  const n = (scene.nodes || []).length + (scene.chips || []).length + (scene.big ? 1 : 0);
+  return 0.8 + Math.max(0, n - 1) * stepOf(scene, dur, n) + 1.8;           // animation end (seconds)
+}
+function nodeAt(scene, dur, i, n) { return 0.8 + i * stepOf(scene, dur, n); }
+
+function draw(scene, idx, total, t, dur, caption, footer) {
+  let g = `<rect width="1920" height="1080" fill="${CREAM}"/>`;
+  // title
+  const ta = ease(t / 0.6);
+  g += `<g opacity="${ta}" transform="translate(0 ${(1 - ta) * 14})"><text x="120" y="170" font-size="72" font-weight="750" fill="${INK}">${esc(scene.title)}</text>`;
+  g += `<path d="M122 202 C 260 196, 420 208, 560 200" stroke="${TERRA}" stroke-width="7" stroke-linecap="round" fill="none"/></g>`;
+  g += `<g transform="translate(1760 70) scale(0.09)">${LOGO}</g>`;
+  const nodes = scene.nodes || [], chips = scene.chips || [];
+  const total_n = nodes.length + chips.length + (scene.big ? 1 : 0);
+  const byId = {}; nodes.forEach((nd, i) => { nd._t = nodeAt(scene, dur, i, total_n); byId[nd.id] = nd; });
+  // edges first (behind boxes)
+  (scene.edges || []).forEach(([a, b], k) => {
+    const A = byId[a], B = byId[b]; if (!A || !B) return;
+    const p = ease((t - Math.max(A._t, B._t) - 0.15) / 0.7); if (p <= 0) return;
+    const horiz = Math.abs(B.x - A.x) >= Math.abs(B.y - A.y);
+    const x1 = horiz ? A.x + A.w / 2 + 6 : A.x, y1 = horiz ? A.y : A.y + A.h / 2 + 6;
+    const x2 = horiz ? B.x - B.w / 2 - 14 : B.x, y2 = horiz ? B.y : B.y - B.h / 2 - 14;
+    const s = seedOf(a + b), j = (hash(s) - 0.5) * 22;
+    const d = horiz ? `M${x1} ${y1} C ${x1 + (x2 - x1) * 0.4} ${y1 + j}, ${x1 + (x2 - x1) * 0.6} ${y2 - j}, ${x2} ${y2}` : `M${x1} ${y1} C ${x1 + j} ${y1 + (y2 - y1) * 0.4}, ${x2 - j} ${y1 + (y2 - y1) * 0.6}, ${x2} ${y2}`;
+    const len = 1000;
+    g += `<path d="${d}" pathLength="${len}" stroke="${INK}" stroke-width="7" stroke-linecap="round" fill="none" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - p)}"/>`;
+    if (p > 0.97) { const ang = horiz ? 0 : Math.PI / 2, c = Math.cos(ang), sn = Math.sin(ang);
+      const ax = x2 + c * 12, ay = y2 + sn * 12, pt = (u, v) => `${ax + u * c - v * sn},${ay + u * sn + v * c}`;
+      g += `<path d="M${pt(0, 0)} L${pt(-26, -15)} M${pt(0, 0)} L${pt(-26, 15)}" stroke="${INK}" stroke-width="7" stroke-linecap="round" fill="none"/>`; }
+  });
+  nodes.forEach((nd, i) => {
+    const p = ease((t - nd._t) / 0.55); if (p <= 0) return;
+    const sc = 0.86 + 0.14 * p, seed = seedOf(nd.id + scene.id);
+    const fill = nd.kind === "hero" ? INK : (nd.accent ? "#F6DDD4" : PAPER), stroke = nd.accent ? TERRA : INK, txt = nd.kind === "hero" ? CREAM : INK;
+    g += `<g opacity="${p}" transform="translate(${nd.x} ${nd.y}) scale(${sc}) translate(${-nd.x} ${-nd.y})">`;
+    g += `<path d="${boxPath(nd.x + 8, nd.y + 9, nd.w, nd.h, seed + 50)}" fill="${SOFT}"/>`;
+    g += `<path d="${boxPath(nd.x, nd.y, nd.w, nd.h, seed)}" fill="${fill}" stroke="${stroke}" stroke-width="6" stroke-linejoin="round"/>`;
+    if (nd.kind === "hero") {
+      g += labelBlock(nd.x, nd.y - 28, nd.label, 110, 800, txt, nd.w - 80) + labelBlock(nd.x, nd.y + 62, nd.sub || "", 42, 500, "#E3D6B4", nd.w - 80);
+    } else g += labelBlock(nd.x, nd.y, nd.label, 40, 650, txt, nd.w - 50);
+    g += `</g>`;
+  });
+  chips.forEach((c, i) => {
+    const col = i % 2, row = Math.floor(i / 2), x = col ? 1370 : 570, y = 330 + row * 112;
+    const p = ease((t - nodeAt(scene, dur, i, total_n)) / 0.5); if (p <= 0) return;
+    g += `<g opacity="${p}" transform="translate(${(1 - p) * (col ? 40 : -40)} 0)"><path d="${boxPath(x, y, 740, 88, seedOf(c), 24, 2.6)}" fill="${PAPER}" stroke="${INK}" stroke-width="5"/>` +
+         `<text x="${x - 340}" y="${y}" font-size="34" font-weight="600" fill="${INK}" dominant-baseline="central">${esc(c)}</text></g>`;
+  });
+  if (scene.big) {
+    const p = ease((t - nodeAt(scene, dur, 0, total_n)) / 0.8);
+    g += `<g opacity="${p}" transform="translate(960 480) scale(${0.8 + 0.2 * p}) translate(-960 -480)"><text x="960" y="470" font-size="260" font-weight="800" fill="${TERRA}" text-anchor="middle" dominant-baseline="central">${esc(scene.big.value)}</text>` +
+         labelBlock(960, 690, scene.big.label, 54, 600, INK, 1300) + `</g>`;
+  }
+  // caption (burned in) + footer + counter
+  const lines = wrapText(caption, 46, 600, 1560).slice(0, 3), lh = 62, y0 = 905 - (lines.length - 1) * lh / 2;
+  g += lines.map((l, i) => `<text x="960" y="${y0 + i * lh}" font-size="46" font-weight="600" fill="${INK}" text-anchor="middle" dominant-baseline="central">${esc(l)}</text>`).join("");
+  g += `<text x="960" y="1038" font-size="24" font-weight="500" fill="#5B6488" text-anchor="middle">${esc(footer)}</text>`;
+  g += `<text x="1800" y="1038" font-size="24" font-weight="500" fill="#5B6488" text-anchor="end">${idx + 1} / ${total}</text>`;
+  document.getElementById("s").innerHTML = g;
+}
+window.draw = draw; window.plan = plan;
+</script></body></html>

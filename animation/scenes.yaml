@@ -1,0 +1,90 @@
+# ONE source for both animations (V6 P18). {{key}} tokens are replaced from names_owner.yaml or names_friends.yaml.
+# Text is Hinglish. Voice, captions and on-screen labels all come from this file through the map, never edited by hand per version.
+# Facts come from the repo only (docs/research/*, docs/MASTER_RUN/*): 0 of 14 in the latest batch, older strategies passed 0, cost 0.15% per side, 10 checks.
+scenes:
+  - id: intro
+    title: "{{sys}}"
+    text: "{{sys}} ek research desk hai. Yeh sirf {{paper}} mein chalta hai, asli paisa nahi lagta. Is video mein dekhenge ki kaam kaise chalta hai, aur result honestly kya hai."
+    nodes:
+      - {id: a, label: "{{sys}}", sub: "{{tagline}}", x: 960, y: 520, w: 760, h: 240, kind: hero}
+  - id: overview
+    title: "{{ov_title}}"
+    text: "Sabse pehle {{data}} aata hai. Phir {{scanner}} usse dekhta hai, {{strats}} apni shart check karte hain, aur {{wallet}} mein sirf practice entries banti hain. Aakhir mein research checks batate hain ki kuch kaam karta hai ya nahi."
+    nodes:
+      - {id: d, label: "{{data_label}}", x: 260, y: 540, w: 300, h: 150}
+      - {id: s, label: "{{scanner_label}}", x: 640, y: 540, w: 300, h: 150}
+      - {id: r, label: "{{strats_label}}", x: 1020, y: 540, w: 300, h: 150}
+      - {id: w, label: "{{wallet_label}}", x: 1400, y: 540, w: 300, h: 150}
+      - {id: c, label: "{{checks_label}}", x: 1740, y: 540, w: 260, h: 150, accent: true}
+    edges: [[d, s], [s, r], [r, w], [w, c]]
+  - id: data
+    title: "{{data_title}}"
+    text: "{{data}} {{data_src}} se aata hai, koi private key nahi lagti. Har din ek refresh chalta hai. Agar data purana ho jaye, to system khud ruk jata hai aur ek alert bhejta hai."
+    nodes:
+      - {id: a, label: "{{data_src_label}}", x: 330, y: 540, w: 420, h: 150}
+      - {id: b, label: "{{refresh_label}}", x: 960, y: 540, w: 420, h: 150}
+      - {id: c, label: "{{safe_label}}", x: 1590, y: 540, w: 420, h: 150, accent: true}
+    edges: [[a, b], [b, c]]
+  - id: scanner
+    title: "{{scanner_title}}"
+    text: "{{scanner}} har cycle mein poori list dekhta hai. Har {{strat}} ko bilkul ek jaisa input milta hai, aur har decision ka reason log mein likha jata hai, chahe entry ho ya na ho."
+    nodes:
+      - {id: a, label: "{{list_label}}", x: 330, y: 540, w: 400, h: 150}
+      - {id: b, label: "{{scanner_label}}", x: 960, y: 540, w: 400, h: 150}
+      - {id: c, label: "{{log_label}}", x: 1590, y: 540, w: 400, h: 150, accent: true}
+    edges: [[a, b], [b, c]]
+  - id: strategies
+    title: "{{strats_title}}"
+    text: "Har {{strat}} ko simple naam diya gaya hai. Har ek ki apni stop aur target hoti hai, jo kabhi badli nahi jaati. Naya idea pehle likh kar freeze hota hai, phir test hota hai."
+    nodes:
+      - {id: a, label: "{{idea_label}}", x: 330, y: 540, w: 400, h: 150}
+      - {id: b, label: "{{freeze_label}}", x: 960, y: 540, w: 400, h: 150}
+      - {id: c, label: "{{test_label}}", x: 1590, y: 540, w: 400, h: 150}
+    edges: [[a, b], [b, c]]
+  - id: wallets
+    title: "{{wallet_title}}"
+    text: "Har {{strat}} ka apna chhota {{wallet}} hai, jo {{start}} se shuru hota hai. {{mainwallet}} sirf padhne ke liye hai, koi aur code usse chhu nahi sakta. {{lab}} alag chalta hai, bina fee ke, sirf dekhne ke liye."
+    nodes:
+      - {id: a, label: "{{wallet_each}}", x: 420, y: 470, w: 520, h: 150}
+      - {id: b, label: "{{mainwallet_label}}", x: 1500, y: 470, w: 520, h: 150, accent: true}
+      - {id: c, label: "{{lab_label}}", x: 960, y: 720, w: 520, h: 150}
+  - id: pipeline
+    title: "{{pipe_title}}"
+    text: "Research ka raasta lamba hai. Pehle pre-registration, phir freeze, phir walk-forward test, aur aakhir mein lockbox, jo sirf ek baar khulta hai. Har trial ek counter mein ginta hai, taaki kismat ko hunar na samjha jaye."
+    nodes:
+      - {id: a, label: "Pre-registration", x: 230, y: 540, w: 330, h: 140}
+      - {id: b, label: "Freeze", x: 610, y: 540, w: 260, h: 140}
+      - {id: c, label: "Walk-forward", x: 1000, y: 540, w: 330, h: 140}
+      - {id: d, label: "Lockbox", x: 1380, y: 540, w: 260, h: 140, accent: true}
+      - {id: e, label: "{{counter_label}}", x: 1730, y: 540, w: 300, h: 140}
+    edges: [[a, b], [b, c], [c, d], [d, e]]
+  - id: checks
+    title: "{{checks_title}}"
+    text: "Dus checks hain, aur sab pass hone zaroori hain. Kharcha lagne ke baad result, deflated Sharpe, overfitting ka score PBO, random timing se muqabla, aur lockbox. Ek bhi fail ho to verdict fail hai."
+    chips: ["{{chk1}}", "{{chk2}}", "{{chk3}}", "{{chk4}}", "{{chk5}}", "{{chk6}}", "{{chk7}}", "{{chk8}}", "{{chk9}}", "{{chk10}}"]
+  - id: result
+    title: "{{result_title}}"
+    text: "Ab sach. Purane {{strats}} mein se koi pass nahi hua, aur taaza batch ke chaudah candidates mein se bhi koi nahi. Matlab abhi koi proven {{edge}} nahi hai, aur hum yeh seedha kehte hain."
+    big: {value: "{{zero14}}", label: "{{zero14_label}}"}
+  - id: automation
+    title: "{{auto_title}}"
+    text: "Kaam apne aap chalta hai: scheduled jobs, safe-stop jab data kharab ho, {{tg}} par chhoti reports, rozana backup, aur health checks. Agar kuch toot jaye, to alert pehle aata hai, entry se pehle."
+    nodes:
+      - {id: a, label: "{{job_label}}", x: 330, y: 470, w: 420, h: 140}
+      - {id: b, label: "{{safe_label}}", x: 960, y: 470, w: 420, h: 140, accent: true}
+      - {id: c, label: "{{report_label}}", x: 1590, y: 470, w: 420, h: 140}
+      - {id: d, label: "{{backup_label}}", x: 640, y: 720, w: 420, h: 140}
+      - {id: e, label: "{{health_label}}", x: 1280, y: 720, w: 420, h: 140}
+  - id: tools
+    title: "{{tools_title}}"
+    text: "Banane mein Claude Code ke skills use hue: notifier jo reports bhejta hai, YouTube-watch tool jo video ke claims note karta hai, aur test rigs jo har page ko dekhte hain. Video ke claims ko result nahi mana jata."
+    nodes:
+      - {id: a, label: "Claude Code skills", x: 330, y: 470, w: 460, h: 140}
+      - {id: b, label: "{{notifier_label}}", x: 960, y: 470, w: 420, h: 140}
+      - {id: c, label: "{{ytwatch_label}}", x: 1590, y: 470, w: 460, h: 140}
+      - {id: d, label: "{{rig_label}}", x: 960, y: 720, w: 520, h: 140}
+  - id: close
+    title: "{{sys}}"
+    text: "Yeh sab milkar ek kaam karte hain: jo cheez kaam nahi karti, usse jaldi pakadte hain. Result khaali ho to khaali likhte hain. Dekhne ke liye shukriya."
+    nodes:
+      - {id: a, label: "{{sys}}", sub: "{{close_sub}}", x: 960, y: 520, w: 760, h: 240, kind: hero}
