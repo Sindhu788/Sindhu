@@ -597,3 +597,11 @@ Wajah: `scripts/tg_send.py` (D:\sindhu_m2) ko TELEGRAM_BOT_TOKEN + OWNER_CHAT_ID
 6. Keep-awake: `powercfg /requests` needs admin. Please keep the laptop plugged in and disable sleep while the run works.
 - Decision (P1): checksums written right after the word `sha256`/`md5` are NOT redacted (public information, needed for APK/video messages). Alternative: redact everything and send checksums as a file.
 - Decision (P0): MAIN_WALLET hash = md5 of the wallet row + its journal rows (read-only SELECT). Journal rows can grow when the scanner logs a new rejection; a grown journal with unchanged wallet row and 0 positions is not a wallet change.
+## MASTER RUN P3 - folders and daily data (24 Nov 2026)
+- ASK-OWNER (left untouched, exact commands; run in PowerShell):
+  * `D:\sindhu_m2` has 1 unpushed commit (5480f28, docs): `git -C D:\sindhu_m2 push origin mobile2/main`
+  * `D:\sindhu_g1` (15 changed files), `D:\sindhu_m1` (2), `D:\sindhu_merge` (66): look first `git -C D:\sindhu_g1 status --short`, then commit what you want to keep: `git -C D:\sindhu_g1 add -A; git -C D:\sindhu_g1 commit -m "g1 wip"`. Only after that can they move into the hub.
+  * `D:\sindhu` has 10 uncommitted items (PROJECT_DOCUMENTATION.md, strategies/library/df643d86c987/meta.json, .claude/launch.json, book/, docs/INVESTIGATION_REPORT.md, docs/PROGRESS_CHECKPOINT.md, scripts/prepare_neon_*, "sindhu documentation 1.md"). Decision: left as they are (not discarded). That local branch is 601 commits behind origin/codex/trading-intelligence, so committing there would make the gap worse; copy anything you need to keep first.
+- Decision: no folder was moved (the 22 Nov consolidation already did it; the remaining real folders are deliberately in place, see docs/FD_PLAN_V5.md).
+- Decision: research_candles_daily is NOT backfilled (sealed on purpose). If you ever want it unsealed you must register the unseal first (docs/DAILY_DATA_ROOT_CAUSE.md).
+- Optional: `D:\sindhu_venv_stable\Scripts\python.exe scripts\refresh_daily_parquet.py --root D:\SINDHU_HUB\05_Market_Data\daily_fwd` (local csv, keep that folder away from research code until unseal).
