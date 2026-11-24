@@ -23,6 +23,7 @@ import qc  # noqa: E402
 
 OUT = os.environ.get("REELS_OUT", r"D:\SINDHU_HUB\13_Videos\Reels\ready")
 LOGO = os.path.join(ROOT, "assets", "branding", "png", "icon_192.png")
+GAP = 0.35
 VOICE = "en-IN-NeerjaNeural"
 W, H, FPS = 1080, 1920, 30
 HASHTAGS = "#papertrading #learning #research #investingbasics #education"
@@ -127,7 +128,7 @@ def dur(path):
 
 async def _tts(text, out):
     import edge_tts
-    await edge_tts.Communicate(text, VOICE, rate="-4%").save(out)
+    await edge_tts.Communicate(text, VOICE, rate="+0%").save(out)
 
 
 def make_voice(sentences, work, silent):
@@ -158,7 +159,7 @@ def build(topic_id, silent=False, out_dir=None):
     work = tempfile.mkdtemp(prefix="reel_")
     try:
         voice = make_voice(sents, work, silent)
-        durs = [dur(v) + 0.45 for v in voice]
+        durs = [dur(v) + GAP for v in voice]
         segs, boxes = [], []
         for i, s in enumerate(sents):
             png = os.path.join(work, f"s{i:02d}.png")
@@ -178,7 +179,7 @@ def build(topic_id, silent=False, out_dir=None):
         pads = []
         for i, v in enumerate(voice):                                  # voice + 0.45 s gap after each sentence, so audio and scene lengths match
             pad = os.path.join(work, f"p{i:02d}.mp3")
-            run(["ffmpeg", "-y", "-i", v, "-af", "apad=pad_dur=0.45", "-t", f"{durs[i]:.3f}", "-ar", "44100", "-ac", "1", pad])
+            run(["ffmpeg", "-y", "-i", v, "-af", "apad=pad_dur=" + str(GAP) + "", "-t", f"{durs[i]:.3f}", "-ar", "44100", "-ac", "1", pad])
             pads.append(pad)
         open(alst, "w").write("".join(f"file '{p.replace(chr(92), '/')}'\n" for p in pads))
         aud = os.path.join(work, "audio.wav")
