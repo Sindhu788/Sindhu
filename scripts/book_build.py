@@ -21,7 +21,7 @@ BUILD = os.path.join(BOOK, "build")
 REL = r"D:\sindhu_releases"
 OUT_DIR = r"D:\sindhu\book"
 OUT_PDF = os.path.join(OUT_DIR, "SINDHU_Book_v1.pdf")
-COVER = os.path.join(OUT_DIR, "cover", "SINDHU_BOOK_COVER_FINAL.png")
+COVER = os.path.join(BOOK, "cover", "front_chosen.png") if os.path.exists(os.path.join(BOOK, "cover", "front_chosen.png")) else os.path.join(OUT_DIR, "cover", "SINDHU_BOOK_COVER_FINAL.png")
 THEMES = {"light": {"bg": "#ffffff", "fg": "#1f2430", "muted": "#5b6170", "box": "#f3f0ff", "line": "#6d28d9", "acc": "#0f766e"},
           "dark": {"bg": "#14111f", "fg": "#e8e6f0", "muted": "#a7a3b8", "box": "#241e38", "line": "#a78bfa", "acc": "#5eead4"}}
 SECRET_PATTERNS = [
@@ -341,7 +341,8 @@ ul, ol { margin: 0 0 6pt 14pt; padding: 0; } li { margin: 0 0 2pt; }
 ORDER = ["01_shuruaat.md", "02_safar_timeline.md", "03_sindhu_kya_hai.md", "03b_languages.md", "04_alerts_app.md", "05_backtest_backup_cloud.md",
          "06_dashboard_demo.md", "07_edge_forward.md", "08_gates_lab.md", "09_main_mobile_controls.md", "10_performance_features.md",
          "11_risk_reliability.md", "12_school_strategies.md", "13_telegram_whatif_wallets.md", "14_naakamiyan.md", "15_sach_nateeje.md",
-         "16_prompts_ka_safar.md", "17_owner_guide.md", "17b_research_agla_daur.md", "17c_chart_lab.md", "17d_telegram_folder_map.md", "18_roadmap.md", "19_glossary.md"]
+         "16_prompts_ka_safar.md", "17_owner_guide.md", "17b_research_agla_daur.md", "17c_chart_lab.md", "17d_telegram_folder_map.md", "18_roadmap.md", "19_glossary.md",
+         "20_branding_logo.md", "21_demo_site.md", "22_home_explainer_lab.md", "23_research_batch_p9.md", "24_video_system.md"]
 
 
 def build_html(pages=None):
