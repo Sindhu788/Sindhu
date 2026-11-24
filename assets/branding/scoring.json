@@ -1,0 +1,200 @@
+{
+  "ranking": [
+    "A_river_S",
+    "C_negative_S",
+    "B_delta"
+  ],
+  "winner": "A_river_S",
+  "active": "A_river_S",
+  "candidates": {
+    "A_river_S": {
+      "title": "Monogram S from two parallel river strokes",
+      "criteria": {
+        "legible_48px": 5,
+        "legible_24px": 5,
+        "legible_16px": 3,
+        "one_colour": 5,
+        "light_dark_coloured_bg": 5,
+        "distinct_from_crypto": 4,
+        "simple_to_redraw": 3,
+        "no_brand_lookalike": 4
+      },
+      "total": 34,
+      "max": 40,
+      "measured": {
+        "size": {
+          "48": {
+            "lost_pct": 0.7,
+            "lost_pct_full_detail": 0.7,
+            "score": 5
+          },
+          "24": {
+            "lost_pct": 1.4,
+            "lost_pct_full_detail": 34.3,
+            "score": 5
+          },
+          "16": {
+            "lost_pct": 5.7,
+            "lost_pct_full_detail": 100.2,
+            "score": 3
+          }
+        },
+        "backgrounds_passing_3to1": 9,
+        "background_contrast_best_brand_colour": {
+          "white": 16.52,
+          "paper": 14.65,
+          "navy": 16.52,
+          "black": 21.0,
+          "mid-grey": 4.18,
+          "blue": 4.86,
+          "green": 4.14,
+          "red": 4.38,
+          "gold": 7.34
+        },
+        "path_commands": 6,
+        "shapes": 4,
+        "ink_coverage_pct": 15.4
+      },
+      "judgement": {
+        "distinct_from_crypto": {
+          "score": 4,
+          "why": "An S monogram with a river split; no coin, diamond, hex, bar-stack or letter-in-circle that crypto marks use. Nearest cousin: inline/double-line S lettering (generic typography), not a known crypto mark."
+        },
+        "no_brand_lookalike": {
+          "score": 4,
+          "why": "Shape description: single S, two half-turns, split along the middle. No famous brand uses exactly this; some fintech S marks are S-in-circle. Close-ish: none found by description (no reverse-image search run: UNVERIFIED)."
+        },
+        "needs_second_drawing": {
+          "score": -1,
+          "why": "Needs a solid-S small-size variant below 40 px (the split is under 1 px at 24 and 16 px)."
+        }
+      }
+    },
+    "B_delta": {
+      "title": "Indus delta, three strokes converging",
+      "criteria": {
+        "legible_48px": 5,
+        "legible_24px": 5,
+        "legible_16px": 4,
+        "one_colour": 5,
+        "light_dark_coloured_bg": 5,
+        "distinct_from_crypto": 3,
+        "simple_to_redraw": 4,
+        "no_brand_lookalike": 2
+      },
+      "total": 33,
+      "max": 40,
+      "measured": {
+        "size": {
+          "48": {
+            "lost_pct": 0.6,
+            "lost_pct_full_detail": 0.6,
+            "score": 5
+          },
+          "24": {
+            "lost_pct": 1.5,
+            "lost_pct_full_detail": 1.5,
+            "score": 5
+          },
+          "16": {
+            "lost_pct": 4.8,
+            "lost_pct_full_detail": 4.8,
+            "score": 4
+          }
+        },
+        "backgrounds_passing_3to1": 9,
+        "background_contrast_best_brand_colour": {
+          "white": 16.52,
+          "paper": 14.65,
+          "navy": 16.52,
+          "black": 21.0,
+          "mid-grey": 4.18,
+          "blue": 4.86,
+          "green": 4.14,
+          "red": 4.38,
+          "gold": 7.34
+        },
+        "path_commands": 6,
+        "shapes": 3,
+        "ink_coverage_pct": 14.7
+      },
+      "judgement": {
+        "distinct_from_crypto": {
+          "score": 3,
+          "why": "Three strokes meeting in one stem reads as a trident / the Greek letter psi. No crypto coin looks like this, but the shape is generic."
+        },
+        "no_brand_lookalike": {
+          "score": 2,
+          "why": "Trident / psi shapes are used by many brands (tridents of sea, sport and car marks, psi symbols). FLAG: close to known trident-style marks; needs a real trademark search before any use."
+        },
+        "needs_second_drawing": {
+          "score": 0,
+          "why": ""
+        }
+      }
+    },
+    "C_negative_S": {
+      "title": "Rounded square with negative-space S",
+      "criteria": {
+        "legible_48px": 5,
+        "legible_24px": 5,
+        "legible_16px": 4,
+        "one_colour": 3,
+        "light_dark_coloured_bg": 5,
+        "distinct_from_crypto": 3,
+        "simple_to_redraw": 5,
+        "no_brand_lookalike": 3
+      },
+      "total": 33,
+      "max": 40,
+      "measured": {
+        "size": {
+          "48": {
+            "lost_pct": 0.0,
+            "lost_pct_full_detail": 0.0,
+            "score": 5
+          },
+          "24": {
+            "lost_pct": 0.8,
+            "lost_pct_full_detail": 0.8,
+            "score": 5
+          },
+          "16": {
+            "lost_pct": 2.5,
+            "lost_pct_full_detail": 2.5,
+            "score": 4
+          }
+        },
+        "backgrounds_passing_3to1": 9,
+        "background_contrast_best_brand_colour": {
+          "white": 16.52,
+          "paper": 14.65,
+          "navy": 16.52,
+          "black": 21.0,
+          "mid-grey": 4.18,
+          "blue": 4.86,
+          "green": 4.14,
+          "red": 4.38,
+          "gold": 7.34
+        },
+        "path_commands": 3,
+        "shapes": 4,
+        "ink_coverage_pct": 45.2
+      },
+      "judgement": {
+        "distinct_from_crypto": {
+          "score": 3,
+          "why": "Rounded square app-tile with a letter is the most common app-icon pattern; crypto wallets use it too, though none with this S."
+        },
+        "no_brand_lookalike": {
+          "score": 3,
+          "why": "Rounded square + S cut-out is generic; several apps use a plain S tile (UNVERIFIED which). Looks like a template rather than something ours."
+        },
+        "needs_second_drawing": {
+          "score": 0,
+          "why": ""
+        }
+      }
+    }
+  }
+}
