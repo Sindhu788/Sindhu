@@ -1,0 +1,6 @@
+{"events": [
+ {"tStartMs": 0, "dDurationMs": 5000, "segs": [{"utf8": "Welcome back. Today we trade supply and demand zones with an order block and a fair value gap."}]},
+ {"tStartMs": 5000, "dDurationMs": 6000, "segs": [{"utf8": "When the liquidity sweep happens we scalp the order flow on the one minute chart."}]},
+ {"tStartMs": 11000, "dDurationMs": 6000, "segs": [{"utf8": "Sentiment on twitter and the fear and greed index is useful too, you will never lose with a 90% win rate."}]},
+ {"tStartMs": 17000, "dDurationMs": 4000, "segs": [{"utf8": "[Music]"}]}
+]}
