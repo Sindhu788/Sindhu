@@ -139,3 +139,21 @@ def test_prereg_guard_refuses_changed_file(tmp_path):
     pr.write_text("two\n")
     with pytest.raises(SystemExit):
         R9.check_prereg(str(pr), str(sha), str(repo))
+
+
+def test_fast_ret_equals_engine_and_fast_random_timing_equals_nx():
+    from research.p12 import engine as E
+    P = panel(n=700)
+    m = mask_all(P)
+    T = NX.p1_targets(P, m)
+    reb = pd.Series(True, index=P["close"].index)
+    for band in (0.0, 0.01):
+        eng = E.simulate(P["open"], T, reb, "2020-03-01", "2021-10-30", E.BASE_COST, band=band)["ret"].to_numpy()
+        fast = R9.fast_ret(P["open"], T, reb, "2020-03-01", "2021-10-30", E.BASE_COST, band=band)
+        np.testing.assert_allclose(fast, eng, atol=1e-12, rtol=0)
+    win = ("2020-03-01", "2021-10-30")
+    a = NX.random_timing(P, T, reb, 0.01, win, 0.4, 0.3, n=6)
+    b = R9.fast_random_timing(P, T, reb, 0.01, win, 0.4, 0.3, n=6)
+    for k in ("sharpe_pctile", "total_pctile"):
+        assert a[k] == b[k]
+    assert abs(a["sharpe_p95"] - b["sharpe_p95"]) < 1e-9

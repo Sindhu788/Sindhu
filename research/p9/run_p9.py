@@ -195,6 +195,59 @@ def regime_table(ret, btc_close):
     return rows
 
 
+def fast_ret(opens, targets, rebal, start, end, cost_side=E.BASE_COST, band=0.0):
+    """Pure-numpy replica of research.p12.engine.simulate (same arithmetic, same order); returns the daily return array. Used only to make the 1,000
+    random-timing runs fast (tests/test_p9_runner.py proves it equals the engine to 1e-12)."""
+    cols = list(targets.columns)
+    idx = opens.index
+    T = targets.reindex(idx).fillna(0.0).to_numpy()
+    R = rebal.reindex(idx).fillna(False).to_numpy()
+    O = opens[cols].astype(float).to_numpy()
+    s_i = idx.searchsorted(pd.Timestamp(start))
+    e_i = idx.searchsorted(pd.Timestamp(end), side="right") - 1
+    w = np.zeros(len(cols))
+    eq = 1.0
+    out = np.empty(max(e_i - s_i, 0))
+    for i in range(s_i, e_i):
+        cost = 0.0
+        if i - 1 >= 0 and R[i - 1]:
+            tgt = np.nan_to_num(T[i - 1])
+            if band > 0:
+                tgt = np.where((tgt > 0) & (w > 0) & (np.abs(tgt - w) < band), w, tgt)
+            cost = float(np.abs(tgt - w).sum()) * cost_side
+            w = tgt
+        prev = eq
+        eq *= (1 - cost)
+        px = O[i + 1] / O[i]
+        px = np.where(np.isfinite(px) & (w > 0), px, 1.0)
+        gross = float((w * (px - 1)).sum())
+        eq_new = eq * (1 + gross)
+        w = np.where(w > 0, w * px / (1 + gross), 0.0)
+        out[i - s_i] = eq_new / prev - 1
+        eq = eq_new
+    return out
+
+
+def fast_random_timing(P, T, reb, band, win, real_sharpe, real_total, n=1000, seed=RNG_SEED):
+    """Same procedure, seed and statistics as research.nx.run_nx.random_timing (circular shift >= 60 days), with fast_ret instead of engine.simulate."""
+    rng = np.random.default_rng(seed)
+    idx = T.index
+    Tn = T.reindex(idx).fillna(0.0).to_numpy()
+    rn = reb.reindex(idx).fillna(False).to_numpy()
+    sh, tot = [], []
+    for _ in range(n):
+        k = int(rng.integers(60, len(idx) - 60))
+        Ts = pd.DataFrame(np.roll(Tn, k, axis=0), index=idx, columns=T.columns)
+        rs = pd.Series(np.roll(rn, k), index=idx)
+        r = fast_ret(P["open"], Ts, rs, win[0], win[1], NX.COST, band)
+        sd = r.std(ddof=1)
+        sh.append(float(r.mean() / sd * np.sqrt(365)) if sd > 0 else 0.0)
+        tot.append(float(np.prod(1 + r) - 1))
+    sh, tot = np.array(sh), np.array(tot)
+    return {"n": n, "sharpe_pctile": float((sh < real_sharpe).mean() * 100), "total_pctile": float((tot < real_total).mean() * 100),
+            "sharpe_p95": float(np.percentile(sh, 95)), "random_sharpe_median": float(np.median(sh))}
+
+
 def evaluate(P, name, T, reb, band, win, with_random=False):
     res = {}
     for key, c in COSTS.items():
@@ -276,7 +329,7 @@ def stage_main(prereg):
     # random timing for every new candidate (same maths and seed as NX; processes in parallel only for speed)
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(max_workers=min(5, os.cpu_count() or 2)) as ex:
-        futs = {n: ex.submit(NX.random_timing, P, *new[n], MAIN_WIN, res[n]["stats"]["sharpe"], res[n]["stats"]["total"]) for n in new}
+        futs = {n: ex.submit(fast_random_timing, P, *new[n], MAIN_WIN, res[n]["stats"]["sharpe"], res[n]["stats"]["total"]) for n in new}
         for n in new:
             res[n]["random_timing"] = futs[n].result()
             print("random", n, round(res[n]["random_timing"]["sharpe_pctile"]), round(time.time() - t0), "s", flush=True)
