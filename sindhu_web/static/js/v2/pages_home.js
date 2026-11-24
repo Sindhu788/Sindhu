@@ -159,11 +159,39 @@
       <div class="t-hint">${pct < 0 ? "Aaj nuksan hai, isliye bar khaali hai. " : ""}Wallet ka UTC din (${esc((m && m.day_utc) || "--")}), khule trades bhi shamil. Ek din ka nateeja kuch sabit nahi karta.</div></div>`;
   }
 
+  // ------------------------------------------------------------------ P6: "Why does MAIN_WALLET have 0 trades?" (read-only, live from the wallet journal)
+  S2.whyIdle = async function (host, o) {
+    if (!host) return;
+    host.innerHTML = `<div class="card" id="whyIdle" style="margin-top:12px">${S2.skeleton(3)}</div>`;
+    const box = host.querySelector("#whyIdle");
+    let d;
+    try { d = await S2.api("/api/v6/ggm/why-idle?days=3", { timeout: 25000 }); }
+    catch (e) { if (!(o && o.stale())) box.innerHTML = `<div class="card-b t-hint">Why-idle card: ${esc(e.message || "not reachable")}</div>`; return; }
+    if (o && o.stale()) return;
+    const zero = d.main_wallet_trades_total === 0;
+    const title = d.main_wallet_trades_total === null ? "Why is MAIN_WALLET idle?" : zero ? "Why does MAIN_WALLET have 0 trades?" : "Why does MAIN_WALLET trade so rarely?";
+    const idle = d.idle_now || {};
+    const reasons = d.reasons || [];
+    const rows = reasons.map(r => `<li class="why-row"><div class="why-top" style="display:flex;gap:10px;align-items:baseline"><strong class="mono" style="min-width:3ch">${esc(r.count)}</strong><span>${esc(r.hi)}</span><span class="t-3" style="margin-left:auto">${esc(r.pct)}%</span></div>
+        <div class="mbar" role="img" aria-label="${esc(r.id)} ${esc(r.pct)}%"><span style="width:${Math.max(2, Math.min(100, Number(r.pct) || 0))}%"></span></div>
+        <div class="t-hint" lang="en">${esc(r.en)}</div></li>`).join("");
+    box.innerHTML = `<div class="card-h"><h3>${esc(title)}</h3><span class="t-hint">pichhle ${esc(d.days)} din &middot; read-only</span></div>
+      <div class="card-b">
+        <p class="why-claim"><strong>${esc(d.statement_hi)}</strong></p>
+        <p class="t-hint" lang="en">${esc(d.statement_en)}</p>
+        ${d.ok === false ? `<p class="t-hint">NOT VERIFIED: journal abhi padha nahi ja saka (${esc(d.error || "unknown")}). Koi number banaya nahi gaya.</p>` : `
+        <p class="t-2">Is dauran <strong>${esc(d.signals_seen)}</strong> signal aaye jo trade nahi bane, <strong>${esc(d.entries)}</strong> trade khule${d.auto_paused_events ? `, ${esc(d.auto_paused_events)} strategy apne aap ruki` : ""}. MAIN_WALLET ke kul trades: <strong>${esc(d.main_wallet_trades_total ?? "--")}</strong>.</p>
+        ${reasons.length ? `<ul class="why-list" style="list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px">${rows}</ul>` : `<p class="t-hint">Pichhle ${esc(d.days)} din mein koi rejected ya shadow signal journal mein nahi mila.</p>`}`}
+        ${idle.state ? `<p class="t-hint" style="margin-top:12px">Abhi ki halat: <strong>${esc(idle.state)}</strong> &middot; ${esc(idle.reason || "")}</p>` : ""}
+        <p class="t-hint">Paper trading, asli paisa nahi. Ye card sirf padhta hai, kuch badalta nahi.</p></div>`;
+  };
+
   async function renderToday(el, o) {
     o.actions.innerHTML = `<button class="btn sm" id="ahRefresh" type="button">${icon("refresh-cw")}Refresh</button>`;
     const root = el;                                           // Prompt 3: the brain panel stays mounted; only #ahBody is re-rendered
-    root.innerHTML = `<div id="sbHost"></div><div id="ggmHost"></div><div id="ahBody"></div><div class="card" id="aiRepHost" style="margin-top:12px"></div>`;
+    root.innerHTML = `<div id="sbHost"></div><div id="whyHost"></div><div id="ggmHost"></div><div id="ahBody"></div><div class="card" id="aiRepHost" style="margin-top:12px"></div>`;
     if (S2.homeAiReport) S2.homeAiReport(root.querySelector("#aiRepHost"));
+    if (S2.whyIdle) S2.whyIdle(root.querySelector("#whyHost"), o);
     if (S2.ggmHome) S2.ggmHome(root.querySelector("#ggmHost"), o);          // GGM R6 edge card + P1 performance strip (pages_ggm.js)
     el = root.querySelector("#ahBody");
     const stopBrain = S2.brainPanel ? S2.brainPanel(root.querySelector("#sbHost"), o) : null;

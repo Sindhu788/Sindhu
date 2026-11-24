@@ -9,7 +9,7 @@
     "P1": {"status": "pending", "branch": "codex/master-run-P1", "depends_on": ["P0"]},
     "P2": {"status": "pending", "branch": "codex/master-run-P2", "depends_on": ["P1"], "input": "origin codex/demo-mirror e2be0dc"},
     "P3": {"status": "done", "branch": "codex/master-run-P3", "run_alone": true},
-    "P4": {"status": "done", "branch": "codex/master-run-P4", "evidence": "docs/MASTER_RUN/evidence/P4", "active_logo": "A_river_S"}, "P5": {"status": "pending"}, "P6": {"status": "pending"},
+    "P4": {"status": "pending"}, "P5": {"status": "pending"}, "P6": {"status": "done", "branch": "codex/master-run-P6", "evidence": "docs/MASTER_RUN/evidence/P6"},
     "P7": {"status": "pending"}, "P8": {"status": "pending"}, "P9": {"status": "pending"},
     "P10": {"status": "pending"}, "P11": {"status": "pending"}, "P12": {"status": "pending"},
     "P13": {"status": "pending"}, "P14": {"status": "pending"}, "P15": {"status": "pending"}
