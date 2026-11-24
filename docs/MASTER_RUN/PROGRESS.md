@@ -1,6 +1,6 @@
 # MASTER RUN V5 - progress
 
-PROGRESS: 2% | P0 preflight | started 2026-11-24
+PROGRESS: 24% | P3 FD done (P4 logo next) | 24 Nov (P1,P2 on their own branches)
 
 | Phase | Status | Note |
 |---|---|---|
