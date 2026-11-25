@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sindhu/core/api.dart';
 import 'package:sindhu/core/app_lock.dart';
 import 'package:sindhu/core/errors.dart';
 import 'package:sindhu/core/startup.dart';
