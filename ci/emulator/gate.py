@@ -36,10 +36,19 @@ LABEL = "run"
 SERVER = None
 RES = {"checks": {}, "numbers": {}, "notes": []}
 REC = {"stop": False, "files": []}
+T0 = time.time()
+DEADLINE_S = 20 * 60          # one leg may never run longer than this: a hanging scenario must still leave its evidence behind
+RELAXED = [False]             # set once the cleanup/evidence stage starts so that the deadline cannot cut that off
+
+
+class GateDeadline(Exception):
+    pass
 
 
 # ----------------------------------------------------------------------------- adb helpers
 def run(cmd, timeout=60, text=True):
+    if not RELAXED[0] and time.time() - T0 > DEADLINE_S:
+        raise GateDeadline(f"gate deadline of {DEADLINE_S} s reached")
     try:
         return subprocess.run(cmd, capture_output=True, text=text, timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -381,6 +390,7 @@ def main():
     except Exception as e:  # never lose the evidence
         check("gate script ran to the end", False, f"{type(e).__name__}: {e}")
     finally:
+        RELAXED[0] = True
         server_stop()
         set_network(True)
         REC["stop"] = True

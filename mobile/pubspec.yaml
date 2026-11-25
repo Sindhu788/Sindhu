@@ -24,6 +24,11 @@ dependencies:
   local_auth: ^2.3.0
   share_plus: ^10.1.4
 
+# path_provider_android 2.3.1 (jni 1.2.0) throws ClassNotFoundException "Landroid/content/Context;" on Android 14 (reproduced in the emulator gate,
+# run 45707390958, v1.2.0 leg). 2.2.23 is the last release before the jni rewrite. Remove only after the gate passes on a newer version.
+dependency_overrides:
+  path_provider_android: 2.2.23
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
