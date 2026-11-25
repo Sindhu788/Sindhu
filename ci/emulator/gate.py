@@ -139,9 +139,18 @@ def digits_at(ns, code):
 
 def type_code(code):
     """Tap the on-screen number pad. True when every digit was found and tapped."""
-    ns = nodes()
-    pos = digits_at(ns or [], code)
+    pos, ns = None, None
+    for _ in range(6):                      # one uiautomator read can fail or catch a half-drawn screen: read again before giving up
+        ns = nodes()
+        if ns is not None and dismiss_system_dialog(ns):
+            continue
+        pos = digits_at(ns or [], code)
+        if pos:
+            break
+        time.sleep(1.5)
     if not pos:
+        RES["notes"].append("keypad not found; labels seen: " + " | ".join(n["label"] for n in (ns or []) if n["label"])[:300])
+        shot("keypad_not_found")
         return False
     cmd = " ; ".join(f"input tap {pos[d][0]} {pos[d][1]} ; sleep 0.25" for d in code)
     adb("shell", cmd, timeout=40)
