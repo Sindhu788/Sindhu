@@ -84,6 +84,11 @@ jobs:
         run: |
           mkdir -p "$GITHUB_WORKSPACE/out/${{ matrix.label }}"
           { flutter pub get && flutter gen-l10n && flutter build apk --debug --dart-define=SINDHU_ENV=local; } 2>&1 | tee "$GITHUB_WORKSPACE/out/${{ matrix.label }}/build.log"
+      - name: Runner facts (is hardware acceleration there?)
+        shell: bash
+        run: |
+          mkdir -p out/${{ matrix.label }}
+          { echo "nproc=$(nproc)"; free -m | head -2; ls -l /dev/kvm 2>&1; grep -cE 'vmx|svm' /proc/cpuinfo; lscpu | grep -iE 'virtualization|hypervisor|model name'; df -h / | tail -1; } 2>&1 | tee out/${{ matrix.label }}/runner_facts.txt
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -95,6 +100,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@e89f39f1abbbd05b1113a29cf4db69e7540cae5a # v2.37.0
         with:
           api-level: 34
+          emulator-boot-timeout: 900
           arch: x86_64
           target: google_apis
           profile: pixel_6
