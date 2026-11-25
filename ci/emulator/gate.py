@@ -29,7 +29,9 @@ PKG = "com.sindhuintelligent.sindhu"
 ROOT = Path(__file__).resolve().parents[2]
 PIN = "582913"
 PAIR_CODE = "123456"
-SPLASH_LIMIT_S = 5.0
+SPLASH_LIMIT_S = 5.0          # splash end measured INSIDE the app (log line SINDHU_GATE splash_end_ms): this is the real startup limit
+UI_LIMIT_S = 15.0             # screen-read limit: uiautomator on a 2 GB software emulator takes 4 to 7 s per read, so 5 s cannot be judged from the screen
+FIRST_SCREEN_S = 120          # a debug (JIT) build on this emulator needs about 26 s from tap to first frame (run 45716827739): wait generously, report the number
 
 OUT = Path(".")
 LABEL = "run"
@@ -37,7 +39,7 @@ SERVER = None
 RES = {"checks": {}, "numbers": {}, "notes": []}
 REC = {"stop": False, "files": []}
 T0 = time.time()
-DEADLINE_S = 20 * 60          # one leg may never run longer than this: a hanging scenario must still leave its evidence behind
+DEADLINE_S = 24 * 60          # one leg may never run longer than this: a hanging scenario must still leave its evidence behind
 RELAXED = [False]             # set once the cleanup/evidence stage starts so that the deadline cannot cut that off
 
 
@@ -164,6 +166,11 @@ def start_logcat():
 SECRET = re.compile(r"(Bearer\s+\S+|eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-.]+|[A-Fa-f0-9]{32,}|\d{8,10}:[A-Za-z0-9_\-]{30,}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,})")
 
 
+def own_crash_lines(lines):
+    """Crash or ANR of OUR app only. Emulator system apps (gms, Gmail) crash and ANR on their own in this image and are counted separately."""
+    return [l for l in lines if f"Process: {PKG}" in l or f"ANR in {PKG}" in l or ("F/libc" in l and "Fatal signal" in l and "sindhu" in l.lower())]
+
+
 def logcat_summary():
     raw = (OUT / "logcat_raw.txt").read_text(encoding="utf-8", errors="ignore").splitlines()
     keep = [SECRET.sub("[redacted]", l) for l in raw if re.search(r"SINDHU_GATE|FATAL EXCEPTION|AndroidRuntime|ANR in|Displayed " + PKG + r"|ActivityTaskManager.*" + PKG + "|F/libc|E/flutter", l)]
@@ -218,7 +225,7 @@ def set_network(on):
 
 def set_pin_flow(tag):
     """From the first launch screen: choose PIN, confirm it. Returns the time the last digit was tapped (None on failure)."""
-    first = wait_for(lambda ns: has(ns, "Choose a 6-digit PIN"), 25)
+    first = wait_for(lambda ns: has(ns, "Choose a 6-digit PIN"), FIRST_SCREEN_S)
     RES["numbers"][f"{tag}_launch_to_pin_screen_s"] = None if first is None else round(first, 1)
     if first is None:
         return None
@@ -232,7 +239,7 @@ def set_pin_flow(tag):
 
 
 def unlock_flow():
-    if wait_for(lambda ns: has(ns, "Enter your PIN"), 25) is None:
+    if wait_for(lambda ns: has(ns, "Enter your PIN"), FIRST_SCREEN_S) is None:
         return None
     if not type_code(PIN):
         return None
@@ -259,7 +266,7 @@ def scenario_a():
     th = delayed_shots(t_pin, "A2_after_pin")
     s = wait_for(PAIR, 20)
     RES["numbers"]["A_splash_to_pairing_s"] = None if s is None else round(s, 1)
-    check("A2 splash ends and the pairing screen appears (within 5 s after the PIN)", s is not None and s <= SPLASH_LIMIT_S, f"{None if s is None else round(s, 1)} s")
+    check("A2 splash ends and the pairing screen appears (within 15 s on screen after the PIN)", s is not None and s <= UI_LIMIT_S, f"{None if s is None else round(s, 1)} s (screen read; in-app splash is checked in Z)")
     th.join(timeout=15)
     if s is None:
         return
@@ -291,7 +298,7 @@ def scenario_a():
     time.sleep(2)
     shot("A5_back")
     focus = sh("dumpsys window | grep -m1 mCurrentFocus")
-    crashed = bool(re.search(r"FATAL EXCEPTION|ANR in", (OUT / "logcat_raw.txt").read_text(encoding="utf-8", errors="ignore")))
+    crashed = bool(own_crash_lines((OUT / "logcat_raw.txt").read_text(encoding="utf-8", errors="ignore").splitlines()))
     check("A5 back button: no crash (app closes or stays calmly)", not crashed, focus[-90:])
     # kill + restart: PIN, still paired, Home
     t_launch, _ = launch()
@@ -301,7 +308,7 @@ def scenario_a():
         return
     h = wait_for(HOME, 20)
     RES["numbers"]["A_restart_unlock_to_home_s"] = None if h is None else round(h, 1)
-    check("A6 kill and restart: PIN, then Home (still paired, within 5 s)", h is not None and h <= SPLASH_LIMIT_S, f"{None if h is None else round(h, 1)} s")
+    check("A6 kill and restart: PIN, then Home (still paired, within 15 s on screen)", h is not None and h <= UI_LIMIT_S, f"{None if h is None else round(h, 1)} s")
     shot("A6_restart_home")
     # offline: network off + demo server stopped, restart
     set_network(False)
@@ -314,7 +321,7 @@ def scenario_a():
         return
     th = delayed_shots(t_unlock, "A7_offline")
     h = wait_for(HOME, 20)
-    check("A7 offline: Home opens on saved data within 5 s", h is not None and h <= SPLASH_LIMIT_S, f"{None if h is None else round(h, 1)} s")
+    check("A7 offline: Home opens on saved data within 15 s on screen", h is not None and h <= UI_LIMIT_S, f"{None if h is None else round(h, 1)} s")
     b = wait_for(lambda ns: has(ns, "Offline"), 30)
     RES["numbers"]["A_offline_banner_s"] = None if b is None else round(b, 1)
     check("A7b offline message is shown", b is not None, f"{None if b is None else round(b, 1)} s after Home")
@@ -334,7 +341,7 @@ def scenario_b():
     th = delayed_shots(t_pin, "B1_cold_after_pin")
     s = wait_for(PAIR, 40)
     RES["numbers"]["B_splash_to_pairing_s"] = None if s is None else round(s, 1)
-    check("B1 sleeping server: splash ends and pairing appears within 5 s (the 'stuck on splash' case)", s is not None and s <= SPLASH_LIMIT_S,
+    check("B1 sleeping server: splash ends and pairing appears (the 'stuck on splash' case), screen read within 15 s", s is not None and s <= UI_LIMIT_S,
           "never within 40 s: STUCK" if s is None else f"{round(s, 1)} s")
     th.join(timeout=15)
     if s is None:
@@ -401,8 +408,11 @@ def main():
         keep = logcat_summary()
         marks = [l for l in keep if "splash_end_ms" in l]
         RES["numbers"]["splash_end_ms_logged"] = [int(m.group(1)) for l in marks if (m := re.search(r"splash_end_ms=(\d+)", l))]
-        fatal = [l for l in keep if "FATAL EXCEPTION" in l or "ANR in" in l]
-        check("Z no crash or ANR in the log", not fatal, f"{len(fatal)} lines")
+        fatal = own_crash_lines(keep)
+        other = [l for l in keep if ("FATAL EXCEPTION" in l or "ANR in" in l) and PKG not in l]
+        if other:
+            RES["notes"].append(f"{len(other)} crash/ANR lines belong to emulator system apps (gms, Gmail), not to SINDHU, and are not counted")
+        check("Z no crash or ANR of the SINDHU app in the log", not fatal, f"{len(fatal)} lines")
         slow = [x for x in RES["numbers"]["splash_end_ms_logged"] if x > SPLASH_LIMIT_S * 1000]
         if RES["numbers"]["splash_end_ms_logged"]:
             check("Z splash end in the app log is within 5 s", not slow, f"{RES['numbers']['splash_end_ms_logged']} ms")
