@@ -55,7 +55,7 @@ git checkout codex/trading-intelligence      # your normal deploy line (not main
 git merge --no-ff codex/master-run-integration
 ```
 Or merge phase branches one by one in this order: master-run, P1, P2, P3, P4, P6, P8, P10, P9, P7, P11, P13, P12.
-- V6 changes ride on the same integration branch (D dolphin pack, login mark/favicon/CSS, neutral scan, animation sources). Videos are files in `D:\SINDHU_HUB_Videos\Animations`, not in git.
+- V6 changes ride on the same integration branch (D dolphin pack, login mark/favicon/CSS, neutral scan, animation sources). Videos are files in `D:\SINDHU_HUB\13_Videos\Animations`, not in git.
 - Render deploy needed for: P4 (login logo, now the dolphin; also login.css), P6 (Home card), P7 (new pages/API), P8 (web fixes). Nothing else needs a deploy.
 - Migrations: P7 `migrations/2026_11_24_p7_research_wallets.sql` only on a DB copy first via `scripts/p7_apply_dev.py`. Not run anywhere.
 - After merge: regenerate demo fixtures (`python scripts/demo/gen_empty_fixtures.py`).
