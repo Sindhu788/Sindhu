@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../core/errors.dart';
+import '../../core/startup.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
@@ -63,6 +64,7 @@ class _PairingState extends ConsumerState<PairingScreen> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final prefs = ref.watch(prefsStateProvider.notifier);
+    final server = ref.watch(serverStatusProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l.pairTitle), actions: [
         TextButton(
@@ -91,6 +93,22 @@ class _PairingState extends ConsumerState<PairingScreen> {
               : ListView(key: const ValueKey('form'), padding: const EdgeInsets.all(Tok.s16), children: [
                   Text(l.pairHelp),
                   gap(Tok.s16),
+                  // P5-CI: calm note while the free server wakes up or is not reachable (the app itself is already usable)
+                  if (server == ServerState.waking || server == ServerState.offline) ...[
+                    Container(
+                      key: const Key('serverNote'),
+                      padding: const EdgeInsets.all(Tok.s12),
+                      decoration: BoxDecoration(color: Tok.surfaceHighOf(context), borderRadius: BorderRadius.circular(10)),
+                      child: Row(children: [
+                        Icon(server == ServerState.waking ? Icons.hourglass_empty : Icons.cloud_off, color: Tok.mutedOf(context)),
+                        const SizedBox(width: Tok.s12),
+                        Expanded(child: Text(server == ServerState.waking ? '${l.waking} ${l.wakingHelp}' : l.errNetwork)),
+                        if (server == ServerState.offline)
+                          TextButton(onPressed: () => ref.read(serverStatusProvider.notifier).retry(), child: Text(l.retry)),
+                      ]),
+                    ),
+                    gap(),
+                  ],
                   Semantics(
                     label: '${l.pairTitle}: ${_code.length} / 6',
                     child: Row(

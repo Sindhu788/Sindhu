@@ -36,7 +36,7 @@ class UpdateCheck {
   Future<AppVersionInfo?> check({bool force = false}) async {
     if (!force && !due()) return cached();
     try {
-      final d = (await api.get('/app_version', auth: false)).data;
+      final d = (await api.get('/app_version', auth: false, timeout: const Duration(seconds: 8))).data;
       final info = AppVersionInfo.fromJson(d);
       await prefs.setString('update_json', jsonEncode(info.toJson()));
       await prefs.setString('update_checked_at', _clock().toIso8601String());

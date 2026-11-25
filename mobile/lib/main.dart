@@ -10,6 +10,7 @@ import 'app/providers.dart';
 import 'app/router.dart';
 import 'core/cache.dart';
 import 'core/crash.dart';
+import 'core/startup.dart';
 import 'data/grand.dart';
 import 'core/theme.dart';
 import 'features/lock/lock_screen.dart';
@@ -17,7 +18,10 @@ import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final cache = await HiveApiCache.open((await getApplicationSupportDirectory()).path);
+  // P5-CI: nothing before the first frame may wait forever. A cache that does not open in 3 s is replaced by a memory cache
+  // for this run (the app still starts; offline data is simply empty until the next start).
+  final ApiCache cache = await withDeadline<ApiCache>(
+      () async => HiveApiCache.open((await getApplicationSupportDirectory()).path), const Duration(seconds: 3), MemoryApiCache());
   final prefs = await SharedPreferences.getInstance();
   runApp(ProviderScope(
     overrides: [cacheProvider.overrideWithValue(cache), prefsProvider.overrideWithValue(prefs)],
@@ -54,7 +58,10 @@ class _SindhuAppState extends ConsumerState<SindhuApp> {
     };
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final router = ref.read(routerProvider);
-      router.routerDelegate.addListener(() => reporter.screen = router.routerDelegate.currentConfiguration.uri.path);
+      router.routerDelegate.addListener(() {
+        reporter.screen = router.routerDelegate.currentConfiguration.uri.path;
+        if (kDebugMode) debugPrint('SINDHU_GATE route=${reporter.screen}'); // debug builds only: read by the CI emulator gate
+      });
     });
   }
 

@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/api.dart';
 import '../core/cache.dart';
 import '../core/control.dart';
+import '../core/startup.dart';
 import '../core/update_check.dart';
 import '../data/models.dart';
 import '../data/repository.dart';
@@ -23,6 +24,8 @@ final apiProvider = Provider<Api>((ref) {
   api.onUnpaired = () => ref.read(unpairedTickProvider.notifier).state++;
   return api;
 });
+/// Background server ping started by the splash (P5-CI); the pairing screen shows a calm "server waking up / offline" line from it.
+final serverStatusProvider = StateNotifierProvider<ServerStatus, ServerState>((ref) => ServerStatus(ref.watch(apiProvider)));
 final repoProvider = Provider<Repo>((ref) => Repo(ref.watch(apiProvider)));
 
 // ------------------------------------------------------------------ app-only preferences (remembered on the phone)

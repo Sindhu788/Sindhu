@@ -55,7 +55,7 @@ class CrashReporter {
       final key = '${body['kind']}|${body['message']}|${body['screen']}';
       if (_sent.contains(key) || _sent.length >= maxPerRun) return;
       _sent.add(key);
-      await api.post('/crash', body).timeout(const Duration(seconds: 20));
+      await api.post('/crash', body).timeout(const Duration(seconds: 8));
     } catch (_) {
       // a crash report must never cause a second crash
     }

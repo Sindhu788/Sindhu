@@ -135,7 +135,8 @@ class LockController extends StateNotifier<LockState> {
 
   Future<void> load() async {
     try {
-      final hash = await store.read('hash');
+      // P5-CI: if the phone's secure storage does not answer within 3 s, treat it as unreadable (same safe path as an error below)
+      final hash = await store.read('hash').timeout(const Duration(seconds: 3));
       final f = int.tryParse(await store.read('failures') ?? '') ?? 0;
       final until = DateTime.tryParse(await store.read('lockout_until') ?? '');
       final bioOn = await store.read('biometric') == '1';

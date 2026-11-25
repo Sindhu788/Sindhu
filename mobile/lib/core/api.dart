@@ -46,7 +46,13 @@ class AuthInterceptor extends Interceptor {
   Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
     final o = options, h = handler;
     if (o.extra['auth'] != false) {
-      final a = await tokens.access();
+      // P5-CI: a phone whose secure storage does not answer must not freeze every request (2 s, then the request goes without a token)
+      String? a;
+      try {
+        a = await tokens.access().timeout(const Duration(seconds: 2));
+      } catch (_) {
+        a = null;
+      }
       if (a != null) o.headers['Authorization'] = 'Bearer $a';
     }
     h.next(o);
@@ -68,7 +74,7 @@ class RetryInterceptor extends Interceptor {
     final e = err, h = handler;
     final o = e.requestOptions;
     final n = (o.extra['retry'] as int?) ?? 0;
-    if (o.method == 'GET' && n < retries && (e.response == null || _retryableStatus(e.response?.statusCode))) {
+    if (o.extra['noRetry'] != true && o.method == 'GET' && n < retries && (e.response == null || _retryableStatus(e.response?.statusCode))) {
       await sleep(Duration(seconds: 1 << n));
       o.extra['retry'] = n + 1;
       try {
@@ -85,7 +91,7 @@ class RetryInterceptor extends Interceptor {
     final r = response, h = handler;
     final o = r.requestOptions;
     final n = (o.extra['retry'] as int?) ?? 0;
-    if (o.method == 'GET' && n < retries && _retryableStatus(r.statusCode)) {
+    if (o.extra['noRetry'] != true && o.method == 'GET' && n < retries && _retryableStatus(r.statusCode)) {
       await sleep(Duration(seconds: 1 << n));
       o.extra['retry'] = n + 1;
       try {
@@ -120,7 +126,8 @@ class Api {
       : _dio = dio ??
             Dio(BaseOptions(
               baseUrl: AppConfig.baseUrl + AppConfig.apiPrefix,
-              connectTimeout: const Duration(seconds: 20),
+              connectTimeout: const Duration(seconds: 8),
+              sendTimeout: const Duration(seconds: 20),
               receiveTimeout: const Duration(seconds: 45),
               validateStatus: (_) => true,
               responseType: ResponseType.plain,
@@ -133,10 +140,23 @@ class Api {
   void Function()? onUnpaired;
   Future<bool>? _refreshing;
 
-  Future<Response<dynamic>> _send(String method, String path, {Object? body, bool auth = true, Map<String, String>? headers}) async {
+  /// [timeout] (startup calls: 8 s) caps the whole request, connect + answer; [retry] false switches the automatic retries off.
+  Future<Response<dynamic>> _send(String method, String path,
+      {Object? body, bool auth = true, Map<String, String>? headers, Duration? timeout, bool retry = true}) async {
     try {
-      return await _dio.request<dynamic>(path, data: body, options: Options(method: method, headers: headers, extra: {'auth': auth}));
+      final call = _dio.request<dynamic>(path,
+          data: body,
+          options: Options(
+            method: method,
+            headers: headers,
+            extra: {'auth': auth, if (!retry) 'noRetry': true},
+            sendTimeout: timeout,
+            receiveTimeout: timeout,
+          ));
+      return await (timeout == null ? call : call.timeout(timeout));
     } on DioException {
+      throw const AppError(ErrorKind.network, 0);
+    } on TimeoutException {
       throw const AppError(ErrorKind.network, 0);
     }
   }
@@ -165,14 +185,15 @@ class Api {
       Loaded((await decodeJson(c.body))['data'] as Map<String, dynamic>, c.fetchedAt, fromCache: true, offline: offline);
 
   /// GET with offline cache. Returns fresh data, a 304-confirmed cached copy, or (when offline) the cached copy marked offline.
-  Future<Loaded<Map<String, dynamic>>> get(String path, {bool auth = true}) async {
+  Future<Loaded<Map<String, dynamic>>> get(String path, {bool auth = true, Duration? timeout}) async {
     final cached = cache.get(path);
     Response<dynamic> r;
     try {
-      r = await _send('GET', path, auth: auth, headers: cached?.etag != null ? {'If-None-Match': cached!.etag!} : null);
+      r = await _send('GET', path,
+          auth: auth, headers: cached?.etag != null ? {'If-None-Match': cached!.etag!} : null, timeout: timeout, retry: timeout == null);
       if (r.statusCode == 401 && auth) {
         if (await _refreshOnce()) {
-          r = await _send('GET', path, auth: auth);
+          r = await _send('GET', path, auth: auth, timeout: timeout, retry: timeout == null);
         } else {
           onUnpaired?.call();
           throw const AppError(ErrorKind.auth, 401);
@@ -209,7 +230,21 @@ class Api {
     throw err;
   }
 
-  Future<Map<String, dynamic>> meta() async => (await get('/meta', auth: false)).data;
+  Future<Map<String, dynamic>> meta({Duration? timeout}) async => (await get('/meta', auth: false, timeout: timeout)).data;
+
+  /// Startup ping (P5-CI): one try at /meta that skips the offline cache, at most [timeout]. Throws a retryable [AppError] when the
+  /// server does not answer (Render cold start gives 502/503 or no answer); any other answer means the server is up.
+  Future<Map<String, dynamic>> ping({Duration timeout = const Duration(seconds: 8)}) async {
+    final r = await _send('GET', '/meta', auth: false, timeout: timeout, retry: false);
+    final code = r.statusCode ?? 0;
+    if (code == 0 || code >= 500) throw AppError.fromStatus(code, null);
+    try {
+      final j = _decode((r.data as String?) ?? '');
+      return (j['data'] as Map<String, dynamic>?) ?? <String, dynamic>{};
+    } catch (_) {
+      return <String, dynamic>{};
+    }
+  }
 
   /// POST (owner controls). Never cached, never retried automatically (an Idempotency-Key protects a manual retry).
   Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body, {Map<String, String>? headers}) async {

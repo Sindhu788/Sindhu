@@ -89,7 +89,7 @@ class Flags extends StateNotifier<Map<String, bool>> {
 
   Future<void> refresh() async {
     try {
-      final r = await _api.get('/flags');
+      final r = await _api.get('/flags', timeout: const Duration(seconds: 8));
       final f = (r.data['flags'] as Map?) ?? const {};
       final next = {...state};
       for (final e in f.entries) {
