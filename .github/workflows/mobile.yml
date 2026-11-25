@@ -115,6 +115,15 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -dns-server 127.0.0.1
           script: python3 gate/ci/emulator/gate.py --apk src/mobile/build/app/outputs/flutter-apk/app-debug.apk --label ${{ matrix.label }} --out out/${{ matrix.label }} --expect ${{ matrix.expect }}
+      - name: Emulator started by hand for 75 s with its own log (only when the action step failed)
+        if: always() && steps.emu.outcome == 'failure'
+        shell: bash
+        run: |
+          mkdir -p out/${{ matrix.label }}
+          E="$ANDROID_HOME/emulator/emulator"
+          { "$E" -accel-check; "$E" -list-avds; } > out/${{ matrix.label }}/emulator_check.txt 2>&1 || true
+          timeout 75 "$E" -avd test -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -dns-server 127.0.0.1 -verbose -show-kernel > out/${{ matrix.label }}/emulator_verbose.log 2>&1 || true
+          tail -c 20000 out/${{ matrix.label }}/emulator_verbose.log > out/${{ matrix.label }}/emulator_verbose_tail.log; rm -f out/${{ matrix.label }}/emulator_verbose.log
       - name: What the runner looked like after the emulator step
         if: always()
         shell: bash
