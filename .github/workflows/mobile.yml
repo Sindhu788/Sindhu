@@ -84,6 +84,12 @@ jobs:
         run: |
           mkdir -p "$GITHUB_WORKSPACE/out/${{ matrix.label }}"
           { flutter pub get && flutter gen-l10n && flutter build apk --debug --dart-define=SINDHU_ENV=local; } 2>&1 | tee "$GITHUB_WORKSPACE/out/${{ matrix.label }}/build.log"
+      - name: Free memory for the emulator (the build leaves Gradle and Dart daemons holding about 4 GB of the 7.9 GB)
+        shell: bash
+        run: |
+          (cd src/mobile/android && ./gradlew --stop) > /dev/null 2>&1 || true
+          pkill -f GradleDaemon || true; pkill -f kotlin-daemon || true; pkill -f dart || true
+          sleep 3; free -m | head -2
       - name: Runner facts (is hardware acceleration there?)
         shell: bash
         run: |
@@ -101,12 +107,20 @@ jobs:
         with:
           api-level: 34
           emulator-boot-timeout: 900
+          ram-size: 2048M
+          heap-size: 512M
           arch: x86_64
           target: google_apis
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -dns-server 127.0.0.1
           script: python3 gate/ci/emulator/gate.py --apk src/mobile/build/app/outputs/flutter-apk/app-debug.apk --label ${{ matrix.label }} --out out/${{ matrix.label }} --expect ${{ matrix.expect }}
+      - name: What the runner looked like after the emulator step
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p out/${{ matrix.label }}
+          { echo "== free"; free -m | head -2; echo "== biggest processes"; ps aux --sort=-rss | head -6 | cut -c1-150; echo "== oom/kill lines"; (sudo dmesg 2>/dev/null | grep -iE 'oom|killed process' | tail -5) || true; echo "== adb devices"; adb devices 2>&1 | head -4; echo "== avd dir"; ls ~/.android/avd 2>&1 | head; echo "== emulator logs"; ls ~/.android 2>&1 | head; } > out/${{ matrix.label }}/post_emulator.txt 2>&1
       - name: Contact sheet and summary
         if: always()
         run: |
