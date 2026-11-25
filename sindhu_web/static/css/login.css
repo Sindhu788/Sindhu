@@ -29,7 +29,7 @@ body.sx {
 .sx-brand { display: inline-flex; align-items: center; gap: 12px; font: 700 24px/1 var(--sx-font); letter-spacing: .26em; color: #dff6ff; text-shadow: 0 0 14px rgba(60, 200, 255, .5); }
 .sx-mark { width: 34px; height: 34px; flex: none; display: block; }
 .sx-mark-lg { width: 60px; height: 60px; margin: 0 0 14px; }
-.sx-open { pointer-events: auto; min-height: 42px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(60, 200, 255, .6);
+.sx-open { pointer-events: auto; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(60, 200, 255, .6);
   background: rgba(0, 71, 179, .2); color: var(--sx-ice); font: 600 14px/1 var(--sx-font); letter-spacing: .04em; cursor: pointer;
   box-shadow: 0 0 20px rgba(60, 200, 255, .24), inset 0 0 14px rgba(60, 200, 255, .1);
   transition: background .2s, box-shadow .2s, opacity .3s, visibility 0s; }
@@ -50,7 +50,7 @@ body.sx {
 html:not([data-js]) .sx-panel { transform: none; visibility: visible; }   /* no JS: the form simply shows */
 html:not([data-js]) .sx-open, html:not([data-js]) .sx-x { display: none; }
 .sx-panel-in { width: 100%; }
-.sx-x { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid transparent;
+.sx-x { position: absolute; top: 14px; right: 14px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid transparent;
   background: transparent; color: var(--sx-text-2); font: 300 26px/1 var(--sx-font); cursor: pointer; }
 .sx-x:hover { color: var(--sx-text); border-color: var(--sx-line); }
 
@@ -58,12 +58,12 @@ html:not([data-js]) .sx-open, html:not([data-js]) .sx-x { display: none; }
 .sx-panel h1, .sx-card h1 { margin: 0 0 24px; font-weight: 300; font-size: 30px; letter-spacing: .01em; }
 .sx-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
 .sx-field label { font-size: 13px; color: var(--sx-text-2); }
-.sx-field input { width: 100%; min-height: 46px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(160, 200, 225, .26);
+.sx-field input { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(160, 200, 225, .26);
   background: var(--sx-field); color: var(--sx-text); font: 400 15px/1 var(--sx-font); outline: none; transition: border-color .15s, box-shadow .15s; }
 .sx-field input:focus { border-color: var(--sx-edge); box-shadow: 0 0 0 3px rgba(60, 200, 255, .2); }
 .sx-pw { position: relative; }
 .sx-pw input { padding-right: 72px; }
-.sx-reveal { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); min-height: 38px; min-width: 60px; padding: 0 10px;
+.sx-reveal { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); min-height: 44px; min-width: 64px; padding: 0 12px;
   border: 0; border-radius: 8px; background: transparent; color: var(--sx-cyan); font: 500 13px/1 var(--sx-font); cursor: pointer; }
 .sx-reveal:hover { background: rgba(111, 227, 255, .08); }
 .sx-caps { font-size: 12px; color: var(--sx-amber); }
@@ -74,7 +74,7 @@ html:not([data-js]) .sx-open, html:not([data-js]) .sx-x { display: none; }
   box-shadow: 0 0 26px rgba(0, 168, 255, .32); transition: filter .15s, box-shadow .15s; }
 .sx-submit:hover { filter: brightness(1.08); box-shadow: 0 0 34px rgba(0, 168, 255, .5); }
 .sx-submit:disabled { opacity: .7; cursor: progress; }
-.sx-lost { display: block; margin: 14px auto 0; min-height: 40px; padding: 0 10px; border: 0; background: transparent; color: var(--sx-cyan);
+.sx-lost { display: block; margin: 14px auto 0; min-height: 48px; padding: 0 10px; border: 0; background: transparent; color: var(--sx-cyan);
   font: 500 13px/1 var(--sx-font); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(111, 227, 255, .4); }
 .sx-lost:hover { color: var(--sx-ice); }
 .sx-note { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--sx-line); background: rgba(0, 71, 179, .14);

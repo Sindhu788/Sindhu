@@ -72,8 +72,9 @@
       "note": "see evidence/P14"
     },
     "P15": {
-      "status": "pending_last",
-      "branch": "codex/master-run-integration"
+      "status": "done_partial",
+      "branch": "codex/master-run-integration",
+      "note": "V6 full suite 4095 passed / 0 failed; FINAL_REPORT updated 25 Nov"
     },
     "P16": {
       "status": "blocked",
@@ -83,7 +84,7 @@
     "P17": {
       "status": "partial",
       "name": "Neutral audit + UX review",
-      "note": "Part A done for web pre-login surfaces (scan clean, login logo swapped); APK/PDF/OCR UNVERIFIED; Part B UX review not done"
+      "note": "Part A done for web pre-login surfaces + cover text; Part B login page only (touch targets 48px); APK/OCR/app/signed-in UX not done"
     },
     "P18": {
       "status": "done_with_gaps",

@@ -4,9 +4,12 @@ Paper trading research only. No advice, no income claim. Nothing in this report 
 Statuses are honest: DONE / PARTIAL / BLOCKED / SKIPPED. UNVERIFIED means there is no proof.
 
 ## 1. Short version (Hinglish)
-- **Kya bana:** logo + login page, Home par "kyun idle" card, research wallets + Lab bina fee, reliability tests, owner guide, 14 naye research idea ka test, kitab (283 page), 3 Reels, long video, YouTube-watch tool, Ops Telegram notifier.
-- **Kya fail hua / nahi hua:** research mein 14 mein se **0 pass**. Android app (P5): code tayyar, build GitHub Actions par (tag push aapko karna hai; laptop par Flutter ko security policy block karti hai). P14 optional features skip.
-- **Aapko kya karna hai:** `docs/OWNER_TODO.md` ke upar wali priority list; merge aur deploy sirf aap karenge.
+PROGRESS: 68% (V6 weights; plan grew when V6 added P16/P17/P18 and reopened P4/P5). Run COMPLETE nahi hai: do cheezein aapke haath par ruki hain.
+- **Kya bana:** naya neutral logo (D dolphin, aapka choice, koi letter nahi), login par naya logo + bade touch targets, neutral scan tool (web pre-login + cover text clean), do animations (owner + friends, 206 s each), V5 ka sab kaam (Home card, research wallets + Lab, reliability, owner guide, 14 research ideas ka test, kitab, 3 Reels, YouTube-watch tool, notifier).
+- **Kya fail hua / nahi hua:** research: 14 mein se **0 pass**. P16 virtual phone BLOCKED (BIOS virtualization off). P5 Android APK abhi bana nahi (P16 gate + toolchain/tag push baaki). P17 UX review sirf login page ka. Telegram laptop se pahunch nahi raha (outbox mode).
+- **Test numbers:** poori suite 4095 passed, 4 skipped, 0 failed (V5: 4080).
+- **Aapko kya karna hai (order mein):** (1) Ops bot token revoke karke naya `.env.master` mein; (2) BIOS mein VT-x/AMD-V + Windows Hypervisor Platform on; (3) dono animations dekhna (voice/speed); (4) logo ka trademark search; (5) `docs/OWNER_TODO.md` ki baaki list; merge aur deploy sirf aap.
+- **Agla step:** virtualization on hote hi P16 rig, phir P5 build + emulator gate, phir P17 ka baaki hissa.
 
 ## 2. Phases
 | Phase | Status | Branch / commit | Evidence | Owner action |
@@ -28,7 +31,7 @@ Statuses are honest: DONE / PARTIAL / BLOCKED / SKIPPED. UNVERIFIED means there 
 | P14 optional features | SKIPPED (reasons in evidence) | none | `evidence/P14/P14_SUMMARY.md` | optional |
 | P15 integration | see section 3 | `codex/master-run-integration` | `evidence/P15/` | merge/deploy yourself |
 | P16 mobile test rig | **BLOCKED on owner**: CPU virtualization off / WHPX unreadable, 22 GB free on D:, no Java/adb/Flutter; nothing installed | `codex/master-run-integration` 25ad637 | `evidence/P16/PREFLIGHT.md` | BIOS VT-x/AMD-V + Windows Hypervisor Platform |
-| P17 neutral audit + UX | PARTIAL: lexicon (60 words EN + Hinglish), `scripts/neutral_scan.py`, 7 tests; web pre-login surfaces and cover PDF text clean; login logo/favicon now dolphin; APK, OCR and UX review not done | `codex/master-run-integration` 25ad637 | `evidence/P17/neutral_scan_surfaces.json` | none yet |
+| P17 neutral audit + UX | PARTIAL: lexicon (60 words EN + Hinglish), `scripts/neutral_scan.py`, 7 tests; web pre-login surfaces and cover PDF text clean; login logo/favicon now dolphin; UX review of the login page only (touch targets raised to 48 px, `docs/UX_REVIEW.md`); APK, OCR, signed-in pages, app NOT done | `codex/master-run-integration` 25ad637 | `evidence/P17/neutral_scan_surfaces.json` | none yet |
 | P18 two animations | DONE WITH GAPS: owner + friends MP4 (1920x1080, 30 fps, 206 s each, duration diff 0.0 s), friends lexicon hits none; shorter than 6-8 min target; OCR, audio transcript, human watch UNVERIFIED | `codex/master-run-integration` f29d7b4, 12feb16 | `evidence/P18/qc.md`, `docs/video/ANIMATION_STORYBOARD.md` | watch both once; share only friends |
 
 ## 3. Integration and regression (P15)
@@ -52,9 +55,25 @@ git checkout codex/trading-intelligence      # your normal deploy line (not main
 git merge --no-ff codex/master-run-integration
 ```
 Or merge phase branches one by one in this order: master-run, P1, P2, P3, P4, P6, P8, P10, P9, P7, P11, P13, P12.
-- Render deploy needed for: P4 (login logo), P6 (Home card), P7 (new pages/API), P8 (web fixes). Nothing else needs a deploy.
+- V6 changes ride on the same integration branch (D dolphin pack, login mark/favicon/CSS, neutral scan, animation sources). Videos are files in `D:\SINDHU_HUB_Videos\Animations`, not in git.
+- Render deploy needed for: P4 (login logo, now the dolphin; also login.css), P6 (Home card), P7 (new pages/API), P8 (web fixes). Nothing else needs a deploy.
 - Migrations: P7 `migrations/2026_11_24_p7_research_wallets.sql` only on a DB copy first via `scripts/p7_apply_dev.py`. Not run anywhere.
 - After merge: regenerate demo fixtures (`python scripts/demo/gen_empty_fixtures.py`).
 
 ## 6. Time
 Per-phase wall time was not tracked with a clock; only git commit times exist (mixed time zones): UNVERIFIED. The run ran on 24 Nov 2026 across several hours, with the P9 main stage alone taking about 2 hours (7471 s).
+
+## 7. Skills used (V6 2.5)
+No installed skill fit the work in this V6 session, so nothing was invoked: logo marks are hand-built SVG by code (no design skill for logos), animations use Python Playwright + FFmpeg (the Remotion skills were not used: Application Control blocks Node from starting browsers), the UX check used the built-in browser directly. The installed list is in `docs/MASTER_RUN/skills.json`.
+
+## 8. Completion check against V6 section 7
+| Criterion | State |
+|---|---|
+| every phase has a status with evidence | yes (this file) |
+| no hard rule broken | none known: no main touch, no force-push, nothing deleted (v5 logo assets copied), no deploy |
+| MAIN_WALLET / S-A-vt unchanged | repo-level: no code/config change; database hashes not re-read (no production access by design): UNVERIFIED |
+| no secret in git or outgoing message | `git grep` for the Ops token prefix found nothing; the token value was moved to `.env.master` and scrubbed from every copy found on D: and Downloads. One slip: a prefix of the token was typed into a local grep command (not committed, not sent) |
+| neutral scan clean | web pre-login surfaces and cover PDF text: yes; APK and image text: not scanned (UNVERIFIED) |
+| final APK passed the emulator gate | NO: no APK built, P16 blocked |
+| both animations verified | automatic QC pass; OCR, audio transcript and a human watch UNVERIFIED |
+Result: PARTIAL run, honestly reported.
