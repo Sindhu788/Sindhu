@@ -346,6 +346,20 @@ def main():
     a = ap.parse_args()
     OUT, LABEL = Path(a.out), a.label
     OUT.mkdir(parents=True, exist_ok=True)
+
+    class _Tee:
+        def __init__(self, f, o):
+            self.f, self.o = f, o
+
+        def write(self, x):
+            self.o.write(x)
+            self.f.write(x)
+            self.f.flush()
+
+        def flush(self):
+            self.o.flush()
+
+    sys.stdout = _Tee(open(OUT / "gate_stdout.log", "a", encoding="utf-8"), sys.stdout)
     RES["label"], RES["expect"] = LABEL, a.expect
     adb("wait-for-device")
     for k, v in (("window_animation_scale", "0"), ("transition_animation_scale", "0"), ("animator_duration_scale", "0")):
