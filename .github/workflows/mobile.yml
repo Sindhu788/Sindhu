@@ -32,8 +32,15 @@ jobs:
         with: { channel: stable, flutter-version: 3.50.0, cache: true }
       - run: flutter pub get
       - run: flutter gen-l10n
-      - run: flutter analyze --no-fatal-infos
-      - run: flutter test --exclude-tags golden --reporter expanded
+      - name: Analyze (log kept)
+        shell: bash
+        run: mkdir -p "$GITHUB_WORKSPACE/logs" && flutter analyze --no-fatal-infos 2>&1 | tee "$GITHUB_WORKSPACE/logs/analyze.log"
+      - name: Unit and widget tests (log kept)
+        shell: bash
+        run: flutter test --exclude-tags golden --reporter expanded 2>&1 | tee "$GITHUB_WORKSPACE/logs/test.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with: { name: check-logs, path: logs/, retention-days: 14, if-no-files-found: warn }
       - name: Golden images (generated on this Linux runner, kept as an artifact)
         run: flutter test --tags golden --update-goldens
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -101,6 +108,29 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with: { name: "emulator-gate-${{ matrix.label }}", path: "out/${{ matrix.label }}", retention-days: 14, if-no-files-found: warn }
+
+  # Branch runs only: copies the gate results (not the videos) to the branch codex/master-run-P5-ci-evidence so the owner's laptop can
+  # read them with plain git (no API token needed). Uses the run's own GITHUB_TOKEN; never touches the app or any other branch.
+  publish-evidence:
+    if: always() && github.ref_type == 'branch' && github.ref_name == 'codex/master-run-P5-ci'
+    needs: [check, emulator-gate]
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { path: ev, pattern: "{emulator-gate-*,check-logs}" }
+      - name: Commit the evidence (no videos) to the evidence branch
+        run: |
+          mkdir -p evidence && cp -r ev/. evidence/ 2>/dev/null || true
+          find evidence -name '*.mp4' -delete
+          printf '{"check":"%s","emulator_gate":"%s","sha":"%s","run":"%s/%s/actions/runs/%s"}\n' "${{ needs.check.result }}" "${{ needs.emulator-gate.result }}" "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > evidence/status.json
+          git config user.name "sindhu-ci"; git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan evidence-tmp
+          git rm -rf -q --cached .
+          git add -f evidence
+          git commit -q -m "emulator gate evidence for $GITHUB_SHA (run $GITHUB_RUN_ID)"
+          git push --force origin HEAD:refs/heads/codex/master-run-P5-ci-evidence
 
   release:
     if: startsWith(github.ref, 'refs/tags/mobile-v')
