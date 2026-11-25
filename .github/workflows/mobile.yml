@@ -90,6 +90,9 @@ jobs:
           (cd src/mobile/android && ./gradlew --stop) > /dev/null 2>&1 || true
           pkill -f GradleDaemon || true; pkill -f kotlin-daemon || true; pkill -f dart || true
           sleep 3; free -m | head -2
+          # the emulator wants about 7 GB for its userdata partition and failed with 'Not enough space' in run 45701414015: give disk back
+          rm -rf src/mobile/build/app/intermediates src/mobile/build/app/tmp ~/.gradle/caches/build-cache-1 ~/.gradle/caches/transforms-* ~/.gradle/daemon || true
+          df -h / | tail -1
       - name: Runner facts (is hardware acceleration there?)
         shell: bash
         run: |
@@ -109,6 +112,7 @@ jobs:
           emulator-boot-timeout: 900
           ram-size: 2048M
           heap-size: 512M
+          disk-size: 3072M
           arch: x86_64
           target: google_apis
           profile: pixel_6
