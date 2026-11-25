@@ -101,11 +101,28 @@ def has(ns, *needles):
     return all(s.lower() in blob for s in needles)
 
 
+def dismiss_system_dialog(ns):
+    """A system app (SystemUI, gms) that does not answer in time makes Android draw a 'isn't responding' box over everything, and uiautomator then sees only that box.
+    It is not SINDHU: press Wait and carry on (run 45719695144 lost its whole after leg to one of these)."""
+    if has(ns, "isn't responding") or has(ns, "keeps stopping") or has(ns, "has stopped"):
+        for n in ns:
+            if n["label"].strip().lower() in ("wait", "ok", "close app"):
+                if n["label"].strip().lower() == "close app":
+                    continue
+                adb("shell", "input", "tap", str(n["cx"]), str(n["cy"]))
+                if not any("dismissed with Wait" in x for x in RES["notes"]):
+                    RES["notes"].append("a system 'not responding' box was dismissed with Wait (emulator system app, not SINDHU)")
+                return True
+    return False
+
+
 def wait_for(pred, timeout, every=0.3):
     """Seconds until pred(nodes) is true, or None."""
     t0 = time.time()
     while time.time() - t0 < timeout:
         ns = nodes()
+        if ns is not None and dismiss_system_dialog(ns):
+            continue
         if ns is not None and pred(ns):
             return time.time() - t0
         time.sleep(every)
@@ -228,6 +245,7 @@ def set_pin_flow(tag):
     first = wait_for(lambda ns: has(ns, "Choose a 6-digit PIN"), FIRST_SCREEN_S)
     RES["numbers"][f"{tag}_launch_to_pin_screen_s"] = None if first is None else round(first, 1)
     if first is None:
+        shot(f"{tag}_first_screen_timeout")
         return None
     if not type_code(PIN):
         return None
@@ -381,6 +399,8 @@ def main():
     for k, v in (("window_animation_scale", "0"), ("transition_animation_scale", "0"), ("animator_duration_scale", "0")):
         adb("shell", "settings", "put", "global", k, v)
     adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "0")
+    adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
+    time.sleep(20)  # let the freshly booted system settle: its own first-boot work is what made SystemUI and gms stop answering
     print(sh("getprop ro.build.version.sdk"), sh("getprop ro.product.cpu.abi"), flush=True)
     RES["android_sdk"] = sh("getprop ro.build.version.sdk")
     inst = adb("install", "-r", "-t", a.apk, timeout=180)
