@@ -67,7 +67,12 @@ class _Cover extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final st = ref.watch(lockProvider);
-    if (!st.ready) return ColoredBox(color: Theme.of(context).scaffoldBackgroundColor);
+    // Still reading the phone's secure storage: the app stays covered, with the logo so a slow phone does not look frozen on an empty page.
+    if (!st.ready) {
+      return ColoredBox(
+          color: Theme.of(context).scaffoldBackgroundColor,
+          child: Center(child: Image.asset('assets/brand/splash.png', width: 150, height: 150, semanticLabel: 'SINDHU')));
+    }
     return st.hasPin ? const LockScreen() : const SetPinScreen();
   }
 }

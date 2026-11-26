@@ -123,20 +123,22 @@ class LockState {
 enum UnlockResult { ok, wrong, lockedOut, noPin }
 
 class LockController extends StateNotifier<LockState> {
-  LockController(this.store, this.bio, {DateTime Function()? clock})
+  LockController(this.store, this.bio, {DateTime Function()? clock, this.readLimit = const Duration(seconds: 20)})
       : _clock = clock ?? (() => DateTime.now().toUtc()),
         super(const LockState());
   final LockStore store;
   final Biometric bio;
   final DateTime Function() _clock;
+  final Duration readLimit;
   DateTime? _backgroundAt;
 
   DateTime get now => _clock();
 
   Future<void> load() async {
     try {
-      // P5-CI: if the phone's secure storage does not answer within 3 s, treat it as unreadable (same safe path as an error below)
-      final hash = await store.read('hash').timeout(const Duration(seconds: 3));
+      // A slow store is not an empty store: a cold keystore can need several seconds. Wait for the real answer (up to [readLimit]) while the
+      // app stays covered. Giving up after 3 s asked a phone that had a PIN to choose a new one on every restart (CI gate run 45740559377).
+      final hash = await store.read('hash').timeout(readLimit);
       final f = int.tryParse(await store.read('failures') ?? '') ?? 0;
       final until = DateTime.tryParse(await store.read('lockout_until') ?? '');
       final bioOn = await store.read('biometric') == '1';
@@ -158,6 +160,19 @@ class LockController extends StateNotifier<LockState> {
 
   Future<void> setPin(String pin) async {
     if (!validPin(pin)) throw ArgumentError('PIN must be 6 digits');
+    if (!state.hasPin) {
+      // Never overwrite a PIN that is there but could not be read in time: ask for that PIN instead.
+      String? old;
+      try {
+        old = await store.read('hash').timeout(readLimit);
+      } catch (_) {
+        old = null; // unreadable storage: the owner may set a new PIN
+      }
+      if (old != null) {
+        state = state.copy(ready: true, hasPin: true, locked: true);
+        return;
+      }
+    }
     final salt = newSalt();
     await store.write('salt', salt);
     await store.write('hash', hashPin(pin, salt));

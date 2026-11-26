@@ -13,6 +13,17 @@ class _HangingTokens extends FakeTokens {
   Future<String?> access() => Completer<String?>().future;
 }
 
+/// A phone whose secure storage answers, but late. It already holds a PIN.
+class _SlowLockStore implements LockStore {
+  final Map<String, String> data = {'hash': 'stored-hash', 'salt': 's'};
+  @override
+  Future<String?> read(String k) => Future<String?>.delayed(const Duration(milliseconds: 60), () => data[k]);
+  @override
+  Future<void> write(String k, String v) async => data[k] = v;
+  @override
+  Future<void> delete(String k) async => data.remove(k);
+}
+
 class _HangingLockStore implements LockStore {
   @override
   Future<String?> read(String k) => Completer<String?>().future;
@@ -116,8 +127,24 @@ void main() {
     });
   });
 
-  test('app lock: secure storage that never answers leaves the lock "ready" after 3 s instead of blank forever', () async {
-    final c = LockController(_HangingLockStore(), FakeBiometric());
+  test('app lock: a slow store that holds a PIN asks for that PIN, not for a new one, and is never overwritten', () async {
+    final store = _SlowLockStore();
+    final c = LockController(store, FakeBiometric(), readLimit: const Duration(seconds: 2));
+    await c.load();
+    expect(c.state.hasPin, isTrue);
+    expect(c.state.locked, isTrue);
+    c.dispose();
+    // even if the screen asked for a new PIN because the first read gave up, the stored one stays
+    final again = LockController(store, FakeBiometric(), readLimit: const Duration(seconds: 2));
+    await again.setPin('123456');
+    expect(store.data['hash'], 'stored-hash');
+    expect(again.state.hasPin, isTrue);
+    expect(again.state.locked, isTrue);
+    again.dispose();
+  });
+
+  test('app lock: secure storage that never answers leaves the lock "ready" after its limit instead of covered forever', () async {
+    final c = LockController(_HangingLockStore(), FakeBiometric(), readLimit: const Duration(milliseconds: 80));
     expect(c.state.ready, isFalse);
     await c.load();
     expect(c.state.ready, isTrue);
