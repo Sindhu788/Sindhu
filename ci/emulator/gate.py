@@ -132,8 +132,11 @@ def wait_for(pred, timeout, every=0.3):
 def digits_at(ns, code):
     pos = {}
     for n in ns:
-        if n["label"] in set(code) and n["label"] not in pos and n["w"] < 400:
-            pos[n["label"]] = (n["cx"], n["cy"])
+        parts = n["label"].split()            # the pairing keypad labels a key "1
+1" (text and description), the PIN keypad "1"
+        d = parts[0] if parts and len(set(parts)) == 1 else ""
+        if d in set(code) and d not in pos and n["w"] < 400:
+            pos[d] = (n["cx"], n["cy"])
     return pos if all(d in pos for d in set(code)) else None
 
 
