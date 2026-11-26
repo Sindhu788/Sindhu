@@ -17,9 +17,14 @@
     "9_report": "done (docs/MASTER_RUN/evidence/P16_CI/REPORT.md)"
   },
   "phone_test": {
-    "tag": "mobile-phonetest-v1.2.2",
-    "pushed_by": "assistant, on the owner's explicit chat instruction ('tum karo sab kuch')",
-    "note": "signed release APK only, NOT emulator-gated; official tag mobile-v1.2.1 untouched"
+    "tag": "mobile-phonetest-v1.2.3",
+    "commit": "ea11896",
+    "version": "1.2.3+8",
+    "apk": "D:/SINDHU_HUB/14_PhoneTest/1.2.3/sindhu-mobile-phonetest-v1.2.3.apk",
+    "sha256": "f2f0592f5e32ec63af649754975b3d35665d715bf1852eaeb2364bbac1ee839e",
+    "signing_cert": "same as 1.2.2 (92:2C:42:81:FA:24...), checked locally; v2/v3 content digest matches",
+    "emulator_tested": false,
+    "gate_on_ea11896": "no result published yet at 17:40 UTC 26 Nov"
   },
   "not_touched": [
     "state.json",
@@ -35,8 +40,7 @@
   ],
   "skills_used": "none (installed skills have nothing for CI/Android; only agent-browser, not needed)",
   "pending_owner": [
-    "decide on a new phone-test APK (the 1.2.2 one lacks the fixes)",
-    "test on the real phone",
+    "install the 1.2.3 phone-test APK and report",
     "push the release tag only after that",
     "check Actions minutes"
   ]

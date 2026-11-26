@@ -106,3 +106,8 @@ First commit of the SINDHU research bot; July added the backtest engine fixes, a
 - Splash hang reproduced on the emulator: path_provider_android 2.3.1 (jni) ClassNotFoundException before runApp; pinned to 2.2.23. Unconfirmed on the owner's phone.
 - Slow secure storage no longer strands a paired phone on the pairing screen or asks for a new PIN (unit tests).
 - CI job `emulator-gate` (release depends on it): PASS on a0b2457. Report: docs/MASTER_RUN/evidence/P16_CI/REPORT.md. An emulator pass is no guarantee for a real phone. Nothing released.
+
+## Phone-test APK 1.2.3 (26 Nov 2026)
+Tag `mobile-phonetest-v1.2.3` (commit `ea11896`). APK in `D:/SINDHU_HUB/14_PhoneTest/1.2.3/`; checksum matches; same signing certificate as 1.2.2. The signed APK was not run on any emulator or phone. The emulator gate result for `ea11896` was not published yet at 17:40 UTC.
+A phone-test tag no longer reruns the emulator gate (the branch push of the same commit runs it).
+Open fault (not fixed): the CI step "Verify signature" prints no signer lines into `signature.txt` and a failure there is hidden by the pipe (same step shape in the `release` job). Fix before relying on it for a release.

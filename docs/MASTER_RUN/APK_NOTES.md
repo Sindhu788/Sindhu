@@ -18,3 +18,8 @@ Hypothesis: a free server that sleeps (Render) or is unreachable keeps the splas
 
 ## Final result (26 Nov 2026)
 Gate PASS on a0b2457. Root causes and limits: evidence/P16_CI/REPORT.md.
+
+## Phone-test APK 1.2.3 (26 Nov 2026)
+Tag `mobile-phonetest-v1.2.3` (commit `ea11896`). APK in `D:/SINDHU_HUB/14_PhoneTest/1.2.3/`; checksum matches; same signing certificate as 1.2.2. The signed APK was not run on any emulator or phone. The emulator gate result for `ea11896` was not published yet at 17:40 UTC.
+A phone-test tag no longer reruns the emulator gate (the branch push of the same commit runs it).
+Open fault (not fixed): the CI step "Verify signature" prints no signer lines into `signature.txt` and a failure there is hidden by the pipe (same step shape in the `release` job). Fix before relying on it for a release.
