@@ -101,3 +101,8 @@ Multi-pass AI strategy extraction, optimizer speed-up, Roman Urdu toggle, Daily 
 
 ## Baseline - `9262319` - 12 Jul 2026, 17:02 UTC (22:02 PKT)
 First commit of the SINDHU research bot; July added the backtest engine fixes, automation pipeline, evolution engine, paper trading groups and Telegram integration (`4d6a592` 27 Jul, 10:46 UTC (15:46 PKT)).
+
+## APK startup fix + CI emulator gate (26 Nov 2026, branch codex/master-run-P5-ci)
+- Splash hang reproduced on the emulator: path_provider_android 2.3.1 (jni) ClassNotFoundException before runApp; pinned to 2.2.23. Unconfirmed on the owner's phone.
+- Slow secure storage no longer strands a paired phone on the pairing screen or asks for a new PIN (unit tests).
+- CI job `emulator-gate` (release depends on it): PASS on a0b2457. Report: docs/MASTER_RUN/evidence/P16_CI/REPORT.md. An emulator pass is no guarantee for a real phone. Nothing released.

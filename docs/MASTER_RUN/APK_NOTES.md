@@ -15,3 +15,6 @@ Hypothesis: a free server that sleeps (Render) or is unreachable keeps the splas
 - Worktree was first created as master-run-p5-ci and then re-added at apk-ci (same branch); the old folder is detached and unused.
 - Added `scripts/neutral_scan.py` + `config/neutral_lexicon.yaml` (copies from the integration branch, plus an `--only` flag) so the release job can scan the launcher label, native strings and splash.
 - On the owner's explicit chat instruction ("tum karo sab kuch") the assistant pushed the phone-test tag `mobile-phonetest-v1.2.2` (signed APK, not gated). The official tag mobile-v1.2.1 was not touched. Nothing was copied to D:\sindhu_releases.
+
+## Final result (26 Nov 2026)
+Gate PASS on a0b2457. Root causes and limits: evidence/P16_CI/REPORT.md.

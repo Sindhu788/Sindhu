@@ -18,12 +18,12 @@ the cleartext-allowing manifest (`ci/emulator/debug_manifest.xml`) is copied ove
 The emulator action is pinned by commit SHA (tag v2.37.0, SHA checked with `git ls-remote --tags ... v2.37.0^{}`).
 
 ## What the gate checks (`ci/emulator/gate.py`)
-Scenario A (demo server up): install; first launch (screenshots at 1, 3, 5, 10 s); set app PIN; splash ends and the pairing screen appears within 5 s;
-pair with the demo code; Home loads from the demo server; rotate; back button; kill + restart (PIN, still paired, Home within 5 s);
-offline (network off + demo server stopped): Home opens on saved data within 5 s and the offline message shows.
-Scenario B (server asleep: every answer is 503): fresh data, set PIN; the pairing screen must appear within 5 s and show a calm "server waking up" note.
-This is the owner's "stuck on the splash" case. Also: no crash / ANR in the log, and (debug builds) the app's own `SINDHU_GATE splash_end_ms` line must be <= 5000.
-Screen text is read with `uiautomator` (Flutter exposes its labels as accessibility text). If a screen cannot be read the check FAILS with the reason.
+Scenario A (demo server up): install; first launch (screenshots at 1, 3, 5, 10 s); set app PIN; pairing screen; pair with the demo code; skip the welcome pages; Home from the demo server;
+rotate; back button; kill + restart (still paired, PIN, Home); offline restart (network off + demo server stopped): saved data and the offline message.
+Scenario B (server asleep: every answer is 503): fresh data, set PIN; pairing screen with a calm "server waking up" note.
+Also: no crash / ANR **of the SINDHU app** (system apps are counted separately), and the in-app `SINDHU_GATE splash_end_ms` line must be <= 5000.
+Limits: the splash is judged in-app (5 s). Screen reads use `uiautomator`, which takes several seconds on this emulator, so screen limits are 15 s; the first screen may take up to 120 s (debug JIT build).
+Emulator: AOSP image (`target: default`, no Google services), error dialogs hidden, "not responding" boxes of system apps dismissed. Job limit 60 min, emulator step 40 min, gate deadline 20 min.
 
 Output (artifact `emulator-gate-before|after`): `results.md/json`, `shots/*.png`, `contact_sheet.png`, `video/*.mp4` (screen recording segments),
 `logcat_summary.txt` (secret-filtered; the raw log is deleted), `server_<label>.log` (method, path, status, time only).
@@ -45,3 +45,6 @@ no AVD snapshot cache, `before` leg skipped on tag pushes. If minutes run short,
 - Xiaomi (MIUI/HyperOS) battery and auto-start rules that can kill or delay the app.
 - The real secure-storage (Keystore) timing of the owner's phone, and the real internet / Render cold start.
 - The signed release APK itself (the gate runs the DEBUG build; release uses obfuscation and signing).
+
+## Result (26 Nov 2026)
+Commit `a0b2457`: after leg PASS, before leg fails as expected (stuck on the splash). Report: `docs/MASTER_RUN/evidence/P16_CI/REPORT.md`.

@@ -798,3 +798,8 @@ Verified facts only; details and evidence are in docs/ (INVESTIGATION_REPORT, DE
 - **Reliability (P8):** safe-stop tests, scheduler kit in `ops/reliability/` (not executed), `docs/RELIABILITY.md` section 7.
 - **Owner docs (P10):** `docs/OWNER_GUIDE.md`, `docs/OWNER_GUIDE_EN.md`, `docs/GLOSSARY.md`, priority list at the top of `docs/OWNER_TODO.md`.
 - MAIN_WALLET, S-A-vt, frozen configs and cost assumptions were not touched. Progress: `docs/MASTER_RUN/PROGRESS.md`.
+
+## APK startup fix + CI emulator gate (26 Nov 2026, branch codex/master-run-P5-ci)
+- Splash hang reproduced on the emulator: path_provider_android 2.3.1 (jni) ClassNotFoundException before runApp; pinned to 2.2.23. Unconfirmed on the owner's phone.
+- Slow secure storage no longer strands a paired phone on the pairing screen or asks for a new PIN (unit tests).
+- CI job `emulator-gate` (release depends on it): PASS on a0b2457. Report: docs/MASTER_RUN/evidence/P16_CI/REPORT.md. An emulator pass is no guarantee for a real phone. Nothing released.

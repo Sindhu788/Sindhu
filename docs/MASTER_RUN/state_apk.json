@@ -7,15 +7,37 @@
   "updated": "2026-11-26",
   "steps": {
     "1_read_startup_path": "done (see APK_NOTES.md)",
-    "2_fix_and_tests": "done; analyzer clean, 182 tests pass in CI check job",
-    "3_emulator_gate_job": "written; CI emulator step failed twice before gate.py started (cause UNVERIFIED, runner facts step added)",
-    "4_before_after_matrix": "blocked: no emulator result yet",
+    "2_fix_and_tests": "done; analyzer passes, all tests pass in the CI check job",
+    "3_emulator_gate_job": "done; PASS on a0b2457 (run 45843219295)",
+    "4_before_after_matrix": "done: before stuck on splash (reproduced), after PASS",
     "5_release_depends_on_gate": "done in workflow (release needs emulator-gate)",
     "6_trigger": "branch push triggers; gh CLI not installed; results read via git branch codex/master-run-P5-ci-evidence",
     "7_minutes": "estimate in docs/CI_EMULATOR_GATE.md",
-    "8_contact_sheet": "script ready (ci/emulator/contact_sheet.py), waiting for screenshots"
+    "8_contact_sheet": "done (docs/MASTER_RUN/evidence/P16_CI/contact_sheet.png)",
+    "9_report": "done (docs/MASTER_RUN/evidence/P16_CI/REPORT.md)"
   },
-  "phone_test": {"tag": "mobile-phonetest-v1.2.2", "pushed_by": "assistant, on the owner's explicit chat instruction ('tum karo sab kuch')", "note": "signed release APK only, NOT emulator-gated; official tag mobile-v1.2.1 untouched"},
-  "not_touched": ["state.json", "PROGRESS.md", "OWNER_TODO.md", "wallet", "gates", "risk", "frozen configs", "S-A-vt tracker", "cloud_runtime", "sindhu_web"],
-  "skills_used": "none (installed skills have nothing for CI/Android; only agent-browser, not needed)"
+  "phone_test": {
+    "tag": "mobile-phonetest-v1.2.2",
+    "pushed_by": "assistant, on the owner's explicit chat instruction ('tum karo sab kuch')",
+    "note": "signed release APK only, NOT emulator-gated; official tag mobile-v1.2.1 untouched"
+  },
+  "not_touched": [
+    "state.json",
+    "PROGRESS.md",
+    "OWNER_TODO.md",
+    "wallet",
+    "gates",
+    "risk",
+    "frozen configs",
+    "S-A-vt tracker",
+    "cloud_runtime",
+    "sindhu_web"
+  ],
+  "skills_used": "none (installed skills have nothing for CI/Android; only agent-browser, not needed)",
+  "pending_owner": [
+    "decide on a new phone-test APK (the 1.2.2 one lacks the fixes)",
+    "test on the real phone",
+    "push the release tag only after that",
+    "check Actions minutes"
+  ]
 }
