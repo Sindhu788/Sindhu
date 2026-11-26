@@ -24,7 +24,7 @@
     "sha256": "f2f0592f5e32ec63af649754975b3d35665d715bf1852eaeb2364bbac1ee839e",
     "signing_cert": "same as 1.2.2 (92:2C:42:81:FA:24...), checked locally; v2/v3 content digest matches",
     "emulator_tested": false,
-    "gate_on_ea11896": "no result published yet at 17:40 UTC 26 Nov"
+    "gate_on_ea11896": "UNKNOWN: no result published after 2 hours (checked 18:27 UTC 26 Nov). App code differs from gated a0b2457 only in the version strings."
   },
   "not_touched": [
     "state.json",
