@@ -39,7 +39,7 @@ SERVER = None
 RES = {"checks": {}, "numbers": {}, "notes": []}
 REC = {"stop": False, "files": []}
 T0 = time.time()
-DEADLINE_S = 24 * 60          # one leg may never run longer than this: a hanging scenario must still leave its evidence behind
+DEADLINE_S = 20 * 60          # one leg may never run longer than this: a hanging scenario must still leave its evidence behind
 RELAXED = [False]             # set once the cleanup/evidence stage starts so that the deadline cannot cut that off
 
 

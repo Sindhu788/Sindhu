@@ -57,7 +57,7 @@ jobs:
   emulator-gate:
     needs: check
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     # The "before" leg (old v1.2.0 code) is evidence only: it may fail without blocking. The "after" leg must pass for a release.
     continue-on-error: ${{ matrix.expect == 'repro' }}
     strategy:
@@ -106,7 +106,7 @@ jobs:
       # Pinned by commit SHA = tag v2.37.0 (checked with: git ls-remote --tags https://github.com/reactivecircus/android-emulator-runner v2.37.0^{}).
       # -dns-server 127.0.0.1: the emulator cannot resolve any host name, so the production server can never be reached from this job.
       - id: emu
-        timeout-minutes: 35
+        timeout-minutes: 40
         uses: reactivecircus/android-emulator-runner@e89f39f1abbbd05b1113a29cf4db69e7540cae5a # v2.37.0
         with:
           api-level: 34
