@@ -1,0 +1,29 @@
+== free
+               total        used        free      shared  buff/cache   available
+Mem:            7931         999        3820          52        3478        6932
+== biggest processes
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+runner      1970  0.9  2.5 274314236 209516 ?    Sl   14:58   0:07 /home/runner/actions-runner/cached/2.338.2/bin/Runner.Worker spawnclient 142 145
+root        1896  2.2  1.4 1440000 113928 ?      Sl   14:56   0:20 /tmp/provjobd2937957591
+runner      1951  0.2  1.1 274280940 91604 ?     Sl   14:58   0:01 /home/runner/actions-runner/cached/2.338.2/bin/Runner.Listener run
+root        1147  0.0  0.8 1962988 68356 ?       Ssl  14:56   0:00 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+root         826  0.0  0.6 295380 49372 ?        Ss   14:56   0:00 php-fpm: master process (/etc/php/8.3/fpm/php-fpm.conf)
+== oom/kill lines
+== adb devices
+List of devices attached
+emulator-5554	offline
+
+== avd dir
+test.avd
+test.ini
+== emulator logs
+adb.5037
+adbkey
+analytics.settings
+avd
+cache
+debug.keystore
+debug.keystore.lock
+emu-last-feature-flags.protobuf
+emu-update-last-check.ini
+modem-nv-ram-5554

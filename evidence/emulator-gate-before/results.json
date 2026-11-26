@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "0 install the debug APK": {
+      "pass": true,
+      "detail": "Performing Streamed Install\nSuccess"
+    },
+    "A1 first launch reaches the PIN screen": {
+      "pass": false,
+      "detail": "None s from launch"
+    },
+    "A2 PIN set": {
+      "pass": false,
+      "detail": "could not read or tap the PIN screens"
+    },
+    "B1 sleeping server: PIN set": {
+      "pass": false,
+      "detail": "could not read or tap the PIN screens"
+    },
+    "Z no crash or ANR of the SINDHU app in the log": {
+      "pass": true,
+      "detail": "0 lines"
+    }
+  },
+  "numbers": {
+    "A_launch_to_pin_screen_s": null,
+    "B_launch_to_pin_screen_s": null,
+    "splash_end_ms_logged": []
+  },
+  "notes": [
+    "no SINDHU_GATE splash line in the log (old code has none): timing comes from the screen reads only"
+  ],
+  "label": "before",
+  "expect": "repro",
+  "android_sdk": "34",
+  "gate_pass": false
+}
