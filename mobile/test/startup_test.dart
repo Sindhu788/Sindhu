@@ -38,6 +38,14 @@ void main() {
       expect(await withDeadline<int>(() async => throw StateError('x'), const Duration(seconds: 1), -2), -2);
     });
 
+    test('lateTokenAnswer: a slow store that finally has a token counts, an empty, failing or silent store does not', () async {
+      final slow = Future<String?>.delayed(const Duration(milliseconds: 60), () => 'tok');
+      expect(await lateTokenAnswer(slow, limit: const Duration(seconds: 1)), isTrue);
+      expect(await lateTokenAnswer(Future<String?>.value(null), limit: const Duration(seconds: 1)), isFalse);
+      expect(await lateTokenAnswer(Future<String?>.error(StateError('x')), limit: const Duration(seconds: 1)), isFalse);
+      expect(await lateTokenAnswer(Completer<String?>().future, limit: const Duration(milliseconds: 80)), isFalse);
+    });
+
     test('decideTarget: only a confirmed token goes Home; unknown or missing goes to pairing', () {
       expect(decideTarget(paired: true), StartTarget.home);
       expect(decideTarget(paired: false), StartTarget.pair);

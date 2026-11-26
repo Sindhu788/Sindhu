@@ -25,6 +25,11 @@ Future<T> withDeadline<T>(Future<T> Function() task, Duration limit, T fallback)
   }
 }
 
+/// The phone's token store answered too slowly for the splash, but it may still answer (a cold secure storage on a slow phone can take several seconds).
+/// True when [pending] finally yields a token within [limit]; false when it yields none, throws, or stays silent. Never throws.
+Future<bool> lateTokenAnswer(Future<String?> pending, {Duration limit = const Duration(seconds: 90)}) =>
+    withDeadline<bool>(() async => (await pending) != null, limit, false);
+
 enum StartTarget { home, pair }
 
 /// Where the splash goes. [paired] is true / false when the token store answered in time and null when it did not

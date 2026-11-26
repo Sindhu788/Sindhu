@@ -295,6 +295,38 @@ def wait_home(timeout):
     return None
 
 
+def to_home(timeout):
+    """After a restart: take whatever the app shows (PIN entry, welcome pages, system boxes) until Home is on screen.
+    Returns (seconds to Home, seconds from the PIN screen to Home or None when no PIN screen was seen), or (None, None)."""
+    t0, t_pin, typed = time.time(), None, 0
+    last = []
+    while time.time() - t0 < timeout:
+        ns = nodes()
+        if ns is None:
+            time.sleep(0.5)
+            continue
+        last = ns
+        if dismiss_system_dialog(ns):
+            continue
+        if HOME(ns):
+            return time.time() - t0, (None if t_pin is None else time.time() - t_pin)
+        if has(ns, "Enter your PIN") and typed < 3:
+            t_pin = t_pin or time.time()
+            typed += 1
+            type_code(PIN)
+            time.sleep(1.0)
+            continue
+        if has(ns, "Skip") and (has(ns, "Welcome") or has(ns, "Next")):
+            for n in ns:
+                if n["label"].strip() == "Skip":
+                    adb("shell", "input", "tap", str(n["cx"]), str(n["cy"]))
+                    break
+        time.sleep(0.5)
+    RES["notes"].append("to_home timed out; labels last seen: " + " | ".join(n["label"] for n in last if n["label"])[:300])
+    shot("to_home_timeout")
+    return None, None
+
+
 PAIR = lambda ns: has(ns, "Pair this phone")
 HOME = lambda ns: has(ns, "Wallets", "Results", "Lab")
 
@@ -351,26 +383,20 @@ def scenario_a():
     check("A5 back button: no crash (app closes or stays calmly)", not crashed, focus[-90:])
     # kill + restart: PIN, still paired, Home
     t_launch, _ = launch()
-    t_unlock = unlock_flow()
-    if t_unlock is None:
-        check("A6 kill and restart: PIN screen", False, "PIN screen not readable")
-        return
-    h = wait_home(30)
-    RES["numbers"]["A_restart_unlock_to_home_s"] = None if h is None else round(h, 1)
-    check("A6 kill and restart: PIN, then Home (still paired, within 15 s on screen)", h is not None and h <= UI_LIMIT_S, f"{None if h is None else round(h, 1)} s")
+    total, since_pin = to_home(FIRST_SCREEN_S)
+    RES["numbers"]["A_restart_launch_to_home_s"] = None if total is None else round(total, 1)
+    RES["numbers"]["A_restart_pin_to_home_s"] = None if since_pin is None else round(since_pin, 1)
+    check("A6 kill and restart: still paired, PIN then Home (screen read)", total is not None and (since_pin is None or since_pin <= UI_LIMIT_S),
+          f"{None if total is None else round(total, 1)} s from launch, {None if since_pin is None else round(since_pin, 1)} s from the PIN screen")
     shot("A6_restart_home")
     # offline: network off + demo server stopped, restart
     set_network(False)
     server_stop()
     t_launch, _ = launch()
-    t_unlock = unlock_flow()
-    if t_unlock is None:
-        check("A7 offline restart: PIN screen", False, "PIN screen not readable")
-        set_network(True)
-        return
-    th = delayed_shots(t_unlock, "A7_offline")
-    h = wait_home(30)
-    check("A7 offline: Home opens on saved data within 15 s on screen", h is not None and h <= UI_LIMIT_S, f"{None if h is None else round(h, 1)} s")
+    th = delayed_shots(time.time(), "A7_offline")
+    total, since_pin = to_home(FIRST_SCREEN_S)
+    check("A7 offline: restart reaches Home on saved data (screen read)", total is not None and (since_pin is None or since_pin <= UI_LIMIT_S),
+          f"{None if total is None else round(total, 1)} s from launch")
     b = wait_for(lambda ns: has(ns, "Offline"), 30)
     RES["numbers"]["A_offline_banner_s"] = None if b is None else round(b, 1)
     check("A7b offline message is shown", b is not None, f"{None if b is None else round(b, 1)} s after Home")

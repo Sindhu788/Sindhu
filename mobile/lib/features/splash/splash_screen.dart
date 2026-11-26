@@ -27,8 +27,10 @@ class _SplashState extends ConsumerState<SplashScreen> {
   Future<void> _start() async {
     final sw = Stopwatch()..start();
     ref.read(serverStatusProvider.notifier).start(); // background only: never holds the splash
+    final router = GoRouter.maybeOf(context); // null when the page is shown alone (golden / screenshot tests)
+    final pending = ref.read(tokenStoreProvider).access(); // one read, shared by the quick check and the late check below
     final paired = await withDeadline<bool?>(
-      () async => (await ref.read(tokenStoreProvider).access()) != null,
+      () async => (await pending) != null,
       StartupLimits.storageTimeout,
       null,
     ).timeout(StartupLimits.splashMax, onTimeout: () => null);
@@ -36,7 +38,17 @@ class _SplashState extends ConsumerState<SplashScreen> {
     final target = decideTarget(paired: paired);
     // Debug builds only (the CI emulator gate reads this line from logcat; release builds print nothing).
     if (kDebugMode) debugPrint('SINDHU_GATE splash_end_ms=${sw.elapsedMilliseconds} target=${target.name} paired=$paired');
-    GoRouter.maybeOf(context)?.go(target == StartTarget.home ? '/home' : '/pair');
+    router?.go(target == StartTarget.home ? '/home' : '/pair');
+    if (paired == null && router != null) {
+      // The storage was slow, not empty (found in the CI emulator gate: a restart landed on the pairing screen although the phone was paired).
+      // Keep waiting quietly: when it finally answers with a token and the owner is still on the pairing screen, open Home.
+      lateTokenAnswer(pending).then((late) {
+        if (late && router.routerDelegate.currentConfiguration.uri.path == '/pair') {
+          if (kDebugMode) debugPrint('SINDHU_GATE late_token -> /home');
+          router.go('/home');
+        }
+      });
+    }
   }
 
   @override
