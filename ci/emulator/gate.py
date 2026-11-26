@@ -275,6 +275,26 @@ def unlock_flow():
     return time.time()
 
 
+def wait_home(timeout):
+    """Seconds until Home is on screen. After the first pairing the app shows a five-page welcome with a Skip button (seen in run 45727822681): press Skip."""
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        ns = nodes()
+        if ns is not None and dismiss_system_dialog(ns):
+            continue
+        if ns is not None and HOME(ns):
+            return time.time() - t0
+        if ns is not None and has(ns, "Skip") and (has(ns, "Welcome") or has(ns, "Next")):
+            for n in ns:
+                if n["label"].strip() == "Skip":
+                    adb("shell", "input", "tap", str(n["cx"]), str(n["cy"]))
+                    if "welcome pages skipped with the Skip button" not in RES["notes"]:
+                        RES["notes"].append("welcome pages skipped with the Skip button")
+                    break
+        time.sleep(0.5)
+    return None
+
+
 PAIR = lambda ns: has(ns, "Pair this phone")
 HOME = lambda ns: has(ns, "Wallets", "Results", "Lab")
 
@@ -304,7 +324,7 @@ def scenario_a():
         check("A3 pair with the demo code", False, "keypad not readable")
         return
     t0 = time.time()
-    h = wait_for(HOME, 30)
+    h = wait_home(60)
     RES["numbers"]["A_pair_to_home_s"] = None if h is None else round(time.time() - t0, 1)
     check("A3 pairing works and Home opens (demo data)", h is not None, f"{RES['numbers']['A_pair_to_home_s']} s")
     time.sleep(3)
@@ -318,7 +338,7 @@ def scenario_a():
     adb("shell", "settings", "put", "system", "user_rotation", "1")
     time.sleep(2.5)
     shot("A4_rotated")
-    ok = alive() and wait_for(HOME, 10) is not None
+    ok = alive() and wait_home(15) is not None
     adb("shell", "settings", "put", "system", "user_rotation", "0")
     time.sleep(1.5)
     check("A4 rotate: app stays up and Home is still shown", ok)
@@ -335,7 +355,7 @@ def scenario_a():
     if t_unlock is None:
         check("A6 kill and restart: PIN screen", False, "PIN screen not readable")
         return
-    h = wait_for(HOME, 20)
+    h = wait_home(30)
     RES["numbers"]["A_restart_unlock_to_home_s"] = None if h is None else round(h, 1)
     check("A6 kill and restart: PIN, then Home (still paired, within 15 s on screen)", h is not None and h <= UI_LIMIT_S, f"{None if h is None else round(h, 1)} s")
     shot("A6_restart_home")
@@ -349,7 +369,7 @@ def scenario_a():
         set_network(True)
         return
     th = delayed_shots(t_unlock, "A7_offline")
-    h = wait_for(HOME, 20)
+    h = wait_home(30)
     check("A7 offline: Home opens on saved data within 15 s on screen", h is not None and h <= UI_LIMIT_S, f"{None if h is None else round(h, 1)} s")
     b = wait_for(lambda ns: has(ns, "Offline"), 30)
     RES["numbers"]["A_offline_banner_s"] = None if b is None else round(b, 1)
