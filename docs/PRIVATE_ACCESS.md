@@ -10,7 +10,7 @@ Paper trading only. All times UTC (PKT = UTC+5). Code: `sindhu_web/private_acces
 | `/robots.txt` | `Disallow: /` |
 | every response | `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, HTML pages `Cache-Control: no-store` |
 
-Note (changed on purpose): without a session `/` is now a 404, no longer a redirect to `/login`. Use your private entry link, or `/login` while the entry token is not set.
+Note (changed 27 Nov 2026, owner request): while `SINDHU_ENTRY_TOKEN` is **not** set, `/` without a session redirects (303) to the sign-in page, because `/login` is public then anyway. While the token **is** set, `/` stays the neutral 404: use your private entry link. This replaces the `/` row above for the token-off case only; `/legacy`, `/ui-kit` and unknown paths are unchanged.
 
 ## Owner steps (Render > Sindhu-cloud--1 > Environment). One variable at a time, save, wait 2 minutes.
 1. `SINDHU_ENTRY_TOKEN`: a long random text, **at least 48 characters, only letters, digits, `-` and `_`**. Make one (PowerShell): `[Convert]::ToBase64String((1..48 | % {Get-Random -Max 256}) -as [byte[]]).Replace('+','-').Replace('/','_').Replace('=','')`. Write it only in Render, never in chat, GitHub or screenshots.

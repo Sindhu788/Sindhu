@@ -669,6 +669,9 @@ async def middleware(request, call_next):
 
     # ---- everyone else: without a session the public face is the neutral 404 (and in token mode the sign-in page is hidden too)
     if not owner_session:
+        # Private link OFF: /login is public anyway, so a plain visit to "/" goes there. Private link ON: "/" stays the neutral 404.
+        if path == "/" and method in ("GET", "HEAD") and not token_mode():
+            return RedirectResponse("/login", status_code=303, headers={"Cache-Control": "no-store"})
         if path in ("/", "/legacy", "/ui-kit") or path in GUEST_PAGES:      # /guest without a guest session must not hint that it exists
             return neutral_404()
         sign_in = path == "/login" or path.startswith("/api/auth/") or path.startswith("/static") or path.startswith("/assets/")

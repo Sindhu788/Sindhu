@@ -53,11 +53,36 @@ def test_robots_disallow_and_noindex_headers_everywhere(client):
 
 
 # ---------------------------------------------------------------- P2-3 neutral public face
-def test_root_and_unknown_paths_are_the_same_neutral_404(client):
-    a, b, c = client.get("/"), client.get("/wp-admin"), client.get("/legacy")
+def test_unknown_paths_and_other_pages_are_the_same_neutral_404(client):
+    a, b, c = client.get("/ui-kit"), client.get("/wp-admin"), client.get("/legacy")
     assert a.status_code == b.status_code == c.status_code == 404
     assert a.text == b.text == c.text == "Not found"
     assert a.headers["content-type"] == b.headers["content-type"]
+
+
+def test_root_goes_to_sign_in_only_while_the_private_link_is_off(client):
+    for method in ("GET", "HEAD"):
+        r = client.request(method, "/")
+        assert r.status_code == 303 and r.headers["location"] == "/login", method
+        assert r.content == b"", method                                        # the redirect itself says nothing about the site
+        assert "no-store" in r.headers.get("cache-control", ""), method
+    r = client.post("/")
+    assert r.status_code != 303 and "location" not in r.headers
+    from sindhu_web import auth
+    client.cookies.set(auth.SESSION_COOKIE, "expired-or-forged")
+    assert client.get("/").headers["location"] == "/login"
+    assert client.get("/login").status_code == 200                             # no redirect loop
+
+
+def test_root_stays_the_neutral_404_while_the_private_link_is_on(client, monkeypatch):
+    _private(monkeypatch)
+    unknown = client.get("/zzz")
+    for method in ("GET", "HEAD"):
+        r = client.request(method, "/")
+        assert r.status_code == 404 and "location" not in r.headers, method
+    assert (client.get("/").status_code, client.get("/").text) == (unknown.status_code, unknown.text)
+    assert client.get(f"/enter/{TOKEN}").status_code == 303                    # even with an entry pass, "/" says nothing
+    assert client.get("/").status_code == 404
 
 
 # ---------------------------------------------------------------- P2-4 / P2-5 entry link + access code

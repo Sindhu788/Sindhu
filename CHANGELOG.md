@@ -85,3 +85,6 @@ Multi-pass AI strategy extraction, optimizer speed-up, Roman Urdu toggle, Daily 
 
 ## Baseline - `9262319` - 12 Jul 2026, 17:02 UTC (22:02 PKT)
 First commit of the SINDHU research bot; July added the backtest engine fixes, automation pipeline, evolution engine, paper trading groups and Telegram integration (`4d6a592` 27 Jul, 10:46 UTC (15:46 PKT)).
+
+## 27 Nov 2026: plain web link opens the sign-in page
+With the private entry token not set, `GET`/`HEAD /` without a session now redirects (303) to `/login` instead of answering 404 "Not found". With the token set nothing changes. No new public page; `/health` unchanged. Code: `sindhu_web/private_access.py`. Previous live commit (roll-back point): `97ad7a4`.

@@ -791,3 +791,6 @@ Verified facts only; details and evidence are in docs/ (INVESTIGATION_REPORT, DE
 - **Strategy work:** Ichimoku 1d Indicator-Exit stays FRAGILE (docs/STRATEGY_FORENSICS.md dossier); the 5 INSUFFICIENT_DATA strategies need more history; candidate tool proven on a demo (docs/NEW_STRATEGY_HOWTO.md); forward-test report/registration tools (docs/BACKTEST_PROTOCOL.md section 11).
 - **Reviews and plans:** docs/WEEKLY_REVIEW.md (appended), docs/GO_LIVE_CRITERIA.md (0 of 15 gates met), docs/PROMO_PLAN.md (rewritten, compliant), docs/SECURITY_REVIEW.md (15 findings).
 - **Not done:** Step 16 (local health page); sleep/wake test of the local app (NOT VERIFIED).
+
+## 27 Nov 2026: plain web link opens the sign-in page
+With the private entry token not set, `GET`/`HEAD /` without a session now redirects (303) to `/login` instead of answering 404 "Not found". With the token set nothing changes. No new public page; `/health` unchanged. Code: `sindhu_web/private_access.py`. Previous live commit (roll-back point): `97ad7a4`.

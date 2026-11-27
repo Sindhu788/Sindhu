@@ -74,7 +74,7 @@ def test_known_routes_still_require_login(test_db, monkeypatch):
     r = c.get("/login")
     assert r.status_code == 200
     r = c.get("/")
-    assert r.status_code == 404 and r.text == "Not found"      # Prompt 2 P2-3 (changed on purpose): neutral 404, no redirect to /login
+    assert r.status_code == 303 and r.headers["location"] == "/login"      # owner request 27 Nov: private link off -> sign-in page
     # Login V3 (changed on purpose): app code is no longer public; only the sign-in files are
     r = c.get("/static/js/app.js")
     assert r.status_code == 404

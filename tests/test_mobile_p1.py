@@ -400,7 +400,8 @@ def test_internal_endpoints_need_cron_secret(client, monkeypatch):
 def test_privacy_public_and_private_access_unchanged(client):
     r = client.get("/privacy")
     assert r.status_code == 200 and "paper" in r.text.lower() and "no ads" in r.text.lower()
-    assert client.get("/").status_code == 404                           # neutral 404 for strangers, as before
+    r = client.get("/", follow_redirects=False)                         # private link off: strangers go to the sign-in page
+    assert r.status_code == 303 and r.headers["location"] == "/login"
     assert client.get("/enter/wrong-token").status_code == 404
     assert client.get("/g/not-a-link").status_code == 404
     assert client.get("/api/p13/lab").status_code in (401, 404)

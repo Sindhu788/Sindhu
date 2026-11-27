@@ -134,7 +134,9 @@ def test_public_endpoints_stay_public_and_others_need_login(client):
     assert client.get("/api/public/login-scene").status_code == 404
     for path in ("/api/wallet", "/api/summary", "/api/v2/system", "/api/v2/settings-schema", "/api/paper-trading/positions"):
         assert client.get(path).status_code == 401, path
-    for path in ("/", "/legacy", "/ui-kit"):
+    r = client.get("/", follow_redirects=False)                                          # owner request 27 Nov: private link off
+    assert r.status_code == 303 and r.headers["location"] == "/login"
+    for path in ("/legacy", "/ui-kit"):
         r = client.get(path)
         assert r.status_code == 404 and r.text == "Not found", path          # Prompt 2 P2-3 (changed on purpose): neutral 404 instead of a redirect to /login
 
