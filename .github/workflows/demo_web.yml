@@ -27,7 +27,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Unit + security tests (login, CSRF, headers, rate limits, expiry, revoke, banned content, secrets)
         run: python -m pytest -q -p no:cacheprovider tests/test_demo_web.py
-      - name: End-to-end (Playwright, fake bridge, every route x EN/Hinglish x dark/light x 360/1280)
+      - name: End-to-end (Playwright, fake bridge, every route x dark/light x 360/1280)
         env: { RUN_DEMO_E2E: "1", E2E_SHOTS: "build/e2e_shots" }
         run: python -m pytest -q -p no:cacheprovider tests/demo_web_e2e/test_e2e.py
       - name: Secret scan of demo_web

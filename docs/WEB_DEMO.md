@@ -1,10 +1,10 @@
-# SINDHU Intelligence: demo website
+# SINDHU demo website
 
 **Link:** https://sindhu-intelligence-demo.onrender.com
 
 ## Hinglish (seedhi baat)
-- Yeh ek alag website hai jo dosto aur teachers ko SINDHU ka design aur engineering dikhati hai. Andar sirf **banaya hua sample data** hai,
-  trading ka koi lafz nahi, asli system ka koi data nahi. Har page par "Demo — sample data" likha hota hai.
+- Yeh ek alag website hai jo dikhne mein **asli site jaisi** hai: wahi sign-in page, andar wahi layout. Andar **koi data nahi**:
+  har box khali (`--`) hai, trading ka koi lafz nahi, asli system ka kuch nahi. Andar upar "DEMO — koi data nahi" likha hota hai.
 - **Guest ko access dena (3 qadam):**
   1. Telegram par bot ko likho: `/guest_new` (1 ghanta) ya `/guest_new 3` (3 ghante, zyada se zyada 72).
   2. Bot link, username aur password bhejega. Yeh guest ko bhej do.
@@ -12,19 +12,20 @@
 - **Band karna:** `/guest_revoke <username>` (60 second ke andar session khatam), sab ke liye `/guest_revoke_all`.
   Waqt badhana: `/guest_extend <username> <ghante>`. List: `/guest_list`.
 - Ek waqt mein zyada se zyada **5 active guests**.
-- Free server so jata hai: pehli baar kholne par 30-60 second lag sakte hain ("Waking up the lab…" dikhega).
+- Free server so jata hai: pehli baar kholne par 30-60 second lag sakte hain.
 - Purane Android demo codes ab `/guest_code`, `/guest_code_list`, `/guest_code_extend`, `/guest_code_revoke` se bante hain.
 
 ## What guests can see
-Login, Home (animated brain with learning rounds, "Aaj ka haal", Environment meter, progress rings, a live-moving sample chart),
-Cells (list + detail with zoomable chart and tooltip), Experiments (status chips, Simulation results, the honest "most experiments fail"
-message), Scores, Research (how honest testing works), Event log (paged), Health (traffic lights), School (glossary), Settings
-(dark / light, English / Hinglish, reduce motion, log out, session time) and About. A session timer is always visible.
+The sign-in page is the main site's own: `login.html`, `login.css`, `login.js` and `core_sphere.js` are byte-for-byte copies (a test
+checks this). Inside: the main site's shell (sidebar, top bar, phone tabs, theme switch) with the pages Aaj ka haal, Mission, Chart,
+Edge, System, Settings and Advanced. Every box is empty; there are no data routes at all. Guests see the minutes left and can log out.
+The styles (`tokens.css`, `ds.css`) are copies with comments removed and two colour names changed. After a design change on the main
+site, copy the files again.
 
 ## How isolation works
 ```
 browser ──HTTPS──> demo server (sindhu-intelligence-demo, free Render service, folder demo_web/)
-                     │  serves the page + sample data, keeps its own session cookie
+                     │  serves the pages (no data), keeps its own session cookie
                      └──server-to-server, shared secret──> real server: POST /api/demo-bridge/verify | /session-check
                                                             answers ONLY {valid, expires_at}
 ```
@@ -44,13 +45,8 @@ browser ──HTTPS──> demo server (sindhu-intelligence-demo, free Render se
   no /openapi, no source maps, no directory listing.
 
 ## Frontend choice
-The prompt preferred a Flutter web build of the demo app. Choice: a **standalone lightweight web frontend** (plain HTML / CSS / JS,
-no framework, no third-party scripts) that uses the SINDHU design tokens from docs/MOBILE_DESIGN_SYSTEM.md. Why:
-- building Flutter web on this laptop was refused by the session's permission check (and the project rule keeps Flutter builds on
-  GitHub Actions), so the bundle could not be inspected locally;
-- a Flutter web bundle ships the whole framework / engine JavaScript, whose identifiers cannot be cleaned for the banned-word scan,
-  and it needs `unsafe-eval`-style allowances and WebAssembly that would weaken the strict CSP;
-- the plain frontend is about 40 KB, loads fast on phones and passes the banned-content scan word for word.
+Plain HTML / CSS / JS, no framework and no third-party scripts. The main dashboard's own code is not copied: it carries the real
+system's words and API names. Inter, JetBrains Mono and Lucide licences are in `demo_web/licenses/`.
 
 ## Limits
 - Free plan: the demo server sleeps after 15 minutes without visitors; the first visit takes 30-60 s.
@@ -60,7 +56,7 @@ no framework, no third-party scripts) that uses the SINDHU design tokens from do
   `demo_web/` it is deployed with a manual deploy (Render dashboard > sindhu-intelligence-demo > Manual Deploy) or by Claude.
 
 ## Files
-`demo_web/` (server `app.py`, synthetic data `sample.py`, `static/`), real server `paper_trading/web_guests.py`,
+`demo_web/` (server `app.py`, `static/`, `licenses/`), real server `paper_trading/web_guests.py`,
 `sindhu_web/api/demo_bridge.py`, `paper_trading/telegram_grand.py`, migration `sql/web_demo.sql` (+ rollback), tests
 `tests/test_demo_web.py`, `tests/test_web_guests.py`, `tests/demo_web_e2e/` (Playwright), workflow `.github/workflows/demo_web.yml`.
 The shared secret is in `D:\sindhu_keys\demo_bridge_secret.txt` (also set on both Render services). Never paste it anywhere.

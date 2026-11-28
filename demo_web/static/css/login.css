@@ -1,0 +1,105 @@
+/* SINDHU sign-in (login v4): core sphere in the centre, glass panel from the right. Self-contained: no other stylesheet loads here.
+   Also styles the plain error page (.sx-card). */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../vendor/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --sx-bg: #02050C; --sx-ice: #E8FBFF; --sx-cyan: #6FE3FF; --sx-blue: #00A8FF; --sx-deep: #0047B3; --sx-edge: #3CC8FF;
+  --sx-text: #e8f7fd; --sx-text-2: #a9bfcd; --sx-text-3: #8199a8; --sx-amber: #ffb45a; --sx-err: #ff8a80;
+  --sx-line: rgba(60, 200, 255, .24); --sx-field: rgba(2, 8, 18, .72); --sx-card: rgba(5, 12, 24, .92);
+  --sx-font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --sx-ease: cubic-bezier(.2, .7, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100%; }
+body.sx {
+  min-height: 100vh; min-height: 100dvh; overflow: hidden;
+  background: radial-gradient(85% 70% at 50% 48%, #06173a 0%, #040b1e 42%, var(--sx-bg) 78%), var(--sx-bg);
+  color: var(--sx-text); font: 400 14px/1.5 var(--sx-font);
+}
+.sx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; z-index: 0; pointer-events: none;
+  transition: filter .5s var(--sx-ease); }
+[data-panel="open"] .sx-canvas { filter: brightness(.85); }
+
+/* ---------- top bar */
+.sx-top { position: fixed; z-index: 4; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: max(16px, env(safe-area-inset-top)) 24px 0; pointer-events: none; }
+.sx-brand { font: 700 24px/1 var(--sx-font); letter-spacing: .26em; color: #dff6ff; text-shadow: 0 0 14px rgba(60, 200, 255, .5); }
+.sx-open { pointer-events: auto; min-height: 42px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(60, 200, 255, .6);
+  background: rgba(0, 71, 179, .2); color: var(--sx-ice); font: 600 14px/1 var(--sx-font); letter-spacing: .04em; cursor: pointer;
+  box-shadow: 0 0 20px rgba(60, 200, 255, .24), inset 0 0 14px rgba(60, 200, 255, .1);
+  transition: background .2s, box-shadow .2s, opacity .3s, visibility 0s; }
+.sx-open:hover { background: rgba(0, 120, 230, .3); box-shadow: 0 0 28px rgba(60, 200, 255, .42), inset 0 0 14px rgba(60, 200, 255, .16); }
+[data-panel="open"] .sx-open { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+
+/* ---------- glass panel */
+.sx-scrim { position: fixed; inset: 0; z-index: 5; background: rgba(1, 4, 12, .28); opacity: 0; pointer-events: none; transition: opacity .45s; }
+[data-panel="open"] .sx-scrim { opacity: 1; pointer-events: auto; }
+.sx-panel { position: fixed; z-index: 6; top: 0; right: 0; bottom: 0; width: min(420px, 100%); overflow-y: auto;
+  display: flex; flex-direction: column; justify-content: center; padding: 72px 36px 28px;
+  background: linear-gradient(180deg, rgba(12, 30, 60, .66), rgba(4, 12, 30, .76));
+  border-left: 1px solid var(--sx-line);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: -28px 0 70px rgba(0, 0, 0, .45), inset 1px 0 0 rgba(170, 236, 255, .08);
+  transform: translateX(104%); visibility: hidden; transition: transform .45s var(--sx-ease), visibility 0s linear .45s; }
+[data-panel="open"] .sx-panel { transform: none; visibility: visible; transition: transform .45s var(--sx-ease), visibility 0s; }
+html:not([data-js]) .sx-panel { transform: none; visibility: visible; }   /* no JS: the form simply shows */
+html:not([data-js]) .sx-open, html:not([data-js]) .sx-x { display: none; }
+.sx-panel-in { width: 100%; }
+.sx-x { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid transparent;
+  background: transparent; color: var(--sx-text-2); font: 300 26px/1 var(--sx-font); cursor: pointer; }
+.sx-x:hover { color: var(--sx-text); border-color: var(--sx-line); }
+
+/* ---------- form (shared with the error card) */
+.sx-panel h1, .sx-card h1 { margin: 0 0 24px; font-weight: 300; font-size: 30px; letter-spacing: .01em; }
+.sx-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.sx-field label { font-size: 13px; color: var(--sx-text-2); }
+.sx-field input { width: 100%; min-height: 46px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(160, 200, 225, .26);
+  background: var(--sx-field); color: var(--sx-text); font: 400 15px/1 var(--sx-font); outline: none; transition: border-color .15s, box-shadow .15s; }
+.sx-field input:focus { border-color: var(--sx-edge); box-shadow: 0 0 0 3px rgba(60, 200, 255, .2); }
+.sx-pw { position: relative; }
+.sx-pw input { padding-right: 72px; }
+.sx-reveal { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); min-height: 38px; min-width: 60px; padding: 0 10px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--sx-cyan); font: 500 13px/1 var(--sx-font); cursor: pointer; }
+.sx-reveal:hover { background: rgba(111, 227, 255, .08); }
+.sx-caps { font-size: 12px; color: var(--sx-amber); }
+.sx-error { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255, 138, 128, .35);
+  background: rgba(255, 138, 128, .08); color: var(--sx-err); font-size: 13px; }
+.sx-submit { width: 100%; min-height: 48px; border: 0; border-radius: 10px; color: #021220; cursor: pointer;
+  background: linear-gradient(180deg, var(--sx-cyan), var(--sx-blue)); font: 600 15px/1 var(--sx-font); letter-spacing: .02em;
+  box-shadow: 0 0 26px rgba(0, 168, 255, .32); transition: filter .15s, box-shadow .15s; }
+.sx-submit:hover { filter: brightness(1.08); box-shadow: 0 0 34px rgba(0, 168, 255, .5); }
+.sx-submit:disabled { opacity: .7; cursor: progress; }
+.sx-lost { display: block; margin: 14px auto 0; min-height: 40px; padding: 0 10px; border: 0; background: transparent; color: var(--sx-cyan);
+  font: 500 13px/1 var(--sx-font); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(111, 227, 255, .4); }
+.sx-lost:hover { color: var(--sx-ice); }
+.sx-note { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--sx-line); background: rgba(0, 71, 179, .14);
+  color: var(--sx-text-2); font-size: 13px; line-height: 1.55; }
+.sx-foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid rgba(60, 200, 255, .12); display: flex; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; font: 500 11px/1.4 var(--sx-font); letter-spacing: .08em; color: var(--sx-text-3); text-transform: uppercase; }
+.sx-build { text-transform: none; letter-spacing: .02em; }
+:focus-visible { outline: 2px solid var(--sx-edge); outline-offset: 2px; }
+.sx-field input:focus-visible { outline: none; }
+
+/* ---------- phone: the panel takes the full width */
+@media (max-width: 599px) {
+  .sx-brand { font-size: 20px; }
+  .sx-top { padding-left: 16px; padding-right: 16px; }
+  .sx-panel { width: 100%; padding: 68px 20px 24px; border-left: 0; justify-content: flex-start; }
+  .sx-panel h1 { font-size: 26px; margin-bottom: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- error page (same look, no canvas) */
+body.sx-err-page { overflow: auto; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+.sx-card { position: relative; z-index: 3; width: min(400px, 100%); padding: 32px 30px 22px; border-radius: 14px;
+  background: var(--sx-card); border: 1px solid var(--sx-line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 40px rgba(60, 200, 255, .07); }
+.sx-eyebrow { margin: 0 0 6px; font: 500 11px/1 var(--sx-font); letter-spacing: .22em; text-transform: uppercase; color: var(--sx-cyan); }
+.sx-msg { margin: -8px 0 22px; color: var(--sx-text-2); }
+.sx-link { display: flex; align-items: center; justify-content: center; text-decoration: none; }

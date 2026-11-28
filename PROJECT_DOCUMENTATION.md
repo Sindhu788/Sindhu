@@ -794,3 +794,6 @@ Verified facts only; details and evidence are in docs/ (INVESTIGATION_REPORT, DE
 
 ## 27 Nov 2026: plain web link opens the sign-in page
 With the private entry token not set, `GET`/`HEAD /` without a session now redirects (303) to `/login` instead of answering 404 "Not found". With the token set nothing changes. No new public page; `/health` unchanged. Code: `sindhu_web/private_access.py`. Previous live commit (roll-back point): `97ad7a4`.
+
+## 28 Nov 2026: demo website now looks like the main site, with no data
+`demo_web/` shows the main site's own sign-in page (byte-for-byte copy) and the same layout inside with every box empty; the sample data pages and `sample.py` are gone. Guest login, the bridge and the security rules are unchanged. The real service's code is unchanged. Details: `docs/WEB_DEMO.md`.

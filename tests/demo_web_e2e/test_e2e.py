@@ -1,7 +1,7 @@
 """Playwright end-to-end tests for the demo website (run in .github/workflows/demo_web.yml; skipped where Playwright is not installed).
 Starts the FAKE bridge + the real demo_web app on localhost (re-check period 5 s for speed; production is 60 s) and drives Chromium:
-login ok / wrong / expired, revoke mid-session -> kicked, session timer, logout, every route in English + Hinglish, dark + light,
-360 px + 1280 px (no horizontal scroll, banned-word scan of the visible text), and network isolation (only localhost is contacted).
+login ok / wrong / expired, revoke mid-session -> kicked, session timer, logout, every route, dark + light, 360 px + 1280 px
+(no horizontal scroll, banned-word scan of the visible text, no page errors), and network isolation (only localhost is contacted).
 Screenshots go to $E2E_SHOTS (default build/e2e_shots)."""
 import json
 import os
@@ -23,7 +23,8 @@ SECRET = "e2e-only-bridge-secret-not-used-anywhere-else-000"
 SHOTS = os.environ.get("E2E_SHOTS", os.path.join(ROOT, "build", "e2e_shots"))
 BANNED = re.compile(r"(?<![a-z])(trade|trades|trading|crypto|coins?|bitcoin|btc|eth|ethereum|wallets?|profit|loss|losses|p&l|signals?|"
                     r"strateg(y|ies)|buy|sell|prices?|markets?|exchange|portfolio|binance|coingecko|candles?|ohlc|usdt)(?![a-z])", re.I)
-ROUTES = ["home", "cells", "cells/aurora", "experiments", "results", "research", "events", "health", "school", "settings", "about", "more"]
+ROUTES = ["home", "mission", "chart", "edge", "system", "settings", "settings/appearance", "more", "scorecard", "results", "lab", "limits",
+          "reports", "school"]
 GOOD = ("guest-river07", "oak-river-moon-123")
 
 
@@ -98,10 +99,16 @@ def _until(page, js, timeout=15.0):
 
 
 def _login(page, base, user=GOOD[0], password=GOOD[1]):
-    page.goto(base + "/")
-    page.fill("#u", user)
-    page.fill("#p", password)
-    page.click("#go")
+    page.goto(base + "/login")
+    page.click("#sxOpen")
+    page.fill("#sxUser", user)
+    page.fill("#sxPass", password)
+    page.click("#sxSubmit")
+
+
+def _error_shown(page):
+    _until(page, "document.getElementById('sxError').textContent.length > 0")
+    return page.inner_text("#sxError")
 
 
 def test_login_ok_timer_and_logout(servers, browser):
@@ -109,15 +116,18 @@ def test_login_ok_timer_and_logout(servers, browser):
     ctx = _ctx(browser)
     page = ctx.new_page()
     hosts = set()
-    page.on("request", lambda r: hosts.add(re.sub(r"^https?://([^/:]+).*$", r"\1", r.url)))
+    page.on("request", lambda r: hosts.add(re.sub(r"^https?://([^/:]+).*$", r"\1", r.url)) if r.url.startswith("http") else None)
+    page.goto(base + "/")
+    assert page.url.endswith("/login")                                  # the plain link goes to the sign-in page, like the main site
     _login(page, base)
-    page.wait_for_selector("#timer")
-    assert re.search(r"Session ends in \d+ min", page.inner_text("#timer"))
-    assert page.inner_text("#demo-label") == "Demo — sample data"
-    page.goto(base + "/#/settings")
-    page.wait_for_selector("#out")
-    page.click("#out")
-    page.wait_for_selector("#lf")
+    page.wait_for_selector("#userBtn")
+    _until(page, "document.getElementById('left').textContent.includes('min baqi')")
+    assert "koi data nahi" in page.inner_text("body")
+    page.click("#userBtn")
+    page.click("#logoutBtn")
+    page.wait_for_selector("#sxOpen")
+    page.goto(base + "/")
+    assert page.url.endswith("/login")
     assert hosts <= {"localhost"}, hosts                       # network isolation: nothing but this demo server
     ctx.close()
 
@@ -126,11 +136,9 @@ def test_wrong_password_generic_error(servers, browser):
     base, _ = servers
     page = _ctx(browser).new_page()
     _login(page, base, password="wrong-one-000")
-    _until(page, "document.getElementById('err').textContent.length > 0")
-    assert "Login failed" in page.inner_text("#err")
+    assert "Incorrect username or password" in _error_shown(page)
     _login(page, base, user="nobody-here", password="wrong-one-000")
-    _until(page, "document.getElementById('err').textContent.length > 0")
-    assert "Login failed" in page.inner_text("#err")
+    assert "Incorrect username or password" in _error_shown(page)
 
 
 def test_expired_guest_cannot_login(servers, browser):
@@ -139,8 +147,7 @@ def test_expired_guest_cannot_login(servers, browser):
     time.sleep(2)
     page = _ctx(browser).new_page()
     _login(page, base, "guest-short01", "pine-lake-star-111")
-    _until(page, "document.getElementById('err').textContent.length > 0")
-    assert "Login failed" in page.inner_text("#err")
+    assert "Incorrect username or password" in _error_shown(page)
 
 
 def test_revoke_mid_session_kicks_out(servers, browser):
@@ -148,42 +155,37 @@ def test_revoke_mid_session_kicks_out(servers, browser):
     _admin(bridge, "/admin/add", {"username": "guest-kick02", "password": "fern-hill-wave-222", "seconds": 3600})
     page = _ctx(browser).new_page()
     _login(page, base, "guest-kick02", "fern-hill-wave-222")
-    page.wait_for_selector("#timer")
+    page.wait_for_selector("#userBtn")
     _admin(bridge, "/admin/revoke", {"username": "guest-kick02"})
     t0 = time.time()
-    page.wait_for_selector("#lf", timeout=60_000)              # the page's own 30 s check sends it back to the login form
+    page.wait_for_selector("#sxOpen", timeout=60_000)          # the page's own 30 s check sends it back to the sign-in page
     assert time.time() - t0 <= 60
-    assert "ended" in page.inner_text("#err").lower()
 
 
 @pytest.mark.parametrize("width", [360, 1280])
-@pytest.mark.parametrize("lang", ["en", "hi"])
 @pytest.mark.parametrize("scheme", ["dark", "light"])
-def test_every_route_renders_clean(servers, browser, width, lang, scheme):
+def test_every_route_renders_clean(servers, browser, width, scheme):
     base, _ = servers
     ctx = _ctx(browser, width, scheme, reduced=True)
     page = ctx.new_page()
     errors, hosts = [], set()
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.on("request", lambda r: hosts.add(re.sub(r"^https?://([^/:]+).*$", r"\1", r.url)))
-    user = f"guest-r{width}{lang}{scheme}"
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)        # includes blocked-by-CSP messages
+    page.on("request", lambda r: hosts.add(re.sub(r"^https?://([^/:]+).*$", r"\1", r.url)) if r.url.startswith("http") else None)
+    user = f"guest-r{width}{scheme}"
     _admin(servers[1], "/admin/add", {"username": user, "password": "oak-river-moon-123", "seconds": 3600})
-    page.goto(base + "/")
-    page.evaluate(f"localStorage.setItem('sx_lang','{lang}'); localStorage.setItem('sx_theme','{scheme}')")
     _login(page, base, user)
-    page.wait_for_selector("#timer")
+    page.wait_for_selector("#userBtn")
     os.makedirs(SHOTS, exist_ok=True)
     for r in ROUTES:
         page.goto(f"{base}/#/{r}")
-        _until(page, "!document.querySelector('main') || !document.querySelector('main').innerText.startsWith('Load')")
-        page.wait_for_timeout(400)
+        page.wait_for_timeout(250)
         text = page.inner_text("body")
         hit = BANNED.search(text)
-        assert not hit, (r, lang, hit.group(0))
-        over = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
-        assert not over, (r, width)
-        assert "Demo — sample data" in text
-        page.screenshot(path=os.path.join(SHOTS, f"{r.replace('/', '_')}_{width}_{lang}_{scheme}.png"), full_page=True)
+        assert not hit, (r, hit.group(0))
+        assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), (r, width)
+        assert "DEMO" in text
+        page.screenshot(path=os.path.join(SHOTS, f"{r.replace('/', '_')}_{width}_{scheme}.png"), full_page=True)
     assert not errors, errors
     assert hosts <= {"localhost"}, hosts
     ctx.close()
@@ -191,13 +193,17 @@ def test_every_route_renders_clean(servers, browser, width, lang, scheme):
 
 def test_login_page_screens_and_text_scale(servers, browser):
     base, _ = servers
+    os.makedirs(SHOTS, exist_ok=True)
     for width in (360, 1280):
         ctx = _ctx(browser, width)
         page = ctx.new_page()
-        page.goto(base + "/")
-        page.wait_for_selector("#lf")
+        page.goto(base + "/login")
+        page.wait_for_selector("#sxOpen")
         assert not BANNED.search(page.inner_text("body"))
-        page.screenshot(path=os.path.join(SHOTS, f"login_{width}.png"), full_page=True)
+        page.screenshot(path=os.path.join(SHOTS, f"login_{width}.png"))
+        page.click("#sxOpen")
+        page.wait_for_timeout(700)
+        page.screenshot(path=os.path.join(SHOTS, f"login_open_{width}.png"))
         page.evaluate("document.documentElement.style.fontSize = '200%'")      # text scaled to 200 %
         page.wait_for_timeout(200)
         assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), width

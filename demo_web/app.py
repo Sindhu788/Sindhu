@@ -1,9 +1,11 @@
-"""SINDHU Intelligence demo website (separate Render service). Serves the static frontend, guest login / logout, its own session
-cookie, and SYNTHETIC sample data. It holds no database key, no Telegram token and no address that reaches the browser:
+"""SINDHU demo website (separate Render service). Looks like the main site: the same sign-in page (login.html, login.css, login.js and
+core_sphere.js are byte-for-byte copies) and the same layout inside, with NO DATA: every box is empty. Serves guest login / logout
+and its own session cookie. It holds no database key, no Telegram token and no address that reaches the browser:
 the only outside call is server-to-server to the real server's narrow bridge (verify / session-check -> {valid, expires_at}).
 
 Env (names only): DEMO_BRIDGE_URL (server side only), DEMO_BRIDGE_SECRET, DEMO_RECHECK_SECONDS (default 60, max 60),
 DEMO_SESSION_MAX_SECONDS (default 7200)."""
+import hashlib
 import hmac
 import json
 import os
@@ -16,17 +18,29 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
-
-import sample
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
 COOKIE, CSRF_COOKIE = "sid", "csrf"
 GENERIC_FAIL = "login_failed"
-FILES = {"/": ("index.html", "text/html; charset=utf-8", "no-store"), "/app.js": ("app.js", "text/javascript; charset=utf-8", "public, max-age=600"),
-         "/app.css": ("app.css", "text/css; charset=utf-8", "public, max-age=600"), "/icon.svg": ("icon.svg", "image/svg+xml", "public, max-age=86400"),
-         "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json", "public, max-age=86400")}
+JS, CSS, FONT = "text/javascript; charset=utf-8", "text/css; charset=utf-8", "font/woff2"
+# What a signed-out visitor may fetch: only what the sign-in page uses (same rule as the main site).
+PUBLIC_FILES = {"css/login.css": CSS, "vendor/fonts/inter-latin-wght-normal.woff2": FONT}
+PRIVATE_FILES = {"css/tokens.css": CSS, "css/ds.css": CSS, "js/theme.js": JS, "js/app.js": JS, "vendor/icons.svg": "image/svg+xml",
+                 "vendor/fonts/jetbrains-mono-latin-400-normal.woff2": FONT, "vendor/fonts/jetbrains-mono-latin-600-normal.woff2": FONT}
+LOGIN_BUNDLE = ("js/core_sphere.js", "js/login.js")
+
+
+def _build_tag():
+    h = hashlib.sha256()
+    for f in sorted(STATIC.rglob("*")):
+        if f.is_file():
+            h.update(f.read_bytes())
+    return h.hexdigest()[:7]
+
+
+BUILD = _build_tag()
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
        "manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests")
 SEC_HEADERS = {"Content-Security-Policy": CSP, "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
@@ -146,9 +160,9 @@ def _set_cookie(resp, name, value, max_age, http_only=True):
     resp.set_cookie(name, value, max_age=max_age, httponly=http_only, secure=True, samesite="strict", path="/")
 
 
-def _csrf_ok(request):
+def _csrf_ok(request, header):
     c = request.cookies.get(CSRF_COOKIE, "")
-    h = request.headers.get("x-csrf-token", "")
+    h = request.headers.get(header, "")
     if not c or not h or not hmac.compare_digest(c, h):
         return False
     origin = request.headers.get("origin")
@@ -208,35 +222,38 @@ def _public(s):
             "recheck_seconds": recheck_seconds()}
 
 
-# ------------------------------------------------------------------ routes: static
-def _static(path):
-    name, ctype, cache = FILES[path]
-    return FileResponse(STATIC / name, media_type=ctype, headers={"Cache-Control": cache})
+# ------------------------------------------------------------------ routes: pages and static files
+def _page(name):
+    html = (STATIC / name).read_text(encoding="utf-8").replace("{{BUILD}}", BUILD)
+    return HTMLResponse(html, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/")
-def index():
-    return _static("/")
+def index(request: Request):
+    if not _session(request):
+        return RedirectResponse("/login", status_code=303, headers={"Cache-Control": "no-store"})
+    return _page("app.html")
 
 
-@app.get("/app.js")
-def appjs():
-    return _static("/app.js")
+@app.get("/login")
+def login_page():
+    return _page("login.html")
 
 
-@app.get("/app.css")
-def appcss():
-    return _static("/app.css")
+@app.get("/static/js/login.bundle.js")
+def login_bundle():
+    body = "\n;\n".join((STATIC / f).read_text(encoding="utf-8") for f in LOGIN_BUNDLE)
+    return Response(body, media_type=JS, headers={"Cache-Control": "public, max-age=600"})
 
 
-@app.get("/icon.svg")
-def icon():
-    return _static("/icon.svg")
-
-
-@app.get("/manifest.webmanifest")
-def manifest():
-    return _static("/manifest.webmanifest")
+@app.get("/static/{path:path}")
+def static_file(path: str, request: Request):
+    # Names come from the two fixed lists only, never from the file system.
+    if path in PUBLIC_FILES:
+        return FileResponse(STATIC / path, media_type=PUBLIC_FILES[path], headers={"Cache-Control": "public, max-age=600"})
+    if path in PRIVATE_FILES and _session(request):
+        return FileResponse(STATIC / path, media_type=PRIVATE_FILES[path], headers={"Cache-Control": "private, max-age=600"})
+    return JSONResponse({"ok": False, "error": "not_found"}, status_code=404)
 
 
 @app.get("/robots.txt")
@@ -249,19 +266,28 @@ def healthz():
     return PlainTextResponse("ok")
 
 
-# ------------------------------------------------------------------ routes: auth
-@app.get("/api/csrf")
+# ------------------------------------------------------------------ routes: auth (same names and answers the shared sign-in script expects)
+def _answer(status, detail=""):
+    return JSONResponse({"ok": status < 400, "detail": detail}, status_code=status)
+
+
+@app.get("/api/auth/csrf")
 def csrf():
     tok = secrets.token_urlsafe(32)
-    resp = j({"token": tok})
+    resp = JSONResponse({"csrf": tok})
     _set_cookie(resp, CSRF_COOKIE, tok, 3600)
     return resp
 
 
-@app.post("/api/login")
+@app.get("/api/auth/status")
+def status(request: Request):
+    return JSONResponse({"configured": True, "logged_in": bool(_session(request))})
+
+
+@app.post("/api/auth/login")
 async def login(request: Request):
-    if not _csrf_ok(request):
-        return j("csrf", 403)
+    if not _csrf_ok(request, "x-login-csrf"):
+        return _answer(403, "csrf")
     try:
         b = await request.json()
         b = b if isinstance(b, dict) else {}
@@ -271,35 +297,35 @@ async def login(request: Request):
     pw = str(b.get("password") or "")[:200]
     ip = _ip(request)
     if _locked(("ip", ip)) or _locked(("user", user)):
-        return j("too_many", 429)
+        return _answer(429, "too_many")
     if not _rate(("ip", ip), 5) or not _rate(("user", user), 5):
-        return j("too_many", 429)
+        return _answer(429, "too_many")
     if not user or not pw:
         _fail(("ip", ip))
-        return j(GENERIC_FAIL, 401)
+        return _answer(401, GENERIC_FAIL)
     try:
         r = bridge("verify", {"username": user, "password": pw, "ip": ip})
     except ConnectionError:
-        return j("unavailable", 503)
+        return _answer(503, "unavailable")
     exp = _parse(r["expires_at"]) if r["valid"] else None
     if not exp or exp <= now_utc():
         _fail(("ip", ip))
         _fail(("user", user))
-        return j(GENERIC_FAIL, 401)
+        return _answer(401, GENERIC_FAIL)
     now = now_utc()
     sid = secrets.token_urlsafe(32)
     s = {"username": user, "started_at": now, "checked_at": now, "ends_at": min(exp, now + timedelta(seconds=session_max()))}
     with _lock:
         _sessions[sid] = s
-    resp = j(_public(s))
+    resp = _answer(200)
     _set_cookie(resp, COOKIE, sid, max(60, int((s["ends_at"] - now).total_seconds())))
     return resp
 
 
-@app.post("/api/logout")
+@app.post("/api/auth/logout")
 def logout(request: Request):
-    if not _csrf_ok(request):
-        return j("csrf", 403)
+    if not _csrf_ok(request, "x-login-csrf"):
+        return _answer(403, "csrf")
     sid = request.cookies.get(COOKIE, "")
     with _lock:
         s = _sessions.pop(sid, None)
@@ -308,7 +334,7 @@ def logout(request: Request):
             bridge("session-check", {"username": s["username"], "event": "logout"})
         except ConnectionError:
             pass
-    resp = j({"logged_out": True})
+    resp = _answer(200)
     resp.delete_cookie(COOKIE, path="/")
     return resp
 
@@ -316,52 +342,7 @@ def logout(request: Request):
 @app.get("/api/me")
 def me(request: Request):
     s = _session(request)
-    return j(_public(s)) if s else j({"signed_in": False})      # 200: no console error on the login page
-
-
-# ------------------------------------------------------------------ routes: synthetic data (session required)
-def _data(request, fn, *args):
-    if not _session(request):
-        return j("unauthorized", 401)
-    try:
-        return j(fn(*args))
-    except KeyError:
-        return j("not_found", 404)
-
-
-@app.get("/api/data/home")
-def d_home(request: Request):
-    return _data(request, sample.home)
-
-
-@app.get("/api/data/cells")
-def d_cells(request: Request):
-    return _data(request, sample.cells)
-
-
-@app.get("/api/data/cells/{cid}")
-def d_cell(cid: str, request: Request):
-    return _data(request, sample.cell, cid[:20].lower())
-
-
-@app.get("/api/data/experiments")
-def d_exps(request: Request):
-    return _data(request, sample.experiments)
-
-
-@app.get("/api/data/results")
-def d_results(request: Request):
-    return _data(request, sample.results)
-
-
-@app.get("/api/data/events")
-def d_events(request: Request, page: int = 1):
-    return _data(request, sample.events, max(1, min(page, 100)))
-
-
-@app.get("/api/data/health")
-def d_health(request: Request):
-    return _data(request, sample.health)
+    return j(_public(s)) if s else j({"signed_in": False})      # 200: no console error
 
 
 @app.exception_handler(404)
